@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-11-29T06:00:37+05:00",
-  "lastUpdatedLabel": "29 Nov 2026, 6:00 am PKT",
+  "lastUpdated": "2026-11-30T06:46:19+05:00",
+  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarprojects, goingsolar",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarpanel, goingsolar",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -31,18 +31,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Saudi Arabia Solar Projects 2026: GW-Scale Pipeline & NREP",
-      "summary": "Trending solar coverage from vision2030.ai — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "vision2030.ai",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hMldLQlgyaDQzVVdxMlpDR2U3R0RJNUZxVmR2cnNuS3NMMzF4U2pydGVFU01MNzhDTEtvVlNZLXMzNnY5V01ILXFVZjlGMi1uelhYbnUtRzJVMVVoQ0daVHh5dmVoTVU?oc=5",
-      "tags": [
-        "#solarprojects",
-        "#solarSaudiArabia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "Guest post: Saudi Arabia's surprisingly large imports of solar panels from China",
       "summary": "Trending solar coverage from Carbon Brief — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "Carbon Brief",
@@ -54,13 +42,25 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Saudi Arabia Innovates to Support Renewable Energy Goals",
       "summary": "Trending solar coverage from POWER Magazine — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "POWER Magazine",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOQ25NZ0xfNHhIY0QwWmxMMXJ2YUtobjAzeHo2azFpMGNqX1otQTE5N0h3dTAzWVp3MTV1RzVuSFNMM05OMTV2RlNMVmI5M3A3VDdrNzBSODNnSUl0d2p0bmkzdzZsbm0zeHRmV0dPV200c1JIUWk3Mk15WVRYNXU2YmFfcnlzSzdwQ2c?oc=5",
       "tags": [
         "#renewableenergy",
+        "#solarSaudiArabia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "KAUST tests innovative solar panel coating",
+      "summary": "Trending solar coverage from Arab News — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "Arab News",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdWk0TFh4SW1YTmN3MHdRVmJ6X3Z0QXdfdzhiWS1fT2NNVlJ2dXJkMFVkb2VhSmc3aEs0SEUwcHBRMlBQQVFPd2oxVmJGWHhuTm9PVkF1WXdVM0NVN002R0cyaUtsZmpMaHZyaFJfVC10ZTd6R1locnp5V0lJMDFjMHBiQ0lRT0dhOWtzeUJISjVfQQ?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarSaudiArabia",
         "#solarenergy"
       ]
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "996K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,20 +214,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsaudiarabia/"
     },
     {
-      "tag": "#solarprojects",
+      "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "11K+"
+          "posts": "37K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarprojects/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
       "tag": "#goingsolar",

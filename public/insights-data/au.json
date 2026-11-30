@@ -2,25 +2,13 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-11-29T06:00:37+05:00",
-  "lastUpdatedLabel": "29 Nov 2026, 6:00 am PKT",
+  "lastUpdated": "2026-11-30T06:46:19+05:00",
+  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste, scalesolar",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "NSW leads Australia with new solar panel recycling mandate",
-      "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
-      "source": "NSW Government",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd2d5TVN5cFZIcEhHTEg5aXNlM1otRkJ6dHZDQ2tRLW4yT2xaUHBFN3pUbnNOcTdLWTh5MlpacDBpX0hDNUVwS2ZvOW9SNmFHbXZzZHQ1aEZWUGhVT2xsOEZXZnNDd2hMUVB4cGUwOEZmdXFBemE3UGxYanBFTUM3NkxzVlVkQTMyU08wSE1HUVpETDg1VzJaVUdNWHdJdw?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "Australia cancels solar panel recycling pilot, considers ‘next steps’",
       "summary": "Trending solar coverage from pv magazine Global — use this Australia topic for your own posts and SEO content.",
       "source": "pv magazine Global",
@@ -32,19 +20,7 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Rooftop solar waste is growing. Some experts say $10 fee per panel could help",
-      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWkFOaUkwWmtCc3otVGlNdjNsUEZLRzc5QjlNczkyUEdQU1pLX0Nlb1FBa1JPX1lobXI4Tm5fRVBocVpJTVNtdUp1am80eEF2Nk1kUnphU2JJd2Rla0Nwc0JueWVoZU1pZDJDNm5heDVHWVZwOHdOQ3kxQ3VSUWp4VDdhc1Bod3UtTTVXM1NrSU5MSVozYVE5a0lLT25xQQ?oc=5",
-      "tags": [
-        "#solarwaste",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
+      "id": "tn-2",
       "title": "Silver costs spark push for cheaper solar panel alternatives",
       "summary": "Trending solar coverage from Mining.com.au — use this Australia topic for your own posts and SEO content.",
       "source": "Mining.com.au",
@@ -56,11 +32,34 @@
       ]
     },
     {
+      "id": "tn-3",
+      "title": "NSW leads Australia with new solar panel recycling mandate",
+      "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
+      "source": "NSW Government",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd2d5TVN5cFZIcEhHTEg5aXNlM1otRkJ6dHZDQ2tRLW4yT2xaUHBFN3pUbnNOcTdLWTh5MlpacDBpX0hDNUVwS2ZvOW9SNmFHbXZzZHQ1aEZWUGhVT2xsOEZXZnNDd2hMUVB4cGUwOEZmdXFBemE3UGxYanBFTUM3NkxzVlVkQTMyU08wSE1HUVpETDg1VzJaVUdNWHdJdw?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
+      "title": "How Is Australia's Cheaper Home Batteries Program Changing Solar Energy Storage in 2026?",
+      "summary": "Trending solar coverage from Kalkine — use this Australia topic for your own posts and SEO content.",
+      "source": "Kalkine",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQY0Nlbk8xS2RqMDZ0c3l2SzJjclFYMzNJb1d6SVVreWF1d1BfeGtwNlczVTUtZldzMF9nNnFlTnREaXZoZWk1aHE5ZUtlMUtCd2M1d0JIcmZXVTY2X1N1eTJDc1lTcElzbWJDYjR5X2Ytazd3VTBpTjVjOFBVTXlYTWpoUXF2ckVha2JtY3Q3UmQ5VFNaRzhXbDRYOW1RLTZYZHF6MGw2TnFQT1dFMlV3RGFoQW5pZmdObDU5TEY2QS1JTFoy?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarAustralia"
+      ]
+    },
+    {
       "id": "tn-5",
-      "title": "Global Warming and Solar Panel Performance in Australia",
-      "summary": "Trending solar coverage from Energy Matters — use this Australia topic for your own posts and SEO content.",
-      "source": "Energy Matters",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcjRReXM1VnlrWWZZTXgxUXBzdTJONTBVRVF3YTl6OEJ0NHI5dHRKTERYWG83ekpiS0lZWjRrbG1xRTU5bGRkY29PYUNpMjhoVjZOdGtrLUhhbUUwU3cxaXF5NGpJWDgwZHJsZ1JFX1FvNW1RTlVrS3RlS0FuNDM5MmpjbUxXRlp6ZExZbEhOam1KSG1BWl9xRTM0WlZMUQ?oc=5",
+      "title": "Sungrow supports clean energy goals of a Northern Rivers solar panel recycling business",
+      "summary": "Trending solar coverage from pv magazine Australia — use this Australia topic for your own posts and SEO content.",
+      "source": "pv magazine Australia",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOaDRwSVlrR3BZY3dXaXN5YzBldVFaZEo5dUtNNjZ5aTIzNTA3alJpbXFQckVqLXF5ME5kSEFlREs0eVVNTGRBVE5SemNUbGxJQ0JMejhiV2puendYRU5SZVZUN0lvbUJxek1mckJsSEEza3pYcVR5b0NmbWlUSElYM2ZKQ3JXY0xDcEpnLVRsUExpNE51cnZmNmFOczdiTFAzZnNqYUVDVVpLLUczb09Hc0JzZ1NuZDR5TC1sNE1PZjhLdzZxMWtRemRsa1p6TG5iMUh1YTB3VEE?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -69,12 +68,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Shaping Australia’s future energy landscape through smarter large-scale solar",
-      "summary": "Trending solar coverage from CSIRO — use this Australia topic for your own posts and SEO content.",
-      "source": "CSIRO",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkaVpYeXRUYWJpczFwdS01bXgtQUNrWWNCbUxaUjVJNzlyb1hVTDJTZ2hlbXg5b05kZzFURk5qSGtZOUMyNER4ZGUwaXZ3NGQ0a3NsNnp5VVkycEFZSmtHTWVpcUllOHJ3ZmFNUnZGbw?oc=5",
+      "title": "Global Warming and Solar Panel Performance in Australia",
+      "summary": "Trending solar coverage from Energy Matters — use this Australia topic for your own posts and SEO content.",
+      "source": "Energy Matters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcjRReXM1VnlrWWZZTXgxUXBzdTJONTBVRVF3YTl6OEJ0NHI5dHRKTERYWG83ekpiS0lZWjRrbG1xRTU5bGRkY29PYUNpMjhoVjZOdGtrLUhhbUUwU3cxaXF5NGpJWDgwZHJsZ1JFX1FvNW1RTlVrS3RlS0FuNDM5MmpjbUxXRlp6ZExZbEhOam1KSG1BWl9xRTM0WlZMUQ?oc=5",
       "tags": [
-        "#scalesolar",
+        "#solarpanel",
         "#solarAustralia",
         "#solarenergy"
       ]
@@ -146,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "996K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -206,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +215,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
@@ -240,16 +239,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarwaste/"
-    },
-    {
-      "tag": "#scalesolar",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "28K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/scalesolar/"
     }
   ],
   "contentIdeas": [

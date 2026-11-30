@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "PK",
   "location": "Pakistan",
-  "lastUpdated": "2026-11-29T06:00:37+05:00",
-  "lastUpdatedLabel": "29 Nov 2026, 6:00 am PKT",
+  "lastUpdated": "2026-11-30T06:46:19+05:00",
+  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarpakistan, solarrevolution, solarboom, solarsurge, solarpanel, solarsuccess, solarrevolutions",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarpakistan, solarrevolution, solarboom, solarpanel, solarsurge",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -33,18 +33,6 @@
     },
     {
       "id": "tn-3",
-      "title": "War turned Pakistan into a solar power. Will other Asian nations follow?",
-      "summary": "Trending solar coverage from E&E News by POLITICO — use this Pakistan topic for your own posts and SEO content.",
-      "source": "E&E News by POLITICO",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLUk5MmZfRU5Ya3JEZWltdWpsQmhwWS1CQnJjVU5uVllKYlJlWGJxXzdnaENtRVl6cVlWNlVPNXR0OFNxemNXcVJ3dFhianhaUy11Q3NzN2pHZ3FkLTFwQnphUnRHU3dRc044MFpyNjhUdG1KZ2dLZkhKU19iNlV6ZG5mR0luaFB5dUlMcnRNY1hRM0dCTEZZdmlGWE1IbE1BY3VpUEhR?oc=5",
-      "tags": [
-        "#solarpower",
-        "#solarPakistan",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "How Pakistan’s solar boom is shielding it from worst of Iran war crisis",
       "summary": "Trending solar coverage from Al Jazeera — use this Pakistan topic for your own posts and SEO content.",
       "source": "Al Jazeera",
@@ -56,7 +44,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Pakistan’s solar revolution",
       "summary": "Trending solar coverage from The World from PRX — use this Pakistan topic for your own posts and SEO content.",
       "source": "The World from PRX",
@@ -68,11 +56,23 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "How Pakistan’s people-led solar boom is easing impact of Middle East energy crisis",
       "summary": "Trending solar coverage from The Guardian — use this Pakistan topic for your own posts and SEO content.",
       "source": "The Guardian",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORU8tbUQyaTFlWmVELUpsb3JmLW9pZkViZG4xQ09wSGtQT2FSRGVSQnNTVjJqSHF3dUxyUkJsOV83NUM0eHNobWc0OTZKdVpkMWN1czI0WUdWREtqcXJsZWZraVJ6dWhrNGtneXJ3X0VTYktfSnB2X2hLQll6UXl2Q0R3enQxZUxCN0UwQ014dUxOYTB1RGZqZkYya21FczdCWDEwRzNuVndmRWFE?oc=5",
+      "tags": [
+        "#solarboom",
+        "#solarPakistan",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Running on sunshine: Pakistan’s solar boom to tide over Middle East energy crisis",
+      "summary": "Trending solar coverage from Dawn — use this Pakistan topic for your own posts and SEO content.",
+      "source": "Dawn",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5CUlFpbXlyS05uNW5VX196eWo1RHRKMXM5REo3eHM0Umd5eW9saWEyVFFJem5zVTlQUkhCdWZsWEJCc2ZOMnNKSg?oc=5",
       "tags": [
         "#solarboom",
         "#solarPakistan",
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "996K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpakistan/"
@@ -242,16 +242,6 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
     },
     {
-      "tag": "#solarsurge",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "46K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
-    },
-    {
       "tag": "#solarpanel",
       "platforms": [
         {
@@ -262,24 +252,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solarsuccess",
+      "tag": "#solarsurge",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "17K+"
+          "posts": "47K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsuccess/"
-    },
-    {
-      "tag": "#solarrevolutions",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "34K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarrevolutions/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
     }
   ],
   "contentIdeas": [

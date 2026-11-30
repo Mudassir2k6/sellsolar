@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "PH",
   "location": "Philippines",
-  "lastUpdated": "2026-11-29T06:00:37+05:00",
-  "lastUpdatedLabel": "29 Nov 2026, 6:00 am PKT",
+  "lastUpdated": "2026-11-30T06:46:19+05:00",
+  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solarinstallation, solarsurge",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solarsurge, solarinstallation, solarexport, solarboom",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -32,7 +32,19 @@
     },
     {
       "id": "tn-3",
-      "title": "Lawmaker bats for nationwide household solar installation subsidy MANILA – Abra lone district Rep. JB Bernos on Thursday called on the government to consider replicating a neighboring country’s initiative that would help residents finance a shift to solar energy. Thailand recently launched a 50-billion baht (about USD1.48 billion) nationwide home solar program that will allow households to receive support for rooftop photovoltaic projects. The program, which offers a 50,000-baht subsidy per household, targets to benefit about one million households. “This is a program worth replicating here, and I hope that our government consider implementing a similar scheme to help Filipino households save on electricity costs by shifting to solar energy,” Bernos said in a news release. The lawmaker, who has been advocating for the mainstreaming of renewable energy sources to reduce the country’s dependence on traditional non-renewable sources, such as fossil fuels, urged the government to stu",
+      "title": "How the Philippines’ rooftop solar surge can flip the energy emergency script",
+      "summary": "Trending solar coverage from Ember Energy — use this Philippines topic for your own posts and SEO content.",
+      "source": "Ember Energy",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd2RnUTBYLVU4cjBYM0Z6OUdhUElZUWxKZWdQNEpSRmRBcXNuUWZBTUdXTkxuOVZ3cGhWM1otT1VkWDhrZXJ4Sjl6cVNDVE5WUnliOXE2T2l0Nk1zSjFubnFYMnZpVlRERzh0QnhHUGw0UFU3ZmliSC03Tl83QVJIYXJEN2lLMUlTdmVZVDN0YWVHOWVzc1BVdnpXUjlhS0Zpb3JnWWRNWkRuR0NZUkVwWFc0SWlRaFRRc2c?oc=5",
+      "tags": [
+        "#solarsurge",
+        "#solarPhilippines",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
+      "title": "Lawmaker bats for nationwide household solar installation subsidy MANILA – Abra lone district Rep. JB Bernos on Thursday called on the government to consider replicating a neighboring country’s initiative that would help residents finance a shift to solar ene",
       "summary": "Trending solar coverage from Facebook — use this Philippines topic for your own posts and SEO content.",
       "source": "Facebook",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPOV94Q1JFbldSUThHZHVZaUtiZ1MzbVUtSnRqY2dZdGttZ2NyV2tpazc2VGxtaFNJaEFRWldfR1AtQUZyRDFrVC10RHB6c1Z5Skd1eU84dUxBYk9PRDdZYnFQdWVMLXhSOGZhWmxoYVpfWkFZVTNGNGQzMDhlQW1kNnNsM0FXNDdFMDJCMm43akVVT3d3WmhqakdIN0k2U3V0WElOVEhiVmRBNzJwZXZta2J2U0g5Wk9EUXpiTl9Tb1F6UXhmSnMxOHlGQUhMM2ZKOWd3TA?oc=5",
@@ -43,22 +55,11 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "Is solar energy only for the rich?",
       "summary": "Trending solar coverage from Rappler — use this Philippines topic for your own posts and SEO content.",
       "source": "Rappler",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5iaGFCWmI5bUJwMzBPM1k0cmxhdHZLdFZ0VDlwNGFNVS1ubC05Y2Jzek9TbExtR2FYU2t3WXdDYkwxbXo3eFRhN3VXUy1GNm8xVVpXVURKRGY2N3hMeDBFZDVsU05lWEt5MW5aN01aTUpzdkpYLUVCWU85LTVHOEU?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarPhilippines"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "Transportify sees increased deliveries of Solar Energy and Water Storage Equipment across the Philippines",
-      "summary": "Trending solar coverage from Voice of ASIA — use this Philippines topic for your own posts and SEO content.",
-      "source": "Voice of ASIA",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdGoxYXVET2FWbXZna0diZnAySnJ0Y3diSHEtMFZuSzgxZlR4Q0dMV3RxQ19vc0stalF6TjRHRXp2Z2JOX1FxYXZqUFNMOFoxLThtbjVRc2JyaERsTEN4cEw5MkZSc0J0STJKMXJBVC1Rb2VITUVpUWhwTjcwc0hKSDB5QTBCRmVYbWJFeEI3WWdEbWgxNGFjZUlTMDJBS2IzQVdOdkwteXowN2RxNjVaUk1vN29IY0o5aF9ZdHlPLWFIazRSVHZGd0RKSFN3VjR2VERVUTFuTQ?oc=5",
       "tags": [
         "#solarenergy",
         "#solarPhilippines"
@@ -142,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "996K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -202,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarphilippines/"
@@ -228,24 +229,44 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
+      "tag": "#solarsurge",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "47K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
+    },
+    {
       "tag": "#solarinstallation",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "26K+"
+          "posts": "25K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarinstallation/"
     },
     {
-      "tag": "#solarsurge",
+      "tag": "#solarexport",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "20K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarexport/"
+    },
+    {
+      "tag": "#solarboom",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "45K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
     }
   ],
   "contentIdeas": [

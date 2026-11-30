@@ -1710,6 +1710,8 @@ function Xy({
 },{
   value:"complete_system",label:"Systems",icon:Boxes
 },{
+  value:"services",label:"Services",icon:Wrench
+},{
   value:"electric_equipment",label:"Electric Equipment",icon:Zap
 },{
   value:"others",label:"Others",icon:Package
@@ -2085,6 +2087,8 @@ const sx=[{
   value:"battery",icon:BatteryCharging,desc:"Lithium LiFePO4 & tubular batteries",gradient:"from-secondary-500 to-secondary-600",count:"95+ Ads"
 },{
   value:"complete_system",icon:Boxes,desc:"Full solar packages with net-metering",gradient:"from-amber-500 to-amber-600",count:"60+ Ads"
+},{
+  value:"services",icon:Wrench,desc:"Solar installation, cleaning, repair & net-metering services",gradient:"from-emerald-500 to-emerald-600",count:"Services"
 },{
   value:"electric_equipment",icon:Zap,desc:"Breakers, cables, UPS & other electric gear",gradient:"from-sky-500 to-sky-600",count:"New"
 },{
@@ -3664,7 +3668,7 @@ function yx({
                     d(_.target.value);
                     if(fieldErrors.title) setFieldErrors(prev=>({...prev, title:false}));
                   },
-                  placeholder:"e.g. Longi 550W Monocrystalline Solar Panel",
+                  placeholder: y === "services" ? "e.g. Solar System Installation, Cleaning & Inverter Repair Services" : "e.g. Longi 550W Monocrystalline Solar Panel",
                   className:`input-field font-medium ${fieldErrors.title ? "border-2 border-red-500 ring-2 ring-red-200 dark:ring-red-950/60 dark:border-red-500 focus:border-red-500 focus:ring-red-400" : ""}`
                 }),
                 fieldErrors.title && jsx("p",{className:"mt-1 text-xs font-semibold text-red-600 dark:text-red-400",children:fieldErrors.title})
@@ -3686,7 +3690,16 @@ function yx({
                     className:"relative",children:[jsx(Tag,{
                       className:"absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 z-10"
                     }),jsx("select",{
-                      required:true,value:y,onChange:_=>w(_.target.value),className:"select-field pl-11 font-semibold",children:px.map(_=>jsx("option",{
+                      required:true,
+                      value:y,
+                      onChange:_=>{
+                        const nextCat = _.target.value;
+                        w(nextCat);
+                        if(nextCat === "services" && (!h || h === "Select brand")){
+                          p("Solar Services");
+                        }
+                      },
+                      className:"select-field pl-11 font-semibold",children:px.map(_=>jsx("option",{
                         value:_,children:CATEGORIES[_]
                       },_))
                     })]
@@ -3718,7 +3731,7 @@ function yx({
                       jsxs("label",{
                         className:"block text-sm font-bold text-gray-800 dark:text-gray-200 flex items-center gap-1",
                         children:[
-                          "Brand",
+                          y === "services" ? "Provider / Brand" : "Brand",
                           jsx("span",{className:"text-red-500 font-black",children:"*"})
                         ]
                       })
@@ -3732,13 +3745,28 @@ function yx({
                       if(fieldErrors.brand) setFieldErrors(prev=>({...prev, brand:false}));
                     },
                     className:`select-field font-medium ${fieldErrors.brand ? "border-2 border-red-500 ring-2 ring-red-200 dark:ring-red-950/60 dark:border-red-500 focus:border-red-500 focus:ring-red-400" : ""}`,
-                    children:[jsx("option",{
-                      value:"",children:"Select brand"
-                    }),BRANDS.map(_=>jsx("option",{
-                      value:_,children:_
-                    },_)),jsx("option",{
-                      value:"Other",children:"Other"
-                    })]
+                    children:[
+                      jsx("option",{
+                        value:"",children: y === "services" ? "Select provider / service type" : "Select brand"
+                      }),
+                      ...(y === "services"
+                        ? [
+                            jsx("option",{value:"Solar Services",children:"Solar Services (General)"},"serv-1"),
+                            jsx("option",{value:"Solar Installation",children:"Solar Installation & Setup"},"serv-2"),
+                            jsx("option",{value:"Solar Cleaning",children:"Solar Panel Deep Cleaning"},"serv-3"),
+                            jsx("option",{value:"Inverter Repairing",children:"Inverter Repairing & Diagnostics"},"serv-4"),
+                            jsx("option",{value:"Net Metering Services",children:"Net Metering Consultancy & Licensing"},"serv-5"),
+                            jsx("option",{value:"Other",children:"Other Service Provider"},"serv-6"),
+                          ]
+                        : [
+                            ...BRANDS.map(_=>jsx("option",{
+                              value:_,children:_
+                            },_)),
+                            jsx("option",{
+                              value:"Other",children:"Other"
+                            })
+                          ])
+                    ]
                   }),
                   fieldErrors.brand && jsx("p",{className:"mt-1 text-xs font-semibold text-red-600 dark:text-red-400",children:fieldErrors.brand})
                   ]
@@ -3749,7 +3777,7 @@ function yx({
                       jsxs("label",{
                         className:"block text-sm font-bold text-gray-800 dark:text-gray-200 flex items-center gap-1",
                         children:[
-                          "Price (PKR)",
+                          y === "services" ? "Charges / Price (PKR)" : "Price (PKR)",
                           jsx("span",{className:"text-red-500 font-black",children:"*"})
                         ]
                       })
@@ -3818,7 +3846,7 @@ function yx({
                   className:"flex items-center justify-between mb-1.5",
                   children:[
                     jsx("label",{
-                      className:"block text-sm font-bold text-gray-800 dark:text-gray-200",children:"Capacity (kW)"
+                      className:"block text-sm font-bold text-gray-800 dark:text-gray-200",children: y === "services" ? "System Size (kW)" : "Capacity (kW)"
                     }),
                     jsx("span",{
                       className:"text-[11px] font-semibold text-gray-400 dark:text-gray-500",children:"Optional"

@@ -299,6 +299,7 @@ export default function AdminSuperDashboard({
   const [inboxSearchQuery, setInboxSearchQuery] = useState('');
   const [syncingInbox, setSyncingInbox] = useState(false);
   const [productFilter, setProductFilter] = useState('all'); // 'all' | 'featured' | 'hot_sell' | 'pending' | 'approved'
+  const [productCategoryFilter, setProductCategoryFilter] = useState('all');
   const [myAdsFilter, setMyAdsFilter] = useState('all'); // 'all' | 'active' | 'sold' | 'pending' | 'featured' | 'deleted'
   const [adsScope, setAdsScope] = useState('all'); // 'all' (All Platform Ads) | 'my' (My Personal Ads)
   const [adsSearchQuery, setAdsSearchQuery] = useState('');
@@ -2726,6 +2727,11 @@ export default function AdminSuperDashboard({
     if (productFilter === 'hot_sell') return !!item.is_hot_sell;
     if (productFilter === 'pending') return item.status === 'pending';
     if (productFilter === 'approved') return item.status === 'approved' || !item.status;
+    return true;
+  }).filter((item) => {
+    if (productCategoryFilter !== 'all') {
+      return item.category === productCategoryFilter;
+    }
     return true;
   }).filter((item) => {
     if (!searchQuery) return true;
@@ -6456,28 +6462,54 @@ export default function AdminSuperDashboard({
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-black text-gray-900 dark:text-white">Solar Equipment Moderation</h1>
+                  <h1 className="text-2xl font-black text-gray-900 dark:text-white">Solar Equipment & Services Moderation</h1>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Toggle ⭐ Featured status and 🔥 Hot Sell badges directly with 1 click.
+                    Manage all platform listings across solar equipment and services. Toggle ⭐ Featured and 🔥 Hot Sell badges with 1 click.
                   </p>
                 </div>
 
-                {/* Filter Tabs */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                  {['all', 'featured', 'hot_sell', 'pending', 'approved'].map((f) => (
+                <div className="flex items-center gap-2 flex-wrap">
+                  {onPostAd && (
                     <button
-                      key={f}
                       type="button"
-                      onClick={() => setProductFilter(f)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all shrink-0 ${
-                        productFilter === f
-                          ? 'bg-amber-500 text-white shadow-xs'
-                          : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
-                      }`}
+                      onClick={onPostAd}
+                      className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
                     >
-                      {f.replace('_', ' ')}
+                      <Plus className="h-4 w-4" />
+                      <span>+ Post Ad / Service</span>
                     </button>
-                  ))}
+                  )}
+
+                  {/* Category Filter */}
+                  <select
+                    value={productCategoryFilter}
+                    onChange={(e) => setProductCategoryFilter(e.target.value)}
+                    className="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 focus:outline-none focus:ring-1 focus:ring-amber-500 shrink-0 cursor-pointer"
+                    title="Filter listings by category"
+                  >
+                    <option value="all">All Categories</option>
+                    {Object.entries(CATEGORIES).map(([catKey, catLabel]) => (
+                      <option key={catKey} value={catKey}>{catLabel}</option>
+                    ))}
+                  </select>
+
+                  {/* Filter Tabs */}
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    {['all', 'featured', 'hot_sell', 'pending', 'approved'].map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setProductFilter(f)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all shrink-0 cursor-pointer ${
+                          productFilter === f
+                            ? 'bg-amber-500 text-white shadow-xs'
+                            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
+                        }`}
+                      >
+                        {f.replace('_', ' ')}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 

@@ -3,6 +3,7 @@ export const CATEGORIES = {
   inverter: 'Solar Inverters',
   battery: 'Solar Batteries',
   complete_system: 'Complete Systems',
+  services: 'Solar Services',
   ess: 'Energy Storage (ESS)',
   structure_accessories: 'Structures & Accessories',
   cables_wiring: 'Solar Cables & Wiring',
@@ -17,6 +18,7 @@ export const POSTABLE_CATEGORIES = [
   'inverter',
   'battery',
   'complete_system',
+  'services',
   'electric_equipment',
   'others',
 ];

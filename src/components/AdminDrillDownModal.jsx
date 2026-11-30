@@ -331,6 +331,7 @@ export default function AdminDrillDownModal({
         if (filterCategory === 'panel' && l.category !== 'panel') return false;
         if (filterCategory === 'inverter' && l.category !== 'inverter') return false;
         if (filterCategory === 'battery' && l.category !== 'battery') return false;
+        if (filterCategory === 'services' && l.category !== 'services') return false;
         if (!searchQuery) return true;
         const q = searchQuery.toLowerCase();
         return (
@@ -570,6 +571,7 @@ export default function AdminDrillDownModal({
                   { id: 'panel', label: 'Panels' },
                   { id: 'inverter', label: 'Inverters' },
                   { id: 'battery', label: 'Batteries' },
+                  { id: 'services', label: 'Services' },
                 ].map((f) => (
                   <button
                     key={f.id}

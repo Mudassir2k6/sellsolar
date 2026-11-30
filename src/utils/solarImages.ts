@@ -614,6 +614,19 @@ export function getEquipmentFallbackImage(category: string, title?: string): str
   const cat = (category || '').toLowerCase();
 
   if (
+    cat === 'services' ||
+    cat.includes('service') ||
+    t.includes('service') ||
+    t.includes('install') ||
+    t.includes('repair') ||
+    t.includes('cleaning') ||
+    t.includes('maintenance') ||
+    t.includes('consultan')
+  ) {
+    return TURNKEY_INSTALL_PROMO_IMAGE;
+  }
+
+  if (
     cat === 'cables_wiring' ||
     cat.includes('cable') ||
     cat.includes('wire') ||

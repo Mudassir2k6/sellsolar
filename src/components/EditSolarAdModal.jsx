@@ -329,6 +329,7 @@ export default function EditSolarAdModal({
                 <option value="inverter">Solar Inverters</option>
                 <option value="battery">Solar Batteries</option>
                 <option value="complete_system">Complete Solar Systems</option>
+                <option value="services">Solar Services (سروسز)</option>
                 <option value="structure_accessories">Structures & Mounting</option>
                 <option value="accessories">Accessories & Wiring</option>
                 <option value="electric_equipment">Electric Equipment</option>

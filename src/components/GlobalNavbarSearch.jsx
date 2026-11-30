@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   TrendingUp,
   ChevronRight,
+  Wrench,
 } from 'lucide-react';
 import { CATEGORIES, formatPrice } from '../lib/constants';
 import {
@@ -85,6 +86,7 @@ const CATEGORY_TABS = [
   { id: 'inverter', label: 'Inverters', icon: Zap },
   { id: 'battery', label: 'Batteries', icon: BatteryCharging },
   { id: 'complete_system', label: 'Systems', icon: Boxes },
+  { id: 'services', label: 'Services', icon: Wrench },
   { id: 'electric_equipment', label: 'Electric Equipment', icon: Zap },
   { id: 'others', label: 'Others', icon: Boxes },
 ];
@@ -289,7 +291,7 @@ export default function GlobalNavbarSearch({
 
   // Quick category badges with count
   const categoryCounts = useMemo(() => {
-    const counts = { all: 0, panel: 0, inverter: 0, battery: 0, complete_system: 0, electric_equipment: 0, others: 0 };
+    const counts = { all: 0, panel: 0, inverter: 0, battery: 0, complete_system: 0, services: 0, electric_equipment: 0, others: 0 };
     const hasQuery = tokenizeSearchQuery(deferredQuery).length > 0;
     const seen = new Set();
     const tally = (item) => {

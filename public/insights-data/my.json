@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "MY",
   "location": "Malaysia",
-  "lastUpdated": "2026-11-30T06:46:19+05:00",
-  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
+  "lastUpdated": "2026-12-01T14:14:00+05:00",
+  "lastUpdatedLabel": "1 Dec 2026, 2:14 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solarpanel, solargrid, solarsavings, solarinitiatives",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solarpanel, renewablepower",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -31,18 +31,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Honda Malaysia completes solar panel installation in Melaka plant",
-      "summary": "Trending solar coverage from Australasian Fleet Management Association - AfMA — use this Malaysia topic for your own posts and SEO content.",
-      "source": "Australasian Fleet Management Association - AfMA",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUlNvQzVnQnprZHZYUXJoUFg3MmJBeWQyRmtCQVVNeUx6bHZrRGxUc0FOUEVEMmxsNjVpcjZNdEc5cWQ4Ukp2U2RRVnZvcEwxVmQ4NmQ3VmJ5OFlBOXJ1cGVKb3RMd3ZyQnRrNGo4TGtxSVF4UFJpVkJxWkFvZVRveDJ5OTByc3R0YWVtQXNaTQ?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarMalaysia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "Singapore Grants Two Companies To Import Solar Energy From Malaysia",
       "summary": "Trending solar coverage from BusinessToday Malaysia — use this Malaysia topic for your own posts and SEO content.",
       "source": "BusinessToday Malaysia",
@@ -53,26 +41,37 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "Gentari powers KLIA2 retail and lifestyle hub with solar energy",
-      "summary": "Trending solar coverage from TNGlobal — use this Malaysia topic for your own posts and SEO content.",
-      "source": "TNGlobal",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQTc4ODJjd0RiMGJ6WnJXUTRpZ2N2WTJyc09hMmM4TDlUOWs4NVJkTkFNbXZpRFlNbU9vczZMeXVvbnM0Z1MyY1NqZVlsZXd2bkRjYzNVRFJ1T1VoS29LOFBHOHdET1hjaFdWYmJqX0NEd2preEhyRDhQMjJrbUhYYmJzMjl5aTNnWXptVFBwRU55WGRRSDJ3cnp4R2lpR2hV?oc=5",
+      "id": "tn-4",
+      "title": "Masdar starts construction on 200MW solar energy project in Malaysia",
+      "summary": "Trending solar coverage from The National — use this Malaysia topic for your own posts and SEO content.",
+      "source": "The National",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUm9icm1fenRFb3hiV014ekt6ZXlZbFJYZ1FwN1BxZHg2TFhQYlNubVhQeGlDVVNiNXR0RE4zRlZoNTV2RTE3TzNEeklCS0s5UUl5Q3ZNLVhyVE4weEcwTEpMTFU2dktMQUxNY1JUMklTNVhYeGRSVUxyWXZReXF1cC1DdUZ5MDY3QlpoejFPTTl3R0I0bU9USl9xcURlVkJyQWk4Y09FSWxOeF9GZnFrNXNzUW9XR1ZfeEtRcEpYdFRXa1BROHIw?oc=5",
       "tags": [
         "#solarenergy",
         "#solarMalaysia"
       ]
     },
     {
-      "id": "tn-6",
-      "title": "Solar, grid and energy storage must be integrated to ensure electricity supply security",
-      "summary": "Trending solar coverage from The Malaysian Reserve — use this Malaysia topic for your own posts and SEO content.",
-      "source": "The Malaysian Reserve",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWUFCM0dwd1luM0tDRFRDMDRHSVpfblZhd3VIcExKVE4zQkVmT0FUV0tEVXFNSGs2cmc4M2owRG5vQXFJekczUlRYVlpsQnR0aFFXUVJUV204Tk1NOUJiSzlTb2NrSzlkSWhRLUtCeXhxaVhKXzBsVm91a3p3MWFUcDJnS2R5Y3BaNkRXeU5DdWVvYmFRWm04VWROd1R6bjZvNGg4RzRwcHpENWZzVlJHNW9lbE42Zi11aXl6S0N5QW11ZF9IUWVNMlJn?oc=5",
+      "id": "tn-5",
+      "title": "MBSB to sponsor 61 underserved Muslim tradesmen for solar panel certification",
+      "summary": "Trending solar coverage from The Edge Malaysia — use this Malaysia topic for your own posts and SEO content.",
+      "source": "The Edge Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5lY0JMVm1TaGs0U2VzSHN1Szd6YWZpZ3JkN0FzWU14NDk3WnoyWFNXQ2ZobjNHa2pWcG1PMnF6NDhLcjdyM3dkcEFPWDR5UU52?oc=5",
       "tags": [
-        "#solargrid",
+        "#solarpanel",
         "#solarMalaysia",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Malaysia Solar Energy Market Expected to Reach MYR 5.04B in 2026 as LSS6 Accelerates Solar and Battery Storage",
+      "summary": "Trending solar coverage from EIN Presswire — use this Malaysia topic for your own posts and SEO content.",
+      "source": "EIN Presswire",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQUUdRSEN0eEZ6Q2xCRFFzSEY5Q3VFbjFCOEdRX1ZZcDJnQmIyTUwtdlBTMWo2MXUxVXl4WUVQcFYxWVRhanY5UWZPanZfWlBabUkyRlBlcGIteGU4QURFYXdoeUVzYUpHeml5dlZiTkxILUV0YV9SSG44bjNfNllPdFIwUGhWM0UzNlp4LUJOTng5TDJJTTg1T0RPbUpQaW5vM09vX180cnpVZjdoOE9NVmhjVU5VRlk5bWVpcVZVZWcyWGxoOTFQc1czSUNKcDVlZ1JRa1kxazhjczF1TFNRT1BITEJlbTluVVA5ckVB?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarMalaysia"
       ]
     }
   ],
@@ -142,7 +141,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "996K+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -182,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +211,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmalaysia/"
@@ -222,40 +221,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solargrid",
+      "tag": "#renewablepower",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "35K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solargrid/"
-    },
-    {
-      "tag": "#solarsavings",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "8K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsavings/"
-    },
-    {
-      "tag": "#solarinitiatives",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "13K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarinitiatives/"
+      "searchUrl": "https://www.instagram.com/explore/tags/renewablepower/"
     }
   ],
   "contentIdeas": [

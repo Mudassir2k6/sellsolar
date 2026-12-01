@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-11-30T06:46:19+05:00",
-  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
+  "lastUpdated": "2026-12-01T14:14:00+05:00",
+  "lastUpdatedLabel": "1 Dec 2026, 2:14 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarcell, solarpanel",
   "trendingNews": [
@@ -31,6 +31,17 @@
     },
     {
       "id": "tn-3",
+      "title": "Kenyans protest soaring Kenya Power bills as faulty meters push some to solar energy",
+      "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
+      "source": "Daily Nation",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWEJSVkNWd0hfcDcyLXdnRkhPbTZlWjVBaFE1Sy1JVDg0RHprbkVCZzdaYVJ4bDhHTDVKalFVdTdReXpDcHhHUHRPeEZ6ZXNmX2p0WGZzanRwbFBjQ2VpTVhzREZwLWxxaEotdzNtakQtQ1RVVXY1SUtibVZUQmE5NmsxaFd4bncwcDd4QXhYZnRTdUNfSWZ6bmhIUF9GSUt1WjNXM3lta0kyMVFrdEVMMGhOQkNMVk9NZGhBSVFCOHRpMWI5Q3c?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarKenya"
+      ]
+    },
+    {
+      "id": "tn-4",
       "title": "Kenya’s Chinese Solar Cell Imports Hit USD 576 Million",
       "summary": "Trending solar coverage from Energetica India Magazine — use this Kenya topic for your own posts and SEO content.",
       "source": "Energetica India Magazine",
@@ -39,17 +50,6 @@
         "#solarcell",
         "#solarKenya",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "Kenyans protest soaring Kenya Power bills as faulty meters push some to solar energy",
-      "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
-      "source": "Daily Nation",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWEJSVkNWd0hfcDcyLXdnRkhPbTZlWjVBaFE1Sy1JVDg0RHprbkVCZzdaYVJ4bDhHTDVKalFVdTdReXpDcHhHUHRPeEZ6ZXNmX2p0WGZzanRwbFBjQ2VpTVhzREZwLWxxaEotdzNtakQtQ1RVVXY1SUtibVZUQmE5NmsxaFd4bncwcDd4QXhYZnRTdUNfSWZ6bmhIUF9GSUt1WjNXM3lta0kyMVFrdEVMMGhOQkNMVk9NZGhBSVFCOHRpMWI5Q3c?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarKenya"
       ]
     },
     {
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "996K+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -182,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarkenya/"
@@ -222,7 +222,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "25K+"
+          "posts": "24K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcell/"
@@ -232,7 +232,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

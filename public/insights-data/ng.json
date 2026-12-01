@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-11-30T06:46:19+05:00",
-  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
+  "lastUpdated": "2026-12-01T14:14:00+05:00",
+  "lastUpdatedLabel": "1 Dec 2026, 2:14 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarboom, solarpanel, solarmanufacturing",
   "trendingNews": [
@@ -21,6 +21,17 @@
     },
     {
       "id": "tn-2",
+      "title": "FG Moves To Tighten Solar Energy Safety Standards As Udeh Inaugurates Inter-agency Committee",
+      "summary": "Trending solar coverage from Federal Ministry of Information and National Orientation — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Federal Ministry of Information and National Orientation",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeXR0UXFnV0ZtbHFibkFKa0VLTWsza1NTbW5Hak1CNGdGX1VvNXBEcG9zbmtaQ1dUXzdiZzRDUC1BaHBJT2JObG13NmZxYWtsTzFQS21BWXpxVzEtNHRoX1ZvWTQ3UHZ1Y002Tk0ySjdaR3RncmRaMzNvZ0ZnYVJoLUttT0M2aW9teFQ0MXBxQ09HMGkteGRvQU1Bcm9aTENvcXVXMV9OZUVScHJadTNTWlhQV1E?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarNigeria"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "In Nigeria, Solar Panels Are the New Wedding Gift",
       "summary": "Trending solar coverage from Bloomberg.com — use this Nigeria topic for your own posts and SEO content.",
       "source": "Bloomberg.com",
@@ -29,17 +40,6 @@
         "#solarpanels",
         "#solarNigeria",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "FG Moves To Tighten Solar Energy Safety Standards As Udeh Inaugurates Inter-agency Committee",
-      "summary": "Trending solar coverage from Federal Ministry of Information and National Orientation — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Federal Ministry of Information and National Orientation",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeXR0UXFnV0ZtbHFibkFKa0VLTWsza1NTbW5Hak1CNGdGX1VvNXBEcG9zbmtaQ1dUXzdiZzRDUC1BaHBJT2JObG13NmZxYWtsTzFQS21BWXpxVzEtNHRoX1ZvWTQ3UHZ1Y002Tk0ySjdaR3RncmRaMzNvZ0ZnYVJoLUttT0M2aW9teFQ0MXBxQ09HMGkteGRvQU1Bcm9aTENvcXVXMV9OZUVScHJadTNTWlhQV1E?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarNigeria"
       ]
     },
     {
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "996K+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarnigeria/"
@@ -224,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "43K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
@@ -234,7 +234,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

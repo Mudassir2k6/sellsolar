@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-11-30T06:46:19+05:00",
-  "lastUpdatedLabel": "30 Nov 2026, 6:46 am PKT",
+  "lastUpdated": "2026-12-01T14:14:00+05:00",
+  "lastUpdatedLabel": "1 Dec 2026, 2:14 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solararrays, solarpanel, solarcell, solarinstallations, solarrooftop, solargenerates",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solararrays, solarpanel, solarrooftop, solarinstallations, solargenerates, solarmarket",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -45,18 +45,6 @@
     },
     {
       "id": "tn-4",
-      "title": "Solar Panel Recycling expands U.S. operations with new California facility",
-      "summary": "Trending solar coverage from Recycling Product News — use this United States topic for your own posts and SEO content.",
-      "source": "Recycling Product News",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeExXR3pqM1JRRXJhVEt5VVFYQkNwODZhb2RJckRtdHBCeFJzNG1jbnA0UDA2Uzk5M0ZBMXlRYXM5dmNacWl1c3E3cmxPb2dNcjN5V3FlaGRwMk5rYndMS2xQYjBfelhwanA0X1QyTUROaTh4QzZrVkp4dmo3UThOaWtLX25VTnRNdUVEeE84SEVKdVgybEM1a1hRd09CWUFSNVFiRXJIXzNaUlJLSHVKZllhR2J4TkVHUjl6RFhSZWU?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Should Solar Panel Recycling Be Mandated?",
       "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
       "source": "RAND",
@@ -68,13 +56,25 @@
       ]
     },
     {
-      "id": "tn-6",
-      "title": "Kenya’s Chinese Solar Cell Imports Hit USD 576 Million",
-      "summary": "Trending solar coverage from Energetica India Magazine — use this United States topic for your own posts and SEO content.",
-      "source": "Energetica India Magazine",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVmZHUEg1YlFFTU5MM1p1TVpNWVRzNzZsSVVhV3Z2TW9zWFpFNklITU9uY3l6WHF5YVBvMHRjVVlfZkFHbkRUMjhGYkgxeDRCRU5JWm5TZVd1MFYwUG4xcjE1Zjg3RmlWRUgyQ2VIb2o3RWJ6WUJ3djZMWVh3SGpOLW56Y1ItRzU3amVWMXhDRVpfQVFmYUE?oc=5",
+      "id": "tn-5",
+      "title": "Solar Rooftop Potential",
+      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
+      "source": "Department of Energy (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuSk03WFQ0Yjd5U3AtM0hUdWxSNWNRS3FLTWlDZUU5WVRodU9QWHRLUWpCc2tEUkhaLWtQMC1CUnF5U3llSHcwWi1EZ0p6ZEFMRXdhclZ2ZldtZmVjOEE1dGg0Y3hiVDhUWVZr?oc=5",
       "tags": [
-        "#solarcell",
+        "#solarrooftop",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "6 Million Solar Installations: Powering American Communities",
+      "summary": "Trending solar coverage from Solar Energy Industries Association — use this United States topic for your own posts and SEO content.",
+      "source": "Solar Energy Industries Association",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xeHMxRVhIMHF0Q0JfVi1DRDFHNUdybE4wMlR2Z2JEeDYweFNzQVFLLWVXeU9sVE9jZlo1Z0xHR2xvZmFGSk9jaFlsaVotSmNRcFAtSzhTb3pIQzN2WGNLRTdHVEpfMHI0aWNvRVRnQWZ3NExS?oc=5",
+      "tags": [
+        "#solarinstallations",
         "#solarUSA",
         "#solarenergy"
       ]
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "996K+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarusa/"
@@ -226,7 +226,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "16K+"
+          "posts": "15K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
@@ -236,50 +236,50 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarcell",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "24K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcell/"
-    },
-    {
-      "tag": "#solarinstallations",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "23K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarinstallations/"
     },
     {
       "tag": "#solarrooftop",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarrooftop/"
+    },
+    {
+      "tag": "#solarinstallations",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "22K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinstallations/"
     },
     {
       "tag": "#solargenerates",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "34K+"
+          "posts": "33K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargenerates/"
+    },
+    {
+      "tag": "#solarmarket",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "28K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarmarket/"
     }
   ],
   "contentIdeas": [

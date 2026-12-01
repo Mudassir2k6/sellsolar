@@ -19,6 +19,10 @@ export function compressImageFile(file, { maxEdge = MAX_EDGE, quality = JPEG_QUA
     }
     const img = new window.Image();
     const objectUrl = URL.createObjectURL(file);
+    const timer = setTimeout(() => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Image processing timed out.'));
+    }, 10000);
     img.onload = () => {
       const scale = Math.min(1, maxEdge / img.width, maxEdge / img.height);
       const width = Math.max(1, Math.round(img.width * scale));
@@ -28,6 +32,7 @@ export function compressImageFile(file, { maxEdge = MAX_EDGE, quality = JPEG_QUA
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (!ctx) {
+        clearTimeout(timer);
         URL.revokeObjectURL(objectUrl);
         reject(new Error('Could not compress this image.'));
         return;
@@ -44,6 +49,7 @@ export function compressImageFile(file, { maxEdge = MAX_EDGE, quality = JPEG_QUA
         if (blob && blob.size > 1.4 * 1024 * 1024) {
           blob = await toJpeg(0.55);
         }
+        clearTimeout(timer);
         URL.revokeObjectURL(objectUrl);
         if (!blob) {
           reject(new Error('Could not compress this image.'));
@@ -51,11 +57,13 @@ export function compressImageFile(file, { maxEdge = MAX_EDGE, quality = JPEG_QUA
         }
         resolve(new File([blob], `${Date.now()}.jpg`, { type: 'image/jpeg' }));
       })().catch((err) => {
+        clearTimeout(timer);
         URL.revokeObjectURL(objectUrl);
         reject(err);
       });
     };
     img.onerror = () => {
+      clearTimeout(timer);
       URL.revokeObjectURL(objectUrl);
       reject(new Error('This image could not be read.'));
     };
@@ -86,11 +94,17 @@ export async function uploadListingPhotos(supabase, userId, files) {
       const compressed = await compressImageFile(selected[i]);
       if (supabase && userId) {
         const path = `${userId}/${Date.now()}-${i}.jpg`;
-        const { error } = await supabase.storage.from('listing-images').upload(path, compressed, {
-          cacheControl: '3600',
-          contentType: 'image/jpeg',
-          upsert: false,
-        });
+        const uploadResult = await Promise.race([
+          supabase.storage.from('listing-images').upload(path, compressed, {
+            cacheControl: '3600',
+            contentType: 'image/jpeg',
+            upsert: false,
+          }),
+          new Promise((resolve) =>
+            setTimeout(() => resolve({ error: new Error('Storage upload timed out') }), 12000)
+          ),
+        ]);
+        const { error } = uploadResult || {};
         if (!error) {
           const { data } = supabase.storage.from('listing-images').getPublicUrl(path);
           if (data?.publicUrl) {

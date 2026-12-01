@@ -1981,7 +1981,62 @@ ISLAMABAD_DAILY_SHEETS["30-Nov-2026"] = {
   "structureRates": ISLAMABAD_DAILY_SHEETS["25-Nov-2026"].structureRates
 };
 
-export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["30-Nov-2026"];
+// 01-Dec-2026 rates (Updated Ready Stock Panel Sheet; all existing brands/models preserved)
+ISLAMABAD_DAILY_SHEETS["01-Dec-2026"] = {
+  "sheetVersion": "01-Dec-2026-v2",
+  "publishedIso": "2026-12-01T15:10:00+05:00",
+  "date": "01-December-2026",
+  "label": "01-Dec-2026 (Ready Stock)",
+  "rates": [
+    {"brand": "LONGi", "model": "Longi 645W BF", "rate": 41.25, "prevRate": 40.75, "change": 0.50, "status": "up", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 585W", "rate": 40.25, "prevRate": 40.10, "change": 0.15, "status": "up", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 625W", "rate": 40.00, "prevRate": 40.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 630W HJT", "rate": 40.00, "prevRate": 39.85, "change": 0.15, "status": "up", "badge": "HJT Series"},
+    {"brand": "Jinko Solar", "model": "Jinko 585W", "rate": 38.25, "prevRate": 38.00, "change": 0.25, "status": "up", "badge": "Ready Stock"},
+    {"brand": "Jinko Solar", "model": "Jinko 645W", "rate": 39.25, "prevRate": 39.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 620W", "rate": 37.00, "prevRate": 37.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 625W", "rate": 37.00, "prevRate": 37.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 720W", "rate": 38.50, "prevRate": 38.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "JA Solar", "model": "JA 590W", "rate": 36.50, "prevRate": 36.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "JA Solar", "model": "JA 625W", "rate": 37.10, "prevRate": 37.10, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 640W", "rate": 41.75, "prevRate": 41.75, "change": 0, "status": "stable", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 650W", "rate": 41.75, "prevRate": 41.75, "change": 0, "status": "stable", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 665W", "rate": 42.50, "prevRate": 42.50, "change": 0, "status": "stable", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 770W", "rate": 43.50, "prevRate": 43.50, "change": 0, "status": "stable", "badge": "ABC Commercial"},
+    {"brand": "Inverex", "model": "Inverex Mustang 620W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Inverex", "model": "Inverex Jollywood 625W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Inverex", "model": "Inverex Mustang 720W", "rate": 42.50, "prevRate": 42.50, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Korean", "model": "Korean 585W", "rate": 35.00, "prevRate": 35.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 615W", "rate": 35.50, "prevRate": 35.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 670W", "rate": 40.50, "prevRate": 40.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 715W", "rate": 38.50, "prevRate": 38.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "OSDA", "model": "Osda 585W", "rate": 34.00, "prevRate": 34.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "OSDA", "model": "Osda 615W", "rate": 34.00, "prevRate": 34.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Trox", "model": "Trox 590W", "rate": 35.00, "prevRate": 35.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Yingli", "model": "Yingli 630W", "rate": 36.00, "prevRate": 36.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "LEFN", "model": "LEFN 640W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "stable", "badge": "Ready Stock"}
+  ],
+  "inverterRates": ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].inverterRates,
+  "batteryRates": ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].batteryRates,
+  "essRates": [
+    {"brand": "Solis", "model": "Solis 6kw Hybrid IP65 + 5kw Battery IP66", "capacity": "6kW Hybrid IP65 + 5kW Battery IP66", "type": "N-Tech Hybrid Inverter + Lithium Battery Combo Deal", "rate": 425000, "prevRate": 425000, "change": 0, "status": "new", "badge": "Battery Combo Deal", "warranty": "Official Solis + Battery Warranty"},
+    {"brand": "Solis", "model": "Solis 8kw Hybrid IP65 + 5kw Battery IP66", "capacity": "8kW Hybrid IP65 + 5kW Battery IP66", "type": "N-Tech Hybrid Inverter + Lithium Battery Combo Deal", "rate": 525000, "prevRate": 525000, "change": 0, "status": "new", "badge": "Battery Combo Deal", "warranty": "Official Solis + Battery Warranty"},
+    {"brand": "Solis", "model": "Solis 10kw Hybrid IP65 + 5kw Battery IP66", "capacity": "10kW Hybrid IP65 + 5kW Battery IP66", "type": "N-Tech Hybrid Inverter + Lithium Battery Combo Deal", "rate": 585000, "prevRate": 585000, "change": 0, "status": "new", "badge": "Battery Combo Deal", "warranty": "Official Solis + Battery Warranty"},
+    {"brand": "Solis", "model": "Solis 6kw Hybrid IP65 + Pylontech 16kw Battery IP65", "capacity": "6kW Hybrid IP65 + Pylontech 16kW IP65", "type": "N-Tech Hybrid Inverter + Pylontech Lithium Combo Deal", "rate": 785000, "prevRate": 785000, "change": 0, "status": "new", "badge": "Pylontech Combo Deal", "warranty": "Official Solis + Pylontech Warranty"},
+    {"brand": "Solis", "model": "Solis 8kw Hybrid IP65 + Pylontech 16kw Battery IP65", "capacity": "8kW Hybrid IP65 + Pylontech 16kW IP65", "type": "N-Tech Hybrid Inverter + Pylontech Lithium Combo Deal", "rate": 890000, "prevRate": 890000, "change": 0, "status": "new", "badge": "Pylontech Combo Deal", "warranty": "Official Solis + Pylontech Warranty"},
+    {"brand": "Solis", "model": "Solis 10kw Hybrid IP65 + Pylontech 16kw Battery IP65", "capacity": "10kW Hybrid IP65 + Pylontech 16kW IP65", "type": "N-Tech Hybrid Inverter + Pylontech Lithium Combo Deal", "rate": 950000, "prevRate": 950000, "change": 0, "status": "new", "badge": "Pylontech Combo Deal", "warranty": "Official Solis + Pylontech Warranty"},
+    {"brand": "Solis", "model": "Solis 12kw LV 3P IP65 + Pylontech 16kw Battery IP65", "capacity": "12kW LV 3-Phase IP65 + Pylontech 16kW IP65", "type": "N-Tech 3-Phase Hybrid + Pylontech Lithium Combo Deal", "rate": 1075000, "prevRate": 1075000, "change": 0, "status": "new", "badge": "3P Pylontech Combo", "warranty": "Official Solis + Pylontech Warranty"},
+    {"brand": "Solis", "model": "Solis 15kw LV 3P + Pylontech 16kw Battery IP65", "capacity": "15kW LV 3-Phase + Pylontech 16kW IP65", "type": "N-Tech 3-Phase Hybrid + Pylontech Lithium Combo Deal", "rate": 1185000, "prevRate": 1185000, "change": 0, "status": "new", "badge": "3P Pylontech Combo", "warranty": "Official Solis + Pylontech Warranty"},
+    {"brand": "Solis", "model": "Solis 18kw LV 3P IP65 + Pylontech 16kw Battery IP65", "capacity": "18kW LV 3-Phase IP65 + Pylontech 16kW IP65", "type": "N-Tech 3-Phase Hybrid + Pylontech Lithium Combo Deal", "rate": 1280000, "prevRate": 1280000, "change": 0, "status": "new", "badge": "3P Pylontech Combo", "warranty": "Official Solis + Pylontech Warranty"},
+    ...ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].essRates
+  ],
+  "cableRates": ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].cableRates.map((item) => ({ ...item, prevRate: item.rate, change: 0, status: "stable" })),
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].accessoriesRates.map((item) => ({ ...item, prevRate: item.rate, change: 0, status: "stable" })),
+  "systemRates": ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].systemRates,
+  "structureRates": ISLAMABAD_DAILY_SHEETS["30-Nov-2026"].structureRates.map((item) => ({ ...item, prevRate: item.rate, change: 0, status: "stable" }))
+};
+
+export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["01-Dec-2026"];
 
 export function makeRateItemKey(category, brand, model) {
   return [
@@ -2058,9 +2113,9 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   return nextSheet;
 }
 
-// Active sheet aliases (Latest sheet is 30-Nov-2026 + automated nightly Option B overlay)
+// Active sheet aliases (Latest sheet is 01-Dec-2026 + automated nightly Option B overlay)
 ISLAMABAD_DAILY_SHEETS["today"] = applyAutoFetchedRatesToSheet(RAW_BASE_DAILY_SHEET, AUTO_FETCHED_RATES);
-ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["25-Nov-2026"];
+ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["30-Nov-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["06-Oct-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["16-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
@@ -2068,13 +2123,13 @@ ISLAMABAD_DAILY_SHEETS["15-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["14-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sept-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 
-const todayKey = _currentPkt?.shortDate || "30-Nov-2026";
-const yesterdayKey = _currentPkt?.yesterdayShortDate || "25-Nov-2026";
+const todayKey = _currentPkt?.shortDate || "01-Dec-2026";
+const yesterdayKey = _currentPkt?.yesterdayShortDate || "30-Nov-2026";
 
 if (!ISLAMABAD_DAILY_SHEETS[todayKey]) {
   ISLAMABAD_DAILY_SHEETS[todayKey] = {
     ...ISLAMABAD_DAILY_SHEETS["today"],
-    date: _currentPkt?.todayStr || "30 November 2026",
+    date: _currentPkt?.todayStr || "01 December 2026",
     label: `${todayKey} (Ready Stock)`
   };
 }
@@ -2087,12 +2142,12 @@ if (_currentPkt?.yesterdayShortDate && !ISLAMABAD_DAILY_SHEETS[_currentPkt.yeste
 
 export const MARKET_SUMMARY = {
   "panelsPerWattAvg": "Rs 34.00 – 43.50 / W",
-  "panelsAvgRate": "Rs 38.55 / W",
+  "panelsAvgRate": "Rs 38.58 / W",
   "invertersAvg": "Rs 42,500 – 6,930,000",
   "invertersAvgDetail": "Inverex Veyron/Yukon/Nitrox ~Rs 75k–6.93M • Itel IP-54/66 ~Rs 42.5k–310k • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k • Knox/Zapher",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
   "batteriesAvgDetail": "Inverex Lithium IP20/IP65 ~Rs 69k–690k • Itel IP-20 ~Rs 54k–558k • Daewoo Lithion ~Rs 56k–660k • Growatt 5kW/16kW ~Rs 207k–555k • Knox HV",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 40.75, Canadian 585W at Rs 40.10 (625W at Rs 40.00, 630W HJT at Rs 39.85), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 640W/650W at Rs 41.75 (665W at Rs 42.50, 770W at Rs 43.50), Inverex 620W/625W at Rs 42.00 (720W at Rs 42.50), Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.00, Trox 590W at Rs 35.00, Yingli 630W at Rs 36.00, LEFN 640W at Rs 34.50.`,
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.25 (625W at Rs 40.00, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.25 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 640W/650W at Rs 41.75 (665W at Rs 42.50, 770W at Rs 43.50), Inverex 620W/625W at Rs 42.00 (720W at Rs 42.50), Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.00, Trox 590W at Rs 35.00, Yingli 630W at Rs 36.00, LEFN 640W at Rs 34.50.`,
   "invertersTrend": "Inverex Veyron IP21 (Rs 75k–155k), Yukon 5.6kW (Rs 95k), Nitrox IP65 1P (Rs 195k–415k), Nitrox 3P (Rs 455k–905k), HV w/ Backup (Rs 2.93M–6.93M) + Itel, Daewoo & Growatt updated.",
   "batteriesTrend": "Inverex Lithium IP20 (1.2kWh–16kWh Rs 69k–690k) & IP65 5.3kWh (Rs 315k), BESS 125kW/256kWh (Rs 13.655M), Itel IP-20, Daewoo Lithion CATL, and Growatt active.",
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
@@ -3314,12 +3369,12 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu6 (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 40.10,
-    "pricePerWattRange": "Rs 40.10 / W",
-    "unitPriceMin": 23459,
-    "unitPriceMax": 23459,
+    "pricePerWatt": 40.25,
+    "pricePerWattRange": "Rs 40.25 / W",
+    "unitPriceMin": 23546,
+    "unitPriceMax": 23546,
     "trend": "up",
-    "trendPercent": "Rs 40.10/W",
+    "trendPercent": "+Rs 0.15/W",
     "efficiency": "22.8%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Islamabad Ready Stock",
@@ -3333,12 +3388,12 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu6 (590W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "590W",
-    "pricePerWatt": 40.10,
-    "pricePerWattRange": "Rs 40.10 / W",
-    "unitPriceMin": 23659,
-    "unitPriceMax": 23659,
-    "trend": "stable",
-    "trendPercent": "Rs 40.10/W",
+    "pricePerWatt": 40.25,
+    "pricePerWattRange": "Rs 40.25 / W",
+    "unitPriceMin": 23748,
+    "unitPriceMax": 23748,
+    "trend": "up",
+    "trendPercent": "+Rs 0.15/W",
     "efficiency": "23.0%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
@@ -3371,16 +3426,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar HJT Bifacial (630W)",
     "type": "Heterojunction (HJT) Dual-Glass Bifacial",
     "capacity": "630W",
-    "pricePerWatt": 39.85,
-    "pricePerWattRange": "Rs 39.85 / W",
-    "unitPriceMin": 25106,
-    "unitPriceMax": 25106,
-    "trend": "stable",
-    "trendPercent": "Rs 39.85/W",
+    "pricePerWatt": 40.00,
+    "pricePerWattRange": "Rs 40.00 / W",
+    "unitPriceMin": 25200,
+    "unitPriceMax": 25200,
+    "trend": "up",
+    "trendPercent": "+Rs 0.15/W",
     "efficiency": "23.4%",
     "warranty": "15 Yrs Product / 30 Yrs Linear",
     "badge": "HJT Ready Stock",
-    "description": "Canadian Solar 630W HJT high-efficiency bifacial module with ultra-low temperature coefficient at Rs 39.85/W.",
+    "description": "Canadian Solar 630W HJT high-efficiency bifacial module with ultra-low temperature coefficient at Rs 40.00/W.",
     "popular": true
   },
 
@@ -3470,16 +3525,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Jinko Tiger Neo 72HL4-BDV (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 38.00,
-    "pricePerWattRange": "Rs 38.00 / W",
-    "unitPriceMin": 22230,
-    "unitPriceMax": 22230,
-    "trend": "down",
-    "trendPercent": "-Rs 0.10/W",
+    "pricePerWatt": 38.25,
+    "pricePerWattRange": "Rs 38.25 / W",
+    "unitPriceMin": 22376,
+    "unitPriceMax": 22376,
+    "trend": "up",
+    "trendPercent": "+Rs 0.25/W",
     "efficiency": "22.65%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "Pakistan's most popular N-Type solar panel with SMBB technology and exceptional high-temperature yield. Ready Stock rate Rs 38.00/W.",
+    "description": "Pakistan's most popular N-Type solar panel with SMBB technology and exceptional high-temperature yield. Ready Stock rate Rs 38.25/W.",
     "popular": true
   },
   {
@@ -3510,16 +3565,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Longi Hi-MO X10 BF (645W)",
     "type": "HPBC 2.0 High Efficiency Bifacial",
     "capacity": "645W",
-    "pricePerWatt": 40.75,
-    "pricePerWattRange": "Rs 40.75 / W",
-    "unitPriceMin": 26284,
-    "unitPriceMax": 26284,
-    "trend": "down",
-    "trendPercent": "-Rs 0.25/W",
+    "pricePerWatt": 41.25,
+    "pricePerWattRange": "Rs 41.25 / W",
+    "unitPriceMin": 26606,
+    "unitPriceMax": 26606,
+    "trend": "up",
+    "trendPercent": "+Rs 0.50/W",
     "efficiency": "24.8%",
     "warranty": "15 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Longi latest Hi-MO X10 HPBC 2.0 bifacial panel with TaiRay wafer technology and anti-dust accumulation coating. Ready Stock rate Rs 40.75/W.",
+    "description": "Longi latest Hi-MO X10 HPBC 2.0 bifacial panel with TaiRay wafer technology and anti-dust accumulation coating. Ready Stock rate Rs 41.25/W.",
     "popular": true
   },
   {
@@ -5953,6 +6008,159 @@ export const SOLAR_PRICES_DATA = [
     "warranty": "05 Years Replacement + 05 Years Service Warranty",
     "badge": "HV Master Unit",
     "description": "Itel Battery Management Unit (BMU) master control controller for HV battery series clustering, safety isolation, and synchronized communication with 3-phase hybrid inverters.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-6kw-5kw-combo",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 6kw Hybrid IP65 + 5kw Battery IP66",
+    "type": "N-Tech Hybrid Inverter + Lithium Battery Combo Deal",
+    "capacity": "6kW Hybrid IP65 + 5kW Battery IP66",
+    "unitPriceMin": 425000,
+    "unitPriceMax": 425000,
+    "trend": "new",
+    "trendPercent": "Rs 425,000",
+    "efficiency": "IP65 Inverter + IP66 Battery",
+    "warranty": "Official Solis + Battery Warranty",
+    "badge": "Battery Combo Deal",
+    "description": "N-Tech Power Solutions Battery Combo Deal pairing Solis 6kW IP65 Hybrid Inverter with 5kW IP66 Lithium Battery for reliable home backup.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-8kw-5kw-combo",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 8kw Hybrid IP65 + 5kw Battery IP66",
+    "type": "N-Tech Hybrid Inverter + Lithium Battery Combo Deal",
+    "capacity": "8kW Hybrid IP65 + 5kW Battery IP66",
+    "unitPriceMin": 525000,
+    "unitPriceMax": 525000,
+    "trend": "new",
+    "trendPercent": "Rs 525,000",
+    "efficiency": "IP65 Inverter + IP66 Battery",
+    "warranty": "Official Solis + Battery Warranty",
+    "badge": "Battery Combo Deal",
+    "description": "N-Tech Power Solutions Battery Combo Deal pairing Solis 8kW IP65 Hybrid Inverter with 5kW IP66 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-10kw-5kw-combo",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 10kw Hybrid IP65 + 5kw Battery IP66",
+    "type": "N-Tech Hybrid Inverter + Lithium Battery Combo Deal",
+    "capacity": "10kW Hybrid IP65 + 5kW Battery IP66",
+    "unitPriceMin": 585000,
+    "unitPriceMax": 585000,
+    "trend": "new",
+    "trendPercent": "Rs 585,000",
+    "efficiency": "IP65 Inverter + IP66 Battery",
+    "warranty": "Official Solis + Battery Warranty",
+    "badge": "Battery Combo Deal",
+    "description": "N-Tech Power Solutions Battery Combo Deal pairing Solis 10kW IP65 Hybrid Inverter with 5kW IP66 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-6kw-pylontech-16kw",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 6kw Hybrid IP65 + Pylontech 16kw Battery IP65",
+    "type": "N-Tech Hybrid Inverter + Pylontech Lithium Combo Deal",
+    "capacity": "6kW Hybrid IP65 + Pylontech 16kW IP65",
+    "unitPriceMin": 785000,
+    "unitPriceMax": 785000,
+    "trend": "new",
+    "trendPercent": "Rs 785,000",
+    "efficiency": "IP65 Outdoor Combo",
+    "warranty": "Official Solis + Pylontech Warranty",
+    "badge": "Pylontech Combo Deal",
+    "description": "N-Tech Power Solutions Battery Combo Deal combining Solis 6kW IP65 Hybrid Inverter with Pylontech 16kW IP65 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-8kw-pylontech-16kw",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 8kw Hybrid IP65 + Pylontech 16kw Battery IP65",
+    "type": "N-Tech Hybrid Inverter + Pylontech Lithium Combo Deal",
+    "capacity": "8kW Hybrid IP65 + Pylontech 16kW IP65",
+    "unitPriceMin": 890000,
+    "unitPriceMax": 890000,
+    "trend": "new",
+    "trendPercent": "Rs 890,000",
+    "efficiency": "IP65 Outdoor Combo",
+    "warranty": "Official Solis + Pylontech Warranty",
+    "badge": "Pylontech Combo Deal",
+    "description": "N-Tech Power Solutions Battery Combo Deal combining Solis 8kW IP65 Hybrid Inverter with Pylontech 16kW IP65 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-10kw-pylontech-16kw",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 10kw Hybrid IP65 + Pylontech 16kw Battery IP65",
+    "type": "N-Tech Hybrid Inverter + Pylontech Lithium Combo Deal",
+    "capacity": "10kW Hybrid IP65 + Pylontech 16kW IP65",
+    "unitPriceMin": 950000,
+    "unitPriceMax": 950000,
+    "trend": "new",
+    "trendPercent": "Rs 950,000",
+    "efficiency": "IP65 Outdoor Combo",
+    "warranty": "Official Solis + Pylontech Warranty",
+    "badge": "Pylontech Combo Deal",
+    "description": "N-Tech Power Solutions Battery Combo Deal combining Solis 10kW IP65 Hybrid Inverter with Pylontech 16kW IP65 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-12kw-3p-pylontech-16kw",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 12kw LV 3P IP65 + Pylontech 16kw Battery IP65",
+    "type": "N-Tech 3-Phase Hybrid + Pylontech Lithium Combo Deal",
+    "capacity": "12kW LV 3P IP65 + Pylontech 16kW IP65",
+    "unitPriceMin": 1075000,
+    "unitPriceMax": 1075000,
+    "trend": "new",
+    "trendPercent": "Rs 1,075,000",
+    "efficiency": "3-Phase LV IP65 Combo",
+    "warranty": "Official Solis + Pylontech Warranty",
+    "badge": "3P Pylontech Combo",
+    "description": "N-Tech Power Solutions 3-Phase Battery Combo Deal pairing Solis 12kW LV 3P IP65 Hybrid Inverter with Pylontech 16kW IP65 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-15kw-3p-pylontech-16kw",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 15kw LV 3P + Pylontech 16kw Battery IP65",
+    "type": "N-Tech 3-Phase Hybrid + Pylontech Lithium Combo Deal",
+    "capacity": "15kW LV 3P + Pylontech 16kW IP65",
+    "unitPriceMin": 1185000,
+    "unitPriceMax": 1185000,
+    "trend": "new",
+    "trendPercent": "Rs 1,185,000",
+    "efficiency": "3-Phase LV Combo",
+    "warranty": "Official Solis + Pylontech Warranty",
+    "badge": "3P Pylontech Combo",
+    "description": "N-Tech Power Solutions 3-Phase Battery Combo Deal pairing Solis 15kW LV 3P Hybrid Inverter with Pylontech 16kW IP65 Lithium Battery.",
+    "popular": true
+  },
+  {
+    "id": "ess-solis-18kw-3p-pylontech-16kw",
+    "category": "ess",
+    "brand": "Solis",
+    "model": "Solis 18kw LV 3P IP65 + Pylontech 16kw Battery IP65",
+    "type": "N-Tech 3-Phase Hybrid + Pylontech Lithium Combo Deal",
+    "capacity": "18kW LV 3P IP65 + Pylontech 16kW IP65",
+    "unitPriceMin": 1280000,
+    "unitPriceMax": 1280000,
+    "trend": "new",
+    "trendPercent": "Rs 1,280,000",
+    "efficiency": "3-Phase LV IP65 Combo",
+    "warranty": "Official Solis + Pylontech Warranty",
+    "badge": "3P Pylontech Combo",
+    "description": "N-Tech Power Solutions flagship 3-Phase Battery Combo Deal pairing Solis 18kW LV 3P IP65 Hybrid Inverter with Pylontech 16kW IP65 Lithium Battery.",
     "popular": true
   }
 ];

@@ -3214,8 +3214,8 @@ function yx({
   onBack:t,onPosted:e,hasOuterNavbar=false,onNavigate
 }){
   const{
-    profile:r,user:seller,updateProfile
-  }=useAuth(),[n,s]=useState(!1),[a,l]=useState(null),[o,c]=useState(!1),[u,d]=useState(""),[h,p]=useState(""),[y,w]=useState("panel"),[j,C]=useState("used"),[g,f]=useState(""),[m,v]=useState((r==null?void 0:r.city)||""),[k,x]=useState(""),[S,L]=useState(""),[z,I]=useState(""),[Y,ke]=useState(""),[ye,Be]=useState((r==null?void 0:r.full_name)||""),[le,We]=useState((r==null?void 0:r.phone)||""),[uploadedFiles,setUploadedFiles]=useState([]),[uploadNotice,setUploadNotice]=useState("");
+    profile:r,user:seller,updateProfile,signOut
+  }=useAuth(),{showToast}=useToast(),[n,s]=useState(!1),[a,l]=useState(null),[sessionExpiredError,setSessionExpiredError]=useState(!1),[o,c]=useState(!1),[u,d]=useState(""),[h,p]=useState(""),[y,w]=useState("panel"),[j,C]=useState("used"),[g,f]=useState(""),[m,v]=useState((r==null?void 0:r.city)||""),[k,x]=useState(""),[S,L]=useState(""),[z,I]=useState(""),[Y,ke]=useState(""),[ye,Be]=useState((r==null?void 0:r.full_name)||""),[le,We]=useState((r==null?void 0:r.phone)||""),[uploadedFiles,setUploadedFiles]=useState([]),[uploadNotice,setUploadNotice]=useState("");
 
   const isSignedIn = Boolean(seller || r);
 
@@ -3293,6 +3293,7 @@ function yx({
   const sellerEmailRef = useRef(null);
   const photosRef = useRef(null);
   const descriptionRef = useRef(null);
+  const errorBannerRef = useRef(null);
 
   // Auto-focus Ad Title input on mount so the cursor immediately blinks in Ad Title
   useEffect(() => {
@@ -3306,6 +3307,7 @@ function yx({
 
   const Xe=async()=>{
     l(null);
+    setSessionExpiredError(!1);
     const newErrors = {};
 
     if(!u.trim()){
@@ -3410,10 +3412,24 @@ function yx({
       const cloudEnabled = typeof isSupabaseConfigured === 'function' && isSupabaseConfigured();
       let activeSessionUser = null;
       if (cloudEnabled) {
-        const { data: sessionData, error: sessionErr } = await supabase.auth.getSession();
-        activeSessionUser = sessionData?.session?.user || null;
+        let { data: sessionData, error: sessionErr } = await supabase.auth.getSession();
+        let activeSess = sessionData?.session || null;
+        if (activeSess && activeSess.expires_at && activeSess.expires_at * 1000 < Date.now() + 60000) {
+          const { data: refreshed } = await supabase.auth.refreshSession().catch(() => ({ data: { session: null } }));
+          if (refreshed?.session) activeSess = refreshed.session;
+        }
+        activeSessionUser = activeSess?.user || null;
+        if (!sessionErr && activeSessionUser) {
+          const { data: userCheck, error: userCheckErr } = await supabase.auth.getUser().catch(() => ({ data: { user: null }, error: new Error('Session verify failed') }));
+          if (userCheckErr || !userCheck?.user?.id) {
+            activeSessionUser = null;
+          } else {
+            activeSessionUser = userCheck.user;
+          }
+        }
         if (sessionErr || !activeSessionUser?.id || !isValidUuid(activeSessionUser.id)) {
-          throw new Error("Your login session has expired on the server. Please sign out and sign in again so your ad can be published live for Admin and all buyers.");
+          setSessionExpiredError(!0);
+          throw new Error("Your login session has expired on the server. Please click 'Sign In Again' below so your ad can be published live for Admin and all buyers.");
         }
       }
 
@@ -3596,11 +3612,24 @@ function yx({
         console.warn('Profile contact & location auto-save notice:', persistErr);
       }
 
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('sellsolar_listings_updated'));
+      }
+      if (typeof showToast === 'function') {
+        showToast({ title: 'Ad Published Live!', message: 'Your ad is now live for buyers and Admin.', type: 'success' });
+      }
       c(!0),setTimeout(()=>{
         e()
       },2e3)
     }catch(A){
-      l(A instanceof Error?A.message:"Failed to post ad. Please try again.")
+      const errMsg = A instanceof Error ? A.message : "Failed to post ad. Please try again.";
+      l(errMsg);
+      if (typeof showToast === 'function') {
+        showToast({ title: 'Could Not Publish Ad', message: errMsg, type: 'error' });
+      }
+      setTimeout(() => {
+        errorBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
     }finally{
       s(!1)
     }
@@ -4126,10 +4155,22 @@ function yx({
               fieldErrors.description && jsx("p",{className:"mt-1 text-xs font-semibold text-red-600 dark:text-red-400",children:fieldErrors.description})
               ]
             }),a&&jsxs("div",{
-              className:"flex items-start gap-2 rounded-lg bg-error-50 p-3 text-sm text-error-700",children:[jsx(CircleAlert,{
-                className:"h-4 w-4 shrink-0 mt-0.5"
-              }),jsx("span",{
-                children:a
+              ref:errorBannerRef,
+              className:"flex flex-col gap-2.5 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 p-3.5 text-sm text-red-700 dark:text-red-200",children:[jsxs("div",{
+                className:"flex items-start gap-2",children:[jsx(CircleAlert,{
+                  className:"h-4 w-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400"
+                }),jsx("span",{
+                  className:"font-semibold",
+                  children:a
+                })]
+              }),sessionExpiredError&&jsx("button",{
+                type:"button",
+                onClick:async()=>{
+                  try{ await signOut?.(); }catch{}
+                  if(typeof onNavigate === "function"){ onNavigate("login"); }
+                },
+                className:"self-start rounded-lg bg-red-600 hover:bg-red-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer",
+                children:"Sign In Again to Publish"
               })]
             }),jsx("button",{
               onClick:Xe,disabled:n,className:"btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed",children:n?jsxs(Fragment,{
@@ -6470,7 +6511,7 @@ function yx({
             // ignore supabase error and try local
           }
         }
-        if (!found) {
+        if (!found && (!isSupabaseConfigured() || !String(t || '').startsWith('cust-'))) {
           found = getLocalOrSeedListingById(t);
         }
         if(!found){
@@ -6613,9 +6654,11 @@ function yx({
         if (res?.data?.length) {
           const cloud = res.data.filter(isListingPublicVisible);
           const cloudIds = new Set(cloud.map((d) => String(d.id)));
-          const extraLocal = (getLocalOrSeedListings() || []).filter(
-            (item) => isListingPublicVisible(item) && !cloudIds.has(String(item.id))
-          );
+          const extraLocal = isSupabaseConfigured()
+            ? []
+            : (getLocalOrSeedListings() || []).filter(
+                (item) => isListingPublicVisible(item) && !cloudIds.has(String(item.id))
+              );
           apply([...cloud, ...extraLocal]);
         }
       } catch (err) {}
@@ -7373,9 +7416,11 @@ function _x({
   const[_,setListingsResync]=useState(0);
   useEffect(()=>{
     const resync=()=>{ if(typeof document!=="undefined"&&document.visibilityState==="visible") setListingsResync((n)=>n+1); };
+    const onListingsUpdated=()=>setListingsResync((n)=>n+1);
     window.addEventListener("focus",resync);
+    window.addEventListener("sellsolar_listings_updated",onListingsUpdated);
     document.addEventListener("visibilitychange",resync);
-    return ()=>{ window.removeEventListener("focus",resync); document.removeEventListener("visibilitychange",resync); };
+    return ()=>{ window.removeEventListener("focus",resync); window.removeEventListener("sellsolar_listings_updated",onListingsUpdated); document.removeEventListener("visibilitychange",resync); };
   },[]);
 
   useEffect(()=>{
@@ -7418,16 +7463,21 @@ function _x({
           data:m,error:v,count:k
         }=queryResult;
         if(!active) return;
-        if(!v && m && m.length > 0){
+        if(!v && Array.isArray(m) && (m.length > 0 || isSupabaseConfigured())){
           let combined = m.filter(isListingPublicVisible);
           try {
             const raw = localStorage.getItem('sellsolar_custom_listings');
             if (raw) {
               const parsed = JSON.parse(raw);
               if (Array.isArray(parsed) && parsed.length > 0) {
-                // A cached local copy can be stale: the ad may have been removed by its seller or an admin
-                // on another device. Ask the cloud which cached ads are gone so they never come back from
-                // this browser's cache (they are marked deleted, not erased, so owner "Deleted Ads" still works).
+                const cloudLive = isSupabaseConfigured();
+                // Purge legacy non-UUID local ghosts (cust-... / local-...) once live cloud data is active
+                if (cloudLive && parsed.some((it) => it && !isValidUuid(it.id))) {
+                  try {
+                    const uuidOnly = parsed.filter((it) => it && isValidUuid(it.id));
+                    localStorage.setItem('sellsolar_custom_listings', JSON.stringify(uuidOnly));
+                  } catch {}
+                }
                 const goneIds = new Set();
                 const hiddenById = new Map();
                 const liveIds = new Set(combined.map((c) => String(c.id)));
@@ -7453,25 +7503,27 @@ function _x({
                       localStorage.setItem(
                         'sellsolar_custom_listings',
                         JSON.stringify(
-                          parsed.map((it) => {
-                            if (!it || !goneIds.has(String(it.id))) return it;
-                            const row = hiddenById.get(String(it.id));
-                            return {
-                              ...it,
-                              is_deleted: row?.is_deleted === true || it.is_deleted === true,
-                              status: row?.status || (row?.is_deleted ? 'deleted' : 'disabled'),
-                              is_ad_disabled: row?.status === 'disabled' || row?.status === 'inactive' || it.is_ad_disabled === true,
-                            };
-                          })
+                          parsed
+                            .filter((it) => !cloudLive || (it && isValidUuid(it.id)))
+                            .map((it) => {
+                              if (!it || !goneIds.has(String(it.id))) return it;
+                              const row = hiddenById.get(String(it.id));
+                              return {
+                                ...it,
+                                is_deleted: row?.is_deleted === true || it.is_deleted === true,
+                                status: row?.status || (row?.is_deleted ? 'deleted' : 'disabled'),
+                                is_ad_disabled: row?.status === 'disabled' || row?.status === 'inactive' || it.is_ad_disabled === true,
+                              };
+                            })
                         )
                       );
                     } catch {}
                   }
                 }
                 parsed.forEach((item) => {
+                  if (cloudLive && (!item?.id || !isValidUuid(item.id))) return;
                   if (isListingHiddenFromBuyers(item)) return;
                   if (item && goneIds.has(String(item.id))) return;
-                  // Local ads must obey the active filters too (they used to leak into every filtered list).
                   if (!matchesListingFilters(item, e)) return;
                   if (!combined.some((c) => c.id === item.id)) {
                     combined.unshift(item);

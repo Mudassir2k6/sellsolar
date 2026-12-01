@@ -641,11 +641,25 @@ export function AuthProvider({ children }) {
     if (isSupabaseConfigured()) {
       supabase.auth
         .getSession()
-        .then(({ data: { session } }) => {
+        .then(async ({ data: { session } }) => {
           if (!mounted) return;
-          if (session?.user) {
-            setUser(session.user);
-            loadProfile(session.user.id, session.user.email).finally(() => {
+          let activeSession = session;
+          if (activeSession?.user && activeSession.expires_at && activeSession.expires_at * 1000 < Date.now() + 60000) {
+            try {
+              const { data: refreshed } = await supabase.auth.refreshSession();
+              if (refreshed?.session?.user) {
+                activeSession = refreshed.session;
+              } else {
+                activeSession = null;
+              }
+            } catch {
+              activeSession = null;
+            }
+          }
+          if (!mounted) return;
+          if (activeSession?.user) {
+            setUser(activeSession.user);
+            loadProfile(activeSession.user.id, activeSession.user.email).finally(() => {
               if (mounted) setLoading(false);
             });
           } else if (!localSess?.user) {
@@ -809,7 +823,8 @@ export function AuthProvider({ children }) {
             }
           } else {
             const currentLocal = getStoredSession();
-            if (!currentLocal?.user) {
+            if (!currentLocal?.user || !currentLocal.user?.email?.toLowerCase().endsWith('@sellsolar.local')) {
+              saveStoredSession(null);
               setUser(null);
               setProfile(null);
             }
@@ -1321,6 +1336,12 @@ export function AuthProvider({ children }) {
           }
           console.warn('Supabase signin attempt bypassed:', err);
         }
+      }
+
+      // Block local-only login fallback when Supabase is configured for real accounts (prevents JWT-less dead sessions)
+      if (isSupabaseConfigured() && (!matchedEmail || !matchedEmail.endsWith('@sellsolar.local'))) {
+        recordRateLimitAttempt('login', cleanIdentifier || 'global');
+        throw new Error('Invalid email/username or password. If you previously signed in with Google, please click "Sign in with Google", or use "Forgot password?".');
       }
 
       // Block local login for accounts that still need email confirmation

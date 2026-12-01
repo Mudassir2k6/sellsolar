@@ -836,6 +836,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'opas' && !accText.includes('opas') && !accText.includes('changeover') && !accText.includes('mts') && !accText.includes('protector')) return false;
         if (sheetFilterStatus === 'earthing' && !accText.includes('copper rod') && !accText.includes('earthing') && !accText.includes('arrester') && !accText.includes('mc4') && !accText.includes('cable tie')) return false;
       } else if (sheetCategory === 'ess') {
+        if (sheetFilterStatus === 'solis' && !item.brand.toLowerCase().includes('solis')) return false;
         if (sheetFilterStatus === 'inverex' && !item.brand.toLowerCase().includes('inverex')) return false;
         if (sheetFilterStatus === 'powertank' && !item.model?.toLowerCase().includes('power tank') && !item.model?.toLowerCase().includes('powertank') && !item.model?.toLowerCase().includes('power rover')) return false;
         if (sheetFilterStatus === 'cabinet' && !item.model?.toLowerCase().includes('all-in-one') && !item.type?.toLowerCase().includes('all-in-one') && !item.model?.toLowerCase().includes('8kwh') && !item.model?.toLowerCase().includes('bess')) return false;
@@ -863,6 +864,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'knox' && !item.brand.toLowerCase().includes('knox') && !item.brand.toLowerCase().includes('zapher')) return false;
         if (sheetFilterStatus === 'goodwe' && !item.brand.toLowerCase().includes('goodwe')) return false;
         if (sheetFilterStatus === 'itel' && !item.brand.toLowerCase().includes('itel')) return false;
+        if (sheetFilterStatus === 'solis' && !item.brand.toLowerCase().includes('solis')) return false;
         if (sheetFilterStatus === 'system' && item.itemCategory !== 'complete_system') return false;
       }
 
@@ -1361,7 +1363,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   : sheetCategory === 'battery'
                   ? `Wholesale ready stock trade sheet (${todayDateLabel}) for Lithium Iron Phosphate (LiFePO4) & Deep Cycle Tubular batteries.`
                   : sheetCategory === 'ess'
-                  ? `Wholesale ready stock trade sheet (${todayDateLabel}) for portable power stations, Itel Power Tanks, and all-in-one ESS cabinets.`
+                  ? `Wholesale ready stock trade sheet (${todayDateLabel}) for Solis + Lithium Battery Combo Deals, portable power stations, Itel Power Tanks, and ESS cabinets.`
                   : sheetCategory === 'cables_wiring'
                   ? `Wholesale trade rates (${todayDateLabel}) for pure copper double-insulated DC solar wire (Fast, Pakistan Cables, MCI).`
                   : sheetCategory === 'solar_accessories'
@@ -1445,36 +1447,36 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Jinko Solar & LONGi</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 41.00/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.25 – 41.25/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • Jinko 645W (39.25) • Longi 645W (41.00)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.25) • Jinko 645W (39.25) • Longi 645W (41.25)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Aiko ABC & Canadian Solar</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 39.85 – 43.50/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.00 – 43.50/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 640/650W (41.75) • 770W (43.50) • Canadian HJT (39.85)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 640/650W (41.75) • 770W (43.50) • Canadian HJT (40.00)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trox & Yingli Value</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 33.75 – 36.00/W</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.00 – 36.00/W</span>
                   <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                     Best Value
                   </span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585 (33.75) • Osda 615 (34.00) • Trox (35) • Yingli 630 (36)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.00) • Trox (35) • Yingli 630 (36) • LEFN (34.50)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Astronergy & JA Solar</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 36.25 – 38.90/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 36.50 – 38.50/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 625 (36.25) • JA 590 (36.50) • JA 625 (37.10) • Astro 720 (38.90)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 625 (37.00) • JA 590 (36.50) • JA 625 (37.10) • Astro 720 (38.50)</span>
               </div>
             </div>
           ) : sheetCategory === 'inverter' ? (
@@ -1570,7 +1572,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
             </div>
           ) : sheetCategory === 'ess' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-4">
+              <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
+                <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solis + Lithium Combo (N-Tech)</span>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="text-base font-extrabold text-amber-700 dark:text-amber-300">Rs. 425k – 1.28M</span>
+                </div>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">6–10kW + 5kW IP66 (425k–585k) • + Pylontech 16kW (785k–1.28M)</span>
+              </div>
+
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Power Tank & Power Rover</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
@@ -1751,9 +1761,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solar Plates Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 33.75 – 43.50/W</span>
+                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.00 – 43.50/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (33.75) • Jinko 585 (38.00) • Aiko (41.75–43.50)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.00) • Jinko 585 (38.25) • Longi 645 (41.25)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">
@@ -1800,6 +1810,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         ? 'Filter inverters (e.g. Nitrox, 6kW, Knox, Huawei, Fronus...)'
                         : sheetCategory === 'battery'
                         ? 'Filter batteries (e.g. Narada, LiFePO4, Phoenix, TX2500...)'
+                        : sheetCategory === 'ess'
+                        ? 'Filter ESS & combos (e.g. Solis, Pylontech, 5kW, 16kW, Itel, BESS...)'
                         : sheetCategory === 'cables_wiring'
                         ? 'Filter cables (e.g. Fast, Pakistan, MCI, Jukai, Newage, 4mm, 6mm...)'
                         : sheetCategory === 'solar_accessories'
@@ -1961,6 +1973,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   ) : sheetCategory === 'ess' ? (
                     [
                       { id: 'all', label: 'All ESS' },
+                      { id: 'solis', label: 'Solis Battery Combo' },
                       { id: 'inverex', label: 'Inverex BESS' },
                       { id: 'changed', label: 'Rate Changed' },
                       { id: 'powertank', label: 'Power Tank & Rover' },
@@ -2036,6 +2049,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'ess', label: 'ESS / Storage' },
                       { id: 'goodwe', label: 'GoodWe' },
                       { id: 'itel', label: 'Itel' },
+                      { id: 'solis', label: 'Solis Combo' },
                       { id: 'system', label: 'Complete Systems' },
                     ].map((f) => (
                       <button

@@ -747,7 +747,11 @@ export default function AdminSuperDashboard({
       const rawListings = localStorage.getItem('sellsolar_custom_listings');
       if (rawListings) {
         const parsed = JSON.parse(rawListings);
-        if (Array.isArray(parsed) && parsed.length > 0) localListings = parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          localListings = isSupabaseConfigured()
+            ? parsed.filter((item) => item?.id && isValidUuid(item.id))
+            : parsed;
+        }
       }
     } catch {}
 

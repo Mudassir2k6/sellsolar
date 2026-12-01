@@ -2535,7 +2535,7 @@ export default function AdminSuperDashboard({
             brand: updatedAd.brand || 'Tier-1',
             condition: updatedAd.condition || 'used',
             capacity_kw: updatedAd.capacity_kw || null,
-            warranty_years: updatedAd.warranty_years ? Number(updatedAd.warranty_years) : null,
+            warranty_years: updatedAd.warranty_years !== null && updatedAd.warranty_years !== '' && !isNaN(Number(updatedAd.warranty_years)) && Number(updatedAd.warranty_years) > 0 ? Math.max(1, Math.round(Number(updatedAd.warranty_years))) : null,
             description: updatedAd.description || '',
             seller_name: updatedAd.seller_name || '',
             seller_phone: updatedAd.seller_phone || updatedAd.phone || '',
@@ -2581,7 +2581,7 @@ export default function AdminSuperDashboard({
       try {
         await supabase
           .from('solar_listings')
-          .update({ status: newStatus, is_sold: false, is_ad_disabled: newStatus === 'inactive' })
+          .update({ status: newStatus, is_sold: false })
           .eq('id', listingId);
       } catch (sbErr) {
         console.warn('Supabase toggle active/inactive error:', sbErr);

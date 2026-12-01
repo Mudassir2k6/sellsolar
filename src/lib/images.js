@@ -1,5 +1,5 @@
 const MAX_LISTING_PHOTOS = 10;
-const MAX_EDGE = 1600;
+const MAX_EDGE = 1280;
 const JPEG_QUALITY = 0.72;
 
 export function listingImages(listing) {
@@ -41,8 +41,8 @@ export function compressImageFile(file, { maxEdge = MAX_EDGE, quality = JPEG_QUA
         });
       (async () => {
         let blob = await toJpeg(quality);
-        if (blob && blob.size > 1.8 * 1024 * 1024) {
-          blob = await toJpeg(0.58);
+        if (blob && blob.size > 1.4 * 1024 * 1024) {
+          blob = await toJpeg(0.55);
         }
         URL.revokeObjectURL(objectUrl);
         if (!blob) {
@@ -97,17 +97,24 @@ export async function uploadListingPhotos(supabase, userId, files) {
             urls.push(data.publicUrl);
             continue;
           }
+        } else {
+          console.warn('Storage upload notice:', error.message || error);
         }
       }
-      // Fallback to compressed Data URL
-      const dataUrl = await fileToDataUrl(compressed);
-      urls.push(dataUrl);
+      // Compact fallback Data URL (keep payload lightweight so DB insert never fails)
+      const compact = await compressImageFile(selected[i], { maxEdge: 880, quality: 0.56 });
+      if (compact.size <= 350 * 1024) {
+        const dataUrl = await fileToDataUrl(compact);
+        urls.push(dataUrl);
+      }
     } catch (err) {
       console.warn('Image compression/upload notice:', err);
-      try {
-        const dataUrl = await fileToDataUrl(selected[i]);
-        urls.push(dataUrl);
-      } catch {}
+      if (selected[i]?.size && selected[i].size <= 350 * 1024) {
+        try {
+          const dataUrl = await fileToDataUrl(selected[i]);
+          urls.push(dataUrl);
+        } catch {}
+      }
     }
   }
   return urls;

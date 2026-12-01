@@ -3335,11 +3335,14 @@ function yx({
       newErrors.sellerName = "Seller Name is required.";
     }
 
-    const cleanPhoneDigits = (le || '').replace(/\D/g, '');
+    let cleanPhoneDigits = (le || '').replace(/\D/g, '');
+    if (/^923[0-9]{9}$/.test(cleanPhoneDigits)) {
+      cleanPhoneDigits = '0' + cleanPhoneDigits.slice(2);
+    }
     if(!le.trim()){
       newErrors.sellerPhone = "Mobile / WhatsApp Phone Number is required. No ad can be saved without a contact phone number.";
-    } else if(!isValidPhone(le) || cleanPhoneDigits.length !== 11){
-      newErrors.sellerPhone = "Phone number must be exactly 11 digits (e.g. 03001234567).";
+    } else if(!/^03[0-9]{9}$/.test(cleanPhoneDigits)){
+      newErrors.sellerPhone = "Phone number must be 11 digits starting with 03 (e.g. 03001234567).";
     }
 
     const effectiveEmail = (sellerEmail || resolvedEmail || '').trim().toLowerCase();
@@ -3404,12 +3407,31 @@ function yx({
     s(!0);
     setUploadNotice("");
     try{
+      const cloudEnabled = typeof isSupabaseConfigured === 'function' && isSupabaseConfigured();
+      let activeSessionUser = null;
+      if (cloudEnabled) {
+        const { data: sessionData, error: sessionErr } = await supabase.auth.getSession();
+        activeSessionUser = sessionData?.session?.user || null;
+        if (sessionErr || !activeSessionUser?.id || !isValidUuid(activeSessionUser.id)) {
+          throw new Error("Your login session has expired on the server. Please sign out and sign in again so your ad can be published live for Admin and all buyers.");
+        }
+      }
+
+      const safeUserId = activeSessionUser?.id || ((seller?.id && isValidUuid(seller.id)) ? seller.id : ((seller?.email?.toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase()) ? DEFAULT_ADMIN_ID : null));
+      const enteredPhone = cleanPhoneDigits;
+      const enteredCity = m.trim();
+      const targetEmail = (effectiveEmail || activeSessionUser?.email || seller?.email || r?.email || '').trim().toLowerCase();
+      const resolvedSellerName = (isSignedIn ? (resolvedName || ye.trim()) : ye.trim()) || (r == null ? void 0 : r.full_name) || "Solar Seller";
+      const parsedWarrantyInt = S !== null && S !== "" && !isNaN(Number(S)) && Number(S) > 0
+        ? Math.max(1, Math.round(Number(S)))
+        : null;
+
       let finalCover = z.trim() || null;
       let finalImageUrls = [];
       if (uploadedFiles.length > 0) {
         setUploadNotice("Compressing & preparing photos...");
         try {
-          const urls = await uploadListingPhotos(supabase, seller?.id, uploadedFiles);
+          const urls = await uploadListingPhotos(supabase, safeUserId || seller?.id, uploadedFiles);
           if (urls.length > 0) {
             finalCover = urls[0];
             finalImageUrls = urls;
@@ -3419,13 +3441,28 @@ function yx({
         }
       }
 
-      const safeUserId = (seller?.id && isValidUuid(seller.id)) ? seller.id : ((seller?.email?.toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase()) ? DEFAULT_ADMIN_ID : null);
-      const enteredPhone = le.trim();
-      const enteredCity = m.trim();
-      const targetEmail = (effectiveEmail || seller?.email || r?.email || '').trim().toLowerCase();
+      if (cloudEnabled && safeUserId && isValidUuid(safeUserId)) {
+        try {
+          const { data: existingProfile } = await supabase
+            .from('profiles')
+            .select('id')
+            .eq('id', safeUserId)
+            .maybeSingle();
+          if (!existingProfile) {
+            await supabase.from('profiles').insert({
+              id: safeUserId,
+              email: activeSessionUser?.email || targetEmail || null,
+              full_name: resolvedSellerName,
+              city: enteredCity || null,
+              account_type: r?.account_type || 'individual',
+            });
+          }
+        } catch (profEnsureErr) {
+          console.warn("Profile ensure notice:", profEnsureErr);
+        }
+      }
 
-      const newListing = {
-        id: 'cust-' + Date.now(),
+      const dbPayload = {
         user_id: safeUserId,
         title: u.trim(),
         brand: h.trim(),
@@ -3434,24 +3471,46 @@ function yx({
         price: _,
         city: enteredCity,
         capacity_kw: k ? parseFloat(k) : null,
-        warranty_years: S !== null && S !== "" && !isNaN(Number(S)) ? parseFloat(Number(S).toFixed(4)) : null,
+        warranty_years: parsedWarrantyInt,
         image_url: finalCover,
         image_urls: finalImageUrls.length > 0 ? finalImageUrls : (finalCover ? [finalCover] : []),
         description: Y.trim() || null,
         featured: false,
-        seller_name: (isSignedIn ? (resolvedName || ye.trim()) : ye.trim()) || (r == null ? void 0 : r.full_name) || "Solar Seller",
+        seller_name: resolvedSellerName,
         seller_phone: enteredPhone,
-        seller_email: targetEmail,
+        seller_email: targetEmail || (r == null ? void 0 : r.email) || null,
         views: 0,
         status: "approved",
         is_sold: false,
-        created_at: new Date().toISOString()
       };
+
+      let savedListing = {
+        ...dbPayload,
+        id: 'cust-' + Date.now(),
+        created_at: new Date().toISOString(),
+      };
+
+      if (cloudEnabled) {
+        setUploadNotice("Publishing ad live...");
+        const { data: insertedRow, error: insertError } = await supabase
+          .from("solar_listings")
+          .insert(dbPayload)
+          .select()
+          .single();
+        if (insertError) {
+          throw new Error(insertError.message || "Could not publish your ad to the server. Please check your details and try again.");
+        }
+        if (insertedRow) {
+          savedListing = insertedRow;
+        }
+      }
+
       try {
         const raw = localStorage.getItem("sellsolar_custom_listings");
         const list = raw ? JSON.parse(raw) : [];
-        list.unshift(newListing);
-        localStorage.setItem("sellsolar_custom_listings", JSON.stringify(list));
+        const deduped = Array.isArray(list) ? list.filter((it) => String(it?.id) !== String(savedListing.id)) : [];
+        deduped.unshift(savedListing);
+        localStorage.setItem("sellsolar_custom_listings", JSON.stringify(deduped));
       } catch (err) {}
 
       // CRITICAL: Persist both City AND Phone for Google/OAuth/registered users and update profile everywhere
@@ -3471,23 +3530,17 @@ function yx({
         }
 
         // Persist to Supabase profiles table
-        if (typeof isSupabaseConfigured === 'function' && isSupabaseConfigured()) {
+        if (cloudEnabled) {
           const profileUpdatePayload = {};
           if (enteredPhone) {
-            // Only real `profiles` columns: unknown ones make the whole update fail.
             profileUpdatePayload.phone = enteredPhone;
           }
           if (enteredCity) {
             profileUpdatePayload.city = enteredCity;
           }
 
-          if (Object.keys(profileUpdatePayload).length > 0) {
-            if (safeUserId && isValidUuid(safeUserId)) {
-              await supabase.from('profiles').update(profileUpdatePayload).eq('id', safeUserId).then(() => {}, () => {});
-            }
-            if (targetEmail) {
-              await supabase.from('profiles').update(profileUpdatePayload).ilike('email', targetEmail).then(() => {}, () => {});
-            }
+          if (Object.keys(profileUpdatePayload).length > 0 && safeUserId && isValidUuid(safeUserId)) {
+            await supabase.from('profiles').update(profileUpdatePayload).eq('id', safeUserId).then(() => {}, () => {});
           }
         }
 
@@ -3543,34 +3596,6 @@ function yx({
         console.warn('Profile contact & location auto-save notice:', persistErr);
       }
 
-      try {
-        const{
-          error:A
-        }=await supabase.from("solar_listings").insert({
-          user_id: safeUserId,
-          title: u.trim(),
-          brand: h.trim(),
-          category: y,
-          condition: j,
-          price: _,
-          city: enteredCity,
-          capacity_kw: k ? parseFloat(k) : null,
-          warranty_years: S !== null && S !== "" && !isNaN(Number(S)) ? parseFloat(Number(S).toFixed(4)) : null,
-          image_url: finalCover,
-          image_urls: finalImageUrls.length > 0 ? finalImageUrls : (finalCover ? [finalCover] : []),
-          description: Y.trim() || null,
-          featured: !1,
-          seller_name: (isSignedIn ? (resolvedName || ye.trim()) : ye.trim()) || (r == null ? void 0 : r.full_name) || null,
-          seller_phone: enteredPhone,
-          seller_email: targetEmail || (r == null ? void 0 : r.email) || null,
-          views: 0,
-          status: "approved",
-          is_sold: !1
-        });
-        if(A)console.warn("Supabase insert notice:", A);
-      } catch(err) {
-        console.warn("Supabase insert error:", err);
-      }
       c(!0),setTimeout(()=>{
         e()
       },2e3)
@@ -5615,7 +5640,8 @@ function yx({
     } finally {
       k(null);
     }
-  },Bt=async()=>{
+  },Bt=async(targetStatus)=>{
+    const effectiveStatus = targetStatus || D || "pending";
     if(!e||!r)return;
     if(!_.title.trim()||!_.price.trim()){
       m("Please fill in title and price");
@@ -5630,29 +5656,52 @@ function yx({
       m("Capacity must be a positive number in kW");
       return
     }
+    let cleanDashPhone = String(_.seller_phone || '').replace(/\D/g, '');
+    if (/^923[0-9]{9}$/.test(cleanDashPhone)) {
+      cleanDashPhone = '0' + cleanDashPhone.slice(2);
+    }
     if(!(_.seller_phone || '').trim()){
       m("Mobile phone number is mandatory for listing contact (11 digits).");
       return;
     }
-    if(!isValidPhone(_.seller_phone)){
-      m("Phone number must be exactly 11 digits (e.g. 03001234567).");
+    if(!/^03[0-9]{9}$/.test(cleanDashPhone)){
+      m("Phone number must be 11 digits starting with 03 (e.g. 03001234567).");
       return;
     }k("add-product");
+    const cloudEnabled = typeof isSupabaseConfigured === 'function' && isSupabaseConfigured();
     let submitUserId = e.id;
-    if (!isValidUuid(submitUserId)) {
+    if (cloudEnabled) {
+      const { data: sessionData, error: sessionErr } = await supabase.auth.getSession();
+      const authUser = sessionData?.session?.user;
+      if (sessionErr || !authUser?.id || !isValidUuid(authUser.id)) {
+        m("Your login session has expired on the server. Please sign out and sign in again to publish your ad live.");
+        k(null);
+        return;
+      }
+      submitUserId = authUser.id;
+    } else if (!isValidUuid(submitUserId)) {
       submitUserId = e.email?.toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? DEFAULT_ADMIN_ID : null;
     }
+    const parsedDashWarranty = _.warranty_years !== null && _.warranty_years !== "" && !isNaN(Number(_.warranty_years)) && Number(_.warranty_years) > 0
+      ? Math.max(1, Math.round(Number(_.warranty_years)))
+      : null;
     const newProductData = {
-      title:_.title,brand:_.brand,category:_.category,condition:_.condition,price:parseFloat(_.price),city:_.city,capacity_kw:_.capacity_kw?parseFloat(_.capacity_kw):null,warranty_years:_.warranty_years !== null && _.warranty_years !== "" && !isNaN(Number(_.warranty_years)) ? parseFloat(Number(_.warranty_years).toFixed(4)) : null,image_url:_.image_url||null,description:_.description||null,seller_name:_.seller_name||r.full_name,seller_phone:_.seller_phone||r.phone,seller_email:(e?.email||r?.email||'').toLowerCase().trim()||null,user_id:isValidUuid(submitUserId)?submitUserId:null,status:D,featured:!1,sponsored:!1,is_sold:!1,views:0
+      title:_.title,brand:_.brand,category:_.category,condition:_.condition,price:parseFloat(_.price),city:_.city,capacity_kw:_.capacity_kw?parseFloat(_.capacity_kw):null,warranty_years:parsedDashWarranty,image_url:_.image_url||null,description:_.description||null,seller_name:_.seller_name||r.full_name,seller_phone:cleanDashPhone,seller_email:(e?.email||r?.email||'').toLowerCase().trim()||null,user_id:isValidUuid(submitUserId)?submitUserId:null,status:effectiveStatus,featured:!1,sponsored:!1,is_sold:!1,views:0
     };
+    let insertedProduct = null;
     try {
-      const { error: insErr } = await supabase.from("solar_listings").insert(newProductData);
+      const { data: insRow, error: insErr } = await supabase.from("solar_listings").insert(newProductData).select().single();
       if (insErr) {
         m(insErr.message || "Could not save the ad. Please try again.");
         k(null);
         return;
       }
-    } catch(err) {}
+      insertedProduct = insRow;
+    } catch(err) {
+      m(err instanceof Error ? err.message : "Could not save the ad. Please try again.");
+      k(null);
+      return;
+    }
     // Keep the profile in sync with the number used on the ad (Google users have none otherwise).
     try {
       const adPhone = String(newProductData.seller_phone || '').replace(/\D/g, '');
@@ -5663,14 +5712,16 @@ function yx({
     try {
       const raw = localStorage.getItem("sellsolar_custom_listings");
       const list = raw ? JSON.parse(raw) : [];
-      list.unshift({
+      const rowToCache = insertedProduct || {
         ...newProductData,
         id: (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : `local-${Date.now()}`,
         created_at: new Date().toISOString()
-      });
-      localStorage.setItem("sellsolar_custom_listings", JSON.stringify(list));
+      };
+      const filteredList = Array.isArray(list) ? list.filter((it) => String(it?.id) !== String(rowToCache.id)) : [];
+      filteredList.unshift(rowToCache);
+      localStorage.setItem("sellsolar_custom_listings", JSON.stringify(filteredList));
     } catch(err) {}
-    S(D==="draft"?"Draft saved":"Product submitted for approval");
+    S(effectiveStatus==="draft"?"Draft saved":"Product submitted for approval");
     A({
       title:"",brand:BRANDS[0],category:"panel",condition:"new",price:"",city:CITIES[0],capacity_kw:"",warranty_years:"",image_url:"",description:"",seller_name:"",seller_phone:""
     });
@@ -6141,7 +6192,7 @@ function yx({
             }),jsxs("div",{
               className:"flex gap-3 pt-2",children:[jsxs("button",{
                 onClick:()=>{
-                  H("pending"),Bt()
+                  H("pending"),Bt("pending")
                 },disabled:v==="add-product",className:"btn-primary flex-1",children:[v==="add-product"?jsx(LoaderCircle,{
                   className:"h-4 w-4 animate-spin"
                 }):jsx(CirclePlus,{
@@ -6149,7 +6200,7 @@ function yx({
                 }),"Submit for Approval"]
               }),jsxs("button",{
                 onClick:()=>{
-                  H("draft"),Bt()
+                  H("draft"),Bt("draft")
                 },disabled:v==="add-product",className:"btn-ghost flex-1",children:[jsx(FilePen,{
                   className:"h-4 w-4"
                 }),"Save as Draft"]
@@ -7388,7 +7439,7 @@ function _x({
                   try {
                     const { data: states } = await supabase
                       .from('solar_listings')
-                      .select('id,is_deleted,status,is_ad_disabled')
+                      .select('id,is_deleted,status')
                       .in('id', toCheck);
                     (states || []).forEach((r) => {
                       if (isListingHiddenFromBuyers(r)) {
@@ -7409,7 +7460,7 @@ function _x({
                               ...it,
                               is_deleted: row?.is_deleted === true || it.is_deleted === true,
                               status: row?.status || (row?.is_deleted ? 'deleted' : 'disabled'),
-                              is_ad_disabled: row?.is_ad_disabled === true || it.is_ad_disabled === true,
+                              is_ad_disabled: row?.status === 'disabled' || row?.status === 'inactive' || it.is_ad_disabled === true,
                             };
                           })
                         )

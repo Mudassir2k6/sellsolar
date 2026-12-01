@@ -652,11 +652,17 @@ export function AuthProvider({ children }) {
             setUser(null);
             setProfile(null);
             if (mounted) setLoading(false);
-          } else {
-            // Verify cached local session with cloud database
+          } else if (localSess.user?.email?.toLowerCase().endsWith('@sellsolar.local')) {
+            // Offline/local-only demo account
             loadProfile(localSess.user.id, localSess.user.email).finally(() => {
               if (mounted) setLoading(false);
             });
+          } else {
+            // Cloud session expired or missing JWT: clear stale local cache so writes don't fail RLS silently
+            saveStoredSession(null);
+            setUser(null);
+            setProfile(null);
+            if (mounted) setLoading(false);
           }
         })
         .catch(() => {

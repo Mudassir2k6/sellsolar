@@ -162,7 +162,7 @@ export default function AdminDrillDownModal({
             brand: updatedAd.brand,
             condition: updatedAd.condition,
             capacity_kw: updatedAd.capacity_kw || null,
-            warranty_years: updatedAd.warranty_years ? Number(updatedAd.warranty_years) : null,
+            warranty_years: updatedAd.warranty_years !== null && updatedAd.warranty_years !== '' && !isNaN(Number(updatedAd.warranty_years)) && Number(updatedAd.warranty_years) > 0 ? Math.max(1, Math.round(Number(updatedAd.warranty_years))) : null,
             description: updatedAd.description,
             seller_name: updatedAd.seller_name,
             seller_phone: updatedAd.seller_phone,

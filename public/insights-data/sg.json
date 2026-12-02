@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-01T14:14:00+05:00",
-  "lastUpdatedLabel": "1 Dec 2026, 2:14 pm PKT",
+  "lastUpdated": "2026-12-02T20:55:49+05:00",
+  "lastUpdatedLabel": "2 Dec 2026, 8:55 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solarpanel, solarpush, solardeployment",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solarpanel, solarresearch, solarinvestments, solardeployment, solaroutput, solarpush",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -32,28 +32,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Singapore and Switzerland ink deal to advance solar energy tech",
-      "summary": "Trending solar coverage from Asian Power — use this Singapore topic for your own posts and SEO content.",
-      "source": "Asian Power",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOck9sSFllWUxoZlhVRUZfR0xKNkQ1ZzdodlkxSE0tam5mOW92OGxnTUtaaGJDb3V2a2wyUnA1RzM0OXhzbVcyNHhPM1VOSS1Rc3JrZE5MSXZZU2JXSGRhRlB0V3lpdjhPeXAwMmg1TlVoVk9vQXdZeFA3TnR0MVJmSDU1WWtvMFdrMk5CcVN6ZmZZREk?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSingapore"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "Singapore steps up partnerships to advance solar energy technologies",
-      "summary": "Trending solar coverage from TNGlobal — use this Singapore topic for your own posts and SEO content.",
-      "source": "TNGlobal",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZWk1SF9nejRzUXRJUkpNN19HVXdJRDlhNTFjZFY0Y2hKM3RVdXJOTmxkd21sUHVDX2FmalRqaG5lOGgtMFZFNUU3Wml3dUR3dG45UDl1SWx3WEZKNUJrQl84TkdLY3RYZDZMWVFaZk4yU05EbXZTRXRhTnVaVXgtYVR4M05Ja2hTWlNkbzVIdnFULUczVW5LRUZUbVBXVUlEcHM5MldzNA?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSingapore"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
       "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
       "source": "CNA",
@@ -65,13 +43,35 @@
       ]
     },
     {
-      "id": "tn-6",
-      "title": "Singapore’s renewed solar push: Hanging panels, clay-like tiles for heritage buildings among plans",
-      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
-      "source": "The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWXFHTFFsSTFmVWRUSGxKX05hbWxwRUdFelZmd3YycDBqT1hYWWpobkx1ME1yQlMzMUlhTnhfR3JKSlhvbFJMdkNiakNreWZRNThyODl0bV8xWjFWaDR2aEZ0UVNaN3NnU0hlRzNiZ1lqR3hGWUtPXzdydVl2VGtCZk4wcmxWUmFqS24zR0w1VGFvR2ZrMWxhUFZreVdKUG5Sa1FCNUhTenFkLW1MU0RlOWpIUzNnUXdsTlhKT1h2Y0JVR0xpV05qTFZiaXlvcFVmaF9Wb2dUbFZCeDZKNmJN?oc=5",
+      "id": "tn-4",
+      "title": "Singapore and Switzerland ink deal to advance solar energy tech",
+      "summary": "Trending solar coverage from Asian Power — use this Singapore topic for your own posts and SEO content.",
+      "source": "Asian Power",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOck9sSFllWUxoZlhVRUZfR0xKNkQ1ZzdodlkxSE0tam5mOW92OGxnTUtaaGJDb3V2a2wyUnA1RzM0OXhzbVcyNHhPM1VOSS1Rc3JrZE5MSXZZU2JXSGRhRlB0V3lpdjhPeXAwMmg1TlVoVk9vQXdZeFA3TnR0MVJmSDU1WWtvMFdrMk5CcVN6ZmZZREk?oc=5",
       "tags": [
-        "#solarpush",
+        "#solarenergy",
+        "#solarSingapore"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Singapore steps up partnerships to advance solar energy technologies",
+      "summary": "Trending solar coverage from TNGlobal — use this Singapore topic for your own posts and SEO content.",
+      "source": "TNGlobal",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZWk1SF9nejRzUXRJUkpNN19HVXdJRDlhNTFjZFY0Y2hKM3RVdXJOTmxkd21sUHVDX2FmalRqaG5lOGgtMFZFNUU3Wml3dUR3dG45UDl1SWx3WEZKNUJrQl84TkdLY3RYZDZMWVFaZk4yU05EbXZTRXRhTnVaVXgtYVR4M05Ja2hTWlNkbzVIdnFULUczVW5LRUZUbVBXVUlEcHM5MldzNA?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSingapore"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "$77 million solar research lab launched to improve efficiency, cost-effectiveness of solar panels",
+      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
+      "source": "Singapore Economic Development Board (EDB)",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPazJ2YUtTalZ1T3JTM3gwaHExWHlUMVpfcUR4eFRVLWw2WXJrQ3BYRXBsSzI2emM4QmtBZUFkdS1fY0lMNUs1N2J5ZmJ1ZkpkQ1MtclhmcVhNLWlSUlliUF8tSDhjaHplLXctTFRKM25mNVZReUQydExlczlXYjRRQmU0YjcxTHZHYUgyckRKSHIyR1g2SWlBYjhENmZhWERYTWtEZ3JBR3lGQjlFazNjaDVBNktxTkpZRmh5MzktdlpjbnBVaW5NdHphTVlnVUMxRHc?oc=5",
+      "tags": [
+        "#solarresearch",
         "#solarSingapore",
         "#solarenergy"
       ]
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "975K+"
+          "posts": "981K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "183K+"
+          "posts": "178K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
@@ -223,20 +223,30 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solarpush",
+      "tag": "#solarresearch",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "27K+"
+          "posts": "12K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarresearch/"
+    },
+    {
+      "tag": "#solarinvestments",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "15K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinvestments/"
     },
     {
       "tag": "#solardeployment",
@@ -247,6 +257,26 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solardeployment/"
+    },
+    {
+      "tag": "#solaroutput",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "20K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solaroutput/"
+    },
+    {
+      "tag": "#solarpush",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "27K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"
     }
   ],
   "contentIdeas": [

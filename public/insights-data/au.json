@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-12-01T14:14:00+05:00",
-  "lastUpdatedLabel": "1 Dec 2026, 2:14 pm PKT",
+  "lastUpdated": "2026-12-02T20:55:49+05:00",
+  "lastUpdatedLabel": "2 Dec 2026, 8:55 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste, solarboon, solarelectricity, solarcheap",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste, solarelectricity, solarinnovations",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Queensland boosts solar panel and battery recycling capacity",
+      "summary": "Trending solar coverage from pv magazine Australia — use this Australia topic for your own posts and SEO content.",
+      "source": "pv magazine Australia",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRWFQTGZUUXdDQk95RFY1WV9rcGl2Ulk0Wjg2U1ZqVDZ5ampESHBWUzhxOFdldnRialRld050R1dhQ1JGQ2hMeF9Pd2JHR2JMeV9wMVNiZUFtZk44TFpTNkI4VE9Cd18wc0VDX3JFWHkzSUh5TDBab1pyQXdhLTRxYTE0Yng1VF82YU5Sdjlidk9YTFYyRGJDcGVtVzNzZ0dYRnVQZUp5SVJCYVY2cE9F?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "NSW leads Australia with new solar panel recycling mandate",
       "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
       "source": "NSW Government",
@@ -20,7 +32,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "Rooftop solar waste is growing. Some experts say $10 fee per panel could help",
       "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
       "source": "ABC News & Headlines – Australian Broadcasting Corporation",
@@ -32,7 +44,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "Global Warming and Solar Panel Performance in Australia",
       "summary": "Trending solar coverage from Energy Matters — use this Australia topic for your own posts and SEO content.",
       "source": "Energy Matters",
@@ -44,23 +56,11 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Solar panel & battery rebates Victoria 2026",
-      "summary": "Trending solar coverage from RACV — use this Australia topic for your own posts and SEO content.",
-      "source": "RACV",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMGQ2SkpIRXA3S05uel9UcVlDd3FVRTZDQmoyNDROSkFNUXZmN044OWZMNi1lQzRvVU0xQlRqaTdXOUJPTUQ0OUxTNzRpck5VYTRTclBGSE8yMmdQNFZiMlEyUFBib0c3MGZjNjNfSDloRl9aYzlTR2M5LVdDTTFWc3ZleWpNd1d3em9Oc180VHF5d24yTlJJT2RIM3Z6TThDcVhmcEo5UXlGcS14S0wtSGZWNnJzc19TLW5IQlRfMzk?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-5",
-      "title": "Submission on Solar Panel Reuse and Recycling in Australia",
-      "summary": "Trending solar coverage from ALGA — use this Australia topic for your own posts and SEO content.",
-      "source": "ALGA",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVUJWbVVYWV9YV2RLWk55c0hmaW94M2hiMlY0LUhvVFk3bDBtV1V0NTE1VHdETy1MdU9xWFlRSlpzNFl1WEJQdmt5OGgwSnlqdFp2NTlNanFJWmFCR3Y2aURaMWE1TDNhY1Vld21KR3R6S0MtU2FtS1B4eWVTeGF6T1MwbS1xUQ?oc=5",
+      "title": "Australian-first research hub dedicated to solar panel recycling opens at UNSW Sydney",
+      "summary": "Trending solar coverage from UNSW Sydney — use this Australia topic for your own posts and SEO content.",
+      "source": "UNSW Sydney",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSUxiMDFrdzVMNThyeVFJcVdZUC1XYVBOVk5lTFpfQ2pYMHhpSWdYaElpNGFWVlNOOWlsUEhQQS1yTzBZeVEwN040VkZLcDVkRHgtMk55VXkwenhtVE43a2kxTmFNQzVFRW9NS3pSY2I5RHQ4OHlMNER2a1N6bFdrRHhpdUg2eTFrWHJUSVdTeExPcWIyeE9kZkR1TGVIZFQwV0Y3VGJpTzZMQ2swZWJfbkNOeDUzelB6djA4UWhqYUJCQQ?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -69,12 +69,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Australia wants to sell Singapore solar power. But does anyone want it?",
-      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZVMtem9CaVpMY0Y5d0J4bDhlTklaWjM2VUJlMTByUVdWb05zY1pnSzU3ZFJJbGZkYTkwZEFocTdkNUhlVzZJMWdBRkdUdU1kSGJacWpEa0ZGaWllczVURTNFQzNoMm1vcFQ1dHlITVlKc1REbGEtZExISVRFZWV4cWxrWDNuMklkTTV6YWgtbXpaeE5XU3Z4ekxKUlkybjFCV3h4a004RDhVR3NtUlE?oc=5",
+      "title": "Submission on Solar Panel Reuse and Recycling in Australia",
+      "summary": "Trending solar coverage from ALGA — use this Australia topic for your own posts and SEO content.",
+      "source": "ALGA",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVUJWbVVYWV9YV2RLWk55c0hmaW94M2hiMlY0LUhvVFk3bDBtV1V0NTE1VHdETy1MdU9xWFlRSlpzNFl1WEJQdmt5OGgwSnlqdFp2NTlNanFJWmFCR3Y2aURaMWE1TDNhY1Vld21KR3R6S0MtU2FtS1B4eWVTeGF6T1MwbS1xUQ?oc=5",
       "tags": [
-        "#solarpower",
+        "#solarpanel",
         "#solarAustralia",
         "#solarenergy"
       ]
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "975K+"
+          "posts": "981K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "183K+"
+          "posts": "178K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
@@ -226,7 +226,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -236,20 +236,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "26K+"
+          "posts": "27K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarwaste/"
-    },
-    {
-      "tag": "#solarboon",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "44K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarboon/"
     },
     {
       "tag": "#solarelectricity",
@@ -262,14 +252,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarelectricity/"
     },
     {
-      "tag": "#solarcheap",
+      "tag": "#solarinnovations",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "30K+"
+          "posts": "37K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcheap/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinnovations/"
     }
   ],
   "contentIdeas": [

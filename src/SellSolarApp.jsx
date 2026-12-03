@@ -6523,7 +6523,9 @@ function yx({
           return;
         }
         const k = found;
-        const initialViews = recordAndIncrementAdView(k);
+        const initialViews = recordAndIncrementAdView(k, (updatedViews) => {
+          setViewCount(prev => Math.max(prev, updatedViews));
+        });
         k.views = initialViews;
         n(k);
         setViewCount(initialViews);
@@ -6549,12 +6551,14 @@ function yx({
 
   useEffect(() => {
     if (!r?.id) return;
-    const initialViews = recordAndIncrementAdView(r);
+    const initialViews = recordAndIncrementAdView(r, (updatedViews) => {
+      setViewCount(prev => Math.max(prev, updatedViews));
+    });
     setViewCount(initialViews);
 
-    // Realistic live organic view increment pulse
+    // Keep hourly deterministic view count ticking live while staying on the page
     const timer = setInterval(() => {
-      const nextViews = recordAndIncrementAdView(r);
+      const nextViews = getRealisticAdViews(r);
       setViewCount(prev => Math.max(prev, nextViews));
     }, 30000);
 

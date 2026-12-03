@@ -836,6 +836,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'opas' && !accText.includes('opas') && !accText.includes('changeover') && !accText.includes('mts') && !accText.includes('protector')) return false;
         if (sheetFilterStatus === 'earthing' && !accText.includes('copper rod') && !accText.includes('earthing') && !accText.includes('arrester') && !accText.includes('mc4') && !accText.includes('cable tie')) return false;
       } else if (sheetCategory === 'ess') {
+        if (sheetFilterStatus === 'goodwe' && !item.brand.toLowerCase().includes('goodwe')) return false;
         if (sheetFilterStatus === 'solis' && !item.brand.toLowerCase().includes('solis')) return false;
         if (sheetFilterStatus === 'inverex' && !item.brand.toLowerCase().includes('inverex')) return false;
         if (sheetFilterStatus === 'powertank' && !item.model?.toLowerCase().includes('power tank') && !item.model?.toLowerCase().includes('powertank') && !item.model?.toLowerCase().includes('power rover')) return false;
@@ -1363,7 +1364,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   : sheetCategory === 'battery'
                   ? `Wholesale ready stock trade sheet (${todayDateLabel}) for Lithium Iron Phosphate (LiFePO4) & Deep Cycle Tubular batteries.`
                   : sheetCategory === 'ess'
-                  ? `Wholesale ready stock trade sheet (${todayDateLabel}) for Solis + Lithium Battery Combo Deals, portable power stations, Itel Power Tanks, and ESS cabinets.`
+                  ? `Wholesale ready stock trade sheet (${todayDateLabel}) for GoodWe x Soluna, GoodWe Lynx/BAT & Solis + Lithium Battery Combo Deals, Itel Power Tanks, and ESS cabinets.`
                   : sheetCategory === 'cables_wiring'
                   ? `Wholesale trade rates (${todayDateLabel}) for pure copper double-insulated DC solar wire (Fast, Pakistan Cables, MCI).`
                   : sheetCategory === 'solar_accessories'
@@ -1447,9 +1448,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Jinko Solar & LONGi</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.25 – 41.25/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 41.25/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.25) • Jinko 645W (39.25) • Longi 645W (41.25)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • Jinko 645W (39.25) • Longi 645W (41.25)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1463,12 +1464,12 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trox & Yingli Value</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.00 – 36.00/W</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.50 – 36.25/W</span>
                   <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                     Best Value
                   </span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.00) • Trox (35) • Yingli 630 (36) • LEFN (34.50)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.50) • Trox (35) • Yingli 630 (36.25) • LEFN (34.50)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1572,7 +1573,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
             </div>
           ) : sheetCategory === 'ess' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4">
+              <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/40 p-3.5">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">GoodWe x Soluna & Official Combo Deals</span>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-300">Rs. 395k – 1.155M</span>
+                </div>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Soluna 5kWh/16kWh (395k–1.155M) • Lynx 5kWh (425k–627k) • BAT 14.3kWh (860k–1.135M)</span>
+              </div>
+
               <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solis + Lithium Combo (N-Tech)</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
@@ -1761,9 +1770,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solar Plates Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.00 – 43.50/W</span>
+                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 43.50/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.00) • Jinko 585 (38.25) • Longi 645 (41.25)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.50) • Jinko 585 (38.00) • Longi 645 (41.25)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">
@@ -1811,7 +1820,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         : sheetCategory === 'battery'
                         ? 'Filter batteries (e.g. Narada, LiFePO4, Phoenix, TX2500...)'
                         : sheetCategory === 'ess'
-                        ? 'Filter ESS & combos (e.g. Solis, Pylontech, 5kW, 16kW, Itel, BESS...)'
+                        ? 'Filter ESS & combos (e.g. GoodWe, Soluna, Lynx, Solis, Pylontech, 14.3kWh...)'
                         : sheetCategory === 'cables_wiring'
                         ? 'Filter cables (e.g. Fast, Pakistan, MCI, Jukai, Newage, 4mm, 6mm...)'
                         : sheetCategory === 'solar_accessories'
@@ -1973,6 +1982,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   ) : sheetCategory === 'ess' ? (
                     [
                       { id: 'all', label: 'All ESS' },
+                      { id: 'goodwe', label: 'GoodWe Battery Combo' },
                       { id: 'solis', label: 'Solis Battery Combo' },
                       { id: 'inverex', label: 'Inverex BESS' },
                       { id: 'changed', label: 'Rate Changed' },

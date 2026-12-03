@@ -6780,8 +6780,6 @@ function yx({
     label:"Warranty",value:formatWarrantyLong(r.warranty_years)
   },{
     label:"City",value:r.city
-  },{
-    label:"Total Views",value:`${(viewCount || getRealisticAdViews(r) || 0).toLocaleString()} views`
   }],g=new Date(r.created_at).toLocaleDateString("en-PK",{
     year:"numeric",month:"long",day:"numeric"
   });

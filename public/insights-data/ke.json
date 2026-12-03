@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-12-02T20:55:49+05:00",
-  "lastUpdatedLabel": "2 Dec 2026, 8:55 pm PKT",
+  "lastUpdated": "2026-12-04T01:25:14+05:00",
+  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarmarket, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarcell, solarmarket, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,28 +20,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Kikuyu Dairy Cooperative cuts power bill by 93 percent through solar energy",
-      "summary": "Trending solar coverage from Kenya News Agency — use this Kenya topic for your own posts and SEO content.",
-      "source": "Kenya News Agency",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPc2RYNU1HQU5yQnlqS1dsM3B1V0lwQXZaZG9fbFphc01OQjhwWUxYOWRVLXpTcWFuZ1FZdDZTTlNhVlM0Z0hQLXljeE8zRjdVZnpKeExwX0ZrenVoSlpzdTA2S29JSDVQaDJDLUFGOGhhYlI3a2F0S1NpcXdHUEZhZTVUbDFmaEItMDVsMUZYUDdvd05vSFlVQ1RvVkF5ZmtPNW1mU2cyUQ?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarKenya"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "Kenyans protest soaring Kenya Power bills as faulty meters push some to solar energy",
-      "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
-      "source": "Daily Nation",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWEJSVkNWd0hfcDcyLXdnRkhPbTZlWjVBaFE1Sy1JVDg0RHprbkVCZzdaYVJ4bDhHTDVKalFVdTdReXpDcHhHUHRPeEZ6ZXNmX2p0WGZzanRwbFBjQ2VpTVhzREZwLWxxaEotdzNtakQtQ1RVVXY1SUtibVZUQmE5NmsxaFd4bncwcDd4QXhYZnRTdUNfSWZ6bmhIUF9GSUt1WjNXM3lta0kyMVFrdEVMMGhOQkNMVk9NZGhBSVFCOHRpMWI5Q3c?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarKenya"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "EDITORIAL: Solar energy provides Kenya’s path to a cheaper future",
       "summary": "Trending solar coverage from the-star.co.ke — use this Kenya topic for your own posts and SEO content.",
       "source": "the-star.co.ke",
@@ -52,26 +30,49 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "“Solar energy is the way forward”: Kenyan Archbishop Urges Africa to Embrace Green Energy Amid Power Crisis",
-      "summary": "Trending solar coverage from ACI Africa — use this Kenya topic for your own posts and SEO content.",
-      "source": "ACI Africa",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQeERDMjBXVDJONFRpZG9GNkdMUUZOTFZJSjdfV2hOeEMwbzl0WHQzcmtfSF9CaTlHT09VNjc0bGFlVXpIVkVMeWFMWmRTZWQ4U1Z2ODI0YzlaMVRMNUVaWjZOdFMzNWJqdm04bUFiODIzRGJxZlpIVEg2YjBtVk4tWmNTN2VsTXRKNnkwQWtReTY2QkNlVkdjZWpUQXRPYkpqSC1kS1BsZVVwbkxnTXNXWXFQd1U2bUEtekVEUWVqYXlMOU9weHh6Q3U1OEVTNmNhUEIzZVFnUEjSAd4BQVVfeXFMTkN6eENRVEpRZVRBOVJOMXFqX0xDdTdJTk5OYVMyNmZ6OFVOZWxSOVI3RGRuTmJidlM3TGc0WF9hNzZTMEdlME9SSjZ2R1lGM1BNdXpBcFgyLTIxM2JtdlpUb2wwUUhLOGRqVmRmUDNSUlZ6YVl3X0F6dU9fTDR1RF94YWNrUmNaWWEyV3VhVEpjQlhkWUl6aHhvZmM4U1JpdGI1N3JiNm5sQlV4SGl3OE9QaUxjUEpMVVp6S3hxSEVYcGRqbzN2bFBWbWg1bUhXbjNudXA5QTVnVnhIUmhR?oc=5",
+      "id": "tn-3",
+      "title": "Kenya’s Chinese Solar Cell Imports Hit USD 576 Million",
+      "summary": "Trending solar coverage from Energetica India Magazine — use this Kenya topic for your own posts and SEO content.",
+      "source": "Energetica India Magazine",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVmZHUEg1YlFFTU5MM1p1TVpNWVRzNzZsSVVhV3Z2TW9zWFpFNklITU9uY3l6WHF5YVBvMHRjVVlfZkFHbkRUMjhGYkgxeDRCRU5JWm5TZVd1MFYwUG4xcjE1Zjg3RmlWRUgyQ2VIb2o3RWJ6WUJ3djZMWVh3SGpOLW56Y1ItRzU3amVWMXhDRVpfQVFmYUE?oc=5",
+      "tags": [
+        "#solarcell",
+        "#solarKenya",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
+      "title": "From circuits to sunshine: how Benjamin Kipruto found his calling in solar energy in Kenya",
+      "summary": "Trending solar coverage from UNESCO — use this Kenya topic for your own posts and SEO content.",
+      "source": "UNESCO",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYVpBUHZ2OUJOSVJmNmpKdEZ5OHVQUnNCNV9iUktOd2hhRS1qNUdXS3p5Umx6ZngtdGRzcm9fX1F6SVpjSzB3Si1lMDFWODRsdnBfVmlLWWRRbDlGY0U0NVViQkZIdXBmX3RZTExwZXhSRGNEMEhxQ0ZLQjZWcldqRVNpN3h5cG9BbDFtT3ljZ0hfN0syaEI2Z05JeWZxNkdRcGN2bVQySXdndGd6QUow?oc=5",
       "tags": [
         "#solarenergy",
         "#solarKenya"
       ]
     },
     {
-      "id": "tn-6",
-      "title": "𝐍𝐚𝐧𝐝𝐢 𝐭𝐨 𝐩𝐨𝐰𝐞𝐫 𝐌𝐨𝐭𝐡𝐞𝐫 𝐚𝐧𝐝 𝐁𝐚𝐛𝐲 𝐇𝐞𝐚𝐥𝐭𝐡 𝐂𝐨𝐦𝐩𝐥𝐞𝐱 𝐰𝐢𝐭𝐡 𝐒𝐨𝐥𝐚𝐫 𝐄𝐧𝐞𝐫𝐠𝐲 The Nandi County Government plans to install a solar power system at Kapsabet County Referral Hospital’s Mother and Baby Health Complex to reduce electricity c",
-      "summary": "Trending solar coverage from Facebook — use this Kenya topic for your own posts and SEO content.",
-      "source": "Facebook",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMFFxVFREZDZLMWJrcVQ0bVEtZ2VnVnN1eWhYd1N2TVRwRnFweEt2a2dNcEFnWXM3ZVNoQVBsWmFQcFRVUzFKS2RFejlLdUViakVmZWRCQmppSUFUdVpWYVh3ODV1UEswRUdpTmZOUFNZVGVtMkV1SGhGYzZkQ1BjQkxvN2Y2aDJUbTJCcFlNWENVakwxQVhzeW12c2J0WERHb3l4UkxQbzFkdzFuaW1pYndTb1h1akF5QlN0WmFyTWp3WU1wdGtLUGhyY0hySlpzV1NEQ2VkNUFiVkUyeXc?oc=5",
+      "id": "tn-5",
+      "title": "Global clean energy firm targets Kenya’s untapped solar market",
+      "summary": "Trending solar coverage from Citizen Digital — use this Kenya topic for your own posts and SEO content.",
+      "source": "Citizen Digital",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQc01jS213Vi03dzVjWGlkVGdVRUpoaHZzVzk3NFk2b2wtdWRjb2t5SHBvc25IRWtDRWFSOURvQTY0ZXlzU1N6MndZWjc2LUlIemdZajlZVjV6US1WejRZRHBCTURmTVFnRDZQblhpSDNFUUVJekFVbG10cVBpakppM3lkVEhwcVI1TWNYbHBUd29SSWhZaG1qaWk5M2ZBa3VqMUgw?oc=5",
       "tags": [
-        "#solarpower",
+        "#solarmarket",
         "#solarKenya",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Monthly solar energy generation trend in Kenya",
+      "summary": "Trending solar coverage from The Star, Kenya — use this Kenya topic for your own posts and SEO content.",
+      "source": "The Star, Kenya",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcDhISHJ0YzhJRXRhbTlFejFIQ2otb1lkdFNxQVMydG52c3NER3hkcUhGejlrVFlwN2Z0cUVoNzk0TkdPT2pKaWdUTzI0WUdkR2xCRllmUUx3Mm13eUlfT0xpSVh5T3N5T1FQd2RZVzdteWYwTnQ3blgxMmx1a2tSdkFjS045ZTc1UnNOWFF6cmR5SDZzWnZNQ2huUG9hcGRyVDNkUg?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarKenya"
       ]
     }
   ],
@@ -141,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "981K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -171,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -181,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -201,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "494K+"
+          "posts": "504K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -211,17 +212,27 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "98K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarkenya/"
+    },
+    {
+      "tag": "#solarcell",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "25K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarcell/"
     },
     {
       "tag": "#solarmarket",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "27K+"
+          "posts": "28K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmarket/"
@@ -231,7 +242,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

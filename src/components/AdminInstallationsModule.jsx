@@ -27,6 +27,7 @@ import {
 import {
   getStoredInstallationRequests,
   fetchInstallationRequests,
+  getInstallationSyncDiagnostics,
   updateInstallationRequestStatus,
   deleteInstallationRequest,
   INSTALLATION_STATUSES,
@@ -51,6 +52,8 @@ export default function AdminInstallationsModule() {
   const [expandedId, setExpandedId] = useState(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
+  const [syncWarning, setSyncWarning] = useState(null);
+
   const loadRequests = useCallback(async (isManual = false) => {
     if (isManual) setIsRefreshing(true);
     // Instant local load
@@ -61,8 +64,26 @@ export default function AdminInstallationsModule() {
       // Async database load
       const latest = await fetchInstallationRequests();
       setRequests(latest);
+      const diag = getInstallationSyncDiagnostics();
+
+      if (!diag.hasSupabaseSession) {
+        setSyncWarning('Your Supabase admin session is not active in this browser, so only locally cached leads are visible. Please log out and sign in again with your admin email/password or Google.');
+      } else if (diag.dbIsAdmin === false) {
+        setSyncWarning(`Logged-in DB account (${diag.sessionEmail || 'current user'}) does not have is_admin = true in Supabase profiles, so database security rules only return your own submitted leads.`);
+      } else if (diag.remoteError) {
+        setSyncWarning(`Database query error: ${diag.remoteError}`);
+      } else {
+        setSyncWarning(null);
+      }
+
       if (isManual) {
-        showToast(`Synced with Database: ${latest.length} active leads loaded.`, 'success');
+        if (!diag.hasSupabaseSession) {
+          showToast('Supabase session inactive — sign in again to sync all DB leads.', 'error');
+        } else if (diag.dbIsAdmin === false) {
+          showToast('Admin DB permission missing (is_admin=false in profiles); showing own/local leads only.', 'error');
+        } else {
+          showToast(`Synced with Database: ${latest.length} active leads (${diag.remoteCount} from installation_requests).`, 'success');
+        }
       }
     } catch (e) {
       if (isManual) {
@@ -148,7 +169,7 @@ export default function AdminInstallationsModule() {
     try {
       updateInstallationRequestStatus(trackingCode, newStatus, 'Status updated via Admin Super Dashboard');
       setRequests((prev) =>
-        prev.map((r) => (r.trackingCode === trackingCode ? { ...r, status: newStatus } : r))
+        prev.map((r) => (r.trackingCode === trackingCode || r.id === trackingCode ? { ...r, status: newStatus } : r))
       );
       showToast({
         title: 'Status Updated',
@@ -294,6 +315,12 @@ export default function AdminInstallationsModule() {
           />
         </div>
       </div>
+
+      {syncWarning && (
+        <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-xs text-amber-900 dark:text-amber-200">
+          {syncWarning}
+        </div>
+      )}
 
       {/* Requests Table */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden shadow-xs">

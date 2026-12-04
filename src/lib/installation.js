@@ -20,6 +20,26 @@ const SEED_TRACKING_CODES = ['SOL-ISL-2481', 'SOL-LHE-9104', 'SOL-KHI-3319', 'SO
 const DELETED_LEADS_KEY = 'sellsolar_deleted_leads_map';
 const LEAD_STATUS_MAP_KEY = 'sellsolar_lead_statuses_map';
 
+let lastSyncDiagnostics = {
+  hasSupabaseSession: false,
+  sessionEmail: '',
+  dbIsAdmin: null,
+  remoteCount: 0,
+  recoveredEnquiryCount: 0,
+  remoteError: null,
+  checkedAt: null,
+};
+
+export function getInstallationSyncDiagnostics() {
+  return { ...lastSyncDiagnostics };
+}
+
+function normalizePhoneDigits(phone = '') {
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.startsWith('92') && digits.length === 12) return `0${digits.slice(2)}`;
+  return digits;
+}
+
 export function getDeletedLeadsMap() {
   if (typeof window === 'undefined') return {};
   try {
@@ -39,7 +59,7 @@ export function getLeadStatusMap() {
 }
 
 /**
- * Automatically authenticates client with Supabase if needed so admin RLS policies permit reading installation_requests
+ * Checks whether client holds an active Supabase Auth session so RLS policies permit reading installation_requests
  */
 export async function ensureAdminSupabaseAuth() {
   if (typeof window === 'undefined') return false;
@@ -79,13 +99,19 @@ export function getStoredInstallationRequests() {
       }
     }
 
-    // Filter out mock seed records and deleted leads
+    // Filter out mock seed records and explicitly deleted lead IDs/tracking codes (never filter by phone)
     const realLeads = list
-      .filter((r) => !SEED_TRACKING_CODES.includes(r.trackingCode) && !deletedMap[r.trackingCode] && !deletedMap[r.id] && !deletedMap[r.phone])
+      .filter(
+        (r) =>
+          r &&
+          !SEED_TRACKING_CODES.includes(r.trackingCode) &&
+          !deletedMap[r.trackingCode] &&
+          !(r.id && deletedMap[r.id])
+      )
       .map((r) => {
-        const key = r.trackingCode || r.id;
-        if (statusMap[key]) {
-          return { ...r, status: statusMap[key] };
+        const savedStatus = (r.id && statusMap[r.id]) || (r.trackingCode && statusMap[r.trackingCode]);
+        if (savedStatus) {
+          return { ...r, status: savedStatus };
         }
         return r;
       });
@@ -154,6 +180,48 @@ function parseAddressDetails(addressText = '') {
   };
 }
 
+function parseEnquiryInstallationLead(row, statusMap) {
+  const msg = String(row?.message || '');
+  const pick = (label) => {
+    const m = msg.match(new RegExp(`^${label}:\\s*(.+)$`, 'im'));
+    return m ? m[1].trim() : '';
+  };
+
+  const city = pick('City') || 'Pakistan';
+  const fullName = pick('Customer') || row.name || 'Customer';
+  const phone = pick('Phone') || row.contact_phone || '';
+  const systemSize = pick('System Size') || '5 kW System';
+  const propertyType = pick('Property') || 'Residential';
+  const address = pick('Address') || '';
+  const notesMatch = msg.match(/Client Notes:\s*([\s\S]*)$/i);
+  const rawNotes = notesMatch ? notesMatch[1].trim() : '';
+  const notes = rawNotes && rawNotes.toLowerCase() !== 'none' ? rawNotes : `Requirement: ${systemSize}`;
+  const id = `enq-${row.id}`;
+  const trackingCode = `SOL-${(city || 'PK').slice(0, 3).toUpperCase()}-${String(row.id || '')
+    .replace(/[^a-zA-Z0-9]/g, '')
+    .slice(0, 4)
+    .toUpperCase() || 'LEAD'}`;
+
+  return {
+    id,
+    trackingCode,
+    fullName,
+    phone,
+    city,
+    address,
+    systemCapacityKw: parseFloat(systemSize) || 5,
+    systemType: propertyType.toLowerCase().includes('hybrid') ? 'hybrid_storage' : 'on_grid_net_metering',
+    monthlyBill: 0,
+    roofType: propertyType || 'Residential',
+    status: statusMap[id] || statusMap[trackingCode] || 'pending',
+    createdAt: row.created_at || new Date().toISOString(),
+    notes,
+    alertPhone: INSTALLATION_ALERT_PHONE,
+    alertWhatsApp: INSTALLATION_ALERT_WHATSAPP,
+    source: 'supabase_db',
+  };
+}
+
 export async function fetchInstallationRequests() {
   const localLeads = getStoredInstallationRequests();
   const deletedMap = getDeletedLeadsMap();
@@ -162,22 +230,48 @@ export async function fetchInstallationRequests() {
   if (typeof window === 'undefined') return localLeads;
 
   let remoteLeads = [];
+  let recoveredEnquiryLeads = [];
+  let hasSupabaseSession = false;
+  let sessionEmail = '';
+  let dbIsAdmin = null;
+  let remoteError = null;
+
   if (isSupabaseConfigured()) {
     try {
-      await ensureAdminSupabaseAuth();
+      const sessionRes = await supabase.auth.getSession();
+      const sessionUser = sessionRes?.data?.session?.user || null;
+      hasSupabaseSession = Boolean(sessionUser);
+      sessionEmail = sessionUser?.email || '';
+
+      if (sessionUser?.id) {
+        try {
+          const { data: profData } = await supabase
+            .from('profiles')
+            .select('is_admin')
+            .eq('id', sessionUser.id)
+            .maybeSingle();
+          if (profData && typeof profData.is_admin === 'boolean') {
+            dbIsAdmin = profData.is_admin;
+          }
+        } catch {
+          /* non-blocking */
+        }
+      }
+
       const { data, error } = await supabase
         .from('installation_requests')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (Array.isArray(data) && !error) {
+      if (error) {
+        remoteError = error.message || 'Failed to query installation_requests';
+      } else if (Array.isArray(data)) {
         remoteLeads = data
-          .filter((r) => !deletedMap[r.id] && !deletedMap[r.contact_phone])
           .map((r) => {
             const parsed = parseAddressDetails(r.address);
             const city = r.city || parsed.city;
             const trackingCode = `SOL-${(city || 'PK').slice(0, 3).toUpperCase()}-${(r.id || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || Math.floor(1000 + Math.random() * 9000)}`;
-            const savedStatus = statusMap[trackingCode] || statusMap[r.id] || r.status || 'pending';
+            const savedStatus = statusMap[r.id] || statusMap[trackingCode] || r.status || 'pending';
 
             return {
               id: r.id,
@@ -197,38 +291,100 @@ export async function fetchInstallationRequests() {
               alertWhatsApp: INSTALLATION_ALERT_WHATSAPP,
               source: 'supabase_db',
             };
-          });
+          })
+          .filter((lead) => !deletedMap[lead.id] && !deletedMap[lead.trackingCode]);
+      }
+
+      // Also recover any installation leads that were saved in enquiries if installation_requests insert ever failed
+      try {
+        const { data: enqData, error: enqErr } = await supabase
+          .from('enquiries')
+          .select('*')
+          .eq('category', 'Installation Request')
+          .order('created_at', { ascending: false })
+          .limit(100);
+
+        if (!enqErr && Array.isArray(enqData)) {
+          recoveredEnquiryLeads = enqData
+            .map((row) => parseEnquiryInstallationLead(row, statusMap))
+            .filter((enqLead) => {
+              if (deletedMap[enqLead.id] || deletedMap[enqLead.trackingCode]) return false;
+              const enqPhone = normalizePhoneDigits(enqLead.phone);
+              const enqTime = new Date(enqLead.createdAt).getTime();
+              const alreadyInInstallTable = remoteLeads.some((rl) => {
+                const rlPhone = normalizePhoneDigits(rl.phone);
+                const rlTime = new Date(rl.createdAt).getTime();
+                return enqPhone && rlPhone === enqPhone && Math.abs(enqTime - rlTime) < 10 * 60 * 1000;
+              });
+              return !alreadyInInstallTable;
+            });
+        }
+      } catch {
+        /* non-blocking */
       }
     } catch (err) {
+      remoteError = err?.message || 'Database query exception';
       console.warn('Notice: error querying Supabase installation_requests:', err);
     }
   }
 
-  // Merge remote and local leads
+  lastSyncDiagnostics = {
+    hasSupabaseSession,
+    sessionEmail,
+    dbIsAdmin,
+    remoteCount: remoteLeads.length,
+    recoveredEnquiryCount: recoveredEnquiryLeads.length,
+    remoteError,
+    checkedAt: new Date().toISOString(),
+  };
+
+  // Merge remote and local leads strictly by unique record ID (never collapse distinct DB rows by phone)
   const unifiedMap = new Map();
 
-  // Add remote leads first
   remoteLeads.forEach((lead) => {
-    const key = lead.phone || lead.id || lead.trackingCode;
-    if (key && !deletedMap[key] && !deletedMap[lead.trackingCode] && !deletedMap[lead.id]) {
+    const key = `db:${lead.id || lead.trackingCode}`;
+    if (!deletedMap[lead.id] && !deletedMap[lead.trackingCode]) {
       unifiedMap.set(key, lead);
     }
   });
 
-  // Add local leads (if not already present from remote)
-  localLeads.forEach((lead) => {
-    const key = lead.phone || lead.id || lead.trackingCode;
-    if (key && !deletedMap[key] && !deletedMap[lead.trackingCode] && !deletedMap[lead.id]) {
-      if (!unifiedMap.has(key)) {
-        unifiedMap.set(key, lead);
-      } else {
-        // Preserve local notes or status if more recent
-        const existing = unifiedMap.get(key);
-        if (lead.status && lead.status !== 'pending' && existing.status === 'pending') {
-          existing.status = lead.status;
-        }
-      }
+  recoveredEnquiryLeads.forEach((lead) => {
+    const key = `enq:${lead.id}`;
+    if (!deletedMap[lead.id] && !deletedMap[lead.trackingCode]) {
+      unifiedMap.set(key, lead);
     }
+  });
+
+  const remoteList = [...remoteLeads, ...recoveredEnquiryLeads];
+
+  localLeads.forEach((lead, idx) => {
+    if (deletedMap[lead.trackingCode] || (lead.id && deletedMap[lead.id])) return;
+
+    const localPhone = normalizePhoneDigits(lead.phone);
+    const localTime = new Date(lead.createdAt).getTime();
+
+    const matchedRemote = remoteList.find((rl) => {
+      if (lead.id && rl.id === lead.id) return true;
+      if (lead.trackingCode && rl.trackingCode === lead.trackingCode) return true;
+      const rlPhone = normalizePhoneDigits(rl.phone);
+      const rlTime = new Date(rl.createdAt).getTime();
+      return Boolean(
+        localPhone &&
+          rlPhone === localPhone &&
+          (rl.fullName || '').toLowerCase() === (lead.fullName || '').toLowerCase() &&
+          Math.abs(localTime - rlTime) < 3 * 60 * 1000
+      );
+    });
+
+    if (matchedRemote) {
+      if (lead.status && lead.status !== 'pending' && matchedRemote.status === 'pending') {
+        matchedRemote.status = lead.status;
+      }
+      return;
+    }
+
+    const key = `local:${lead.id || lead.trackingCode || idx}`;
+    unifiedMap.set(key, lead);
   });
 
   const merged = Array.from(unifiedMap.values()).sort(
@@ -236,7 +392,7 @@ export async function fetchInstallationRequests() {
   );
 
   try {
-    localStorage.setItem('sellsolar_install_requests_v2', JSON.stringify(merged.slice(0, 100)));
+    localStorage.setItem('sellsolar_install_requests_v2', JSON.stringify(merged.slice(0, 200)));
   } catch (e) {}
 
   return merged;
@@ -247,9 +403,14 @@ export function updateInstallationRequestStatus(trackingCode, newStatus, updateN
   try {
     const statusMap = getLeadStatusMap();
     statusMap[trackingCode] = newStatus;
-    localStorage.setItem(LEAD_STATUS_MAP_KEY, JSON.stringify(statusMap));
 
     const list = getStoredInstallationRequests();
+    const target = list.find((r) => r.trackingCode === trackingCode || r.id === trackingCode);
+    if (target?.id) statusMap[target.id] = newStatus;
+    if (target?.trackingCode) statusMap[target.trackingCode] = newStatus;
+
+    localStorage.setItem(LEAD_STATUS_MAP_KEY, JSON.stringify(statusMap));
+
     const updated = list.map((r) => {
       if (r.trackingCode === trackingCode || r.id === trackingCode) {
         return {
@@ -262,6 +423,16 @@ export function updateInstallationRequestStatus(trackingCode, newStatus, updateN
       return r;
     });
     localStorage.setItem('sellsolar_install_requests_v2', JSON.stringify(updated));
+
+    if (target?.id && isValidUuid(target.id) && isSupabaseConfigured()) {
+      supabase
+        .from('installation_requests')
+        .update({ status: newStatus })
+        .eq('id', target.id)
+        .then(() => {})
+        .catch(() => {});
+    }
+
     window.dispatchEvent(new Event('sellsolar_installation_updated'));
     return updated;
   } catch (e) {
@@ -278,15 +449,15 @@ export function deleteInstallationRequest(trackingCode) {
     const list = getStoredInstallationRequests();
     const target = list.find((r) => r.trackingCode === trackingCode || r.id === trackingCode);
     if (target?.id) deletedMap[target.id] = true;
-    if (target?.phone) deletedMap[target.phone] = true;
+    if (target?.trackingCode) deletedMap[target.trackingCode] = true;
 
     localStorage.setItem(DELETED_LEADS_KEY, JSON.stringify(deletedMap));
 
     const updated = list.filter((r) => r.trackingCode !== trackingCode && r.id !== trackingCode);
     localStorage.setItem('sellsolar_install_requests_v2', JSON.stringify(updated));
 
-    // Attempt backend delete if authenticated
-    if (target?.id && isSupabaseConfigured()) {
+    // Attempt backend delete if authenticated and UUID is valid
+    if (target?.id && isValidUuid(target.id) && isSupabaseConfigured()) {
       ensureAdminSupabaseAuth().then(() => {
         supabase.from('installation_requests').delete().eq('id', target.id).then(() => {}).catch(() => {});
       }).catch(() => {});
@@ -304,7 +475,7 @@ export function deleteInstallationRequest(trackingCode) {
  * Hardened with:
  * - Rate limiting (Max 3 requests per 5 minutes per phone/client)
  * - Input sanitization against script injection & oversized payloads
- * - Resilient database insert (no RLS .select() failure)
+ * - Resilient database insert (no RLS .select() failure; retries without user_id if FK misses)
  * - Immediate local caching and admin alert dispatch
  */
 export async function submitInstallationRequest({
@@ -351,7 +522,14 @@ export async function submitInstallationRequest({
   let dbResult = null;
   try {
     if (isSupabaseConfigured()) {
-      // Try full schema first
+      const createdAt = new Date().toISOString();
+      const validUid = userId && isValidUuid(userId) && userId !== '00000000-0000-4000-8000-000000000001' ? userId : null;
+
+      const tryInsert = async (payload) => {
+        const { error } = await supabase.from('installation_requests').insert([payload]);
+        return error;
+      };
+
       const fullPayload = {
         full_name: safeFullName,
         city: safeCity,
@@ -360,22 +538,30 @@ export async function submitInstallationRequest({
         system_size: safeSystemSize,
         property_type: safePropertyType,
         notes: safeNotes,
-        created_at: new Date().toISOString(),
+        created_at: createdAt,
+        ...(validUid ? { user_id: validUid } : {}),
       };
-      if (userId && isValidUuid(userId)) fullPayload.user_id = userId;
 
-      const { error: fullErr } = await supabase.from('installation_requests').insert([fullPayload]);
-      if (fullErr) {
-        // Fallback to base columns (id, user_id, full_name, address, contact_phone, created_at)
+      let err = await tryInsert(fullPayload);
+      if (err && validUid) {
+        // Retry without user_id in case profile row doesn't exist yet (FK 23503)
+        const { user_id: _dropUid, ...anonFull } = fullPayload;
+        err = await tryInsert(anonFull);
+      }
+
+      if (err) {
         const basePayload = {
           full_name: safeFullName,
           address: packedAddress,
           contact_phone: cleanPhone,
-          created_at: new Date().toISOString(),
+          created_at: createdAt,
+          ...(validUid ? { user_id: validUid } : {}),
         };
-        if (userId && isValidUuid(userId)) basePayload.user_id = userId;
-
-        const { error: baseErr } = await supabase.from('installation_requests').insert([basePayload]);
+        let baseErr = await tryInsert(basePayload);
+        if (baseErr && validUid) {
+          const { user_id: _dropUid2, ...anonBase } = basePayload;
+          baseErr = await tryInsert(anonBase);
+        }
         if (baseErr) {
           console.warn('Notice: Base installation insert fallback:', baseErr);
         } else {
@@ -411,14 +597,14 @@ export async function submitInstallationRequest({
     notes: safeNotes || `System Requirement: ${safeSystemSize}`,
     alertPhone: INSTALLATION_ALERT_PHONE,
     alertWhatsApp: INSTALLATION_ALERT_WHATSAPP,
-    source: 'web_form',
+    source: dbResult ? 'supabase_db' : 'web_form',
   };
 
   // Save to v2 storage used by Admin Dashboard & Installation Leads module
   try {
     const existingV2 = getStoredInstallationRequests();
-    const updatedV2 = [newLeadRecord, ...existingV2.filter((x) => x.trackingCode !== trackingCode && x.phone !== cleanPhone)];
-    localStorage.setItem('sellsolar_install_requests_v2', JSON.stringify(updatedV2.slice(0, 100)));
+    const updatedV2 = [newLeadRecord, ...existingV2.filter((x) => x.trackingCode !== trackingCode)];
+    localStorage.setItem('sellsolar_install_requests_v2', JSON.stringify(updatedV2.slice(0, 200)));
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('sellsolar_installation_updated'));
     }

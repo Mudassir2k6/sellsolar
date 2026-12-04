@@ -124,19 +124,27 @@ function optimizeHtmlDirectory(targetBaseDir) {
 
   const chunksDir = path.join(targetBaseDir, '_next', 'static', 'chunks');
 
-  // Chunks that make up the SellSolar app itself (lazy-loaded via next/dynamic). Without a hint the browser only
-  // starts downloading them AFTER the page's JS has run, so slow connections sit on the skeleton for a long time.
-  // Preloading them from <head> starts the download immediately. Detected from the FRESH build output (out/) so
-  // stale chunks that sync-dist preserves for old tabs are never referenced.
+  // Chunks that make up the SellSolarApp entry itself (loaded immediately on mount via SellSolarClient).
+  // Read strictly from Next.js's react-loadable-manifest.json for `-> @/SellSolarApp` so lazy sub-routes
+  // like AdminSuperDashboard (893.*.js), TodayPricesPage, LoadCalculatorPage, etc. are NEVER preloaded on `/`.
   const freshChunksDir = path.join(outDir, '_next', 'static', 'chunks');
   const appChunkFiles = [];
-  if (fs.existsSync(freshChunksDir)) {
-    for (const f of fs.readdirSync(freshChunksDir)) {
-      if (!f.endsWith('.js')) continue;
-      try {
-        const code = fs.readFileSync(path.join(freshChunksDir, f), 'utf8');
-        if (code.includes('sellsolar_custom_listings')) appChunkFiles.push(f);
-      } catch {}
+  const loadableManifestPath = path.join(root, '.next', 'react-loadable-manifest.json');
+  if (fs.existsSync(loadableManifestPath) && fs.existsSync(freshChunksDir)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(loadableManifestPath, 'utf8'));
+      for (const [entryKey, entryVal] of Object.entries(manifest)) {
+        if (entryKey.endsWith('-> @/SellSolarApp') && Array.isArray(entryVal?.files)) {
+          for (const relFile of entryVal.files) {
+            const base = path.basename(String(relFile || ''));
+            if (base.endsWith('.js') && fs.existsSync(path.join(freshChunksDir, base)) && !appChunkFiles.includes(base)) {
+              appChunkFiles.push(base);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('[perf] Could not parse react-loadable-manifest.json:', e.message);
     }
   }
 

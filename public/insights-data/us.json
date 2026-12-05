@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-04T01:25:14+05:00",
-  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
+  "lastUpdated": "2026-12-05T07:13:57+05:00",
+  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solararrays, solarpanel, solarstorage",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solararrays, solarcapacity, solarimports",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Should Solar Panel Recycling Be Mandated?",
+      "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
+      "source": "RAND",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04eU5vcTB2enRTZ2FxQkg5S3YzcmdGbDFZdXVoblpQX29ZQU81bktscjZPWGVCWkVvQTNfM2R5NE1aYWhiOFNQQWQ5Y1NZZlFIUWF4dGdjY1NWTXBPWjNVWDhBZVdGV0p5?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "A New Crop of Solar Panels Is the U.S.’s Best Hope of Catching China",
       "summary": "Trending solar coverage from The New York Times — use this United States topic for your own posts and SEO content.",
       "source": "The New York Times",
@@ -20,25 +32,13 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "Cyberpunk Vibes Intensify as Sketchy Solar Arrays Sweep the Nation",
       "summary": "Trending solar coverage from Futurism — use this United States topic for your own posts and SEO content.",
       "source": "Futurism",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSHlhU3REZ29PQlBfTXhWV2FfMERfOU9UMWRuTEI5SUVUNUlDZ3YxQks4azlpa0pocEt1dzlnWlJ1X1VNN2NuYS1nWmlacDFJWFR2ODdHS0ZDRlNoYVZoTjZjMS1iRThyeDRzUElWejFJMDBlTW1jQzA2dkRvcUZTc2lSWGx3U2NQbkln?oc=5",
       "tags": [
         "#solararrays",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "Should Solar Panel Recycling Be Mandated?",
-      "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
-      "source": "RAND",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04eU5vcTB2enRTZ2FxQkg5S3YzcmdGbDFZdXVoblpQX29ZQU81bktscjZPWGVCWkVvQTNfM2R5NE1aYWhiOFNQQWQ5Y1NZZlFIUWF4dGdjY1NWTXBPWjNVWDhBZVdGV0p5?oc=5",
-      "tags": [
-        "#solarpanel",
         "#solarUSA",
         "#solarenergy"
       ]
@@ -56,12 +56,12 @@
     },
     {
       "id": "tn-5",
-      "title": "Voltage Reduces Solar Panel Tech Patent Verdict by $26 Million",
-      "summary": "Trending solar coverage from Bloomberg Law News — use this United States topic for your own posts and SEO content.",
-      "source": "Bloomberg Law News",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUmw0dkRybFF1NzVseE9NYVRmRFpWLUxkRXBnODc1X0s4YVMxUVExVHNyX282Q1B4TEhoVkQ5c3B3bVJQWFllc1dTa0NDY0Y0OUpaLW9vT2VSNFJ2YjRDT0QxQ1d3MG1vbTJveVdsZnlJOFB4ejFVWlB3THRqTlRqN1BNeUJlX2hSS05fRTdvSk1yWWlGZ0lZRF94c2JJZ2s?oc=5",
+      "title": "REPORT: U.S. Solar Capacity Can Now Power Over 50 Million American Homes – SEIA",
+      "summary": "Trending solar coverage from Solar Energy Industries Association — use this United States topic for your own posts and SEO content.",
+      "source": "Solar Energy Industries Association",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNemVaVUNlWUJJN3dQOGctTlVTNU51RTNBX2dBaHJHWnBUUDVkN2JSWF9zT3NTbWZBRXJmaWJLYzV2Q05rc1FkNElvbnJmankwNnhQRmZfLTNsVW8wZWF1S0tTaWdSdEp4XzVTX1dTT29jNDVnNmRoNjJoUHd3c0Rqb2UxT1VPbmtqRFFkSWdn?oc=5",
       "tags": [
-        "#solarpanel",
+        "#solarcapacity",
         "#solarUSA",
         "#solarenergy"
       ]
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "504K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,10 +214,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "98K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarusa/"
+    },
+    {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "36K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
       "tag": "#solararrays",
@@ -230,24 +240,24 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
     },
     {
-      "tag": "#solarpanel",
+      "tag": "#solarcapacity",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "42K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarcapacity/"
     },
     {
-      "tag": "#solarstorage",
+      "tag": "#solarimports",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "33K+"
+          "posts": "17K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarstorage/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarimports/"
     }
   ],
   "contentIdeas": [

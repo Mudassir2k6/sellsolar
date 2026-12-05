@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-04T01:25:14+05:00",
-  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
+  "lastUpdated": "2026-12-05T07:13:57+05:00",
+  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solarresearch, solaroutput, solarinvestments, solardeployment, solarpanel, solarpush",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solarresearch, solaroutput, solarpanel, solarinvestments, solardeployment",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,18 +20,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
-      "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
-      "source": "CNA",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNc043QWtOMVNVdms3STBRVXBYcGFLc3R2R1Z1MnY2bjFOUjl2aVNHMjVFZnFLVUFFNFR3UUxuenl4S210NndWVFA1SXJ2X1d3QlpPc2lMMlBKbkprcUhXUjZJNHZTRENtRkJkVmFTaWZaaTBZZFcxeHo2b2hRUXZlb3lzWFhRd2MzSXBJN3JoUkJYOXZ1aXM3ZnUzcWZSWkpTNEl6S2pVdDVGbnM4ajZfSGF4RU80RTQyZUFYRTktSzZRRnpweUtF?oc=5",
-      "tags": [
-        "#solarpanels",
-        "#solarSingapore",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "$77 million solar research lab launched to improve efficiency, cost-effectiveness of solar panels",
       "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
       "source": "Singapore Economic Development Board (EDB)",
@@ -43,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-3",
       "title": "Singapore and Switzerland ink deal to advance solar energy tech",
       "summary": "Trending solar coverage from Asian Power — use this Singapore topic for your own posts and SEO content.",
       "source": "Asian Power",
@@ -54,11 +42,23 @@
       ]
     },
     {
+      "id": "tn-4",
+      "title": "Singapore power market to use model that can predict solar output in advance by 2023",
+      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
+      "source": "Singapore Economic Development Board (EDB)",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXhaV1lmN0dPbHY1eWFYNldfMWYzNzdiOERZZklsVFpmSXl3OWVxMFpLUUJYekdTNkpwSk9kOGNEUklodnBOWWN2SmxSLVpfR0UzSFY4Qm5XZ0Fmd3J3dzZRejdNSzl1RXhDNF9ocUt4NU4xYXNRSG9zdDZJVVVHakdPN1pjY2d1RE1SaDhxalc0U3p4RndhN25NOVdHeFlDbmQ1WUlVbXFCS0xmN1NkM1FHa21xdU1SV0VkeGpXY0Vic0k?oc=5",
+      "tags": [
+        "#solaroutput",
+        "#solarSingapore",
+        "#solarenergy"
+      ]
+    },
+    {
       "id": "tn-5",
-      "title": "EMA Steps Up Partnerships to Advance Solar Energy Technologies",
-      "summary": "Trending solar coverage from Energy Market Authority (EMA) — use this Singapore topic for your own posts and SEO content.",
-      "source": "Energy Market Authority (EMA)",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbl9maDZQcjdhNmtublNuTmNOaWZTSlotSWFGSnczZ0t6cmk1VGNWTmVLT1FRZ3pfOWRmV0lxMjE5NEFJR1VEYlBCN01JeUxVVG80THVwZEd5c2U5Z2NOVmxZNEI0Q1IzTnFObTBJVWlQTllSZm5RVVFCXzVnZkZSZElDLVJHaDM1c003djFiVW9mbDUwM2wxZjBFM2dPd09Qa1NlRHZnWTlGV2pITmhaUzdfSERYakFfV2c?oc=5",
+      "title": "Singapore steps up partnerships to advance solar energy technologies",
+      "summary": "Trending solar coverage from TNGlobal — use this Singapore topic for your own posts and SEO content.",
+      "source": "TNGlobal",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZWk1SF9nejRzUXRJUkpNN19HVXdJRDlhNTFjZFY0Y2hKM3RVdXJOTmxkd21sUHVDX2FmalRqaG5lOGgtMFZFNUU3Wml3dUR3dG45UDl1SWx3WEZKNUJrQl84TkdLY3RYZDZMWVFaZk4yU05EbXZTRXRhTnVaVXgtYVR4M05Ja2hTWlNkbzVIdnFULUczVW5LRUZUbVBXVUlEcHM5MldzNA?oc=5",
       "tags": [
         "#solarenergy",
         "#solarSingapore"
@@ -66,12 +66,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Singapore power market to use model that can predict solar output in advance by 2023",
-      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
-      "source": "Singapore Economic Development Board (EDB)",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXhaV1lmN0dPbHY1eWFYNldfMWYzNzdiOERZZklsVFpmSXl3OWVxMFpLUUJYekdTNkpwSk9kOGNEUklodnBOWWN2SmxSLVpfR0UzSFY4Qm5XZ0Fmd3J3dzZRejdNSzl1RXhDNF9ocUt4NU4xYXNRSG9zdDZJVVVHakdPN1pjY2d1RE1SaDhxalc0U3p4RndhN25NOVdHeFlDbmQ1WUlVbXFCS0xmN1NkM1FHa21xdU1SV0VkeGpXY0Vic0k?oc=5",
+      "title": "Supervisor gets jail after worker dies from electrocution during solar panel maintenance at Singapore Expo",
+      "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
+      "source": "CNA",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYmJMckNGbmlWZENmQzYzUlA5Nl96ZGVNT3ZiT1JqMGJpRzJaVEJTNUtpcGd1cEM3THJpZmVqc0lMLWhWeUNDT09jMUF1bGswTERoQ1AySVBvSDF0S3drSndRamM3VEpIY2NrMlQ4NW4tc09YZExHMmFNUE4zUUktb3daLWxuY0Jhb0FYbkpxRGxPbTNfLU41Y0JHYjM?oc=5",
       "tags": [
-        "#solaroutput",
+        "#solarpanel",
         "#solarSingapore",
         "#solarenergy"
       ]
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "504K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "98K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
@@ -239,6 +239,16 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solaroutput/"
     },
     {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "36K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
       "tag": "#solarinvestments",
       "platforms": [
         {
@@ -253,30 +263,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "18K+"
+          "posts": "19K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solardeployment/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "35K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarpush",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "28K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"
     }
   ],
   "contentIdeas": [

@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-12-04T01:25:14+05:00",
-  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
+  "lastUpdated": "2026-12-05T07:13:57+05:00",
+  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarpanel, goingsolar",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarpanel, solarprojects",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,6 +20,17 @@
     },
     {
       "id": "tn-2",
+      "title": "Saudi Energy Ministry and Syrian Electricity Co. ink solar energy projects deals",
+      "summary": "Trending solar coverage from Arab News — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "Arab News",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjZjTjlkZG5FSWs4dE1kb2xub0t3YlFmSXlyMW9NdWUxY1NQNEtXenhVUEhWS3ZNOS1qUVlXeVhlSXRNZUVtMWp6cW1Bck83OGdFTExSWDN1UUV2TlJuNlRxeUF1ZTNfZFRPNmF4d3JWRWhxRktpTVpUR2VSZzdvbkhLRUwxYWJwY1hwYVlsbE5KQ2FoRzJ1dXRtYTF3dl85Zm13ZlNkS3RMa2d0RVBoTjhwVVE2R3JwWUtF?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSaudiArabia"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Saudi Arabia Solar Energy Market: Renewable Expansion, Mega Projects & Investment Trends Outlook",
       "summary": "Trending solar coverage from Vocal — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "Vocal",
@@ -30,35 +41,22 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Guest post: Saudi Arabia's surprisingly large imports of solar panels from China",
-      "summary": "Trending solar coverage from Carbon Brief — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "Carbon Brief",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeGhuVVJicG9SU2RKT0Z4U0Mtdk1ySC1sSVdUQ1ZuSVREZURxMEdsM2ZORkhwRWJ6bERNc3U1YWlKYTAzdnhSODJYVHJVRFVrakNXblUxb2lLMkN0bUFhQmhSY2VVc2kzemh3VklCbEZMZUpZYko1LS1FcU01QWtCcDY1YmYzN01FM2RZOUJSZ0daRDJBWEZsOE5PNUhFYlFIem9IOVBtbElBQQ?oc=5",
-      "tags": [
-        "#solarpanels",
-        "#solarSaudiArabia",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-4",
-      "title": "KAUST tests innovative solar panel coating",
-      "summary": "Trending solar coverage from Arab News — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "Arab News",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdWk0TFh4SW1YTmN3MHdRVmJ6X3Z0QXdfdzhiWS1fT2NNVlJ2dXJkMFVkb2VhSmc3aEs0SEUwcHBRMlBQQVFPd2oxVmJGWHhuTm9PVkF1WXdVM0NVN002R0cyaUtsZmpMaHZyaFJfVC10ZTd6R1locnp5V0lJMDFjMHBiQ0lRT0dhOWtzeUJISjVfQQ?oc=5",
+      "title": "Red Sun: Solar Energy as China's Strategic Tool in the Middle East",
+      "summary": "Trending solar coverage from www.inss.org.il — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "www.inss.org.il",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NMjZ0dlpnYlZvcExiUWFwcTk4UklDX3lRdXlCcGg3ZTlTTEI3NmlQWE1jVWM2ZDZOblRuQ29zYmR2MXRJSzhlZ3U3a0xtM2NvTEE1aTVfM1Ywd094UWQyNkc4MHU5dw?oc=5",
       "tags": [
-        "#solarpanel",
-        "#solarSaudiArabia",
-        "#solarenergy"
+        "#solarenergy",
+        "#solarSaudiArabia"
       ]
     },
     {
       "id": "tn-5",
-      "title": "Contributor: Even Saudi Arabia is focused on solar energy. Will the U.S. be left behind?",
-      "summary": "Trending solar coverage from Los Angeles Times — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "Los Angeles Times",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZHhROUlETFF6VGhQRngyY3hFdkg4ZVQ0blBpNnpJS1VyTjNTMkthMVpaaGxDOFVSeTBTVVNJMXI0M2Y3TUQ4VjJrd3Aya2FhTHlSbURVY3NLU1psbEMtMVJPVW5hTkN4WGNBaExmcXBJSHNacmUzb3d3Ukt5ejc3NE5XUThMUkFjM3RuMQ?oc=5",
+      "title": "Saudi Arabia’s Al-Harfi Sign 3 PPAs With Syria For Solar Energy Projects",
+      "summary": "Trending solar coverage from Forbes Middle East — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "Forbes Middle East",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPaDdfYi1FUjVHQzdFMzNJS2lmb2ZiWXBBTkZjc1FTa2s1XzljTUFQUUp4Xzl0UmN3c2NlbGR0ZHZPYmFTaVlaaFBfalJCSVotWFpKRFRmQ0FoMlFwNl94TFZJeHdfdFd4ZU4zWnFWNFd5ZHNvcnBiZjc4eEVmd01qSlBJYmU2WDZNZy1xdlotTC1XQTVYeEx1Mk1Pc0prb0R5ZDQxY0Q1V0pwNFVpZWp5ZXg0dklCSTBHdzBlZlgwejk5LThkYmhBYm5xLWRZaTRBdkJybmlHQzNSdUNpY1poQzRjQQ?oc=5",
       "tags": [
         "#solarenergy",
         "#solarSaudiArabia"
@@ -66,12 +64,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Oil Giant Saudi Arabia Is Emerging as a Solar Power",
-      "summary": "Trending solar coverage from WSJ — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNXy0xakx5RlVXYWV3MDFuTU9fdkdEeW43QXJGei00WHdZZ1hNY3FfNnVOMXcyY0hkU05COFktM2k4Njd2X04wOFV4MUxNa0NIR3lhNmtCdjZpR0J5WHVpOFYweHZRUFlITUVFVnlFUkNDM2IxWDQ1aE5fdDhJZ0RrdG5TazJZcWt1M3F4bGNiWlg2MkR3LWhheUZ6LUNjQWUzQWc?oc=5",
+      "title": "War disruption erodes Gulf solar panel imports",
+      "summary": "Trending solar coverage from Arabian Gulf Business Insight | AGBI — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "Arabian Gulf Business Insight | AGBI",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaWdxam12cW9tN1MtWWhSbkxDSFF0ZkpJOEpZbDN1dGNuZnFiV2IxeXIxOE5iblN0dEVuckhCRENXOEVleUR5dHIyX1ZWN1FuajVyOGI1eW5tNGNzQnl6azBWMVFPZkxueVVtYlEwVWdINlVTejQ2NktuYXpkTFhzbVAyRWRTRlhyRXI5SVZsazBrWHlSZEZENg?oc=5",
       "tags": [
-        "#solarpower",
+        "#solarpanel",
         "#solarSaudiArabia",
         "#solarenergy"
       ]
@@ -173,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -203,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "504K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +211,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "98K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsaudiarabia/"
@@ -223,20 +221,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#goingsolar",
+      "tag": "#solarprojects",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "13K+"
+          "posts": "11K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/goingsolar/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarprojects/"
     }
   ],
   "contentIdeas": [

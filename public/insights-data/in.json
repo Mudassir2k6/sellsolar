@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-04T01:25:14+05:00",
-  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
+  "lastUpdated": "2026-12-05T07:13:57+05:00",
+  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarcells, solarpanel, industrializingsolar, solarpush",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "India becomes World’s third-largest renewable energy capacity holder: Pralhad Joshi",
+      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
+      "source": "DD News",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVy1JYWJIalpkSV8tUlBSUHN6Z0JSQWpQTm85YXRhaDVTcUQ2TWJYYmc3VkJqQkN0ODZ6amMtRnoyTnh4RW1JVDZTV055WnhRRm4zd0EyVzNXMXRPREtsbDB0aW9PbHZNM3dmZXQ2WHVCTVpDTDMtZ0hQb1pPYlRvUVdETnJuUHhFZWZmbUtqTGd0a2Z3eWNoUEI0cHhBV2dySHdGZ2xzc08tU00?oc=5",
+      "tags": [
+        "#renewableenergy",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "India's Solar Growth Enters a New Era",
       "summary": "Trending solar coverage from www.pib.gov.in — use this India topic for your own posts and SEO content.",
       "source": "www.pib.gov.in",
@@ -20,30 +32,7 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "India to decide on extending use of imported solar cells in solar modules",
-      "summary": "Trending solar coverage from ET EnergyWorld — use this India topic for your own posts and SEO content.",
-      "source": "ET EnergyWorld",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcFY1a1RhX2t4eGtubzh1bnJOZUtRdzRlYlI2YnhwLXBTdlNmTTFGbk1nU2hBQ09ELUh0QzdPaEk1RGdCNkppY0Q1M09IWDdtYkhCZTU0Wk1GaDhNWV9vLVNFUlFwdlJhVy14aXZjd2VpYmNadENKdGNWYkptekxpVDRicjZsbWw3cmpJbnJ1N2JOSS1VTE9SR2xnUDN4ZWQwd25NRWFIYnlaRmk1MFFWSHNqQVVQZVBaRWZid0E2OVpoUUJ5aFc3My1aTnB6Qk5yOVJPaWRUZUZBd9IB3wFBVV95cUxPTFloUnRYX3RmNENXZGM0Tzc3TXZnUnhFZWRnNUVNTm1pV01nUVdUV09Mcmd1VHlkc3BZWDd1WmxyUXBvcUs1VzRQUFl1Y0lkTlcwU2VwN0lBa1FaX0hhSnBlZUJSSkdRUGRaQ3BNdHp4N200QVM1THI5X1gtUWxHMnpHRmc5Z3habGRwdzU0XzZoWFZaa1dCUkRyTTRuV0Y0VkttclppZmxmWEpmRklzOGhUV1N0Z2pNMEhtaEx6Z0hDbFVrbmhncXd3SWtZckY4SVBNN3FiSEd0LW5zMDV3?oc=5",
-      "tags": [
-        "#solarcells",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-3",
-      "title": "IHCL Advances Solar Energy Adoption at Taj Fort Aguada, Goa",
-      "summary": "Trending solar coverage from https://safariindia.com/ — use this India topic for your own posts and SEO content.",
-      "source": "https://safariindia.com/",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0VlNhYzE3OW11ZDF4SWZtR2R5S0Nab000bHIxTldKc0FSdnJQZmxReW5SUGlnSkZPZFBFMkVBZ2tiUjJkTjJ4UU96ZnUwc29XU0lhWndvcHkyaDNqT1owSTdWTmN0b2hPWlg5SkdNMHRZUzdOMF9sNUEyd1JVYUU?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarIndia"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "PM shares an article on how India’s solar energy journey is opening up new opportunities",
       "summary": "Trending solar coverage from PM India — use this India topic for your own posts and SEO content.",
       "source": "PM India",
@@ -54,26 +43,38 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "Telangana Governor stresses collective action on water conservation, solar energy use, drug-free India",
-      "summary": "Trending solar coverage from The Hindu — use this India topic for your own posts and SEO content.",
-      "source": "The Hindu",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPWXVvUndqWE5QOUllR2VkVFh4OWxlblpaM0J3WjRRTDNMYWNjSWE0VDB4Vm9iZjktMmVkMFU3SEJ4MGR5aGV0TW8xNktzVjRMTjVFMDliYVNPQjA0TXB0Szl2T0Z1TF8wX3hsSE1xUndkRGM2U2RUWUwxZEM1TzVNc3FpOXh6QmxrcmlkbkZYaWNtMWEzUnhXZENFU09IeGt4aHg0UUVKVXVhemszbGUtYndrblNDY0RGSlZNWDZCVWE0LU1mOFBSX3VsRnJTRVlrM2gxb1VQdk9zSkt5clEwTHhkSGwzbG4wRlI00gHyAUFVX3lxTE9Ya05NRVl6Y25iYVk3a1NnaXREUDBhZkk4MndxQk1zVVlndDdhd2RoYVlPU3VpVkRjTk1tdXRvS3pKT0c3UWtGb2hkSHktX1oyTmtrdU9OQnZMSFdSQWNvdDFXb1hBdUZFeEctUlJaVk9HZjVZUktJQTdSYVFfTnM4NWZuOGJPSzNJRVhCdUstTURmaUlrcERoc2JOUU9ZcTVOa3ZEN0lMbEFwZ3FfdnZPZUhYalNEUVRpaGlvR2ZHWThielUxYTVpdVZCMVRpU2szcjZDOWh4Rk9pNElfYUFrSmVRNEhQck9ldE11TXhwcE93?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarIndia"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "India’s market for solar panel parts could more than double to USD 7.8 billion by 2028, provided capacity realisation and demand certainty keep pace: CEEW study",
-      "summary": "Trending solar coverage from CEEW — use this India topic for your own posts and SEO content.",
-      "source": "CEEW",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMHlTZGFjSHBpN3E1SjBQTjBTWVU1ZzE0b1FJVGsyRFJYX1U5dktzMXh1WkIzVjZhVUg0NmlvYWx0aEY4UExKU0tkV0ZRZGNJZjV1Sld6SnpocThGazNUclN1cXIydDRDTk1ZZmVpNUlxZXJQNFZoOEROS2tpLUNja3ZWN2tRSGFtbERZQlYxeWtyUkVaN1pES3RhbHAxdFVQaDBLV0puQVZZdjFUck1FcE16UWMtRlU1WGw1S3V3SQ?oc=5",
+      "id": "tn-4",
+      "title": "Policybazaar launches online solar panel insurance in India",
+      "summary": "Trending solar coverage from Insurance Asia — use this India topic for your own posts and SEO content.",
+      "source": "Insurance Asia",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUmlFQklpSmpvSmhCYU0zNG9BalpXaURxWTZESmpkRGRnbDQ1VUVBZElnMnpDdXVzeUtkUGxZanhaLUcxSUZJdndQZ0g3dlhuYkRIR3BDNjZoMkhmUXVHQTVObThPekdiR3htWGxlRGszcjlKWlRfTUh4a0ctaVQyMGdpTVZKSUF5QzNKbl9tOGJEZ0gwakN0NGYyV0VteFF6M2c?oc=5",
       "tags": [
         "#solarpanel",
         "#solarIndia",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "From 3 GW to 162 GW: The rise of India’s solar power sector",
+      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
+      "source": "DD News",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa2U0TTMybTFNWHdIeFozSnZUS1ZzN3dkVWZQVDNucWRIOUZNRjBqaEdPb3lsSTRuQWlHd1J4OHZvbktSVnhlaTFlcEhwWWxRMl93OHlKNC1fNE15UGhBZEVEVnRsZGd4aDZjMTFEZ3RPSUtXM05FVEU3WnNKcG5nVUdmMGFJY3U4N3Zr?oc=5",
+      "tags": [
+        "#solarpower",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "IHCL Advances Solar Energy Adoption at Taj Fort Aguada, Goa",
+      "summary": "Trending solar coverage from https://safariindia.com/ — use this India topic for your own posts and SEO content.",
+      "source": "https://safariindia.com/",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0VlNhYzE3OW11ZDF4SWZtR2R5S0Nab000bHIxTldKc0FSdnJQZmxReW5SUGlnSkZPZFBFMkVBZ2tiUjJkTjJ4UU96ZnUwc29XU0lhWndvcHkyaDNqT1owSTdWTmN0b2hPWlg5SkdNMHRZUzdOMF9sNUEyd1JVYUU?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarIndia"
       ]
     }
   ],
@@ -173,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -203,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "504K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "98K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarindia/"
@@ -223,50 +224,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
-    },
-    {
-      "tag": "#solarcells",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "29K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcells/"
     },
     {
       "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#industrializingsolar",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "40K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/industrializingsolar/"
-    },
-    {
-      "tag": "#solarpush",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "26K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"
     }
   ],
   "contentIdeas": [

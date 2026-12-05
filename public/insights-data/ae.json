@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AE",
   "location": "United Arab Emirates",
-  "lastUpdated": "2026-12-04T01:25:14+05:00",
-  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
+  "lastUpdated": "2026-12-05T07:13:57+05:00",
+  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarpanel, solarexpands, solarplans, solarsubsidiary, solarfarm",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarpanel, solarexpands, solarplans, solarapproves, solarsubsidiary",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "504K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "98K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaruae/"
@@ -224,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -250,24 +250,24 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarplans/"
     },
     {
+      "tag": "#solarapproves",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "24K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarapproves/"
+    },
+    {
       "tag": "#solarsubsidiary",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "21K+"
+          "posts": "22K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsubsidiary/"
-    },
-    {
-      "tag": "#solarfarm",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "29K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarfarm/"
     }
   ],
   "contentIdeas": [

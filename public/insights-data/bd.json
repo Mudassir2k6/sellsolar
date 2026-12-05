@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "BD",
   "location": "Bangladesh",
-  "lastUpdated": "2026-12-04T01:25:14+05:00",
-  "lastUpdatedLabel": "4 Dec 2026, 1:25 am PKT",
+  "lastUpdated": "2026-12-05T07:13:57+05:00",
+  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarbangladesh, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarbangladesh, solarpanel, solarincentives",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -44,18 +44,6 @@
     },
     {
       "id": "tn-4",
-      "title": "Bangladesh Makes Solar Panel Recycling Mandatory for Manufacturers and Suppliers - News and Statistics",
-      "summary": "Trending solar coverage from IndexBox — use this Bangladesh topic for your own posts and SEO content.",
-      "source": "IndexBox",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMjNoTmJ6RjlmN3JTVGFuQ0J3bWU2VGpxTzZGWFBjcE9rdUxRREYzcEZHV2FZV0NXeDU1YWdjcVVLTmxzR0ZpNEc4aTlpdmc1UDJEYURoM0cyYS0wblNRdDl5Wlo4NXoyVm1tTEluZVJ1ODNyM0hnUDJndXRWYVd3SWlndENULXBtVXdEeEJvSGdac1ZRTHc4U1hjNHJqOTJpakQ0Zktjd3ZBd3JDSmZTYzhtUmI3elFrSk5r?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarBangladesh",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Can solar energy ease Bangladesh RMG sector's power woes?",
       "summary": "Trending solar coverage from Fibre2Fashion — use this Bangladesh topic for your own posts and SEO content.",
       "source": "Fibre2Fashion",
@@ -66,11 +54,22 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "Tandhan DPT showcases solar, energy storage products at Power Bangladesh Expo",
       "summary": "Trending solar coverage from The Business Standard — use this Bangladesh topic for your own posts and SEO content.",
       "source": "The Business Standard",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdmVsODBmekFtNEQ0WG9MYnhxblFDem1ISHRKc0U1YzlUSlhodTl2TnlDcHpzelhicWNCWW5IYzB5NnlwWEp3elRjUjUyTTNtRVJ1MkVsRmc2TGxiTXVGOVoyaTE1TzAwLVo4cHR2cF9BVVVUMy1HQzVUa1ZpeHZHWURLUEVRNk9ORm1MWTlnMzhzZGhEOVJQakdna1NrMi1qeVlpVUZyQlZtQ0JCS1QtOUlxVGJjNGp3M2U3YkRwMkNydw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarBangladesh"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Somiron Mistry: A Pioneering Engineering Professional Advancing Rooftop Solar Energy in Bangladesh",
+      "summary": "Trending solar coverage from https://www.thefinancetoday.net/ — use this Bangladesh topic for your own posts and SEO content.",
+      "source": "https://www.thefinancetoday.net/",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ZLVYzUklFMTFvNEY5bHF1dDlfM0hMR2xOUWZiVTNoQmYwU2dfRTVSXzRDQkdrWGF2R0FRdzJUVHJjTnc3V21ZSTZIS1N1LUhVVDh0WU9DQ05QU3hUUFVoMjRDVzk?oc=5",
       "tags": [
         "#solarenergy",
         "#solarBangladesh"
@@ -173,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -203,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "504K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "98K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarbangladesh/"
@@ -223,10 +222,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarincentives",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "32K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarincentives/"
     }
   ],
   "contentIdeas": [

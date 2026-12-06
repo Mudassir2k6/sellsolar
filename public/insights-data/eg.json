@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2026-12-05T07:13:57+05:00",
-  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
+  "lastUpdated": "2026-12-06T06:26:31+05:00",
+  "lastUpdatedLabel": "6 Dec 2026, 6:26 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpowered, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpowered, solargoods, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -54,10 +54,10 @@
     },
     {
       "id": "tn-5",
-      "title": "Africa’s Unseen Solar Energy Revolution",
-      "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
-      "source": "CleanTechnica",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
+      "title": "Rooftop Revolution: Solar Energy Is Reshaping Egypt’s Oil and Gas Future",
+      "summary": "Trending solar coverage from Egypt Oil & Gas — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egypt Oil & Gas",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMTREN1dRM3l6NG5DUzNJa2VDeXE5eUFzX2M4bjd0RWhTcXdhZl94YmVsSEcyWVd6NVlTR2FnY1dSSEVoeUJWZHlYck5NOEhpYmJXZlVLOTltX0NJU2J4WjlMSmhWTmMzNEJxakl5bWRkNTZXQ1JUaUZsUUF0dEEtNFN1QWNnODNid3NCWG1hUkVBZ3dta2ZKUTdJMzEtQUtqOXNRNE9mXzI?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -65,10 +65,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Rooftop Revolution: Solar Energy Is Reshaping Egypt’s Oil and Gas Future",
-      "summary": "Trending solar coverage from Egypt Oil & Gas — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egypt Oil & Gas",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMTREN1dRM3l6NG5DUzNJa2VDeXE5eUFzX2M4bjd0RWhTcXdhZl94YmVsSEcyWVd6NVlTR2FnY1dSSEVoeUJWZHlYck5NOEhpYmJXZlVLOTltX0NJU2J4WjlMSmhWTmMzNEJxakl5bWRkNTZXQ1JUaUZsUUF0dEEtNFN1QWNnODNid3NCWG1hUkVBZ3dta2ZKUTdJMzEtQUtqOXNRNE9mXzI?oc=5",
+      "title": "Africa’s Unseen Solar Energy Revolution",
+      "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
+      "source": "CleanTechnica",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -171,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -201,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -221,10 +221,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "33K+"
+          "posts": "32K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpowered/"
+    },
+    {
+      "tag": "#solargoods",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "22K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solargoods/"
     },
     {
       "tag": "#solarpanel",

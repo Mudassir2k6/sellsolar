@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "GB",
   "location": "United Kingdom",
-  "lastUpdated": "2026-12-05T07:13:57+05:00",
-  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
+  "lastUpdated": "2026-12-06T06:26:31+05:00",
+  "lastUpdatedLabel": "6 Dec 2026, 6:26 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarrevolution, solarpanel, solarfires, plugsolar",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarrevolution, solarpanel, solarfires",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -69,10 +69,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Plug-in solar panels are coming to a shop near you - here's what to know",
-      "summary": "Trending solar coverage from BBC — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "BBC",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DWlo2Q2pUcm9ianVpT1dKMWxaY0tmaXdOQU1Ra2hQR3dscUJ6LTlxcHY1T0NsYXk4c0pJbWNucUsycHd0alhZNFk3VkRQT2phMkNTdEc0WnNadw?oc=5",
+      "title": "New solar panels in Great Britain at 15-year high as fossil fuel costs soar",
+      "summary": "Trending solar coverage from The Guardian — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaXdNMUNGQ0l4R3M5am41TnFfSWIwcTlOTlhNTXYzbWJtZVJJbDdmYVVULUZwbEVTUG9sV1BkcTZITEh6NW1sYTNmZTdTWmYzbXJCNElSMHVPdUh2TzMzamdjZEtHSGhPNlN5Q0xsN3J0dUhvTlBDdnJTSnF1elFGLXFFRzJLcFdId0NlTldPNjhKLTZ6Q0ZvdTI5QQ?oc=5",
       "tags": [
         "#solarpanels",
         "#solarUK",
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -226,7 +226,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "19K+"
+          "posts": "18K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarrevolution/"
@@ -236,7 +236,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -246,20 +246,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "43K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarfires/"
-    },
-    {
-      "tag": "#plugsolar",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "25K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/plugsolar/"
     }
   ],
   "contentIdeas": [

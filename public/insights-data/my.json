@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "MY",
   "location": "Malaysia",
-  "lastUpdated": "2026-12-05T07:13:57+05:00",
-  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
+  "lastUpdated": "2026-12-06T06:26:31+05:00",
+  "lastUpdatedLabel": "6 Dec 2026, 6:26 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solarpanel, solargrid, solarsavings",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solargrid, solarsavings, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -42,22 +42,21 @@
     },
     {
       "id": "tn-4",
-      "title": "Honda Malaysia completes solar panel installation in Melaka plant",
-      "summary": "Trending solar coverage from Australasian Fleet Management Association - AfMA — use this Malaysia topic for your own posts and SEO content.",
-      "source": "Australasian Fleet Management Association - AfMA",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUlNvQzVnQnprZHZYUXJoUFg3MmJBeWQyRmtCQVVNeUx6bHZrRGxUc0FOUEVEMmxsNjVpcjZNdEc5cWQ4Ukp2U2RRVnZvcEwxVmQ4NmQ3VmJ5OFlBOXJ1cGVKb3RMd3ZyQnRrNGo4TGtxSVF4UFJpVkJxWkFvZVRveDJ5OTByc3R0YWVtQXNaTQ?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarMalaysia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Singapore Grants Two Companies To Import Solar Energy From Malaysia",
       "summary": "Trending solar coverage from BusinessToday Malaysia — use this Malaysia topic for your own posts and SEO content.",
       "source": "BusinessToday Malaysia",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSTdzRXZGVXNYVUpqbXphU1lmOUF1ZmY2ZWVpSVBQUVJzRUZiNElFeVlVczFVZlJ6NDB5WmpfdlE1N1B6RV9nWjJJUm5Yb245bUFPZ0dHcTlxVDZWR3p0ME9LSWxodUxlRWNycXNSZXpJMWwxT2pFQkZ0eVdTZEI3YmFKM2N2YnI3S0thajFoZFd3MlVGN0RVYkQ1bXdNRGZFYnBaNlhid0lnUUN2UkFyOURn?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarMalaysia"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Gentari powers KLIA2 retail and lifestyle hub with solar energy",
+      "summary": "Trending solar coverage from TNGlobal — use this Malaysia topic for your own posts and SEO content.",
+      "source": "TNGlobal",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQTc4ODJjd0RiMGJ6WnJXUTRpZ2N2WTJyc09hMmM4TDlUOWs4NVJkTkFNbXZpRFlNbU9vczZMeXVvbnM0Z1MyY1NqZVlsZXd2bkRjYzNVRFJ1T1VoS29LOFBHOHdET1hjaFdWYmJqX0NEd2preEhyRDhQMjJrbUhYYmJzMjl5aTNnWXptVFBwRU55WGRRSDJ3cnp4R2lpR2hV?oc=5",
       "tags": [
         "#solarenergy",
         "#solarMalaysia"
@@ -172,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -202,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -218,21 +217,11 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarmalaysia/"
     },
     {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
       "tag": "#solargrid",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrid/"
@@ -246,6 +235,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsavings/"
+    },
+    {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "37K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     }
   ],
   "contentIdeas": [

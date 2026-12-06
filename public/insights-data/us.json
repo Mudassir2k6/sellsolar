@@ -2,13 +2,24 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-05T07:13:57+05:00",
-  "lastUpdatedLabel": "5 Dec 2026, 7:13 am PKT",
+  "lastUpdated": "2026-12-06T06:26:31+05:00",
+  "lastUpdatedLabel": "6 Dec 2026, 6:26 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solararrays, solarcapacity, solarimports",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarcapacity, solargenerates, solarimports",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Not Even Trump Can Stop the Tidal Wave of Solar Energy",
+      "summary": "Trending solar coverage from Futurism — use this United States topic for your own posts and SEO content.",
+      "source": "Futurism",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQjBaTDhYYjNBenhwVzQyWVJ0VWUzaHVzRU9fcmNHS0pvQS0xbHZ0NGQ4RGNtOWF5RnNqbWhZaTF3MF9EMWxqYWtzdHVTRXNWMWJtUFdsVDVVR053X2RNd2lQdDdvRWEzWW9SMTBfNm1hRU0zSURpeW5fcHJSUUhvSUlaQ1lwRkNzZ0JPYmhUOHZ2R01ZUFF0OUxBUEg?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUSA"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Should Solar Panel Recycling Be Mandated?",
       "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
       "source": "RAND",
@@ -20,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "A New Crop of Solar Panels Is the U.S.’s Best Hope of Catching China",
       "summary": "Trending solar coverage from The New York Times — use this United States topic for your own posts and SEO content.",
       "source": "The New York Times",
@@ -32,30 +43,7 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Cyberpunk Vibes Intensify as Sketchy Solar Arrays Sweep the Nation",
-      "summary": "Trending solar coverage from Futurism — use this United States topic for your own posts and SEO content.",
-      "source": "Futurism",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSHlhU3REZ29PQlBfTXhWV2FfMERfOU9UMWRuTEI5SUVUNUlDZ3YxQks4azlpa0pocEt1dzlnWlJ1X1VNN2NuYS1nWmlacDFJWFR2ODdHS0ZDRlNoYVZoTjZjMS1iRThyeDRzUElWejFJMDBlTW1jQzA2dkRvcUZTc2lSWGx3U2NQbkln?oc=5",
-      "tags": [
-        "#solararrays",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-4",
-      "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
-      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
-      "source": "Department of Energy (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTHdkTVREYm1yWjFFS3psZTVzQVg5REN1ZWNWZFNXWjdqLVRjOWZpcVF1cTlhLUd3bERWS2kteHBRMXEwdHdpUUl0UUlJcXd3ZTdNS0dUZnI0b0tjMDB0RC1pUERDVUFWYThibk8zcll0V0YtNUNESmxtVHF0WFF2VTZWXzJobWtoQmc2THlWWjdDN3JBbUl1UzhXVVBzbE5f?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarUSA"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "REPORT: U.S. Solar Capacity Can Now Power Over 50 Million American Homes – SEIA",
       "summary": "Trending solar coverage from Solar Energy Industries Association — use this United States topic for your own posts and SEO content.",
       "source": "Solar Energy Industries Association",
@@ -64,6 +52,17 @@
         "#solarcapacity",
         "#solarUSA",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
+      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
+      "source": "Department of Energy (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTHdkTVREYm1yWjFFS3psZTVzQVg5REN1ZWNWZFNXWjdqLVRjOWZpcVF1cTlhLUd3bERWS2kteHBRMXEwdHdpUUl0UUlJcXd3ZTdNS0dUZnI0b0tjMDB0RC1pUERDVUFWYThibk8zcll0V0YtNUNESmxtVHF0WFF2VTZWXzJobWtoQmc2THlWWjdDN3JBbUl1UzhXVVBzbE5f?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUSA"
       ]
     },
     {
@@ -174,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -204,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -224,30 +223,30 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solararrays",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "16K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
     },
     {
       "tag": "#solarcapacity",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "42K+"
+          "posts": "43K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcapacity/"
+    },
+    {
+      "tag": "#solargenerates",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "34K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solargenerates/"
     },
     {
       "tag": "#solarimports",

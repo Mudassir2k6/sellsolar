@@ -140,7 +140,7 @@ export const PAGE_SEO = {
   'solar-plates': {
     title: 'Solar Plates Price & For Sale in Pakistan | SellSolar',
     description:
-      'Buy and sell new & used Tier-1 solar plates in Pakistan. Compare 550W, 585W & 645W Longi, Jinko, Canadian Solar & JA Solar plate prices across all cities.',
+      'Buy and sell new or used Tier-1 solar plates in Pakistan. Compare 550W, 585W & 645W Longi, Jinko, Canadian Solar & JA Solar prices.',
     path: '/solar-plates',
     robots: INDEXABLE,
     keywords:

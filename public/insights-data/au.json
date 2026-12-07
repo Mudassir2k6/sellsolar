@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-12-06T06:26:31+05:00",
-  "lastUpdatedLabel": "6 Dec 2026, 6:26 am PKT",
+  "lastUpdated": "2026-12-07T06:42:05+05:00",
+  "lastUpdatedLabel": "7 Dec 2026, 6:42 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste, scalesolar",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,18 +21,6 @@
     },
     {
       "id": "tn-2",
-      "title": "NSW leads Australia with new solar panel recycling mandate",
-      "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
-      "source": "NSW Government",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd2d5TVN5cFZIcEhHTEg5aXNlM1otRkJ6dHZDQ2tRLW4yT2xaUHBFN3pUbnNOcTdLWTh5MlpacDBpX0hDNUVwS2ZvOW9SNmFHbXZzZHQ1aEZWUGhVT2xsOEZXZnNDd2hMUVB4cGUwOEZmdXFBemE3UGxYanBFTUM3NkxzVlVkQTMyU08wSE1HUVpETDg1VzJaVUdNWHdJdw?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "Australia cancels solar panel recycling pilot, considers ‘next steps’",
       "summary": "Trending solar coverage from pv magazine Global — use this Australia topic for your own posts and SEO content.",
       "source": "pv magazine Global",
@@ -44,7 +32,31 @@
       ]
     },
     {
+      "id": "tn-3",
+      "title": "NSW leads Australia with new solar panel recycling mandate",
+      "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
+      "source": "NSW Government",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd2d5TVN5cFZIcEhHTEg5aXNlM1otRkJ6dHZDQ2tRLW4yT2xaUHBFN3pUbnNOcTdLWTh5MlpacDBpX0hDNUVwS2ZvOW9SNmFHbXZzZHQ1aEZWUGhVT2xsOEZXZnNDd2hMUVB4cGUwOEZmdXFBemE3UGxYanBFTUM3NkxzVlVkQTMyU08wSE1HUVpETDg1VzJaVUdNWHdJdw?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
       "id": "tn-4",
+      "title": "Silver costs spark push for cheaper solar panel alternatives",
+      "summary": "Trending solar coverage from Mining.com.au — use this Australia topic for your own posts and SEO content.",
+      "source": "Mining.com.au",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbnhjRkVEb2xZcFlHbDlKOENyR252RG1sb2VuQUh0UUx6U3EwY1NtU0dWeERiamI5d2V0WjVJc0ppOE9hTWhBQnpHT3UwVTZyYmtqbHF0aWhSdjdFQWFWN3lqRzVNeFJzeW1KOXZEWERSQXpkN1hQVl9rUzBIXzNpbEE0Y2o0SVp0Q3FZ?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "Rooftop solar waste is growing. Some experts say $10 fee per panel could help",
       "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
       "source": "ABC News & Headlines – Australian Broadcasting Corporation",
@@ -56,25 +68,13 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Global Warming and Solar Panel Performance in Australia",
       "summary": "Trending solar coverage from Energy Matters — use this Australia topic for your own posts and SEO content.",
       "source": "Energy Matters",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcjRReXM1VnlrWWZZTXgxUXBzdTJONTBVRVF3YTl6OEJ0NHI5dHRKTERYWG83ekpiS0lZWjRrbG1xRTU5bGRkY29PYUNpMjhoVjZOdGtrLUhhbUUwU3cxaXF5NGpJWDgwZHJsZ1JFX1FvNW1RTlVrS3RlS0FuNDM5MmpjbUxXRlp6ZExZbEhOam1KSG1BWl9xRTM0WlZMUQ?oc=5",
       "tags": [
         "#solarpanel",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Shaping Australia’s future energy landscape through smarter large-scale solar",
-      "summary": "Trending solar coverage from CSIRO — use this Australia topic for your own posts and SEO content.",
-      "source": "CSIRO",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkaVpYeXRUYWJpczFwdS01bXgtQUNrWWNCbUxaUjVJNzlyb1hVTDJTZ2hlbXg5b05kZzFURk5qSGtZOUMyNER4ZGUwaXZ3NGQ0a3NsNnp5VVkycEFZSmtHTWVpcUllOHJ3ZmFNUnZGbw?oc=5",
-      "tags": [
-        "#scalesolar",
         "#solarAustralia",
         "#solarenergy"
       ]
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "118K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "505K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
@@ -240,16 +240,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarwaste/"
-    },
-    {
-      "tag": "#scalesolar",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "29K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/scalesolar/"
     }
   ],
   "contentIdeas": [

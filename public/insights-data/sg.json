@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-06T06:26:31+05:00",
-  "lastUpdatedLabel": "6 Dec 2026, 6:26 am PKT",
+  "lastUpdated": "2026-12-07T06:42:05+05:00",
+  "lastUpdatedLabel": "7 Dec 2026, 6:42 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solarresearch, solaroutput, solarinvestments, solardeployment, solarpanel, solarpush",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarresearch, solarinvestments, solardeployment, solarpanel, solarpush",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Singapore power market to use model that can predict solar output in advance by 2023",
+      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
+      "source": "Singapore Economic Development Board (EDB)",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXhaV1lmN0dPbHY1eWFYNldfMWYzNzdiOERZZklsVFpmSXl3OWVxMFpLUUJYekdTNkpwSk9kOGNEUklodnBOWWN2SmxSLVpfR0UzSFY4Qm5XZ0Fmd3J3dzZRejdNSzl1RXhDNF9ocUt4NU4xYXNRSG9zdDZJVVVHakdPN1pjY2d1RE1SaDhxalc0U3p4RndhN25NOVdHeFlDbmQ1WUlVbXFCS0xmN1NkM1FHa21xdU1SV0VkeGpXY0Vic0k?oc=5",
+      "tags": [
+        "#solaroutput",
+        "#solarSingapore",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
       "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
       "source": "CNA",
@@ -20,23 +32,11 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "$77 million solar research lab launched to improve efficiency, cost-effectiveness of solar panels",
-      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
-      "source": "Singapore Economic Development Board (EDB)",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPazJ2YUtTalZ1T3JTM3gwaHExWHlUMVpfcUR4eFRVLWw2WXJrQ3BYRXBsSzI2emM4QmtBZUFkdS1fY0lMNUs1N2J5ZmJ1ZkpkQ1MtclhmcVhNLWlSUlliUF8tSDhjaHplLXctTFRKM25mNVZReUQydExlczlXYjRRQmU0YjcxTHZHYUgyckRKSHIyR1g2SWlBYjhENmZhWERYTWtEZ3JBR3lGQjlFazNjaDVBNktxTkpZRmh5MzktdlpjbnBVaW5NdHphTVlnVUMxRHc?oc=5",
-      "tags": [
-        "#solarresearch",
-        "#solarSingapore",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-3",
-      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
-      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
-      "source": "The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
+      "title": "Singapore and Switzerland ink deal to advance solar energy tech",
+      "summary": "Trending solar coverage from Asian Power — use this Singapore topic for your own posts and SEO content.",
+      "source": "Asian Power",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOck9sSFllWUxoZlhVRUZfR0xKNkQ1ZzdodlkxSE0tam5mOW92OGxnTUtaaGJDb3V2a2wyUnA1RzM0OXhzbVcyNHhPM1VOSS1Rc3JrZE5MSXZZU2JXSGRhRlB0V3lpdjhPeXAwMmg1TlVoVk9vQXdZeFA3TnR0MVJmSDU1WWtvMFdrMk5CcVN6ZmZZREk?oc=5",
       "tags": [
         "#solarenergy",
         "#solarSingapore"
@@ -44,10 +44,10 @@
     },
     {
       "id": "tn-4",
-      "title": "Singapore and Switzerland ink deal to advance solar energy tech",
-      "summary": "Trending solar coverage from Asian Power — use this Singapore topic for your own posts and SEO content.",
-      "source": "Asian Power",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOck9sSFllWUxoZlhVRUZfR0xKNkQ1ZzdodlkxSE0tam5mOW92OGxnTUtaaGJDb3V2a2wyUnA1RzM0OXhzbVcyNHhPM1VOSS1Rc3JrZE5MSXZZU2JXSGRhRlB0V3lpdjhPeXAwMmg1TlVoVk9vQXdZeFA3TnR0MVJmSDU1WWtvMFdrMk5CcVN6ZmZZREk?oc=5",
+      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
+      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
+      "source": "The Straits Times",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
       "tags": [
         "#solarenergy",
         "#solarSingapore"
@@ -66,12 +66,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Singapore power market to use model that can predict solar output in advance by 2023",
+      "title": "$77 million solar research lab launched to improve efficiency, cost-effectiveness of solar panels",
       "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
       "source": "Singapore Economic Development Board (EDB)",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXhaV1lmN0dPbHY1eWFYNldfMWYzNzdiOERZZklsVFpmSXl3OWVxMFpLUUJYekdTNkpwSk9kOGNEUklodnBOWWN2SmxSLVpfR0UzSFY4Qm5XZ0Fmd3J3dzZRejdNSzl1RXhDNF9ocUt4NU4xYXNRSG9zdDZJVVVHakdPN1pjY2d1RE1SaDhxalc0U3p4RndhN25NOVdHeFlDbmQ1WUlVbXFCS0xmN1NkM1FHa21xdU1SV0VkeGpXY0Vic0k?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPazJ2YUtTalZ1T3JTM3gwaHExWHlUMVpfcUR4eFRVLWw2WXJrQ3BYRXBsSzI2emM4QmtBZUFkdS1fY0lMNUs1N2J5ZmJ1ZkpkQ1MtclhmcVhNLWlSUlliUF8tSDhjaHplLXctTFRKM25mNVZReUQydExlczlXYjRRQmU0YjcxTHZHYUgyckRKSHIyR1g2SWlBYjhENmZhWERYTWtEZ3JBR3lGQjlFazNjaDVBNktxTkpZRmh5MzktdlpjbnBVaW5NdHphTVlnVUMxRHc?oc=5",
       "tags": [
-        "#solaroutput",
+        "#solarresearch",
         "#solarSingapore",
         "#solarenergy"
       ]
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "118K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "505K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,37 +213,37 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
-    },
-    {
-      "tag": "#solarresearch",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "11K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarresearch/"
     },
     {
       "tag": "#solaroutput",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "21K+"
+          "posts": "20K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaroutput/"
+    },
+    {
+      "tag": "#solarresearch",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "12K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarresearch/"
     },
     {
       "tag": "#solarinvestments",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "16K+"
+          "posts": "15K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarinvestments/"
@@ -253,7 +253,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "18K+"
+          "posts": "19K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solardeployment/"
@@ -263,7 +263,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -273,7 +273,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "27K+"
+          "posts": "28K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"

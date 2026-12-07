@@ -327,6 +327,7 @@ export function getJsonLdForSlug(slug) {
       name: "Today's Solar Plates, Inverters and Batteries Market Benchmark Rates in Pakistan",
       description: 'Daily verified wholesale benchmark per-watt rates for Tier-1 solar panels, hybrid inverters, and lithium solar batteries across Pakistan.',
       url,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
       creator: {
         '@type': 'Organization',
         name: SITE_NAME,

@@ -14,9 +14,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const SITE_URL = 'https://sellsolar.pk';
-const TITLE = 'Solar Plates, Inverters, Batteries in Pakistan | SellSolar';
+const TITLE = 'Solar Plates, Inverters & Rates in Pakistan | SellSolar';
 const DESCRIPTION =
-  'Pakistan #1 solar marketplace. Buy and sell used solar plates, hybrid inverters and lithium batteries. Check live prices and post free ads.';
+  'Pakistan #1 solar marketplace. Buy & sell new or used solar plates, Tier-1 panels, hybrid inverters & lithium batteries. Check today solar plate prices.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

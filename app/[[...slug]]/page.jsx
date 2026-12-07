@@ -105,6 +105,13 @@ export default async function CatchAllPage({ params }) {
   const jsonLd = getJsonLdForSlug(slugArray);
   const rawKey = slugArray.length > 0 ? slugArray[0] : 'home';
   const meta = PAGE_SEO[rawKey] || PAGE_SEO[canonicalPage(rawKey)] || PAGE_SEO.home;
+  const initialHeading =
+    slugArray.length === 0
+      ? 'Solar Plates, Inverters & Batteries in Pakistan — Buy & Sell New or Used'
+      : meta?.title?.split('|')[0]?.trim() || 'Solar Plates, Inverters & Batteries in Pakistan';
+  const initialDescription =
+    meta?.description ||
+    "Pakistan's #1 solar marketplace. Buy & sell new or used solar plates, Tier-1 panels, hybrid inverters & lithium batteries at live market rates.";
 
   return (
     <>
@@ -118,6 +125,8 @@ export default async function CatchAllPage({ params }) {
         key={pathname}
         initialPathname={pathname}
         initialSlug={slugArray}
+        initialHeading={initialHeading}
+        initialDescription={initialDescription}
       />
     </>
   );

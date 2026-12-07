@@ -75,17 +75,17 @@ const LANDINGS = {
   },
   'solar-plates': {
     icon: Sun,
-    h1: 'Solar Plates Price in Pakistan — Tier-1 New & Used Solar Plates',
+    h1: 'Solar Plates Price & For Sale in Pakistan — New & Used Solar Plates',
     lead:
-      'Find the latest solar plates price in Pakistan. Browse Tier-1 solar plates from Longi, Jinko, Canadian Solar, and JA Solar with verified serial numbers.',
+      'Find the latest solar plates price in Pakistan and shop new or used Tier-1 solar plates from Longi, Jinko, Canadian Solar, JA Solar & Astronergy across Lahore, Karachi, Islamabad, Rawalpindi, Multan & Faisalabad.',
     bullets: [
-      '550W, 585W and 645W Tier-1 solar plates for home & commercial systems',
-      'Daily updated PKR per watt solar plate benchmarks',
-      'Used solar plates from genuine home owners and dealers',
-      'Instant manufacturer barcode verification',
+      '550W, 585W, 600W & 645W Tier-1 N-Type TopCon and Mono PERC solar plates',
+      'Daily updated PKR per watt solar plate market benchmarks',
+      'New dealer stock and verified used solar plates from direct owners',
+      'Instant Tier-1 barcode & serial number authenticity verification',
     ],
-    ctaPrimary: { label: 'View Solar Plates', page: 'solar-panels' },
-    ctaSecondary: { label: "Check Daily Rates", page: 'prices' },
+    ctaPrimary: { label: 'Browse all solar plate ads', page: 'home' },
+    ctaSecondary: { label: "Check today's solar plate rates", page: 'prices' },
   },
 };
 

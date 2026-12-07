@@ -7,20 +7,20 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const DEFAULT_OG_IMAGE_WIDTH = '1200';
 export const DEFAULT_OG_IMAGE_HEIGHT = '630';
 export const DEFAULT_KEYWORDS =
-  'solar plates, solar panel price in Pakistan, solar plate price today, buy solar plates, used solar panels Pakistan, solar inverter price in Pakistan, hybrid solar inverter, solar batteries price, Tier 1 solar plates, Longi solar, Jinko solar, Canadian Solar, Inverex, calculate solar load, solar authorized dealers, Pakistan solar marketplace, sell used solar equipment, 5kw solar system price, 10kw solar system price, solar energy Pakistan, cheap solar plates';
+  'solar, solar plates, solar plates in Pakistan, solar plates price in Pakistan, solar panel price in Pakistan, solar plate price today, buy solar plates, used solar plates Pakistan, solar inverter price in Pakistan, hybrid solar inverter, solar batteries price, Tier 1 solar plates, Longi solar plates, Jinko solar plates, Canadian Solar plates, 585w solar plate price, 550w solar plate, Inverex, calculate solar load, solar authorized dealers, 5kw solar system price Pakistan, 10kw solar system price Pakistan, solar energy Pakistan';
 
 const INDEXABLE = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 const NOINDEX = 'noindex,nofollow';
 
 export const PAGE_SEO = {
   home: {
-    title: 'Solar Plates, Inverters, Batteries in Pakistan | SellSolar',
+    title: 'Solar Plates, Inverters & Rates in Pakistan | SellSolar',
     description:
-      'Pakistan #1 solar marketplace. Buy and sell used solar plates, hybrid inverters and lithium batteries. Check live prices and post free ads.',
+      'Pakistan #1 solar marketplace. Buy & sell new or used solar plates, Tier-1 panels, hybrid inverters & lithium batteries. Check today solar plate prices.',
     path: '/',
     robots: INDEXABLE,
     keywords:
-      'buy solar panels in Pakistan, solar plates for sale, used solar panels Pakistan, sell used solar equipment, solar plate price in Pakistan today, solar inverter price, lithium solar batteries, Tier 1 solar panels, Longi Jinko Canadian Solar, SellSolar marketplace, 5kw solar system price Pakistan, 10kw solar system cost',
+      'solar, solar plates, solar plates in Pakistan, solar plates for sale, solar plate price in Pakistan today, buy solar plates, used solar plates Pakistan, Tier 1 solar panels, Longi 585W, Jinko N-Type, Canadian Solar, Inverex hybrid inverter, lithium solar batteries, 5kw solar system price Pakistan, 10kw solar system price, SellSolar',
   },
   prices: {
     title: 'Today Solar Plate Price in Pakistan | Live Rates | SellSolar',
@@ -138,22 +138,22 @@ export const PAGE_SEO = {
       'solar panels in Pakistan, solar panel price Pakistan, Tier 1 solar panels, Longi solar panels price, Jinko solar panels, JA Solar rate, Canadian solar price Pakistan, buy solar panels online',
   },
   'solar-plates': {
-    title: 'Solar Plates for Sale in Pakistan | Buy & Sell | SellSolar',
+    title: 'Solar Plates Price & For Sale in Pakistan | SellSolar',
     description:
-      'Verified solar plates for sale in Pakistan. Find best rates for Longi, Canadian Solar and Jinko plates in Lahore, Karachi and Islamabad.',
+      'Buy and sell new & used Tier-1 solar plates in Pakistan. Compare 550W, 585W & 645W Longi, Jinko, Canadian Solar & JA Solar plate prices across all cities.',
     path: '/solar-plates',
     robots: INDEXABLE,
     keywords:
-      'solar plates for sale Pakistan, buy solar plates, used solar plates, second hand solar plates, Tier 1 solar plates price, cheap solar plates, wholesale solar plates market',
+      'solar plates, solar plate, solar plates in Pakistan, solar plates price in Pakistan, solar plates for sale, 585w solar plate price, 550w solar plate price, Longi solar plates, Jinko solar plates, Canadian solar plates, JA Solar, used solar plates, buy solar plates',
   },
   'solar-plate': {
-    title: 'Solar Plate Models & Prices in Pakistan (550W-610W)',
+    title: 'Solar Plates Price & For Sale in Pakistan | SellSolar',
     description:
-      'Compare solar plate models and prices (550W-610W) in Pakistan. Buy and sell verified new and used Tier-1 solar plates at live market rates.',
-    path: '/solar-plate',
+      'Buy and sell new & used Tier-1 solar plates in Pakistan. Compare 550W, 585W & 645W Longi, Jinko, Canadian Solar & JA Solar plate prices across all cities.',
+    path: '/solar-plates',
     robots: INDEXABLE,
     keywords:
-      'solar plate, solar plate price in Pakistan, 550w solar plate price, 580w solar plate rate, 600w solar panel cost, Tier 1 solar plate, used solar plate',
+      'solar plate, solar plates, solar plate price in Pakistan, 550w solar plate price, 585w solar plate rate, 600w solar panel cost, Tier 1 solar plate, used solar plate',
   },
   'solar-plates-price': {
     title: 'Solar Plates Price in Pakistan Today | Live Rates',
@@ -381,8 +381,7 @@ const PAGE_ALIASES = {
   'tier-1-verification': 'verification',
   'panel-verification': 'verification',
   'tier1-verification': 'verification',
-  'solar-plates': 'solar-panels',
-  'solar-plate': 'solar-panels',
+  'solar-plate': 'solar-plates',
   'change-password': 'password',
   'about-us': 'about',
   'help-center': 'help',
@@ -470,8 +469,8 @@ export function parseLocation(pathname = '/', hash = '') {
     '/solar-inverter': 'solar-inverter',
     '/solar-batteries': 'solar-batteries',
     '/solar-panels': 'solar-panels',
-    '/solar-plates': 'solar-panels',
-    '/solar-plate': 'solar-panels',
+    '/solar-plates': 'solar-plates',
+    '/solar-plate': 'solar-plates',
     '/how-it-works': 'how-it-works',
     '/pricing': 'pricing',
     '/help': 'help',

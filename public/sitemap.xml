@@ -4,51 +4,43 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sellsolar.pk/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/" />
     <image:image>
       <image:loc>https://sellsolar.pk/og-image.jpg</image:loc>
-      <image:title>SellSolar Pakistan - #1 Used Solar Marketplace</image:title>
+      <image:title>SellSolar Pakistan - Solar Plates, Inverters &amp; Batteries</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://sellsolar.pk/prices</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.99</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/prices" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/prices" />
   </url>
   <url>
-    <loc>https://sellsolar.pk/solar-plates-price</loc>
-    <lastmod>2026-10-05</lastmod>
+    <loc>https://sellsolar.pk/solar-plates</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.99</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-plates-price" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/solar-plates-price" />
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-plates" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/solar-plates" />
   </url>
   <url>
     <loc>https://sellsolar.pk/solar-price</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-price" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/solar-price" />
   </url>
   <url>
-    <loc>https://sellsolar.pk/solar-plates</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-plates" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/solar-plates" />
-  </url>
-  <url>
     <loc>https://sellsolar.pk/solar-panels</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-panels" />
@@ -56,7 +48,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/used-solar</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.97</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/used-solar" />
@@ -64,7 +56,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/buy-solar</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.97</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/buy-solar" />
@@ -72,7 +64,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/sell-solar</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/sell-solar" />
@@ -80,7 +72,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/solar-inverter</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-inverter" />
@@ -88,7 +80,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/solar-batteries</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/solar-batteries" />
@@ -96,7 +88,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/calculator</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/calculator" />
@@ -104,7 +96,7 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/dealers</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.93</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/dealers" />
@@ -112,23 +104,23 @@
   </url>
   <url>
     <loc>https://sellsolar.pk/verification</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/verification" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/verification" />
   </url>
   <url>
-    <loc>https://sellsolar.pk/tier-1-verification</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/tier-1-verification" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/tier-1-verification" />
+    <loc>https://sellsolar.pk/news</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sellsolar.pk/news" />
   </url>
   <url>
     <loc>https://sellsolar.pk/install</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.91</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://sellsolar.pk/install" />

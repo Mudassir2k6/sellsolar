@@ -1,4 +1,4 @@
-const pages = ['/', '/prices', '/calculator', '/dealers', '/install', '/contact', '/about', '/blog', '/help', '/solar-price', '/solar-panels', '/solar-inverter', '/solar-batteries'];
+const pages = ['/', '/prices', '/calculator', '/dealers', '/install', '/contact', '/about', '/blog', '/help', '/solar-price', '/solar-plates', '/solar-panels', '/used-solar', '/solar-inverter', '/solar-batteries'];
 
 async function checkSeo(path) {
   const url = 'https://sellsolar.pk' + path;

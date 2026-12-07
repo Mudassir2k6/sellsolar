@@ -34,8 +34,8 @@ export default function SeoCrawlerFallback({ slug = [], meta = {} }) {
       <header>
         <h2 className="text-xl font-bold">{heading}</h2>
         <p>
-          Welcome to <strong>SellSolar.pk</strong> — Pakistan's #1 used solar marketplace and real-time solar equipment pricing directory. 
-          Buy and sell used solar plates, second-hand hybrid inverters, solar batteries, and complete solar systems across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and throughout Pakistan.
+          Welcome to <strong>SellSolar.pk</strong> — Pakistan&apos;s #1 solar marketplace and real-time solar equipment pricing directory. 
+          Buy and sell new or used solar plates, Tier-1 solar panels (Longi, Jinko, Canadian Solar, JA Solar), hybrid solar inverters, lithium batteries, and complete 5kW &amp; 10kW solar systems across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and throughout Pakistan.
         </p>
       </header>
 

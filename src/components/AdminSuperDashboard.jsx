@@ -1093,7 +1093,11 @@ export default function AdminSuperDashboard({
       list = list.filter((u) => !(u.phone || '').trim());
     }
 
-    return list;
+    return [...list].sort((a, b) => {
+      const ta = a?.created_at ? new Date(a.created_at).getTime() : 0;
+      const tb = b?.created_at ? new Date(b.created_at).getTime() : 0;
+      return (Number.isFinite(tb) ? tb : 0) - (Number.isFinite(ta) ? ta : 0);
+    });
   }, [usersList, userRoleFilter, userSearchQuery, userUniquenessFilter, userMetricFilter, user]);
 
   // Handle User Role Change
@@ -6945,13 +6949,14 @@ export default function AdminSuperDashboard({
                         <th className="p-3.5">City & Source</th>
                         <th className="p-3.5">Status</th>
                         <th className="p-3.5">Current Role</th>
+                        <th className="p-3.5">Active Ads</th>
                         <th className="p-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                       {filteredUsersList.length === 0 ? (
                         <tr>
-                          <td colSpan="6" className="p-8 text-center">
+                          <td colSpan="7" className="p-8 text-center">
                             <p className="font-semibold text-gray-700 dark:text-gray-300">No users found matching your search or filters.</p>
                             <p className="text-xs text-gray-500 mt-1">There are {usersList.length} total registered accounts in the system.</p>
                             <button
@@ -6972,6 +6977,18 @@ export default function AdminSuperDashboard({
                         filteredUsersList.map((u) => {
                           const isOwner = (u.email || '').toLowerCase() === 'mudassir2k6@gmail.com';
                           const isActiveUser = u.isCurrentSession || (u.email && u.email.toLowerCase() === (user?.email || '').toLowerCase());
+                          const uEmail = (u.email || '').toLowerCase().trim();
+                          const uId = u.id ? String(u.id) : '';
+                          const activeAdsCount = (listingsList || []).filter((l) => {
+                            if (!l || isListingSoftDeleted(l)) return false;
+                            const st = String(l.status || '').toLowerCase();
+                            if (l.is_ad_disabled || l.is_sold || st === 'disabled' || st === 'inactive' || st === 'draft' || st === 'rejected') {
+                              return false;
+                            }
+                            const lEmail = (l.seller_email || '').toLowerCase().trim();
+                            const lUserId = l.user_id ? String(l.user_id) : '';
+                            return (uId && lUserId && lUserId === uId) || (uEmail && lEmail && lEmail === uEmail);
+                          }).length;
                           return (
                             <tr key={u.id} className={`hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors ${isOwner ? 'bg-purple-50/40 dark:bg-purple-950/20' : isActiveUser ? 'bg-emerald-50/30 dark:bg-emerald-950/10' : ''}`}>
                               <td className="p-3.5">
@@ -6999,6 +7016,11 @@ export default function AdminSuperDashboard({
                                       )}
                                     </div>
                                     <p className="text-[10px] font-mono text-gray-400 truncate max-w-xs">{u.id}</p>
+                                    {u.created_at && (
+                                      <p className="text-[10px] font-semibold text-gray-500 dark:text-gray-400 mt-0.5">
+                                        Joined {new Date(u.created_at).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
+                                      </p>
+                                    )}
                                   </div>
                                 </div>
                               </td>
@@ -7065,6 +7087,17 @@ export default function AdminSuperDashboard({
                                 }`}>
                                   {isOwner ? '👑 Super Admin (Owner)' : u.role === 'super_admin' ? '👑 Super Admin' : u.role === 'admin' ? '🛡️ Admin' : u.role === 'dealer' ? '🏬 Dealer' : '👤 Customer'}
                                 </span>
+                              </td>
+                              <td className="p-3.5">
+                                {activeAdsCount > 0 ? (
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                                    {activeAdsCount} Active
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+                                    0
+                                  </span>
+                                )}
                               </td>
                               <td className="p-3.5 text-right">
                                 <div className="inline-flex items-center gap-2 justify-end flex-wrap">

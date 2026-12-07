@@ -8034,7 +8034,9 @@ export default function AdminSuperDashboard({
               }
               if (isListingSoftDeleted(ad)) return false;
               if (myAdsFilter === 'active') {
-                if (ad.is_sold || ad.status === 'sold' || ad.is_ad_disabled || ad.status === 'disabled') return false;
+                if (!isListingActiveForCount(ad)) return false;
+              } else if (myAdsFilter === 'inactive') {
+                if (!(ad.is_ad_disabled || ad.status === 'disabled' || ad.status === 'inactive')) return false;
               } else if (myAdsFilter === 'sold') {
                 if (!ad.is_sold && ad.status !== 'sold') return false;
               } else if (myAdsFilter === 'pending') {
@@ -8072,7 +8074,7 @@ export default function AdminSuperDashboard({
             const soldInScope = liveScope.filter((a) => a.is_sold || a.status === 'sold').length;
             const pendingInScope = liveScope.filter((a) => a.status === 'pending').length;
             const featuredInScope = liveScope.filter((a) => a.is_featured || a.featured).length;
-            const disabledInScope = liveScope.filter((a) => a.is_ad_disabled || a.status === 'disabled').length;
+            const disabledInScope = liveScope.filter((a) => a.is_ad_disabled || a.status === 'disabled' || a.status === 'inactive').length;
 
             return (
               <div className="space-y-6">
@@ -8189,6 +8191,17 @@ export default function AdminSuperDashboard({
                       }`}
                     >
                       Active ({activeInScope})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMyAdsFilter('inactive')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+                        myAdsFilter === 'inactive'
+                          ? 'bg-orange-600 text-white shadow-xs'
+                          : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
+                      }`}
+                    >
+                      In-Active ({disabledInScope})
                     </button>
                     <button
                       type="button"

@@ -8068,7 +8068,7 @@ export default function AdminSuperDashboard({
                 ? listingsList.filter((a) => isListingSoftDeleted(a)).length
                 : myDeletedAds.length;
             const totalInScope = liveScope.length;
-            const activeInScope = liveScope.filter((a) => !a.is_sold && a.status !== 'sold' && !a.is_ad_disabled && a.status !== 'disabled').length;
+            const activeInScope = liveScope.filter(isListingActiveForCount).length;
             const soldInScope = liveScope.filter((a) => a.is_sold || a.status === 'sold').length;
             const pendingInScope = liveScope.filter((a) => a.status === 'pending').length;
             const featuredInScope = liveScope.filter((a) => a.is_featured || a.featured).length;

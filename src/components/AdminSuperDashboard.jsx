@@ -545,6 +545,25 @@ export default function AdminSuperDashboard({
     [myAdsAll]
   );
 
+  const isListingActiveForCount = (ad) => {
+    if (!ad || isListingSoftDeleted(ad)) return false;
+    const st = String(ad.status || '').toLowerCase();
+    if (ad.is_ad_disabled || ad.is_sold || st === 'disabled' || st === 'inactive' || st === 'draft' || st === 'rejected') {
+      return false;
+    }
+    return true;
+  };
+
+  const activePlatformAdsCount = useMemo(
+    () => (listingsList || []).filter(isListingActiveForCount).length,
+    [listingsList]
+  );
+
+  const activeMyAdsCount = useMemo(
+    () => (myAds || []).filter(isListingActiveForCount).length,
+    [myAds]
+  );
+
   // Load users, listings, inquiries
   const loadData = async () => {
     // 1. Users Map
@@ -3022,7 +3041,7 @@ export default function AdminSuperDashboard({
                       <Package className="h-3.5 w-3.5 text-blue-500" />
                       <span>{effectiveIsAdmin ? 'All Solar Ads' : 'My Solar Ads'}</span>
                     </div>
-                    <span className="text-[10px] text-gray-400 font-mono">({effectiveIsAdmin ? listingsList.length : myAds.length})</span>
+                    <span className="text-[10px] text-gray-400 font-mono">({effectiveIsAdmin ? activePlatformAdsCount : activeMyAdsCount})</span>
                   </button>
 
                   <button
@@ -3145,7 +3164,7 @@ export default function AdminSuperDashboard({
           }`}
         >
           <span>{effectiveIsAdmin ? 'All Ads' : 'My Ads'}</span>
-          <span className="text-[10px] opacity-80 font-mono">({effectiveIsAdmin ? listingsList.length : myAds.length})</span>
+          <span className="text-[10px] opacity-80 font-mono">({effectiveIsAdmin ? activePlatformAdsCount : activeMyAdsCount})</span>
         </button>
 
         <button
@@ -3176,7 +3195,7 @@ export default function AdminSuperDashboard({
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
               }`}
             >
-              Moderation ({listingsList.length})
+              Moderation ({activePlatformAdsCount})
             </button>
 
             <button
@@ -3383,7 +3402,7 @@ export default function AdminSuperDashboard({
               <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                 activeTab === 'my-ads' ? 'bg-amber-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
               }`}>
-                {effectiveIsAdmin ? listingsList.length : myAds.length}
+                {effectiveIsAdmin ? activePlatformAdsCount : activeMyAdsCount}
               </span>
             </button>
 
@@ -3402,7 +3421,7 @@ export default function AdminSuperDashboard({
                   <Tag className="h-4 w-4" />
                   <span>Marketplace Moderation</span>
                 </div>
-                <span className="text-[10px] text-gray-400 font-mono">{listingsList.length}</span>
+                <span className="text-[10px] text-gray-400 font-mono">{activePlatformAdsCount}</span>
               </button>
             )}
 
@@ -3762,7 +3781,7 @@ export default function AdminSuperDashboard({
                     onClick={() => setActiveTab('my-ads')}
                     className="btn-secondary text-xs px-3.5 py-2.5 font-bold"
                   >
-                    My Ads ({myAds.length})
+                    My Ads ({activeMyAdsCount})
                   </button>
                 </div>
               </div>
@@ -3893,7 +3912,7 @@ export default function AdminSuperDashboard({
                         <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Market Listings</p>
                         <Tag className="w-3.5 h-3.5 text-gray-400 group-hover:text-amber-500 transition-colors" />
                       </div>
-                      <p className="text-2xl font-black text-gray-900 dark:text-white mt-1">{listingsList.length}</p>
+                      <p className="text-2xl font-black text-gray-900 dark:text-white mt-1">{activePlatformAdsCount}</p>
                       <span className="text-[10px] text-amber-500 dark:text-amber-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 mt-1">
                         Drill down →
                       </span>
@@ -3907,7 +3926,7 @@ export default function AdminSuperDashboard({
                         <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">My Active Ads</p>
                         <Package className="w-3.5 h-3.5 text-gray-400 group-hover:text-amber-500 transition-colors" />
                       </div>
-                      <p className="text-2xl font-black text-amber-500 mt-1">{effectiveIsAdmin ? listingsList.length : myAds.length}</p>
+                      <p className="text-2xl font-black text-amber-500 mt-1">{effectiveIsAdmin ? activePlatformAdsCount : activeMyAdsCount}</p>
                       <span className="text-[10px] text-amber-500 dark:text-amber-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 mt-1">
                         Drill down →
                       </span>
@@ -3954,7 +3973,7 @@ export default function AdminSuperDashboard({
                         <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">My Total Ads</p>
                         <Package className="w-3.5 h-3.5 text-gray-400 group-hover:text-amber-500 transition-colors" />
                       </div>
-                      <p className="text-2xl font-black text-gray-900 dark:text-white mt-1">{effectiveIsAdmin ? listingsList.length : myAds.length}</p>
+                      <p className="text-2xl font-black text-gray-900 dark:text-white mt-1">{effectiveIsAdmin ? activePlatformAdsCount : activeMyAdsCount}</p>
                       <span className="text-[10px] text-amber-500 dark:text-amber-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 mt-1">
                         Drill down →
                       </span>
@@ -4073,7 +4092,7 @@ export default function AdminSuperDashboard({
                       My Solar Equipment
                     </h3>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      {effectiveIsAdmin ? `Viewing all ${listingsList.length} solar listings live across Pakistan (${myAds.length} personal).` : `You currently have ${myAds.length} solar listings on the SellSolar marketplace.`}
+                      {effectiveIsAdmin ? `Viewing all ${activePlatformAdsCount} active solar listings live across Pakistan (${activeMyAdsCount} personal).` : `You currently have ${activeMyAdsCount} active solar listings on the SellSolar marketplace.`}
                     </p>
                   </div>
                   <button
@@ -4081,7 +4100,7 @@ export default function AdminSuperDashboard({
                     onClick={() => setActiveTab('my-ads')}
                     className="mt-4 btn-secondary text-xs w-full py-2"
                   >
-                    {effectiveIsAdmin ? `Manage All Platform Ads (${listingsList.length})` : `Manage My Ads (${myAds.length})`}
+                    {effectiveIsAdmin ? `Manage All Platform Ads (${activePlatformAdsCount})` : `Manage My Ads (${activeMyAdsCount})`}
                   </button>
                 </div>
 
@@ -8068,7 +8087,7 @@ export default function AdminSuperDashboard({
                     </h1>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                       {effectiveIsAdmin && currentScope === 'all'
-                        ? `Super Admin Control: Managing ${listingsList.length} solar equipment ads across Pakistan live in Supabase.`
+                        ? `Super Admin Control: Managing ${activePlatformAdsCount} active solar equipment ads across Pakistan live in Supabase.`
                         : `Manage your personal equipment listings, mark items as sold, or post new solar hardware.`}
                     </p>
                   </div>
@@ -8099,7 +8118,7 @@ export default function AdminSuperDashboard({
                       <Globe className="w-3.5 h-3.5" />
                       <span>All Platform Ads</span>
                       <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-600 text-white font-mono">
-                        {listingsList.length}
+                        {activePlatformAdsCount}
                       </span>
                     </button>
                     <button
@@ -8114,7 +8133,7 @@ export default function AdminSuperDashboard({
                       <User className="w-3.5 h-3.5" />
                       <span>My Personal Ads</span>
                       <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-600 text-white font-mono">
-                        {myAds.length}
+                        {activeMyAdsCount}
                       </span>
                     </button>
                   </div>

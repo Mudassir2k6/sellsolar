@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-12-07T06:42:05+05:00",
-  "lastUpdatedLabel": "7 Dec 2026, 6:42 am PKT",
+  "lastUpdated": "2026-12-08T11:38:46+05:00",
+  "lastUpdatedLabel": "8 Dec 2026, 11:38 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarboom, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarboom, solarproduction, solarpanel, solarinvestment",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,18 +20,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Nigeria's solar boom faces cost and policy barriers",
-      "summary": "Trending solar coverage from DW.com — use this Nigeria topic for your own posts and SEO content.",
-      "source": "DW.com",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDQtN0RRNGFEcUNmX2hlR1k4UVFqLTVTOXpMYndJSE5kbUJpT1BGTHN2aVA3WmJLVVl4bEl1aml0M2syU1RuLW8wOXNuRUJjRlgxQVRuTnJHQWpfM1pkcUVMczItaGtxcmVRNFM3UUl1aUFMWkgzck5BcXNOYndOU0tNdks0dlpFTG1V0gGLAUFVX3lxTE9TeHBpcklCSGtxczlybjlJREdmdDV1SEVyN0o0ZGJSY0ZTWlhkZ0hmUER2cHY2aGdGSmphNVVYQ3c0cWs2WXo5UzhFQmlWQTB1cHhnUWJQLW43Vm1ZSGE0SzdwMFRhekNlWWFqZjAxamExTjdUOWszS0ZtbDVNNDBuM0RISVJoMm84X2s?oc=5",
-      "tags": [
-        "#solarboom",
-        "#solarNigeria",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "NGYouthSDGs launches national solar energy competition for young Nigerians",
       "summary": "Trending solar coverage from Business News Nigeria — use this Nigeria topic for your own posts and SEO content.",
       "source": "Business News Nigeria",
@@ -42,19 +30,7 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Solar panel overheating sparks fire in Oyo house",
-      "summary": "Trending solar coverage from The Guardian Nigeria News — use this Nigeria topic for your own posts and SEO content.",
-      "source": "The Guardian Nigeria News",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdE1FNFRqVjYybTA2M3JmREhRdDZLWjh2RDdDT1dZaTlDcVJIMWliSXJqWW1rR29aX3dhdFVEam1HMEhHaGdzWUdvX1pYajdteXk2ODI4ZFVxOTFLVWNXT1d4V1E3X0Q0SGlraGdZa2NHTUVUX3dIRE4xVm95ZmprNVg1SHFEa0ZfQWJJd1BRcl90MUYw?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarNigeria",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
+      "id": "tn-3",
       "title": "FG Moves To Tighten Solar Energy Safety Standards As Udeh Inaugurates Inter-agency Committee",
       "summary": "Trending solar coverage from Federal Ministry of Information and National Orientation — use this Nigeria topic for your own posts and SEO content.",
       "source": "Federal Ministry of Information and National Orientation",
@@ -65,14 +41,38 @@
       ]
     },
     {
-      "id": "tn-6",
-      "title": "US solar energy provider targets Nigeria expansion",
-      "summary": "Trending solar coverage from Semafor — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Semafor",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQV1ZQTU5mYzVnM1NUZEpYeEJXRlpVVktLU1Y4R1JJMzhlTG9YcmZMd0pRU2xReFFtRlNoRDRCS0NXN201NHBxR013ZzNSX29PdnBZb1gtVW9XSkt1LUs4dHcwYXdZMHNSSXpfcDl1M0NtaGdIYjY3aXNaSXhLUnRVQlQtQU9lNHBpQ1hJRTcyNUlHb2V1cVlaZmMzelpmb2lG?oc=5",
+      "id": "tn-4",
+      "title": "Africa's Solar Boom Shifts From Mega-Projects to Small-Scale Systems - IEA",
+      "summary": "Trending solar coverage from allAfrica.com — use this Nigeria topic for your own posts and SEO content.",
+      "source": "allAfrica.com",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11NWRmcmNweEljVXhHcW52Zmh0MWwwNXZqdmlqcEVwRHFsWUhrVDh1XzZBazFFaVhsNXBCYVB1WFFLUnJMSnZEMjFGdGlnYm1nWFp0N09KMHg0alk?oc=5",
+      "tags": [
+        "#solarboom",
+        "#solarNigeria",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Nigerian Startup Sunrisal Secures $25,000 ECOWAS Grant to Expand Solar Energy Access",
+      "summary": "Trending solar coverage from MSME Africa — use this Nigeria topic for your own posts and SEO content.",
+      "source": "MSME Africa",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTTdCR0Z5c29RN0lBQUpLR1E1TzVKWGlLUGY3M1lHY1RjZHpMSE53M0N2UTdDa2d2VWpEV0FJVEtYWHZRYUtNeWIzUi1fc2tXSVkxeFdnOXBEaWtwa0pOdUV0Tjc1SUZxdm41d3ptUWczX1EwcFptS2JSTFdSQ1JqbkpCN21FdXVlMFJuQXNQaVRTdmVsX1BEMTVDeUVTSlNyc3Q2Zk91VEpqNkVXYVZSZFJR?oc=5",
       "tags": [
         "#solarenergy",
         "#solarNigeria"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "FG moves to boost local solar production before restricting imports",
+      "summary": "Trending solar coverage from The Guardian Nigeria News — use this Nigeria topic for your own posts and SEO content.",
+      "source": "The Guardian Nigeria News",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSDd6UkJrbG1yeG9MNHppMDBTNW11TUFRckRfUUhjWEpzSUlLMllBbUlZRGRVbl9HdVlzSWswbVRuZ1VTZWFUa09hQzUtUHhPZ241WURaRFJaS1o2VXlqVW5aZWRDYUFubnFLSVVFbHNzakhiT3ZvTjJxdkRRdzdlaGQzTHpsQV9vTk8wX25tVmtubUQtSE1FeA?oc=5",
+      "tags": [
+        "#solarproduction",
+        "#solarNigeria",
+        "#solarenergy"
       ]
     }
   ],
@@ -172,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "505K+"
+          "posts": "503K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -222,10 +222,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "43K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
+    },
+    {
+      "tag": "#solarproduction",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "37K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarproduction/"
     },
     {
       "tag": "#solarpanel",
@@ -236,6 +246,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarinvestment",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "18K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinvestment/"
     }
   ],
   "contentIdeas": [

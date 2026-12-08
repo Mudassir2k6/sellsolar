@@ -2,13 +2,35 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2026-12-07T06:42:05+05:00",
-  "lastUpdatedLabel": "7 Dec 2026, 6:42 am PKT",
+  "lastUpdated": "2026-12-08T11:38:46+05:00",
+  "lastUpdatedLabel": "8 Dec 2026, 11:38 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpowered, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "New Solar Energy Initiative to Target 7,000 Factories Across Egypt",
+      "summary": "Trending solar coverage from CairoScene — use this Egypt topic for your own posts and SEO content.",
+      "source": "CairoScene",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZmxBb0Jxc0tWQmFkenY5aS1IMk9vWmphMEJNQjc2aFhhcExyemRuNjJNbGVPaHJMZjZ5WDFoWTB1ME5XUjRkMWFBQmhsR0FiTE0xNnVhbmNjY2Q5UGk0eEo5RHVVOHlGdmhFZ1BybG5SOFM2NGZtLTM3ZlVDVGFISWE4Mk9MM3VLZ2FWck1wckZGSmFRU3VSNkhR?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "AIIB delegation winds up its visit to Egypt by inspecting solar energy project in Aswan, announces Finance Minister Dr. Maait",
+      "summary": "Trending solar coverage from mof.gov.eg — use this Egypt topic for your own posts and SEO content.",
+      "source": "mof.gov.eg",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQdzItNExvR1ZkNVNaN2t5aGFYaHlWeThTZmJUTTRGUWhRdE5XUEtIdFZ4bnJQVXlZV1FmYk1IOFI3czJhOGtIem9OekZiN0c4X21EMTdXZE8xNWdKU0xvWmc4TTVUOXZ6ZWlNMFZhLUJYSE1UYWQ4a0t6WXpTVGRMbXdyYllZdEhDeTJiWmtsby1PMWZpTTNGeGlteTRnX1dLeXFZelJCaHNqS1VuRVk0RFF5eXU5eXRiUEFINXZiY0VRa3c5RmxWSHJudWRUOVpYMm5tRExFOU9BVlExLXlCdkVYcW14bFRaYkVPeTVuOGliQ01nYzc3ZWx3?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Egypt targets 7,000 factories under solar energy expansion plan",
       "summary": "Trending solar coverage from Fast Company Middle East — use this Egypt topic for your own posts and SEO content.",
       "source": "Fast Company Middle East",
@@ -19,19 +41,7 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "7,000 Egyptian Factories Will Soon Be Solar-powered",
-      "summary": "Trending solar coverage from Crude Oil Prices Today | OilPrice.com — use this Egypt topic for your own posts and SEO content.",
-      "source": "Crude Oil Prices Today | OilPrice.com",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPU2szMjBlNXQ0ckI3Nk02NDlNY3hMZHJqVUFMNm1uLUd1NlBwa0tVLUhUamtCUnRMaExYNUtrV0FSdmZ1Sm1NcnRyQ1d5YU5vbVR0R0c3ekpUUHFVaWtYaGJYSERjZjVpNWZYTFJLWWU2bjRxc0VwRnFheVJESEw2WUtIVGN2N0R4ZGh6cU02VnBCc2VGOUkybU14T2RRaDVDeW1JaDFZUVd2eHBT0gGyAUFVX3lxTFBEX2V3XzRGamd3aHY2enM5MFdBSG1WMDFtQkhBYWV6YWlWQV9RZFF2ekIyZG1wY0pVclRrdGZ1VWZJQUhRZFNPVTRteG0taUVDek5zSjZEM1hEZXg2UTgyenNNbDRZRVlXemMzWWR5a2tneVFOdWV4NUEtLUQ0Z2tYU0ZPazlVMDJZemNxRVdudUR3alkyQkoxbTI3eDNNNEdnazFtb1hVQ3JWQjdQdXoxWEE?oc=5",
-      "tags": [
-        "#solarpowered",
-        "#solarEgypt",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "Egypt Moves to Power 7,000 Factories with Solar Energy",
       "summary": "Trending solar coverage from Egyptian Streets — use this Egypt topic for your own posts and SEO content.",
       "source": "Egyptian Streets",
@@ -42,7 +52,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "IDSC's report: Egypt ranks among top 3 African markets for new solar energy additions",
       "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
       "source": "Egypt Today",
@@ -53,22 +63,11 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Africa’s Unseen Solar Energy Revolution",
       "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
       "source": "CleanTechnica",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Rooftop Revolution: Solar Energy Is Reshaping Egypt’s Oil and Gas Future",
-      "summary": "Trending solar coverage from Egypt Oil & Gas — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egypt Oil & Gas",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMTREN1dRM3l6NG5DUzNJa2VDeXE5eUFzX2M4bjd0RWhTcXdhZl94YmVsSEcyWVd6NVlTR2FnY1dSSEVoeUJWZHlYck5NOEhpYmJXZlVLOTltX0NJU2J4WjlMSmhWTmMzNEJxakl5bWRkNTZXQ1JUaUZsUUF0dEEtNFN1QWNnODNid3NCWG1hUkVBZ3dta2ZKUTdJMzEtQUtqOXNRNE9mXzI?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -171,7 +170,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -181,7 +180,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -191,7 +190,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -201,7 +200,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "505K+"
+          "posts": "503K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -217,21 +216,11 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solaregypt/"
     },
     {
-      "tag": "#solarpowered",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "32K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpowered/"
-    },
-    {
       "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

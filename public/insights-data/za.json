@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2026-12-07T06:42:05+05:00",
-  "lastUpdatedLabel": "7 Dec 2026, 6:42 am PKT",
+  "lastUpdated": "2026-12-08T11:38:46+05:00",
+  "lastUpdatedLabel": "8 Dec 2026, 11:38 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solartechnology",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -31,18 +31,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Warning to solar panel users in South Africa, and Facebook under siege",
-      "summary": "Trending solar coverage from BusinessTech — use this South Africa topic for your own posts and SEO content.",
-      "source": "BusinessTech",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU1k3R29XU3Q3ZU9fUUhYVjhVMGk5X01ENUhIUm00N00yV1FCZkNucm50Q3Uta1N4Z3ZmYkY0OTlyQjRENWp1ZmpmUTlYOVBjbERUNHZ4QlYwUk1hZWZKTEZPQXlIR3NnMjk2dkU5SUZ6V1Etc1UxU1ZQUlU4VTU1dURrVlVsQ1FHWnhpT2YyM2o2NjFJYmljcElIVTgtbHlaejIwS1p5eGlWMktCQ2c0cGZfUnJsSDJVbGc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarSouthAfrica",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "The 339-year-old town known for wine and the longest main street in South Africa now hosts one of the country’s only solar panel manufacturers",
       "summary": "Trending solar coverage from MyBroadband — use this South Africa topic for your own posts and SEO content.",
       "source": "MyBroadband",
@@ -54,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "A visit to a solar panel graveyard reveals new uses rising from waste",
       "summary": "Trending solar coverage from Daily Maverick — use this South Africa topic for your own posts and SEO content.",
       "source": "Daily Maverick",
@@ -66,13 +54,24 @@
       ]
     },
     {
-      "id": "tn-6",
-      "title": "South Africans want solar power but they worry panels will be stolen – study",
-      "summary": "Trending solar coverage from The Conversation — use this South Africa topic for your own posts and SEO content.",
-      "source": "The Conversation",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdDVJVFdlZ1NtVjlLVWgzMXdRVm1ucmJLTDVCSDBHNW1ORUE4bjgxVXFwd3FSdEFhWVhRTkMtTl9ESl9hMnB0Um84ZjlQZzB0dENwZ3JJcWotRlhJTWpyamJYTkFSN2VpdVpCU2RxOWI5M0pMaHBBeG1WSl9XZGt3SVJNTFBhcGRabWowVXpVRGltalBNM3dJQnNkblRod3dJUkdvLW85Slh0dk9LSkE?oc=5",
+      "id": "tn-5",
+      "title": "Fresh global funding continues to accelerate the shift to solar energy",
+      "summary": "Trending solar coverage from Novus Press Bulletin — use this South Africa topic for your own posts and SEO content.",
+      "source": "Novus Press Bulletin",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQakRzWW9USE9ZekpJZkJDaldheWk1MElnd0hrV1JaVmhQbXlteW9HUjdoZ0k1eGNYM2tiUVllU1VZYmliSzVjUV9sQTRDUUVEOTZaQ0ZqN2NoQ1lVUnRCck5Cay04UzM3YnptckI2b0xCR3o1NW0xbzJZYXRuNGdQZGFSWWJFTUplSTYyRFktM3VJUFpabVRjOVF1LVo1d3dNUUs3S3pCa3FabHQy?oc=5",
       "tags": [
-        "#solarpower",
+        "#solarenergy",
+        "#solarSouthAfrica"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Warning to solar panel users in South Africa, and Facebook under siege",
+      "summary": "Trending solar coverage from BusinessTech — use this South Africa topic for your own posts and SEO content.",
+      "source": "BusinessTech",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU1k3R29XU3Q3ZU9fUUhYVjhVMGk5X01ENUhIUm00N00yV1FCZkNucm50Q3Uta1N4Z3ZmYkY0OTlyQjRENWp1ZmpmUTlYOVBjbERUNHZ4QlYwUk1hZWZKTEZPQXlIR3NnMjk2dkU5SUZ6V1Etc1UxU1ZQUlU4VTU1dURrVlVsQ1FHWnhpT2YyM2o2NjFJYmljcElIVTgtbHlaejIwS1p5eGlWMktCQ2c0cGZfUnJsSDJVbGc?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarSouthAfrica",
         "#solarenergy"
       ]
@@ -174,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "505K+"
+          "posts": "503K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -224,10 +223,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solartechnology",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "20K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solartechnology/"
     }
   ],
   "contentIdeas": [

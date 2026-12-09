@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-08T11:38:46+05:00",
-  "lastUpdatedLabel": "8 Dec 2026, 11:38 am PKT",
+  "lastUpdated": "2026-12-09T09:32:01+05:00",
+  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarcapacity, solarimports, solarcentury",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarcapacity, solararrays, solarimports, solarcentury",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -66,13 +66,14 @@
     },
     {
       "id": "tn-6",
-      "title": "Hurt by the Iran war, Bangladesh’s colossal clothing industry pushes for solar energy",
-      "summary": "Trending solar coverage from BusinessMirror — use this United States topic for your own posts and SEO content.",
-      "source": "BusinessMirror",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV21JUW1nY2gyLXhmenVUVzBLelEzTklvaU9OdHd6cFNqQm9TUGNNRDlZdEVURDQ2dzhaWE0xakxDZk1OdlMzSlhEQ1RCc051Skw0enc4YmJsaGpXelZxSENDdjVWc0drclNFR0NCLWVMdU1TMnd6U3d5RXJhU0VzaHJWQ1NUa0kwLXV6czVJTmp2MjAtU1M3bmpSWUEzVzRKOVQ1UFRXQnZfMHpqVjBPOGRsaXU2czR6MWc2ajlGclF5RlE?oc=5",
+      "title": "REPORT: U.S. Solar Capacity Can Now Power Over 50 Million American Homes – SEIA",
+      "summary": "Trending solar coverage from Solar Energy Industries Association — use this United States topic for your own posts and SEO content.",
+      "source": "Solar Energy Industries Association",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNemVaVUNlWUJJN3dQOGctTlVTNU51RTNBX2dBaHJHWnBUUDVkN2JSWF9zT3NTbWZBRXJmaWJLYzV2Q05rc1FkNElvbnJmankwNnhQRmZfLTNsVW8wZWF1S0tTaWdSdEp4XzVTX1dTT29jNDVnNmRoNjJoUHd3c0Rqb2UxT1VPbmtqRFFkSWdn?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarUSA"
+        "#solarcapacity",
+        "#solarUSA",
+        "#solarenergy"
       ]
     }
   ],
@@ -142,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "119K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -212,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarusa/"
@@ -222,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -238,11 +239,21 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarcapacity/"
     },
     {
+      "tag": "#solararrays",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "16K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
+    },
+    {
       "tag": "#solarimports",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "17K+"
+          "posts": "18K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarimports/"

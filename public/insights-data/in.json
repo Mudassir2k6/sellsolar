@@ -2,13 +2,36 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-08T11:38:46+05:00",
-  "lastUpdatedLabel": "8 Dec 2026, 11:38 am PKT",
+  "lastUpdated": "2026-12-09T09:32:01+05:00",
+  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solargrowth",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel, industrializingsolar",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Oneindig Technologies Receives Letter Of Awards From Solar Energy Corporation Of India",
+      "summary": "Trending solar coverage from TradingView — use this India topic for your own posts and SEO content.",
+      "source": "TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPRDNXa2tjSUJmdFk0WTFzYzNOZEtTZ2lOMkthRlUzTXRGVlhIbG5xNWRBLVRWWWc3aGhJWGIxZ2p4T2FtX3lPck1rNFZoa2pXNXhpRzV4NC1pazJCaFZBM0lBMlVyRERJUEM3d2pXdmhHWXp2N2FOU1d5LUlfX2VacGp2NFY3WkVLMC1zdnJ4NEhLOXFia2swalExakJLbWltbWpkV1dvU0RsbFplbWtNaDRqY0pxbnM1dlNMWWFLMTgtaE9sVlFubVRJU3RKQTk0VnVCdWpwSHptVnlYZk40dzc1MGxJYkl4ZjdFQw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarIndia"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "India's Solar Growth Enters a New Era",
+      "summary": "Trending solar coverage from www.pib.gov.in — use this India topic for your own posts and SEO content.",
+      "source": "www.pib.gov.in",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03T1NQNkhPaXhuT0NRSTB0TDhrSmM2WUs4WjVaaGJhMFdpandHOVJBTTlLMURPaGFWR09uS1FhNVVRU294R1N6SlRXUWxjVDBYODVSQlQzZjQ5OWxDUFVweklFVzZTVHJn?oc=5",
+      "tags": [
+        "#solargrowth",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Why India's Renewable Energy Growth Must Move Beyond Solar",
       "summary": "Trending solar coverage from Energetica India Magazine — use this India topic for your own posts and SEO content.",
       "source": "Energetica India Magazine",
@@ -20,18 +43,18 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "IHCL Powers Taj Falaknuma Palace with Solar Energy",
-      "summary": "Trending solar coverage from https://safariindia.com/ — use this India topic for your own posts and SEO content.",
-      "source": "https://safariindia.com/",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYWpETU9XS2FJV3pmYlJXTGsyeS1MUVhIMDVTT2o4MnR4RU1qRk5zVHFRSE40SE5fZWstNUZWY08yVkRrR1llRlpJME9iVVVwemxuVWtaWm1YNl9MN043MXRYTnZXYkh2bWdLdFVzcUlKQWNJekFVLUJrSkZkVXBKQg?oc=5",
+      "id": "tn-4",
+      "title": "National Solar Energy Federation of India (NSEFI) Archives",
+      "summary": "Trending solar coverage from Equitypandit — use this India topic for your own posts and SEO content.",
+      "source": "Equitypandit",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUENuYktfb3U5c0VieHEzNmxiQTIyYVlYSWRUSDFvRVpIRGJOYUVlWEpqY1V5S0c4ZjYtYkV1S3BKa3Zhc3Y0UGQ4VXZGZkloWk5rdTJ2dzZIME9BYmZuZ1oxZXJjX2dzRVptckp4WWxiUkVGUUpxTER0S0QtVnVRbHhEaDRIeGVO?oc=5",
       "tags": [
         "#solarenergy",
         "#solarIndia"
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-5",
       "title": "Policybazaar launches online solar panel insurance in India",
       "summary": "Trending solar coverage from Insurance Asia — use this India topic for your own posts and SEO content.",
       "source": "Insurance Asia",
@@ -43,34 +66,11 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Hurt by Iran war, Bangladesh's colossal clothing industry pushes for solar energy",
-      "summary": "Trending solar coverage from The Economic Times — use this India topic for your own posts and SEO content.",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQVU54eWVqMkNwTk5PcTJXdWctQkRvZVFmVjFGSFk4UEgxaEx0bnJwOFhBN1BGMDlabEgtWUJNZjJMa3N5WVVtektfdnlNblJyekhyaU0tZ1BCbTlISEEtZ3JGY3pqcXdscndQOXBjQlJWYjI4Y21WT0I0bzR2U19YRWhNSzdFT0tDYVh2WjJyWUU5QWJtTVF2bG92dkREQnZ5TVlLbURIUXpfSi1scXoybWEzUFpaQnhzV1p1NGhwM0RpOVpRbmxaSFBOdmFrR2J6SF9LVnYzY0dMUm51VGhoTmZibldUT19aUURLa0dmVnNGbWvSAfgBQVVfeXFMT0lNbHJaQnZzY1kza0JNREEwYnBOdzBpR0YzOWxsQ2dkcEFxUXFQcy1tdXBiTFozSF90LWVIdjVaWW1sLU1QajRaakkyb25MQjFWamhQU1k3YVJkeFFueXh2SjBZemxRcXZaQmRtMUtZUGFGYlBCOTJrQWY3ZkxRdDV0UXN6RUh2WHltcjBpdGVRLTc1MnRGbU9VRTgyTXB4SHhCWmZVM2JtTVhiSV9jdy1EdFNiN1g2eFl0dW5HLV9HRGQzTnZCaHFDWmNvRk1XWmdOSGdrXzRQeVBydlcwZ2RhMDJ3cjdtbkg0RDVUYTlBZVJKWkp4M3Q?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarIndia"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "India's Solar Growth Enters a New Era",
-      "summary": "Trending solar coverage from www.pib.gov.in — use this India topic for your own posts and SEO content.",
-      "source": "www.pib.gov.in",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0zdWs3eGNDRHFqdXJvdktPakc1THZQVVU2b2QwM3JHbFBtcnAwWnItX21pZUs4RXJfZnh0Mld0bFJkemJTZ21ZLW1FcE5hTDAxR18wdjRTS1ZBUFdZcFJxLWxNUldQUkp4?oc=5",
-      "tags": [
-        "#solargrowth",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-6",
-      "title": "Policybazaar launches online solar panel insurance for rooftop installations",
-      "summary": "Trending solar coverage from Fortune India — use this India topic for your own posts and SEO content.",
-      "source": "Fortune India",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUDB5NTFGamF1X1FfZTJFZk1ZOVZQak4zSVZ5RXRrdmEzdmJmdkw4RmkyM29yZ0U1UnVwOENEQ09ZWlNUMkNrejJ3OTk1TlF6ZjlKNEk4M2lCU3pGSWZpMkJBYk9fSS1mX2RqSXRobzJkVkZjSTZkMHJNeTJjbEQxZW85NXQta0hlMUdlbkNkS3NmTHFlUVVSQXBYdmJraVBrUVQyUUUyekhzTk9LV1Zua2lqcjdyQlk4NjZfaEc1QUFrbG1S0gHSAUFVX3lxTE02ZHFLckh5dmthU0c4dFhvYjlVQ2VmMDBHSGVkR09wMmdtMVdHcE1fd3U4dm5FT3BTVWJmWjd1NEU2eDlWN0s5eVlRZC1sdFpObU5QXy1xUzFweE5MSWFPclBpMk5yZDFCRGxqd2lDVlNjU2RsWklqNWo5Q29OSUFFbXhIcGtvMzhGVWl0bU5sR3p3Q3dWeVdxWTNQZDV4THNOOC1ldXQwQnhfaHV3YU5maVN6ZkNOSHN3ZlhJX2VEMzFJMUVMZDlfcUhKTnZybHF3UQ?oc=5",
+      "title": "India’s market for solar panel parts could more than double to USD 7.8 billion by 2028, provided capacity realisation and demand certainty keep pace: CEEW study",
+      "summary": "Trending solar coverage from CEEW — use this India topic for your own posts and SEO content.",
+      "source": "CEEW",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMHlTZGFjSHBpN3E1SjBQTjBTWVU1ZzE0b1FJVGsyRFJYX1U5dktzMXh1WkIzVjZhVUg0NmlvYWx0aEY4UExKU0tkV0ZRZGNJZjV1Sld6SnpocThGazNUclN1cXIydDRDTk1ZZmVpNUlxZXJQNFZoOEROS2tpLUNja3ZWN2tRSGFtbERZQlYxeWtyUkVaN1pES3RhbHAxdFVQaDBLV0puQVZZdjFUck1FcE16UWMtRlU1WGw1S3V3SQ?oc=5",
       "tags": [
         "#solarpanel",
         "#solarIndia",
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "119K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -214,30 +214,40 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarindia/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "37K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
       "tag": "#solargrowth",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "34K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
+    },
+    {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "36K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#industrializingsolar",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "41K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/industrializingsolar/"
     }
   ],
   "contentIdeas": [

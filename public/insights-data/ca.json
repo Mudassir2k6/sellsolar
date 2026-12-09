@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-08T11:38:46+05:00",
-  "lastUpdatedLabel": "8 Dec 2026, 11:38 am PKT",
+  "lastUpdated": "2026-12-09T09:32:01+05:00",
+  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarpanel, solarmovement",
   "trendingNews": [
@@ -32,6 +32,18 @@
     },
     {
       "id": "tn-3",
+      "title": "New Alberta solar panel fee has opaque costing",
+      "summary": "Trending solar coverage from REMI Network - Real Estate Management Industry Network — use this Canada topic for your own posts and SEO content.",
+      "source": "REMI Network - Real Estate Management Industry Network",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTlBsUm82YzhvaEdhci1MTlQzcVVCTkRqTG5tRlZFTEJhdlFyUWIxS0Z2cWhWT1kwdWtLaTJTLXVKMEp1eHQtVzhvNzFqOGdJSUVqR092R2ZoNXdmcFJTLXdqdWhBcndJUG84VVlXbmlMWC1FRm9sLVIzMnFSbmFTTncxb1BjU3RLbGtlOA?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarCanada",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
       "title": "Alberta launches solar panel recycling program",
       "summary": "Trending solar coverage from RealAgriculture — use this Canada topic for your own posts and SEO content.",
       "source": "RealAgriculture",
@@ -43,7 +55,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "How the evolution of solar energy tech mimics our natural world",
       "summary": "Trending solar coverage from Canada's National Observer — use this Canada topic for your own posts and SEO content.",
       "source": "Canada's National Observer",
@@ -54,22 +66,11 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Mattamy Homes taps into sunny Alberta's solar energy",
       "summary": "Trending solar coverage from Yahoo News Canada — use this Canada topic for your own posts and SEO content.",
       "source": "Yahoo News Canada",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1XWkdvT1BXanFranhQa2dib2dNNEJpZDlyWGo2SzZrd2dNRW9YMC1pd2UwbnZ0aUhIYXlNVFJBdUJqUEFJdWdGVjZSdTdjMzgyS0lFYkFwaVBwTWZpR242STFuTmp2QlR6eU1wc3pfS3dXeHFSeG1tR1BkU3RoaVk?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarCanada"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Otter Energy Inc. Passes Solar Energy Milestone",
-      "summary": "Trending solar coverage from Canadian Manufacturing — use this Canada topic for your own posts and SEO content.",
-      "source": "Canadian Manufacturing",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0RSZUpiTmhDOGk1VEdfcHVxcHBjZV9GV2RiYzdXQi1zUzl5ZW9oMTk5NmM4N0FhS3QtcmVMcHpJSm1MYndoVUE2c1FUbHM3cmZHakJfaWozZWJmNF8wb0VreWgtTGt5RFhVMm15aTBVWmRGb2ZtZGwyLURwczdLTHRsc2gyMTI4c1phTnlhdnQ5TlVNRU5QTGhZbmVWUEZaSXl0T0RqTUFXdw?oc=5",
       "tags": [
         "#solarenergy",
         "#solarCanada"
@@ -142,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "975K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "119K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -212,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcanada/"
@@ -222,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

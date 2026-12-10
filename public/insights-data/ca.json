@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-09T09:32:01+05:00",
-  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
+  "lastUpdated": "2026-12-10T13:42:38+05:00",
+  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarpanel, solarmovement",
   "trendingNews": [
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "975K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "119K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "503K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -233,7 +233,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "30K+"
+          "posts": "29K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmovement/"

@@ -2,31 +2,31 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-09T09:32:01+05:00",
-  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
+  "lastUpdated": "2026-12-10T13:42:38+05:00",
+  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarpush, solardeployment, solarpanel, solarsupply, solarinvestments",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Singapore power market to use model that can predict solar output in advance by 2023",
-      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
-      "source": "Singapore Economic Development Board (EDB)",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXhaV1lmN0dPbHY1eWFYNldfMWYzNzdiOERZZklsVFpmSXl3OWVxMFpLUUJYekdTNkpwSk9kOGNEUklodnBOWWN2SmxSLVpfR0UzSFY4Qm5XZ0Fmd3J3dzZRejdNSzl1RXhDNF9ocUt4NU4xYXNRSG9zdDZJVVVHakdPN1pjY2d1RE1SaDhxalc0U3p4RndhN25NOVdHeFlDbmQ1WUlVbXFCS0xmN1NkM1FHa21xdU1SV0VkeGpXY0Vic0k?oc=5",
-      "tags": [
-        "#solaroutput",
-        "#solarSingapore",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
       "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
       "source": "CNA",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNc043QWtOMVNVdms3STBRVXBYcGFLc3R2R1Z1MnY2bjFOUjl2aVNHMjVFZnFLVUFFNFR3UUxuenl4S210NndWVFA1SXJ2X1d3QlpPc2lMMlBKbkprcUhXUjZJNHZTRENtRkJkVmFTaWZaaTBZZFcxeHo2b2hRUXZlb3lzWFhRd2MzSXBJN3JoUkJYOXZ1aXM3ZnUzcWZSWkpTNEl6S2pVdDVGbnM4ajZfSGF4RU80RTQyZUFYRTktSzZRRnpweUtF?oc=5",
       "tags": [
         "#solarpanels",
+        "#solarSingapore",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "Singapore power market to use model that can predict solar output in advance by 2023",
+      "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
+      "source": "Singapore Economic Development Board (EDB)",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXhaV1lmN0dPbHY1eWFYNldfMWYzNzdiOERZZklsVFpmSXl3OWVxMFpLUUJYekdTNkpwSk9kOGNEUklodnBOWWN2SmxSLVpfR0UzSFY4Qm5XZ0Fmd3J3dzZRejdNSzl1RXhDNF9ocUt4NU4xYXNRSG9zdDZJVVVHakdPN1pjY2d1RE1SaDhxalc0U3p4RndhN25NOVdHeFlDbmQ1WUlVbXFCS0xmN1NkM1FHa21xdU1SV0VkeGpXY0Vic0k?oc=5",
+      "tags": [
+        "#solaroutput",
         "#solarSingapore",
         "#solarenergy"
       ]
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "975K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -182,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "119K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "503K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -222,7 +222,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "20K+"
+          "posts": "21K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaroutput/"
@@ -242,7 +242,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "19K+"
+          "posts": "18K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solardeployment/"
@@ -272,7 +272,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "16K+"
+          "posts": "15K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarinvestments/"

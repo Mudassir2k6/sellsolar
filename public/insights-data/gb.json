@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "GB",
   "location": "United Kingdom",
-  "lastUpdated": "2026-12-09T09:32:01+05:00",
-  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
+  "lastUpdated": "2026-12-10T13:42:38+05:00",
+  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarrevolution, solarpanel, solarfires, solargrowth",
   "trendingNews": [
@@ -21,24 +21,24 @@
     },
     {
       "id": "tn-2",
-      "title": "Solar panel owners could earn thousands tax-free under UK trading allowances",
-      "summary": "Trending solar coverage from The Cool Down — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "The Cool Down",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNOWYxQXFROVJ5Z1A4ckJkZ09iS0ZlaG82M003WjIwMUZ4MlNRSTRwV3hiOVNEdVlDeDJEV2dEN2RybV9FeDRqWGs0a3ZPM2ZOSWl2dHl5SVVMTmZ0bF96cVZ0cmk1TEgtOVRvd3ZSUFVVcEFsZVRKdEZPdVBSUDQzQy1UUDQ1UQ?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUK",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "The best solar panels in the UK 2026, according to solar experts",
       "summary": "Trending solar coverage from FMB, Federation of Master Builders — use this United Kingdom topic for your own posts and SEO content.",
       "source": "FMB, Federation of Master Builders",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE93TGJCUGxFSDc5LWxaQ05NakdrRmdPUUdEZXhjeWFOcE1FbGNHeGJtblJHcG9qamxuVE84THJXRmo2OHJrTS1rMVdYZkludGFBUjJVQjhtSExkUEZ4UjB5WXhsNkY3NUxuTGEzS2plejg2QQ?oc=5",
       "tags": [
         "#solarpanels",
+        "#solarUK",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
+      "title": "Solar panel owners could earn thousands tax-free under UK trading allowances",
+      "summary": "Trending solar coverage from The Cool Down — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "The Cool Down",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNOWYxQXFROVJ5Z1A4ckJkZ09iS0ZlaG82M003WjIwMUZ4MlNRSTRwV3hiOVNEdVlDeDJEV2dEN2RybV9FeDRqWGs0a3ZPM2ZOSWl2dHl5SVVMTmZ0bF96cVZ0cmk1TEgtOVRvd3ZSUFVVcEFsZVRKdEZPdVBSUDQzQy1UUDQ1UQ?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarUK",
         "#solarenergy"
       ]
@@ -69,12 +69,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Solar panel grants and UK funding 2026, explained",
-      "summary": "Trending solar coverage from The Independent — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "The Independent",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNXE0SHZsVnNXeVNod2dvUDN0R0M5UnBQa2FONXJFZGZBLXZZd1JMdjZLXzN5cTVaRTNqX0lmbThKNl9FZWw5UnJUTHdzc3MwYkJZZWp2cHV1V1RTX3h2ZTZGS3NHeXV0VEtUOVRZTmFXSjc0NHFQSTJZdi1GdWdyaWpONC0yblR5dE16QlA5eHotMDZCMGhXNTNlRXp5WHRZalZuQ25R?oc=5",
+      "title": "Plug-in solar panels are coming to a shop near you - here's what to know",
+      "summary": "Trending solar coverage from BBC — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBFUXFseTRFMVJaNFU2QlI5SWhQajJCdFFTUjY1V0lCN2JSZmtqQUZocE1mSHZxNTQ3T3pRX1pGMUFMdWVHdVpSeXBlT3pEMy01SmJRVHhfUU1RWnJQ?oc=5",
       "tags": [
-        "#solarpanel",
+        "#solarpanels",
         "#solarUK",
         "#solarenergy"
       ]
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "975K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "119K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "503K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -236,7 +236,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -246,7 +246,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "42K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarfires/"

@@ -2,13 +2,24 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-09T09:32:01+05:00",
-  "lastUpdatedLabel": "9 Dec 2026, 9:32 am PKT",
+  "lastUpdated": "2026-12-10T13:42:38+05:00",
+  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel, industrializingsolar",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Solaryaan launches AIO 3H all-in-one solar energy storage system for Indian homes",
+      "summary": "Trending solar coverage from pv magazine India — use this India topic for your own posts and SEO content.",
+      "source": "pv magazine India",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPY0s3Y2tIWXk4ejcxS0pyc0lEQlpNa0s1OVpnN25rQmUwZFBnWEQ0QlhfbGdqQ2k3c0tVYnl6b3duYWh0R2wycVdFMXNaVlB2RVh3NWxVM0VOMEJLLUhoZkp4Y0FIWktBXzljT0RNenZPMEtfakkyZE93M1JUNkJOc1o2dzF2dUs4ajJLX3I0NS0wbUxwSlBKUFRYTWM2SGRqYmVpODRaYXlGX2NBZ1FlZGVCejBBT0NwenZhTjBNRGo0aVpKYUE?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarIndia"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Oneindig Technologies Receives Letter Of Awards From Solar Energy Corporation Of India",
       "summary": "Trending solar coverage from TradingView — use this India topic for your own posts and SEO content.",
       "source": "TradingView",
@@ -19,7 +30,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "India's Solar Growth Enters a New Era",
       "summary": "Trending solar coverage from www.pib.gov.in — use this India topic for your own posts and SEO content.",
       "source": "www.pib.gov.in",
@@ -31,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "Why India's Renewable Energy Growth Must Move Beyond Solar",
       "summary": "Trending solar coverage from Energetica India Magazine — use this India topic for your own posts and SEO content.",
       "source": "Energetica India Magazine",
@@ -40,17 +51,6 @@
         "#renewableenergy",
         "#solarIndia",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "National Solar Energy Federation of India (NSEFI) Archives",
-      "summary": "Trending solar coverage from Equitypandit — use this India topic for your own posts and SEO content.",
-      "source": "Equitypandit",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUENuYktfb3U5c0VieHEzNmxiQTIyYVlYSWRUSDFvRVpIRGJOYUVlWEpqY1V5S0c4ZjYtYkV1S3BKa3Zhc3Y0UGQ4VXZGZkloWk5rdTJ2dzZIME9BYmZuZ1oxZXJjX2dzRVptckp4WWxiUkVGUUpxTER0S0QtVnVRbHhEaDRIeGVO?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarIndia"
       ]
     },
     {
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "975K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "119K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "503K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -234,20 +234,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#industrializingsolar",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "41K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/industrializingsolar/"
     }
   ],
   "contentIdeas": [

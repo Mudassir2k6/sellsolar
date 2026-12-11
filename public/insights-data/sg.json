@@ -2,13 +2,24 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-10T13:42:38+05:00",
-  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
+  "lastUpdated": "2026-12-11T14:58:02+05:00",
+  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarpush, solardeployment, solarpanel, solarsupply, solarinvestments",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
+      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
+      "source": "The Straits Times",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSingapore"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
       "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
       "source": "CNA",
@@ -20,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "Singapore power market to use model that can predict solar output in advance by 2023",
       "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
       "source": "Singapore Economic Development Board (EDB)",
@@ -29,17 +40,6 @@
         "#solaroutput",
         "#solarSingapore",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
-      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
-      "source": "The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSingapore"
       ]
     },
     {
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "986K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "181K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "501K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
@@ -252,7 +252,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

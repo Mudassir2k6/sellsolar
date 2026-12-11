@@ -2,25 +2,37 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-12-10T13:42:38+05:00",
-  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
+  "lastUpdated": "2026-12-11T14:58:02+05:00",
+  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarboom, solarhome, solarpanel, scalesolar",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Solar panel waste in perspective",
-      "summary": "Trending solar coverage from Australian Geographic — use this Australia topic for your own posts and SEO content.",
-      "source": "Australian Geographic",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTmNZU2pLRS1lb2tBMTJIajZDTUVsZjJlalZXczUtWFFya0NmbzJlT2M5WDVGNmxtblhkY2FOMlVOS0JqWk5QQnRhMU8xLXFaNVh2dmROei0wc3hRbWZrT2FLdlhMVXluSEVWdXNOY05PT1RFcVdrQ3czOHUtN0hkb3h0U2lHS3VESUVsQjVXVlBjcjFTeURrcWV5dGtyei1lNGRFa0JfMUxLTVk1c2dBUjdBbw?oc=5",
+      "title": "The dark side of Australia’s solar boom",
+      "summary": "Trending solar coverage from News.com.au — use this Australia topic for your own posts and SEO content.",
+      "source": "News.com.au",
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQX09qd3M5SkFWMDJ4ME1idG16UTBJSmlyZXAxWWhpX0RZSWhQejlJd1Fkb0xaajlMSGZBdkJ0UDgyWWtRb01zX1l2bi1xZ05lNTZyX0g5TmJ3WGtHSlRLbXZHWXRhRl9yVTVMd2dta3JxMmFocDU5NFppTjAxbk03ZGdGbF9iazlvbkN5YkdlRUtXOFR4cWM0T1FjUzhkaHdCN1BMYzRGUzh0ejlGMXJHUy0zbGFKUUIzNldNOXF3ME0ydjQ4SUZTR0dYeE5yNFZQYUZta05ZLURPSlg3R050OVpOU2dFcnNmZmNYSVVxVnphRzh3TlZHTVNDcjJDOFJGUk93eDNVZ3dWd9IBjwJBVV95cUxQNnM4bHR4V3Boc2ZLX3FvNVlvNHRfX1pZdGxWTnZlYzVtcHBJSHphMmxUaUwtdGVNczhvSmVmUnlpRmI2SXRiZ3FoMjRLMzFLeHE4VjZtUXhTRGdmQzFxTmRGbEFZYm5DZjVZTkNEekcyNUxLYXVzWDA5UWQydUMxOFFnazBuVXFUVGk3VXctU3VSZ2ZodlV2M19NdUsxeWl4U3BuR25QWEstUlhyWEhTVFR4Vm1XOWdWcjg5cThLQTgzc0Rsb0NoVmpRYmxuSWpzRHU2bm51aWNPZC1FRkk0eEEtWFZTcWQ2amhzZUZOQ1JIMEo5SER2aElEU1NvTjRrWkJHRVBsVzd6OC04ZmlN?oc=5",
       "tags": [
-        "#solarpanel",
+        "#solarboom",
         "#solarAustralia",
         "#solarenergy"
       ]
     },
     {
       "id": "tn-2",
+      "title": "Fresh fraud claims hit Albanese government's solar home battery scheme",
+      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
+      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbEk4SHltbnp0NUtWTkszMF80enppUFk1Nkh6T0ZDaUNwQ0o5cXBUNVFTcXU5MzZDTF9SNEUtaUttbzFQMTBWaS1Xb2xWNjFzMWNObG1qdHNENWdobG1UaWhaQW1xbjV2cEgzM1JYUjJIckFSYnJQaFBpaUZ5dl90V0kzanNsY3VwY1lnX21MNmY?oc=5",
+      "tags": [
+        "#solarhome",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "NSW leads Australia with new solar panel recycling mandate",
       "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
       "source": "NSW Government",
@@ -32,11 +44,11 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Silver costs spark push for cheaper solar panel alternatives",
-      "summary": "Trending solar coverage from Mining.com.au — use this Australia topic for your own posts and SEO content.",
-      "source": "Mining.com.au",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbnhjRkVEb2xZcFlHbDlKOENyR252RG1sb2VuQUh0UUx6U3EwY1NtU0dWeERiamI5d2V0WjVJc0ppOE9hTWhBQnpHT3UwVTZyYmtqbHF0aWhSdjdFQWFWN3lqRzVNeFJzeW1KOXZEWERSQXpkN1hQVl9rUzBIXzNpbEE0Y2o0SVp0Q3FZ?oc=5",
+      "id": "tn-4",
+      "title": "Solar panel waste in perspective",
+      "summary": "Trending solar coverage from Australian Geographic — use this Australia topic for your own posts and SEO content.",
+      "source": "Australian Geographic",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTmNZU2pLRS1lb2tBMTJIajZDTUVsZjJlalZXczUtWFFya0NmbzJlT2M5WDVGNmxtblhkY2FOMlVOS0JqWk5QQnRhMU8xLXFaNVh2dmROei0wc3hRbWZrT2FLdlhMVXluSEVWdXNOY05PT1RFcVdrQ3czOHUtN0hkb3h0U2lHS3VESUVsQjVXVlBjcjFTeURrcWV5dGtyei1lNGRFa0JfMUxLTVk1c2dBUjdBbw?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -44,23 +56,11 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Rooftop solar waste is growing. Some experts say $10 fee per panel could help",
-      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWkFOaUkwWmtCc3otVGlNdjNsUEZLRzc5QjlNczkyUEdQU1pLX0Nlb1FBa1JPX1lobXI4Tm5fRVBocVpJTVNtdUp1am80eEF2Nk1kUnphU2JJd2Rla0Nwc0JueWVoZU1pZDJDNm5heDVHWVZwOHdOQ3kxQ3VSUWp4VDdhc1Bod3UtTTVXM1NrSU5MSVozYVE5a0lLT25xQQ?oc=5",
-      "tags": [
-        "#solarwaste",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-5",
-      "title": "Australia cancels solar panel recycling pilot, considers ‘next steps’",
-      "summary": "Trending solar coverage from pv magazine Global — use this Australia topic for your own posts and SEO content.",
-      "source": "pv magazine Global",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQc3FQaS1jMk5rSTZMY25KdVkzSjNCMFh4bjB2N2lQUUNPTnV1QmRGYkRSaWFxVUpBRkxKc0FkcGRDbnFVYzVEVndKMHhaeUdWeklxQnU3TVFoNkN4b1hiMEN5cW9JYWFjZXZacDBreTZFVkdIaFd1elFsd05pS3lrRkFoZlFzd3BpakNOQTA5MGU5SmFVVWJsNGo0U2stS1RPV1BlbFB2Z0ZOaXBSN1E?oc=5",
+      "title": "The best solar panel installers in Canberra [Updated for 2026]",
+      "summary": "Trending solar coverage from Region Canberra — use this Australia topic for your own posts and SEO content.",
+      "source": "Region Canberra",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9iUEQ2Nk9RNDcxV0luamlBQ1lVQkx2WnhFaGhWN1NHZ2djMkt0RUYyRXQ3T25va0NyMHZLMzVoZi1sQUQtSVRRX1Vabk9tOTlrWmxrNDF4MDNXLW5YblV5VUQzbzRYVjYyOFpBOTB4Tkx2RmY4?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -69,10 +69,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Global Warming and Solar Panel Performance in Australia",
-      "summary": "Trending solar coverage from Energy Matters — use this Australia topic for your own posts and SEO content.",
-      "source": "Energy Matters",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcjRReXM1VnlrWWZZTXgxUXBzdTJONTBVRVF3YTl6OEJ0NHI5dHRKTERYWG83ekpiS0lZWjRrbG1xRTU5bGRkY29PYUNpMjhoVjZOdGtrLUhhbUUwU3cxaXF5NGpJWDgwZHJsZ1JFX1FvNW1RTlVrS3RlS0FuNDM5MmpjbUxXRlp6ZExZbEhOam1KSG1BWl9xRTM0WlZMUQ?oc=5",
+      "title": "Australian-first research hub dedicated to solar panel recycling opens at UNSW Sydney",
+      "summary": "Trending solar coverage from UNSW Sydney — use this Australia topic for your own posts and SEO content.",
+      "source": "UNSW Sydney",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSUxiMDFrdzVMNThyeVFJcVdZUC1XYVBOVk5lTFpfQ2pYMHhpSWdYaElpNGFWVlNOOWlsUEhQQS1yTzBZeVEwN040VkZLcDVkRHgtMk55VXkwenhtVE43a2kxTmFNQzVFRW9NS3pSY2I5RHQ4OHlMNER2a1N6bFdrRHhpdUg2eTFrWHJUSVdTeExPcWIyeE9kZkR1TGVIZFQwV0Y3VGJpTzZMQ2swZWJfbkNOeDUzelB6djA4UWhqYUJCQQ?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "986K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "181K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "501K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,10 +216,30 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
+    },
+    {
+      "tag": "#solarboom",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "44K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
+    },
+    {
+      "tag": "#solarhome",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "23K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarhome/"
     },
     {
       "tag": "#solarpanel",
@@ -232,14 +252,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solarwaste",
+      "tag": "#scalesolar",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "25K+"
+          "posts": "28K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarwaste/"
+      "searchUrl": "https://www.instagram.com/explore/tags/scalesolar/"
     }
   ],
   "contentIdeas": [

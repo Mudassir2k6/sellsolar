@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2026-12-10T13:42:38+05:00",
-  "lastUpdatedLabel": "10 Dec 2026, 1:42 pm PKT",
+  "lastUpdated": "2026-12-11T14:58:02+05:00",
+  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel",
   "trendingNews": [
@@ -43,24 +43,24 @@
     },
     {
       "id": "tn-4",
-      "title": "A visit to a solar panel graveyard reveals new uses rising from waste",
-      "summary": "Trending solar coverage from Daily Maverick — use this South Africa topic for your own posts and SEO content.",
-      "source": "Daily Maverick",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUU9PWW9jMVFCNE5Uc3NtM2RwejRqS3EtNEMwQzF1SjdZeFdLWmJyWGRyZ3dTaEJSeldvbElxSW1ydTJBYXFMUGRWcU9mcEJPZktEUWRiT0JpUmxtcTJJZ1lIdU02eDV1UnU1R29NM3ZzSjBTRnR0Q3lFNTFiaGJQQ3NRcGtaQk1PNGltLV9KU3BaZTVCVGxTV2pud1BGSWNaQWdJSmlyLWZ2NC05TnBPY0ZLNGVHdw?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarSouthAfrica",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "South Africans want solar power but they worry panels will be stolen – study",
       "summary": "Trending solar coverage from The Conversation — use this South Africa topic for your own posts and SEO content.",
       "source": "The Conversation",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdDVJVFdlZ1NtVjlLVWgzMXdRVm1ucmJLTDVCSDBHNW1ORUE4bjgxVXFwd3FSdEFhWVhRTkMtTl9ESl9hMnB0Um84ZjlQZzB0dENwZ3JJcWotRlhJTWpyamJYTkFSN2VpdVpCU2RxOWI5M0pMaHBBeG1WSl9XZGt3SVJNTFBhcGRabWowVXpVRGltalBNM3dJQnNkblRod3dJUkdvLW85Slh0dk9LSkE?oc=5",
       "tags": [
         "#solarpower",
+        "#solarSouthAfrica",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Ecoprogetti breathes new life into solar panel factory in South Africa",
+      "summary": "Trending solar coverage from Green Building Africa — use this South Africa topic for your own posts and SEO content.",
+      "source": "Green Building Africa",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRzhrZUIwa2d0V25SR19jQXFoU1NLR0RXdWZUX216OFhEdW94N3hzZmdvNkdVeTVLZEZqZmpPUTluQV82TkpVWWxPSTdmeXVMeUc5eFQtenJwS3I3VzAyRkE1WlFNMGh1aEJkRnFUWjdfWUVFQW9EQWw2VnBQZlM0aE9JVTZicTZyQzdjbmlPYWV3dVlaQ05UNURITzJqNWFkRVYxaFNidHd5UEk2Mnc?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarSouthAfrica",
         "#solarenergy"
       ]
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "986K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "181K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "501K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsouthafrica/"

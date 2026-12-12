@@ -5,18 +5,19 @@
 // with isCarriedForward: true so the UI can lightly highlight them.
 
 export const AUTO_FETCHED_RATES = {
-  "lastRunIso": "2026-12-11T09:31:45.861Z",
-  "reportDate": "11-Dec-2026",
-  "version": "auto-11-Dec-2026-96-6",
+  "lastRunIso": "2026-12-12T09:58:53.306Z",
+  "reportDate": "12-Dec-2026",
+  "version": "auto-12-Dec-2026-104-5",
   "summary": {
     "totalChecked": 305,
-    "updatedCount": 6,
-    "liveMatchedCount": 96,
-    "carriedForwardCount": 209,
+    "updatedCount": 5,
+    "liveMatchedCount": 104,
+    "carriedForwardCount": 201,
     "sourcesChecked": [
       "roshanex.pk",
       "multichoicesolar.pk",
       "pakistansolarprices.com",
+      "solarpricepakistan.com.pk",
       "alladin.pk",
       "sunsolar.pk",
       "jbmssolar.pk",
@@ -45,9 +46,10 @@ export const AUTO_FETCHED_RATES = {
       "hamariweb.com"
     ],
     "sourceHits": {
-      "pakistansolarprices.com": 7,
-      "sunsolar.pk": 32,
-      "roshanex.pk": 12,
+      "pakistansolarprices.com": 4,
+      "solarpricepakistan.com.pk": 14,
+      "sunsolar.pk": 30,
+      "roshanex.pk": 11,
       "alladin.pk": 17,
       "multichoicesolar.pk": 28
     }
@@ -57,17 +59,17 @@ export const AUTO_FETCHED_RATES = {
       "category": "panel",
       "brand": "LONGi",
       "model": "Longi 645W BF",
-      "rate": 41.25,
+      "rate": 42.25,
       "prevRate": 41.25,
-      "change": 0,
-      "status": "stable",
+      "change": 1,
+      "status": "up",
       "baseRateAtFetch": 41.25,
-      "externalMarketRate": 43.5,
+      "externalMarketRate": 44.5,
       "isCarriedForward": false,
       "rateSource": "pakistansolarprices.com",
       "matchedUrl": "https://pakistansolarprices.com/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|astronergy|astro 620w": {
       "category": "panel",
@@ -79,11 +81,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 37,
       "externalMarketRate": 40.5,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|astronergy|astro 625w": {
       "category": "panel",
@@ -94,12 +96,12 @@ export const AUTO_FETCHED_RATES = {
       "change": 0,
       "status": "stable",
       "baseRateAtFetch": 37,
-      "externalMarketRate": 38,
+      "externalMarketRate": 40.75,
       "isCarriedForward": false,
-      "rateSource": "sunsolar.pk",
-      "matchedUrl": "https://sunsolar.pk/product/astronergy-625w-n-type-bifacial-panel/",
-      "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|astronergy|astro 720w": {
       "category": "panel",
@@ -111,11 +113,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 38.5,
       "externalMarketRate": 40.5,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|jinko solar|jinko 585w": {
       "category": "panel",
@@ -126,44 +128,44 @@ export const AUTO_FETCHED_RATES = {
       "change": -0.25,
       "status": "down",
       "baseRateAtFetch": 38,
-      "externalMarketRate": 41,
+      "externalMarketRate": 43.75,
       "isCarriedForward": false,
-      "rateSource": "pakistansolarprices.com",
-      "matchedUrl": "https://pakistansolarprices.com/",
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|jinko solar|jinko 645w": {
       "category": "panel",
       "brand": "Jinko Solar",
       "model": "Jinko 645W",
-      "rate": 39.5,
-      "prevRate": 39.25,
-      "change": 0.25,
-      "status": "up",
+      "rate": 39.25,
+      "prevRate": 39.5,
+      "change": -0.25,
+      "status": "down",
       "baseRateAtFetch": 39.25,
-      "externalMarketRate": 43,
+      "externalMarketRate": 42.75,
       "isCarriedForward": false,
-      "rateSource": "pakistansolarprices.com",
-      "matchedUrl": "https://pakistansolarprices.com/",
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|canadian solar|canadian 585w": {
       "category": "panel",
       "brand": "Canadian Solar",
       "model": "Canadian 585W",
-      "rate": 40.95,
-      "prevRate": 40.25,
-      "change": 0.7,
-      "status": "up",
+      "rate": 39.95,
+      "prevRate": 40.95,
+      "change": -1,
+      "status": "down",
       "baseRateAtFetch": 40.25,
-      "externalMarketRate": 44,
+      "externalMarketRate": 43,
       "isCarriedForward": false,
       "rateSource": "pakistansolarprices.com",
       "matchedUrl": "https://pakistansolarprices.com/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|canadian solar|canadian 625w": {
       "category": "panel",
@@ -175,11 +177,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 40,
       "externalMarketRate": 43.75,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|canadian solar|canadian 630w hjt": {
       "category": "panel",
@@ -195,23 +197,23 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|osda|osda 585w": {
       "category": "panel",
       "brand": "OSDA",
       "model": "Osda 585W",
       "rate": 34.5,
-      "prevRate": 34.5,
-      "change": 0,
-      "status": "stable",
+      "prevRate": 34,
+      "change": 0.5,
+      "status": "up",
       "baseRateAtFetch": 34.5,
       "externalMarketRate": 38.75,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|osda|osda 615w": {
       "category": "panel",
@@ -227,7 +229,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|trox|trox 590w": {
       "category": "panel",
@@ -243,7 +245,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|korean|korean 585w": {
       "category": "panel",
@@ -259,7 +261,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|korean|korean 615w": {
       "category": "panel",
@@ -271,11 +273,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 35.5,
       "externalMarketRate": 42,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|korean|korean 670w": {
       "category": "panel",
@@ -291,7 +293,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|korean|korean 715w": {
       "category": "panel",
@@ -303,11 +305,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 38.5,
       "externalMarketRate": 41,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|inverex|inverex mustang 620w": {
       "category": "panel",
@@ -319,11 +321,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 42,
       "externalMarketRate": 43,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|inverex|inverex jollywood 625w": {
       "category": "panel",
@@ -339,7 +341,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|inverex|inverex mustang 720w": {
       "category": "panel",
@@ -355,7 +357,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|yingli|yingli 630w": {
       "category": "panel",
@@ -366,12 +368,12 @@ export const AUTO_FETCHED_RATES = {
       "change": 0.25,
       "status": "up",
       "baseRateAtFetch": 36.25,
-      "externalMarketRate": 38,
+      "externalMarketRate": 40.75,
       "isCarriedForward": false,
-      "rateSource": "sunsolar.pk",
-      "matchedUrl": "https://sunsolar.pk/product/yingli-630w-n-type-bifacial/",
-      "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|aiko|aiko 640w": {
       "category": "panel",
@@ -383,11 +385,11 @@ export const AUTO_FETCHED_RATES = {
       "status": "stable",
       "baseRateAtFetch": 41.75,
       "externalMarketRate": 41.5,
-      "isCarriedForward": true,
-      "rateSource": "carried_forward",
-      "matchedUrl": null,
-      "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "isCarriedForward": false,
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
+      "tier": "primary",
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|aiko|aiko 650w": {
       "category": "panel",
@@ -403,39 +405,39 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|aiko|aiko 665w": {
       "category": "panel",
       "brand": "Aiko",
       "model": "Aiko 665W",
-      "rate": 40.71,
-      "prevRate": 42.5,
-      "change": -1.79,
-      "status": "down",
+      "rate": 42.5,
+      "prevRate": 40.71,
+      "change": 1.79,
+      "status": "up",
       "baseRateAtFetch": 42.5,
-      "externalMarketRate": 42.11,
+      "externalMarketRate": 43.9,
       "isCarriedForward": false,
-      "rateSource": "roshanex.pk",
-      "matchedUrl": "https://roshanex.pk/aiko-stellar-3n72-665w-n-type-abc-bifacial-solar-panel/",
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|aiko|aiko 770w": {
       "category": "panel",
       "brand": "Aiko",
       "model": "Aiko 770W",
-      "rate": 44.5,
-      "prevRate": 43.5,
-      "change": 1,
-      "status": "up",
+      "rate": 43.5,
+      "prevRate": 44.5,
+      "change": -1,
+      "status": "down",
       "baseRateAtFetch": 43.5,
-      "externalMarketRate": 45,
+      "externalMarketRate": 44,
       "isCarriedForward": false,
-      "rateSource": "pakistansolarprices.com",
-      "matchedUrl": "https://pakistansolarprices.com/",
+      "rateSource": "solarpricepakistan.com.pk",
+      "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|lefn|lefn 640w": {
       "category": "panel",
@@ -451,7 +453,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|ja solar|ja 590w": {
       "category": "panel",
@@ -467,7 +469,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "pakistansolarprices.com",
       "matchedUrl": "https://pakistansolarprices.com/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "panel|ja solar|ja 625w": {
       "category": "panel",
@@ -483,7 +485,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "pakistansolarprices.com",
       "matchedUrl": "https://pakistansolarprices.com/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|veyron 1.6kw": {
       "category": "inverter",
@@ -499,7 +501,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|veyron 2.6kw": {
       "category": "inverter",
@@ -515,7 +517,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|veyron 4.2kw": {
       "category": "inverter",
@@ -531,7 +533,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/inverex-veyron-ii-4-2kw-hybrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|veyron 6kw": {
       "category": "inverter",
@@ -547,7 +549,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|yukon 5.6kw": {
       "category": "inverter",
@@ -563,7 +565,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 3.6kw single phase ip65": {
       "category": "inverter",
@@ -579,7 +581,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 6kw single phase ip65": {
       "category": "inverter",
@@ -595,7 +597,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 6.6kw single phase ip65": {
       "category": "inverter",
@@ -611,7 +613,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 8kw single phase ip65": {
       "category": "inverter",
@@ -627,7 +629,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 10kw single phase ip65": {
       "category": "inverter",
@@ -643,7 +645,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 8kw 3-phase hybrid": {
       "category": "inverter",
@@ -659,7 +661,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/inverex-nitrox-8kw-48v-3-phase-hybrid-solar-inverter-5g/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 13kw 3-phase hybrid": {
       "category": "inverter",
@@ -675,7 +677,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/inverex-nitrox-13kw-48v-3-phase-hybrid-solar-inverter-5g/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 16kw 3-phase hybrid": {
       "category": "inverter",
@@ -691,7 +693,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 20kw 3-phase hybrid": {
       "category": "inverter",
@@ -707,7 +709,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 30kw + 30kwh high voltage (with backup)": {
       "category": "inverter",
@@ -723,7 +725,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/inverex-nitrox-30kw-hv-3-phase-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 50kw + 50kwh high voltage (with backup)": {
       "category": "inverter",
@@ -739,7 +741,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|inverex|nitrox 80kw + 80kwh high voltage (with backup)": {
       "category": "inverter",
@@ -755,7 +757,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|8kw pv-16000": {
       "category": "inverter",
@@ -771,7 +773,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|12kw pv-16000": {
       "category": "inverter",
@@ -787,7 +789,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|1.6kw pv-3200": {
       "category": "inverter",
@@ -803,7 +805,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/itel-1-6kw-ip54-hybrid-solar-inverter",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|3kw pro pv-4500": {
       "category": "inverter",
@@ -819,7 +821,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|4kw pro pv-6000": {
       "category": "inverter",
@@ -835,7 +837,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|6kw pro pv-8000": {
       "category": "inverter",
@@ -851,7 +853,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|6.6kw pv-13000 sp": {
       "category": "inverter",
@@ -867,7 +869,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|itel 12kw hybrid ip-66": {
       "category": "inverter",
@@ -883,7 +885,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|daewoo|daewoo 10kw hybrid sp ip65 inverter": {
       "category": "inverter",
@@ -899,7 +901,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 10kw on-grid (3-phase)": {
       "category": "inverter",
@@ -915,7 +917,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 15kw on-grid (3-phase)": {
       "category": "inverter",
@@ -931,7 +933,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 33kw on-grid (3-phase)": {
       "category": "inverter",
@@ -947,7 +949,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 40kw on-grid (3-phase)": {
       "category": "inverter",
@@ -963,7 +965,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 10kw hybrid (3-phase)": {
       "category": "inverter",
@@ -979,7 +981,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 15kw hybrid (3-phase)": {
       "category": "inverter",
@@ -995,7 +997,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 20kw hybrid (3-phase)": {
       "category": "inverter",
@@ -1011,7 +1013,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/growatt-20kw-hybrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 25kw hybrid (3-phase)": {
       "category": "inverter",
@@ -1027,7 +1029,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/growatt-25kw-hybrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|growatt|growatt 6kw ip65 hybrid (single phase)": {
       "category": "inverter",
@@ -1043,7 +1045,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton eco 6600 wifi 6.2kw": {
       "category": "inverter",
@@ -1059,7 +1061,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-eco-6600/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 6500 4.5kw": {
       "category": "inverter",
@@ -1075,7 +1077,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-6500-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 9000 6.2kw": {
       "category": "inverter",
@@ -1091,7 +1093,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-eco-6600/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 9055 6.5kw dual mppt": {
       "category": "inverter",
@@ -1107,7 +1109,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-pv9055-6-5kw-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 11008 8kw dual mppt": {
       "category": "inverter",
@@ -1123,7 +1125,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-krypton-11008-8kw-hybrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 12002 8.5kw 7\" hmi": {
       "category": "inverter",
@@ -1139,7 +1141,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-pv-12002-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 13002 10kw 7\" hmi": {
       "category": "inverter",
@@ -1155,7 +1157,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-13002-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|krypton 15002 11.5kw 7\" hmi": {
       "category": "inverter",
@@ -1171,7 +1173,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-krypton-pv-15002-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|xenon 12066 ip66 6kw hmi lcd 7'": {
       "category": "inverter",
@@ -1187,7 +1189,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|zynex 8kw 3mppt pv16000w": {
       "category": "inverter",
@@ -1203,7 +1205,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zynex-8kw-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|knox|zynex 10kw 3mppt pv18000w": {
       "category": "inverter",
@@ -1219,7 +1221,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zynex-10kw-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 6.6kw pv12000w": {
       "category": "inverter",
@@ -1235,7 +1237,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-zapher-6-6kw-pv12000w",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 9.2kw pv16000w": {
       "category": "inverter",
@@ -1251,7 +1253,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-16000-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 11.2kw pv18000w": {
       "category": "inverter",
@@ -1267,7 +1269,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-11-2kw-ip66-18000w-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 12kw.3p pv18000w": {
       "category": "inverter",
@@ -1283,7 +1285,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-12kw3-phase-pv18000w-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 15kw.3p pv24000w": {
       "category": "inverter",
@@ -1299,7 +1301,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-15kw-3-phase-pv24000w-input-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 20kw.3p pv30000w": {
       "category": "inverter",
@@ -1315,7 +1317,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-20kw-3-phase-pv30000w-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 30kw.3p pv48000w-hv": {
       "category": "inverter",
@@ -1331,7 +1333,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-30kw-3-phase-pv48000w-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|zapher|zapher 50kw.3p pv65000w-hv": {
       "category": "inverter",
@@ -1347,7 +1349,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-zapher-50kw-3-phase-pv65000w-hv-hybrid-solar-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|asw|asw 5000-t pv7.5kw": {
       "category": "inverter",
@@ -1363,7 +1365,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-asw-5000-t-ongrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|asw|asw 6000-t pv9kw": {
       "category": "inverter",
@@ -1379,7 +1381,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-asw6000-t-ongrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|asw|asw 8k-lt-g2 pv12kw": {
       "category": "inverter",
@@ -1395,7 +1397,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-asw8k-lt-g2-pv-12kw-ongrid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 10kw pv15kw": {
       "category": "inverter",
@@ -1411,7 +1413,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-xerox-g4-10kw-on-grid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 10.2 pv17kw": {
       "category": "inverter",
@@ -1427,7 +1429,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|asw|asw 12k-lt-g2 pv18kw": {
       "category": "inverter",
@@ -1443,7 +1445,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-asw-12k-lt-g2-on-grid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|asw|asw 13k-lt-g2 pv19.5kw": {
       "category": "inverter",
@@ -1459,7 +1461,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-asw13k-lt-g2-on-grid-inverter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 15.2 pv23kw": {
       "category": "inverter",
@@ -1475,7 +1477,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 20.2 pv30kw": {
       "category": "inverter",
@@ -1491,7 +1493,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 25.2 pv38kw": {
       "category": "inverter",
@@ -1507,7 +1509,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 30k/45kpv": {
       "category": "inverter",
@@ -1523,7 +1525,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 45k/60kpv": {
       "category": "inverter",
@@ -1539,7 +1541,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 50k/75kpv": {
       "category": "inverter",
@@ -1555,7 +1557,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 60k/90kpv": {
       "category": "inverter",
@@ -1571,7 +1573,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|xerox|xerox g4 pro 125k/187.5kpv with afci": {
       "category": "inverter",
@@ -1587,7 +1589,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|06 kw single phase": {
       "category": "inverter",
@@ -1603,7 +1605,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|08 kw single phase": {
       "category": "inverter",
@@ -1619,7 +1621,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|10 kw single phase": {
       "category": "inverter",
@@ -1635,7 +1637,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/saj-10kw-single-phase-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|12 kw single phase": {
       "category": "inverter",
@@ -1651,7 +1653,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/saj-12kw-three-phase-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|12 kw three phase": {
       "category": "inverter",
@@ -1667,7 +1669,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/saj-12kw-three-phase-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|16 kw three phase": {
       "category": "inverter",
@@ -1683,7 +1685,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/saj-16kw-three-phase-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|saj|20 kw three phase": {
       "category": "inverter",
@@ -1699,7 +1701,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/saj-20kw-three-phase-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|itel|8kw pv-16000 3p": {
       "category": "inverter",
@@ -1715,7 +1717,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|6kw lcd hybrid inverter": {
       "category": "inverter",
@@ -1731,7 +1733,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|8kw lcd hybrid inverter": {
       "category": "inverter",
@@ -1747,7 +1749,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|10kw lcd hybrid inverter": {
       "category": "inverter",
@@ -1763,7 +1765,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|12kw lcd sp hybrid inverter": {
       "category": "inverter",
@@ -1779,7 +1781,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|12kw 3-phase lcd solar inverter": {
       "category": "inverter",
@@ -1795,7 +1797,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|15kw 3-phase lcd solar inverter": {
       "category": "inverter",
@@ -1811,7 +1813,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|lcd series|20kw 3-phase lcd solar inverter": {
       "category": "inverter",
@@ -1827,7 +1829,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|solis|solis 06kw plus hybrid inverter": {
       "category": "inverter",
@@ -1843,7 +1845,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|solis|solis 08kw plus hybrid inverter": {
       "category": "inverter",
@@ -1859,7 +1861,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|solis|solis 10kw plus hybrid inverter": {
       "category": "inverter",
@@ -1875,7 +1877,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/solis-10kw-hybrid-inverter-single-phase/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|goodwe|goodwe 15 kw hv inverter - et model": {
       "category": "inverter",
@@ -1891,7 +1893,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/goodwe-15kw-hybrid-inverter-3-phase-lv-ip66",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|goodwe|goodwe 30 kw hv inverter - et model": {
       "category": "inverter",
@@ -1907,7 +1909,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/goodwe-gw30k-et-30kw-three-phase-hybrid-inverter/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|goodwe|goodwe 50 kw hv inverter": {
       "category": "inverter",
@@ -1923,7 +1925,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|goodwe|goodwe 100 kw hv inverter": {
       "category": "inverter",
@@ -1939,7 +1941,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|goodwe|goodwe 15kw hybrid 3-phase low voltage": {
       "category": "inverter",
@@ -1955,7 +1957,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/goodwe-15kw-hybrid-inverter-3-phase-lv-ip66",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "inverter|huawei|sun2000-10ktl-m1 (10kw 3-phase)": {
       "category": "inverter",
@@ -1971,7 +1973,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|inverex|inverex lithium-ion 1.2kwh (12v 100ah) ip20": {
       "category": "battery",
@@ -1987,7 +1989,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/inverex-12v-100ah-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|inverex|inverex lithium-ion 2.5kwh (24v 100ah) ip20": {
       "category": "battery",
@@ -2003,7 +2005,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|inverex|inverex lithium-ion 5.1kwh (48v 100ah) ip20": {
       "category": "battery",
@@ -2019,7 +2021,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|inverex|inverex lithium-ion 11.8kwh (48v 230ah) ip20": {
       "category": "battery",
@@ -2035,7 +2037,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|inverex|inverex lithium-ion 16kwh (48v 320ah) ip20": {
       "category": "battery",
@@ -2051,7 +2053,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|inverex|inverex lithium-ion 5.3kwh (48v 100ah) ip65": {
       "category": "battery",
@@ -2067,7 +2069,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|itel|12v 100ah": {
       "category": "battery",
@@ -2083,7 +2085,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|itel|25v 100ah": {
       "category": "battery",
@@ -2099,7 +2101,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/itel-25-6v-100ah-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|itel|25v 200ah": {
       "category": "battery",
@@ -2115,7 +2117,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|itel|51v 100ah": {
       "category": "battery",
@@ -2131,7 +2133,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|itel|51v 200ah": {
       "category": "battery",
@@ -2147,7 +2149,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|itel|51v 314ah": {
       "category": "battery",
@@ -2163,7 +2165,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/itel-16kwh-51-2v-314ah-lifepo4-lithium-battery-ip20",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|daewoo|daewoo lithion 12v 100ah lifepo4": {
       "category": "battery",
@@ -2179,7 +2181,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|daewoo|daewoo lithion 25v 100ah lifepo4": {
       "category": "battery",
@@ -2195,7 +2197,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|daewoo|daewoo lithion 51.2v 100ah lifepo4": {
       "category": "battery",
@@ -2211,7 +2213,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|daewoo|daewoo lithion 51v 200ah lifepo4": {
       "category": "battery",
@@ -2227,7 +2229,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|daewoo|daewoo lithion 51v 314ah catl lifepo4": {
       "category": "battery",
@@ -2243,7 +2245,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|growatt|growatt 5kw lithium battery (5.12kwh)": {
       "category": "battery",
@@ -2259,7 +2261,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|growatt|growatt 16kw lithium battery (16kwh)": {
       "category": "battery",
@@ -2275,7 +2277,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerwall 3.0 (25.6v-100ah)": {
       "category": "battery",
@@ -2291,7 +2293,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerwall 4.15 (25.6v-100ah) 1.5c": {
       "category": "battery",
@@ -2307,7 +2309,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-powerwall-4-15-lithium-battery-25-6v-100ah-lio-3-84",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerwall 6.0 (51.2v-100ah) 1c": {
       "category": "battery",
@@ -2323,7 +2325,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-power-wall-6-11-lithium-ion-battery/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerwall 6.11 (51.2v-100ah) 1.5c": {
       "category": "battery",
@@ -2339,7 +2341,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-power-wall-6-11-lithium-ion-battery/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerbase 10 (51.2v-200ah) touch lcd": {
       "category": "battery",
@@ -2355,7 +2357,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-powerbase-10-51-2v-200ah-lithium-iron-phosphate-lfp-battery",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerbase 16 (51.2v-314ah)": {
       "category": "battery",
@@ -2371,7 +2373,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-powerbase-16-51-2v-314ah-lithium-iron-phosphate-lfp-battery",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerbase 32 (51.2v-628ah)": {
       "category": "battery",
@@ -2387,7 +2389,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-powerbase-32-51-2v-628ah-lithium-iron-phosphate-lfp-battery",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerstack 5-hv 5.32kwh (52ah) 1c": {
       "category": "battery",
@@ -2403,7 +2405,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|powerstack 10-hv 10.24kwh (100ah) 1c": {
       "category": "battery",
@@ -2419,7 +2421,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|hv battery 21.28kwh (4x5-hv + box & wheel)": {
       "category": "battery",
@@ -2435,7 +2437,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-powerbase-32-51-2v-628ah-lithium-iron-phosphate-lfp-battery",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|hv battery 31.92kwh (6x5-hv + box & wheel)": {
       "category": "battery",
@@ -2451,7 +2453,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|hv battery 51.2kwh (5x10-hv + box & wheel)": {
       "category": "battery",
@@ -2467,7 +2469,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|knox|hv battery 61.44kwh (6x10-hv + box & wheel)": {
       "category": "battery",
@@ -2483,7 +2485,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|lithium|51v 314ah ip-20": {
       "category": "battery",
@@ -2499,7 +2501,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/dyness-powerbrick-plus-lithium-ion-battery-51-2v-314ah-ip65-16-08kwh/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|lithium|51v 314ah ip-65": {
       "category": "battery",
@@ -2515,7 +2517,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "roshanex.pk",
       "matchedUrl": "https://roshanex.pk/dyness-powerbrick-plus-lithium-ion-battery-51-2v-314ah-ip65-16-08kwh/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|lithium storage|5kw lithium ip-20 battery": {
       "category": "battery",
@@ -2531,7 +2533,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|lithium storage|16kw lithium ip-65 battery": {
       "category": "battery",
@@ -2547,7 +2549,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|zilo energy|zilo nexa 2.5kw lifepo4 battery": {
       "category": "battery",
@@ -2563,7 +2565,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|zilo energy|zilo 5kw nexa smart lifepo4 battery": {
       "category": "battery",
@@ -2579,7 +2581,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|zilo energy|zilo 16kw nexa smart lifepo4 battery": {
       "category": "battery",
@@ -2595,7 +2597,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|zilo energy|zilo 12v nexa cube (12.8v | 100ah | 1280wh)": {
       "category": "battery",
@@ -2611,7 +2613,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|zilo energy|zilo 24v nexa cube (25.6v | 100ah | 2560wh)": {
       "category": "battery",
@@ -2627,7 +2629,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|goodwe|goodwe 05-kwh hv lithium battery": {
       "category": "battery",
@@ -2643,7 +2645,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-bat-s-series-5-12kwh-battery-hv-ip20/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|goodwe|goodwe bdu (battery disconnect unit)": {
       "category": "battery",
@@ -2659,7 +2661,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-bat-s-series-5-12kwh-battery-hv-ip20/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|goodwe|goodwe 16kwh ip65 battery (low voltage)": {
       "category": "battery",
@@ -2675,7 +2677,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-16kwh-lithium-battery-ip65/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|phoenix|tx 2500 tubular (230ah)": {
       "category": "battery",
@@ -2691,7 +2693,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "battery|phoenix|tx 1800 tubular (185ah)": {
       "category": "battery",
@@ -2707,7 +2709,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 6kw es uniq + soluna lyra 5kwh": {
       "category": "ess",
@@ -2723,7 +2725,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-6kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 8kw es uniq + soluna lyra 5kwh": {
       "category": "ess",
@@ -2739,7 +2741,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-8kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 10kw es uniq + soluna lyra 5kwh": {
       "category": "ess",
@@ -2755,7 +2757,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-10kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 12kw es uniq + soluna lyra 5kwh": {
       "category": "ess",
@@ -2771,7 +2773,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-12kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 8kw es uniq + soluna 16kwh ip65": {
       "category": "ess",
@@ -2787,7 +2789,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 10kw es uniq + soluna 16kwh ip65": {
       "category": "ess",
@@ -2803,7 +2805,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 12kw es uniq + soluna 16kwh ip65": {
       "category": "ess",
@@ -2819,7 +2821,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 12kw et lv 3-phase + soluna 16kwh ip65": {
       "category": "ess",
@@ -2835,7 +2837,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 15kw et lv 3-phase + soluna 16kwh ip65": {
       "category": "ess",
@@ -2851,7 +2853,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 6kw es uniq 1-phase + 5kwh lynx a g3": {
       "category": "ess",
@@ -2867,7 +2869,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-6kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 8kw es uniq 1-phase + 5kwh lynx a g3": {
       "category": "ess",
@@ -2883,7 +2885,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-8kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 10kw es uniq 1-phase + 5kwh lynx a g3": {
       "category": "ess",
@@ -2899,7 +2901,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-10kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 12kw es uniq 1-phase + 5kwh lynx a g3": {
       "category": "ess",
@@ -2915,7 +2917,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-12kw-hybrid-inverter-5kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 8kw es uniq 1-phase + 14.3kwh bat series": {
       "category": "ess",
@@ -2931,7 +2933,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-8kw-hybrid-inverter-14-3kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 10kw es uniq 1-phase + 14.3kwh bat series": {
       "category": "ess",
@@ -2947,7 +2949,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-es-uniq-10kw-hybrid-inverter-14-3kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 12kw es uniq 1-phase + 14.3kwh bat series": {
       "category": "ess",
@@ -2963,7 +2965,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-et-lv-12kw-three-phase-hybrid-inverter-14-3kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 12kw et lv 3-phase + 14.3kwh bat series": {
       "category": "ess",
@@ -2979,7 +2981,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-et-lv-12kw-three-phase-hybrid-inverter-14-3kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|goodwe|goodwe 15kw et lv 3-phase + 14.3kwh bat series": {
       "category": "ess",
@@ -2995,7 +2997,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/goodwe-et-lv-15kw-three-phase-hybrid-inverter-14-3kwh-lithium-battery/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 6kw hybrid ip65 + 5kw battery ip66": {
       "category": "ess",
@@ -3011,7 +3013,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 8kw hybrid ip65 + 5kw battery ip66": {
       "category": "ess",
@@ -3027,7 +3029,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 10kw hybrid ip65 + 5kw battery ip66": {
       "category": "ess",
@@ -3043,7 +3045,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 6kw hybrid ip65 + pylontech 16kw battery ip65": {
       "category": "ess",
@@ -3059,7 +3061,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 8kw hybrid ip65 + pylontech 16kw battery ip65": {
       "category": "ess",
@@ -3075,7 +3077,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 10kw hybrid ip65 + pylontech 16kw battery ip65": {
       "category": "ess",
@@ -3091,7 +3093,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 12kw lv 3p ip65 + pylontech 16kw battery ip65": {
       "category": "ess",
@@ -3107,7 +3109,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 15kw lv 3p + pylontech 16kw battery ip65": {
       "category": "ess",
@@ -3123,7 +3125,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|solis|solis 18kw lv 3p ip65 + pylontech 16kw battery ip65": {
       "category": "ess",
@@ -3139,7 +3141,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|inverex|bess 125kw with 256kwh battery": {
       "category": "ess",
@@ -3155,7 +3157,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|itel|power tank 500w/1kwh": {
       "category": "ess",
@@ -3171,7 +3173,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|itel|power rover": {
       "category": "ess",
@@ -3187,7 +3189,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|itel|power tank 1000": {
       "category": "ess",
@@ -3203,7 +3205,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "ess|itel|3.6kw + 8kwh ess": {
       "category": "ess",
@@ -3219,7 +3221,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|fast cables|4 mm2 dc pvc-pvc": {
       "category": "cables_wiring",
@@ -3235,7 +3237,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|fast cables|6 mm2 dc pvc-pvc": {
       "category": "cables_wiring",
@@ -3251,7 +3253,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|pakistan cables|4 mm2 dc pvc/pvc": {
       "category": "cables_wiring",
@@ -3267,7 +3269,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|pakistan cables|6mm² dc double insulated xlpo": {
       "category": "cables_wiring",
@@ -3283,7 +3285,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|mci cables|4 mm2 tin xlpe/pvc": {
       "category": "cables_wiring",
@@ -3299,7 +3301,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|mci cables|6 mm2 xlpe/pvc": {
       "category": "cables_wiring",
@@ -3315,7 +3317,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|jukai|jukai 4mm2 xlpo/xlpo": {
       "category": "cables_wiring",
@@ -3331,7 +3333,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|jukai|jukai 6mm2 xlpo/xlpo": {
       "category": "cables_wiring",
@@ -3347,7 +3349,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|newage cables|4 mm2 ac": {
       "category": "cables_wiring",
@@ -3363,7 +3365,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "cables_wiring|newage cables|6mm ac": {
       "category": "cables_wiring",
@@ -3379,7 +3381,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|ac breaker 1p 25a/40a": {
       "category": "solar_accessories",
@@ -3395,7 +3397,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-nxb-63-1p-230v-miniature-circuit-breaker-mcb-overload-short-circuit-protection-10a-16a-20a/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|dc breaker 2p 32a": {
       "category": "solar_accessories",
@@ -3411,7 +3413,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-nb1-63dc-63a-500v-dc-miniature-circuit-breaker-mcb/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|ac breaker 4p 63a": {
       "category": "solar_accessories",
@@ -3427,7 +3429,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-nb1-63dc-63a-500v-dc-miniature-circuit-breaker-mcb/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|ac breaker 2p 63a": {
       "category": "solar_accessories",
@@ -3443,7 +3445,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-nxb-63-2p-ac-400v-63a-miniature-circuit-breaker-mcb/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|ac spd 4p 40ka": {
       "category": "solar_accessories",
@@ -3459,7 +3461,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-4p-ac-100a-mccb-three-phase-4-pole-circuit-breaker-overload-short-circuit-protection/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|dc brk 4p 1000v": {
       "category": "solar_accessories",
@@ -3475,7 +3477,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-nxb-125-125a-mcb-circuit-breaker-high-breaking-capacity/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|mccb 100a 3p": {
       "category": "solar_accessories",
@@ -3491,7 +3493,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-3p-ac-100a-mccb-three-phase-3-pole-circuit-breaker-overload-short-circuit-protection/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|mccb 100a 4p": {
       "category": "solar_accessories",
@@ -3507,7 +3509,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-4p-ac-100a-mccb-three-phase-4-pole-circuit-breaker-overload-short-circuit-protection/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|chint|chint dc surge protective device (spd 1000v 40ka)": {
       "category": "solar_accessories",
@@ -3523,7 +3525,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/chint-nxb-63-4p-3-phase-ac-mcb-circuit-breaker-6ka-reliable-miniature-circuit-breaker-for-electrical-protection/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|cnc|dc breaker 2p 32a": {
       "category": "solar_accessories",
@@ -3531,15 +3533,15 @@ export const AUTO_FETCHED_RATES = {
       "model": "DC Breaker 2P 32A",
       "rate": 1500,
       "prevRate": 2000,
-      "change": -500,
-      "status": "down",
+      "change": 0,
+      "status": "stable",
       "baseRateAtFetch": 2000,
       "externalMarketRate": 2000,
       "isCarriedForward": false,
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/cnc-aerosol-fire-extinguisher-device-db-switchgear",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|cnc|ac breaker 4p 63a": {
       "category": "solar_accessories",
@@ -3547,15 +3549,15 @@ export const AUTO_FETCHED_RATES = {
       "model": "AC Breaker 4P 63A",
       "rate": 1700,
       "prevRate": 2200,
-      "change": -500,
-      "status": "down",
+      "change": 0,
+      "status": "stable",
       "baseRateAtFetch": 2200,
       "externalMarketRate": 2000,
       "isCarriedForward": false,
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/cnc-aerosol-fire-extinguisher-device-db-switchgear",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|cnc|ac spd 4p 40ka": {
       "category": "solar_accessories",
@@ -3571,7 +3573,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/cnc-125a-ac-mccb-3p",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|cnc|cnc dc spd 1000v 40ka surge arrester": {
       "category": "solar_accessories",
@@ -3587,7 +3589,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|ac 4p 63a": {
       "category": "solar_accessories",
@@ -3603,7 +3605,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|ac 2p 63a": {
       "category": "solar_accessories",
@@ -3619,7 +3621,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|dc 2p 32a": {
       "category": "solar_accessories",
@@ -3635,7 +3637,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|ac spd 4p": {
       "category": "solar_accessories",
@@ -3651,7 +3653,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|dc fuse 20a, 32a": {
       "category": "solar_accessories",
@@ -3667,7 +3669,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|ac spd 2p": {
       "category": "solar_accessories",
@@ -3683,7 +3685,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|dc spd 2p": {
       "category": "solar_accessories",
@@ -3699,7 +3701,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|dc 2p+2p 63a": {
       "category": "solar_accessories",
@@ -3715,7 +3717,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|dc 2p 125a": {
       "category": "solar_accessories",
@@ -3731,7 +3733,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|changeover 2p": {
       "category": "solar_accessories",
@@ -3747,7 +3749,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|vol/amp protector 2p": {
       "category": "solar_accessories",
@@ -3763,7 +3765,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|vol/amp protector 4p": {
       "category": "solar_accessories",
@@ -3779,7 +3781,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|mts 1p+1p c/o": {
       "category": "solar_accessories",
@@ -3795,7 +3797,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|tomzen|mts 2p+2p c/o": {
       "category": "solar_accessories",
@@ -3811,7 +3813,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|earthing|copper rod 4ft": {
       "category": "solar_accessories",
@@ -3827,7 +3829,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|earthing|lightening arrester": {
       "category": "solar_accessories",
@@ -3843,7 +3845,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|protection db|db 8 way": {
       "category": "solar_accessories",
@@ -3859,7 +3861,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|protection db|db 11 way": {
       "category": "solar_accessories",
@@ -3875,7 +3877,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|protection db|db 14 way": {
       "category": "solar_accessories",
@@ -3891,7 +3893,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|protection db|db 18 way": {
       "category": "solar_accessories",
@@ -3907,7 +3909,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|connectors|mc4 connector": {
       "category": "solar_accessories",
@@ -3923,7 +3925,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|mccb switchgear|mccb(lot) 4p 100a": {
       "category": "solar_accessories",
@@ -3939,7 +3941,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|opas|opas breaker c/o 4p": {
       "category": "solar_accessories",
@@ -3955,7 +3957,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|opas|opas rotary c/o 2p": {
       "category": "solar_accessories",
@@ -3971,7 +3973,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|protection db|mccb box": {
       "category": "solar_accessories",
@@ -3987,7 +3989,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|accessories|cable tie 10\"": {
       "category": "solar_accessories",
@@ -4003,7 +4005,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|accessories|cable tie 12\"": {
       "category": "solar_accessories",
@@ -4019,7 +4021,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|safety switchgear|fire breaker": {
       "category": "solar_accessories",
@@ -4035,7 +4037,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|knox|hv box 52ah (102-800vdc)": {
       "category": "solar_accessories",
@@ -4051,7 +4053,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|knox|hv box 100ah (102-800vdc)": {
       "category": "solar_accessories",
@@ -4067,7 +4069,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "multichoicesolar.pk",
       "matchedUrl": "https://multichoicesolar.pk/product/knox-powerwall-6-0/",
       "tier": "primary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|knox|base wheel 52ah / 100ah": {
       "category": "solar_accessories",
@@ -4083,7 +4085,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|eastron|eastron sdm630-modbus v2 (5-25kw)": {
       "category": "solar_accessories",
@@ -4099,7 +4101,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|eastron|eastron sdm630mct v2 (30-60kw)": {
       "category": "solar_accessories",
@@ -4115,7 +4117,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|xerox|xerox g4 pro 125kw smart meter": {
       "category": "solar_accessories",
@@ -4131,7 +4133,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "sunsolar.pk",
       "matchedUrl": "https://sunsolar.pk/product/knox-xerox-g4-pro-125kw-smart-meter/",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|xerox|xerox g4 pro 125kw smart meter multi": {
       "category": "solar_accessories",
@@ -4147,7 +4149,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "solar_accessories|earthing|pure copper earthing rod 10ft + bentonite chemical kit": {
       "category": "solar_accessories",
@@ -4163,7 +4165,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|knox zapher|system-1: zapher 30kw hv + 20kwh": {
       "category": "complete_system",
@@ -4179,7 +4181,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-system-1-knox-zapher-hv-ip65-30kw-hybrid-20kwh-battery-pack",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|knox zapher|system-2: zapher 30kw hv + 30kwh": {
       "category": "complete_system",
@@ -4195,7 +4197,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-system-2-zapher-hv-ip65-30kw-hybrid-solar-inverter-with-30kwh-battery-pack-accessories",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|knox zapher|system-3: zapher 50kw hv + 50kwh": {
       "category": "complete_system",
@@ -4211,7 +4213,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-system-4-zapher-hv-ip65-50kw-hybrid-solar-inverter-60kwh-battery-pack-with-accessories",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|knox zapher|system-4: zapher 50kw hv + 60kwh": {
       "category": "complete_system",
@@ -4227,7 +4229,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "alladin.pk",
       "matchedUrl": "https://alladin.pk/products/knox-system-4-zapher-hv-ip65-50kw-hybrid-solar-inverter-60kwh-battery-pack-with-accessories",
       "tier": "secondary",
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|turnkey packages|3.2kw hybrid residential system": {
       "category": "complete_system",
@@ -4243,7 +4245,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|turnkey packages|5kw / 6kw hybrid home system": {
       "category": "complete_system",
@@ -4259,7 +4261,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|turnkey packages|10kw three-phase net metering": {
       "category": "complete_system",
@@ -4275,7 +4277,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|turnkey packages|15kw commercial net-metering": {
       "category": "complete_system",
@@ -4291,7 +4293,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "complete_system|turnkey packages|20kw industrial net-metering": {
       "category": "complete_system",
@@ -4307,7 +4309,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi frame|14-gauge l2 solar mounting frame": {
       "category": "structure_accessories",
@@ -4323,7 +4325,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi frame|14-gauge l2 solar mounting frame (700w)": {
       "category": "structure_accessories",
@@ -4339,7 +4341,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi frame|14-gauge l3 solar mounting frame": {
       "category": "structure_accessories",
@@ -4355,7 +4357,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|mughal steel|mughal girder / feet": {
       "category": "structure_accessories",
@@ -4371,7 +4373,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi channel|c-channel 15.5ft (16 swg)": {
       "category": "structure_accessories",
@@ -4387,7 +4389,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi channel|c-channel 11.5ft (16 swg)": {
       "category": "structure_accessories",
@@ -4403,7 +4405,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi channel|c-channel 15.5ft (14 swg)": {
       "category": "structure_accessories",
@@ -4419,7 +4421,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|gi channel|c-channel 11.5ft (14 swg)": {
       "category": "structure_accessories",
@@ -4435,7 +4437,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|cutting tools|cutting disk - 14\"": {
       "category": "structure_accessories",
@@ -4451,7 +4453,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|cutting tools|cutting milli disk-5\"": {
       "category": "structure_accessories",
@@ -4467,7 +4469,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|cutting tools|cutting milli disk-4\"": {
       "category": "structure_accessories",
@@ -4483,7 +4485,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|cutting tools|cutting milli disk-7\"": {
       "category": "structure_accessories",
@@ -4499,7 +4501,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|cutting tools|cutting milli disk-9\"": {
       "category": "structure_accessories",
@@ -4515,7 +4517,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|iron pipe|iron pipe 1.5\" x 1.5\" (18 swg)": {
       "category": "structure_accessories",
@@ -4531,7 +4533,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|iron pipe|iron pipe 1.5\" x 1.5\" (16 swg)": {
       "category": "structure_accessories",
@@ -4547,7 +4549,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|mounting plate|base plate 7\" x 7\"": {
       "category": "structure_accessories",
@@ -4563,7 +4565,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|mounting plate|base plate 8\" x 8\"": {
       "category": "structure_accessories",
@@ -4579,7 +4581,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|mounting plate|top plate": {
       "category": "structure_accessories",
@@ -4595,7 +4597,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|consumables|welding electrodes (box)": {
       "category": "structure_accessories",
@@ -4611,7 +4613,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|consumables|magic epoxy (500 gram x 2)": {
       "category": "structure_accessories",
@@ -4627,7 +4629,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|paints & coat|paint enamel -qtr (black)": {
       "category": "structure_accessories",
@@ -4643,7 +4645,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|paints & coat|roller": {
       "category": "structure_accessories",
@@ -4659,7 +4661,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|paints & coat|spray paint (silver) + (black)": {
       "category": "structure_accessories",
@@ -4675,7 +4677,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|consumables|kerosene oil": {
       "category": "structure_accessories",
@@ -4691,7 +4693,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|rawlbolts m10": {
       "category": "structure_accessories",
@@ -4707,7 +4709,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|rawlbolts m10 power": {
       "category": "structure_accessories",
@@ -4723,7 +4725,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|power anchor bolt 4\"": {
       "category": "structure_accessories",
@@ -4739,7 +4741,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|power anchor bolt 6\"": {
       "category": "structure_accessories",
@@ -4755,7 +4757,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|rawlbolts m12": {
       "category": "structure_accessories",
@@ -4771,7 +4773,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|nut + bolt + 2 x washers": {
       "category": "structure_accessories",
@@ -4787,7 +4789,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|fasteners|nut + bolt + (collar)": {
       "category": "structure_accessories",
@@ -4803,7 +4805,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|solar clamps|end clamp": {
       "category": "structure_accessories",
@@ -4819,7 +4821,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|solar clamps|mid clamp": {
       "category": "structure_accessories",
@@ -4835,7 +4837,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|solar clamps|end clamp(75mm) with u bolt": {
       "category": "structure_accessories",
@@ -4851,7 +4853,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|solar clamps|mid clamp(75mm) with u bolt": {
       "category": "structure_accessories",
@@ -4867,7 +4869,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|paints & coat|paint enamel - gallon (black)": {
       "category": "structure_accessories",
@@ -4883,7 +4885,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|safety & earth|lightning arrestor": {
       "category": "structure_accessories",
@@ -4899,7 +4901,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|safety & earth|earthing rod (4ft copper)": {
       "category": "structure_accessories",
@@ -4915,7 +4917,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     },
     "structure_accessories|solar clamps|clamp": {
       "category": "structure_accessories",
@@ -4931,7 +4933,7 @@ export const AUTO_FETCHED_RATES = {
       "rateSource": "carried_forward",
       "matchedUrl": null,
       "tier": null,
-      "updatedAt": "2026-12-11T09:31:45.861Z"
+      "updatedAt": "2026-12-12T09:58:53.306Z"
     }
   }
 };

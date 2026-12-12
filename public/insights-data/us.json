@@ -2,25 +2,36 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-11T14:58:02+05:00",
-  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
+  "lastUpdated": "2026-12-12T15:24:34+05:00",
+  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarcapacity, solardevelopment, solarimports",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarcapacity, solararrays, solarpanel, solarcentury, solarstorage",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Should Solar Panel Recycling Be Mandated?",
-      "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
-      "source": "RAND",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04eU5vcTB2enRTZ2FxQkg5S3YzcmdGbDFZdXVoblpQX29ZQU81bktscjZPWGVCWkVvQTNfM2R5NE1aYWhiOFNQQWQ5Y1NZZlFIUWF4dGdjY1NWTXBPWjNVWDhBZVdGV0p5?oc=5",
+      "title": "The United States Surpasses 300 GW of Installed Solar Capacity in Q3",
+      "summary": "Trending solar coverage from energynews.pro — use this United States topic for your own posts and SEO content.",
+      "source": "energynews.pro",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS2c4azJ3TXF0eUp5czllVkU1TFF1eFZzMm5KMkxMT2hrLUI4eHdsaDhOdUh6dVlubmdGdG0zWlZYb3M0c28tSVhBdDFDeS1KUndSbFZZUHdlaEtGX0MwNTNKRWc4YlhoeWp1T2huN0c2QU1jd0k2QmJHTnEwSDI4aGxHWkZCNUVDcFluYkJCbEtpRE5hbHBab19R?oc=5",
       "tags": [
-        "#solarpanel",
+        "#solarcapacity",
         "#solarUSA",
         "#solarenergy"
       ]
     },
     {
       "id": "tn-2",
+      "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
+      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
+      "source": "Department of Energy (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTHdkTVREYm1yWjFFS3psZTVzQVg5REN1ZWNWZFNXWjdqLVRjOWZpcVF1cTlhLUd3bERWS2kteHBRMXEwdHdpUUl0UUlJcXd3ZTdNS0dUZnI0b0tjMDB0RC1pUERDVUFWYThibk8zcll0V0YtNUNESmxtVHF0WFF2VTZWXzJobWtoQmc2THlWWjdDN3JBbUl1UzhXVVBzbE5f?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUSA"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "A New Crop of Solar Panels Is the U.S.’s Best Hope of Catching China",
       "summary": "Trending solar coverage from The New York Times — use this United States topic for your own posts and SEO content.",
       "source": "The New York Times",
@@ -32,48 +43,39 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
-      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
-      "source": "Department of Energy (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTHdkTVREYm1yWjFFS3psZTVzQVg5REN1ZWNWZFNXWjdqLVRjOWZpcVF1cTlhLUd3bERWS2kteHBRMXEwdHdpUUl0UUlJcXd3ZTdNS0dUZnI0b0tjMDB0RC1pUERDVUFWYThibk8zcll0V0YtNUNESmxtVHF0WFF2VTZWXzJobWtoQmc2THlWWjdDN3JBbUl1UzhXVVBzbE5f?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarUSA"
-      ]
-    },
-    {
       "id": "tn-4",
-      "title": "Not Even Trump Can Stop the Tidal Wave of Solar Energy",
+      "title": "Cyberpunk Vibes Intensify as Sketchy Solar Arrays Sweep the Nation",
       "summary": "Trending solar coverage from Futurism — use this United States topic for your own posts and SEO content.",
       "source": "Futurism",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQjBaTDhYYjNBenhwVzQyWVJ0VWUzaHVzRU9fcmNHS0pvQS0xbHZ0NGQ4RGNtOWF5RnNqbWhZaTF3MF9EMWxqYWtzdHVTRXNWMWJtUFdsVDVVR053X2RNd2lQdDdvRWEzWW9SMTBfNm1hRU0zSURpeW5fcHJSUUhvSUlaQ1lwRkNzZ0JPYmhUOHZ2R01ZUFF0OUxBUEg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSHlhU3REZ29PQlBfTXhWV2FfMERfOU9UMWRuTEI5SUVUNUlDZ3YxQks4azlpa0pocEt1dzlnWlJ1X1VNN2NuYS1nWmlacDFJWFR2ODdHS0ZDRlNoYVZoTjZjMS1iRThyeDRzUElWejFJMDBlTW1jQzA2dkRvcUZTc2lSWGx3U2NQbkln?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarUSA"
+        "#solararrays",
+        "#solarUSA",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-5",
-      "title": "REPORT: U.S. Solar Capacity Can Now Power Over 50 Million American Homes – SEIA",
-      "summary": "Trending solar coverage from Solar Energy Industries Association — use this United States topic for your own posts and SEO content.",
-      "source": "Solar Energy Industries Association",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNemVaVUNlWUJJN3dQOGctTlVTNU51RTNBX2dBaHJHWnBUUDVkN2JSWF9zT3NTbWZBRXJmaWJLYzV2Q05rc1FkNElvbnJmankwNnhQRmZfLTNsVW8wZWF1S0tTaWdSdEp4XzVTX1dTT29jNDVnNmRoNjJoUHd3c0Rqb2UxT1VPbmtqRFFkSWdn?oc=5",
+      "title": "Should Solar Panel Recycling Be Mandated?",
+      "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
+      "source": "RAND",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04eU5vcTB2enRTZ2FxQkg5S3YzcmdGbDFZdXVoblpQX29ZQU81bktscjZPWGVCWkVvQTNfM2R5NE1aYWhiOFNQQWQ5Y1NZZlFIUWF4dGdjY1NWTXBPWjNVWDhBZVdGV0p5?oc=5",
       "tags": [
-        "#solarcapacity",
+        "#solarpanel",
         "#solarUSA",
         "#solarenergy"
       ]
     },
     {
       "id": "tn-6",
-      "title": "In the United States, Solar Energy is Outpacing Coal for the First Time Ever",
-      "summary": "Trending solar coverage from Mother Jones — use this United States topic for your own posts and SEO content.",
-      "source": "Mother Jones",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2F2QlRmM1c5TmxvOVBKZi1wYzRaanZNanRjS3Z3d093OUhaUzdNY19FY3pCSFlDVlJKbEFzbXdSdGotM2I5ZmcyN0JKLWYwWHI1UFNnUGYydkRRck8tS01PT3hWZTRBRVhmQW10YjItUmJBSmdPY3pVQWczRjRDbmx5R2Z6Ny1zbjVEdlg3MnF4U2RWZzVYUVNMUE9LTk4xaEhDSg?oc=5",
+      "title": "Steel solar panel frames hit the mainstream",
+      "summary": "Trending solar coverage from Solar Power World — use this United States topic for your own posts and SEO content.",
+      "source": "Solar Power World",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSnVCYTVhRUI3ZzVDMVlBX2JqRy1YVjZmOFhHaXlqSWxKUUlOcEktVFFPMkxHbHdZVzVlTlBxemF3V1lhQ1ViQm13T3Q3MnRncHBMVVIxZUhPZmNLbFBsdW1waFRScUdhWXVPZmJTWFhfcGpCOEdlYXNtc0xiQTUtTnRpS1E4NzFhYWRRWGRhVVpqbFVq?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarUSA"
+        "#solarpanel",
+        "#solarUSA",
+        "#solarenergy"
       ]
     }
   ],
@@ -143,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "986K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "512K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,20 +215,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarusa/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
       "tag": "#solarcapacity",
@@ -239,24 +231,44 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarcapacity/"
     },
     {
-      "tag": "#solardevelopment",
+      "tag": "#solararrays",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "34K+"
+          "posts": "16K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solardevelopment/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
     },
     {
-      "tag": "#solarimports",
+      "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "17K+"
+          "posts": "36K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarimports/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarcentury",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "35K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarcentury/"
+    },
+    {
+      "tag": "#solarstorage",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "32K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarstorage/"
     }
   ],
   "contentIdeas": [

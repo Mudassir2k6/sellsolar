@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-12-11T14:58:02+05:00",
-  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
+  "lastUpdated": "2026-12-12T15:24:34+05:00",
+  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya",
   "trendingNews": [
@@ -53,13 +53,14 @@
     },
     {
       "id": "tn-5",
-      "title": "Kenyans protest soaring Kenya Power bills as faulty meters push some to solar energy",
+      "title": "Kenya’s energy dilemma: Leading in renewables, lagging in solar power",
       "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
       "source": "Daily Nation",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNS3VLLU40YVcyVURqSTBfUndxekhqSFJhNDN3amFaaUhUT3ZQSEtzalRGMnhvRTU5QzNtdkk4WDgxQlVrNTU1TzFUYXhZVGZaUHhYS3U1UTdJZVpNbWx6S1hKMFJMNWlqNkJQS0RKY1dEaGF4NGlxVEZtSnM4RC0xRHJoNk9aNnVsblFtV0ltMF9kandxa051Si12MjBBTFJFcUJGTzdmYWdubW9HQ0xVQXlnRy1mcHJOdzJIT3IxYmJZTjNhRl9N?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeGNOWXhBelhhSlhvTmRJelNJNXNMMmYzUXRJcEprdUFUZFlyQUFKWmVZcVFCMEdfQjdXT1FwdG5zUnZZanl2dm1wNXhPS2V4eC1iT0ZmZmxsMmNYcFNLTFAzR0hvYWRvc1lZZEFUb0dBenI1Rjd3aVh6ZEI4Q1hNVmNhRzhDMm9wSmlSMXZKY1lCV0N3NFE3V2VzNngybm1MSjc1VS16dENRRUxwaE5n?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarKenya"
+        "#solarpower",
+        "#solarKenya",
+        "#solarenergy"
       ]
     },
     {
@@ -140,7 +141,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "986K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -170,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -180,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -190,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -200,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "512K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -210,7 +211,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarkenya/"

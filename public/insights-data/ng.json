@@ -2,13 +2,24 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-12-11T14:58:02+05:00",
-  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
+  "lastUpdated": "2026-12-12T15:24:34+05:00",
+  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarboom, solarproduction",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarboom",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Slot CEO seeks solar energy adoption to tackle Nigeria’s electricity crisis",
+      "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
+      "source": "TheCable",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOS2p4TFllNXlzalcydTZzRGZTU1UxVU8tSjUwWUJLS3VHSk1lM2c0UjFKQVFOS3JzQW9Od1UtNHhGVTgwbThBVWlyV013NWZ1STJ4dFhhcDhzcGE3ZzlJbU54ZXdOMFkwVXo2VHVTYWNjSV9vbHJJbzhhOEowWnY5UE03THlGRnhrUEFrbXQxQkJKSUgyOHhjNzNzbG9TQ3dw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarNigeria"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Solar Panel Imports Jump 169% As Nigerians Seek Alternatives To Grid",
       "summary": "Trending solar coverage from LEADERSHIP Newspapers — use this Nigeria topic for your own posts and SEO content.",
       "source": "LEADERSHIP Newspapers",
@@ -20,18 +31,31 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "Slot CEO seeks solar energy adoption to tackle Nigeria’s electricity crisis",
-      "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
-      "source": "TheCable",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOS2p4TFllNXlzalcydTZzRGZTU1UxVU8tSjUwWUJLS3VHSk1lM2c0UjFKQVFOS3JzQW9Od1UtNHhGVTgwbThBVWlyV013NWZ1STJ4dFhhcDhzcGE3ZzlJbU54ZXdOMFkwVXo2VHVTYWNjSV9vbHJJbzhhOEowWnY5UE03THlGRnhrUEFrbXQxQkJKSUgyOHhjNzNzbG9TQ3dw?oc=5",
+      "id": "tn-3",
+      "title": "Nigeria spends N247.67 billion importing solar panels, China supplies 93%",
+      "summary": "Trending solar coverage from Nairametrics — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Nairametrics",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdzdaUTZBLS1SaTdrNVNKWFZ2d3l0STIwdlU1ZjJJS3MyMnl3eUxEcEFaRzJuNmpVd3dFTkphQk41TzU1TU4tQWRGT3hDWjhia1BoOVp5OEIwQ0ZxS2dRUFBrelFabGw3akpRaEIwcm9lN1NtdlQ4VkZNNGI3aHZmTnVhcWlqMWJFQnRZTnhXblhhUHY2cEtwZzBlSzg3eTNxdTRoeGhsUU5Uckl4?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarNigeria"
+        "#solarpanels",
+        "#solarNigeria",
+        "#solarenergy"
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
+      "title": "Nigeria Spends ₦247.67bn on Solar Panel Imports in Q3 as China Supplies 93%",
+      "summary": "Trending solar coverage from https://www.nigeriahousingmarket.com/ — use this Nigeria topic for your own posts and SEO content.",
+      "source": "https://www.nigeriahousingmarket.com/",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzBhcVZDajk1aXpGV0lkTEJ2Tk9EWE0wb0NpdHNRRXFFVU8xWGJ5c1haSlRjQU5zYmlBbzZKRzRvZmN3YjdHcGF5Q0Y4d3p1TXNpdGZsUmx5SXI0UjJMMXB2ai1MYmZJUC12eURMOFRiX1Boamc1LWljb3dxMzZEcmtuT2NuVzFtdklPMThHb2Z6UE5GeVJwOGRLSQ?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarNigeria",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "Solar energy: Seven states to benefit as EU installation begins in 2027",
       "summary": "Trending solar coverage from The Sun Nigeria — use this Nigeria topic for your own posts and SEO content.",
       "source": "The Sun Nigeria",
@@ -42,7 +66,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-6",
       "title": "Nigeria shelved solar panel import ban but households still can’t afford to leave the grid",
       "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
       "source": "TheCable",
@@ -51,29 +75,6 @@
         "#solarpanel",
         "#solarNigeria",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "Nigeria's solar boom faces cost and policy barriers",
-      "summary": "Trending solar coverage from DW.com — use this Nigeria topic for your own posts and SEO content.",
-      "source": "DW.com",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDQtN0RRNGFEcUNmX2hlR1k4UVFqLTVTOXpMYndJSE5kbUJpT1BGTHN2aVA3WmJLVVl4bEl1aml0M2syU1RuLW8wOXNuRUJjRlgxQVRuTnJHQWpfM1pkcUVMczItaGtxcmVRNFM3UUl1aUFMWkgzck5BcXNOYndOU0tNdks0dlpFTG1V0gGLAUFVX3lxTE9TeHBpcklCSGtxczlybjlJREdmdDV1SEVyN0o0ZGJSY0ZTWlhkZ0hmUER2cHY2aGdGSmphNVVYQ3c0cWs2WXo5UzhFQmlWQTB1cHhnUWJQLW43Vm1ZSGE0SzdwMFRhekNlWWFqZjAxamExTjdUOWszS0ZtbDVNNDBuM0RISVJoMm84X2s?oc=5",
-      "tags": [
-        "#solarboom",
-        "#solarNigeria",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "NGYouthSDGs launches national solar energy competition for young Nigerians",
-      "summary": "Trending solar coverage from Business News Nigeria — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Business News Nigeria",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSHRsNkc5MWFFOVMwWFNJMjFtY0UwYlRfeGp0c081TWVXZ0ppN3ZmNk50cUJtb3dpNV9zWWYyeFhpSzNoUW5rd2lZZGd2b3NXcjktSHR0ZktOMm9iWnFDcm9ObWhKbm5WTy1EakVKRkxkMkVuSXl1ejFuNTFRQUFmM1hyTzBaWFk3T2VZcG1IbnZrb1N6T24ydVpkZkRqU215bWtUbW54MUpPLWppa09qdg?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarNigeria"
       ]
     }
   ],
@@ -143,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "986K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "512K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarnigeria/"
@@ -233,20 +234,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
-    },
-    {
-      "tag": "#solarproduction",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarproduction/"
     }
   ],
   "contentIdeas": [

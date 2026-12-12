@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-11T14:58:02+05:00",
-  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
+  "lastUpdated": "2026-12-12T15:24:34+05:00",
+  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarpanel, solarmovement",
   "trendingNews": [
@@ -67,13 +67,14 @@
     },
     {
       "id": "tn-6",
-      "title": "Otter Energy Inc. Passes Solar Energy Milestone",
-      "summary": "Trending solar coverage from Canadian Manufacturing — use this Canada topic for your own posts and SEO content.",
-      "source": "Canadian Manufacturing",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0RSZUpiTmhDOGk1VEdfcHVxcHBjZV9GV2RiYzdXQi1zUzl5ZW9oMTk5NmM4N0FhS3QtcmVMcHpJSm1MYndoVUE2c1FUbHM3cmZHakJfaWozZWJmNF8wb0VreWgtTGt5RFhVMm15aTBVWmRGb2ZtZGwyLURwczdLTHRsc2gyMTI4c1phTnlhdnQ5TlVNRU5QTGhZbmVWUEZaSXl0T0RqTUFXdw?oc=5",
+      "title": "Activists push for use of plug-in balcony solar panels, but barriers remain",
+      "summary": "Trending solar coverage from Calgary Herald — use this Canada topic for your own posts and SEO content.",
+      "source": "Calgary Herald",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNNld6eW9ZOHZxLWVXcjhLcGhvUm83Nm82aU9IQ1Y1eTVqZ1QxeGRad3VxUnhvLWREOGVuVkdGdFBpZkt1Z29IQkp2Uk5Ydm9ad3d6dXhDSnNVSGhfajJNcDdtRjRUcF85NGlfTTJsRUxvVGRfU1NwUlYyeHBpeEtJNUZadFpVN0E?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarCanada"
+        "#solarpanels",
+        "#solarCanada",
+        "#solarenergy"
       ]
     }
   ],
@@ -143,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "986K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "512K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcanada/"
@@ -233,7 +234,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "29K+"
+          "posts": "30K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmovement/"

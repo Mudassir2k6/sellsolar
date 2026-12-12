@@ -2,36 +2,13 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-11T14:58:02+05:00",
-  "lastUpdatedLabel": "11 Dec 2026, 2:58 pm PKT",
+  "lastUpdated": "2026-12-12T15:24:34+05:00",
+  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarpush, solardeployment, solarpanel, solarsupply, solarinvestments",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarpanel, solarpush, solarannounces, solarsupply",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
-      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
-      "source": "The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSingapore"
-      ]
-    },
-    {
-      "id": "tn-2",
-      "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
-      "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
-      "source": "CNA",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNc043QWtOMVNVdms3STBRVXBYcGFLc3R2R1Z1MnY2bjFOUjl2aVNHMjVFZnFLVUFFNFR3UUxuenl4S210NndWVFA1SXJ2X1d3QlpPc2lMMlBKbkprcUhXUjZJNHZTRENtRkJkVmFTaWZaaTBZZFcxeHo2b2hRUXZlb3lzWFhRd2MzSXBJN3JoUkJYOXZ1aXM3ZnUzcWZSWkpTNEl6S2pVdDVGbnM4ajZfSGF4RU80RTQyZUFYRTktSzZRRnpweUtF?oc=5",
-      "tags": [
-        "#solarpanels",
-        "#solarSingapore",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "Singapore power market to use model that can predict solar output in advance by 2023",
       "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
       "source": "Singapore Economic Development Board (EDB)",
@@ -43,7 +20,18 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-2",
+      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
+      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
+      "source": "The Straits Times",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSingapore"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Singapore and Switzerland ink deal to advance solar energy tech",
       "summary": "Trending solar coverage from Asian Power — use this Singapore topic for your own posts and SEO content.",
       "source": "Asian Power",
@@ -54,18 +42,18 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "Singapore steps up partnerships to advance solar energy technologies",
-      "summary": "Trending solar coverage from TNGlobal — use this Singapore topic for your own posts and SEO content.",
-      "source": "TNGlobal",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZWk1SF9nejRzUXRJUkpNN19HVXdJRDlhNTFjZFY0Y2hKM3RVdXJOTmxkd21sUHVDX2FmalRqaG5lOGgtMFZFNUU3Wml3dUR3dG45UDl1SWx3WEZKNUJrQl84TkdLY3RYZDZMWVFaZk4yU05EbXZTRXRhTnVaVXgtYVR4M05Ja2hTWlNkbzVIdnFULUczVW5LRUZUbVBXVUlEcHM5MldzNA?oc=5",
+      "id": "tn-4",
+      "title": "EMA Steps Up Partnerships to Advance Solar Energy Technologies",
+      "summary": "Trending solar coverage from Energy Market Authority (EMA) — use this Singapore topic for your own posts and SEO content.",
+      "source": "Energy Market Authority (EMA)",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbl9maDZQcjdhNmtublNuTmNOaWZTSlotSWFGSnczZ0t6cmk1VGNWTmVLT1FRZ3pfOWRmV0lxMjE5NEFJR1VEYlBCN01JeUxVVG80THVwZEd5c2U5Z2NOVmxZNEI0Q1IzTnFObTBJVWlQTllSZm5RVVFCXzVnZkZSZElDLVJHaDM1c003djFiVW9mbDUwM2wxZjBFM2dPd09Qa1NlRHZnWTlGV2pITmhaUzdfSERYakFfV2c?oc=5",
       "tags": [
         "#solarenergy",
         "#solarSingapore"
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "Shell launches its fasheadquarters EV chargers powered by solar energy at 3 locations",
       "summary": "Trending solar coverage from Singapore Economic Development Board (EDB) — use this Singapore topic for your own posts and SEO content.",
       "source": "Singapore Economic Development Board (EDB)",
@@ -73,6 +61,18 @@
       "tags": [
         "#solarenergy",
         "#solarSingapore"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Supervisor gets jail after worker dies from electrocution during solar panel maintenance at Singapore Expo",
+      "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
+      "source": "CNA",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYmJMckNGbmlWZENmQzYzUlA5Nl96ZGVNT3ZiT1JqMGJpRzJaVEJTNUtpcGd1cEM3THJpZmVqc0lMLWhWeUNDT09jMUF1bGswTERoQ1AySVBvSDF0S3drSndRamM3VEpIY2NrMlQ4NW4tc09YZExHMmFNUE4zUUktb3daLWxuY0Jhb0FYbkpxRGxPbTNfLU41Y0JHYjM?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarSingapore",
+        "#solarenergy"
       ]
     }
   ],
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "986K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "512K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
@@ -228,6 +228,16 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solaroutput/"
     },
     {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "37K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
       "tag": "#solarpush",
       "platforms": [
         {
@@ -238,24 +248,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"
     },
     {
-      "tag": "#solardeployment",
+      "tag": "#solarannounces",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "18K+"
+          "posts": "43K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solardeployment/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "35K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarannounces/"
     },
     {
       "tag": "#solarsupply",
@@ -266,16 +266,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsupply/"
-    },
-    {
-      "tag": "#solarinvestments",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "15K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarinvestments/"
     }
   ],
   "contentIdeas": [

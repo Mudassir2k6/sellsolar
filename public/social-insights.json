@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "PK",
   "location": "Pakistan",
-  "lastUpdated": "2026-12-12T15:24:34+05:00",
-  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
+  "lastUpdated": "2026-12-14T13:52:41+05:00",
+  "lastUpdatedLabel": "14 Dec 2026, 1:52 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarpakistan, solarrevolution, solarboom, solarpanel, solarsystem",
   "trendingNews": [
@@ -21,24 +21,23 @@
     },
     {
       "id": "tn-2",
+      "title": "PSA launches ‘Affiliate programme’ for overseas solar, energy companies",
+      "summary": "Trending solar coverage from Business Recorder — use this Pakistan topic for your own posts and SEO content.",
+      "source": "Business Recorder",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaVhGUHZaa2d6MElVUW9la0lYRGxRZ2diOHJzRmdTTW1QU2VlVFhVMUY2QlRLTUhhQlhjS252eWxPR0FYR1lIUGlSNVdSVnlsUzNCdFpENUhWYlVnMU11a1p0LXBTYzZxMFBnUUVSLWtQbElsNWszWmZSMFQwUjlQdTlXMnpWdlV6SFR1NlhJMmtNSFlhTS1PcWZ2Z09MbTdaVVJlb2VXaHZWd0E40gFWQVVfeXFMT1VxbW05blJTQW9QUUdMQzVWTzIzSDZQUzR2N0I3UjFSaEV1bFk5ZjUwTlA1UlJkcnpiOUUxT1lHdGRVcDFabm1EVTg1WC1pRGpoOGdyUXc?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarPakistan"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Pakistan's solar boom puts pressure on national power grid",
       "summary": "Trending solar coverage from The Business Standard — use this Pakistan topic for your own posts and SEO content.",
       "source": "The Business Standard",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTjNocmUtcU9LTU8tWEJsbzhlRGpSMTFJRjRRR2dWMC0zc2Z5Wnd6ZGlQTUJFWVBMVGhqakNjMDRXMUd4RFd1MlYwZjZ6eTBNRFFENEU2TGtsNE5DX1RTSnp3YVlMSnFJYm5zbWpHTHRZUFhpdkp4STN4N2c2SHBDMWhYSVZBWXBxTnFhcW9jLXBKLVhLTTF1LTN3UVlYVVB5VHBmejhB?oc=5",
       "tags": [
         "#solarboom",
-        "#solarPakistan",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "CM approves second phase of solar panel scheme",
-      "summary": "Trending solar coverage from Business Recorder — use this Pakistan topic for your own posts and SEO content.",
-      "source": "Business Recorder",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQLUtHQV9GbWxaU3FYUTR6MlU1andlV1NRd0V6azdEQzRTRlhxa05Yc1ZnVWhEUHRTWFVfTFJzTHNsc0lFR1ZMQTlIV0VNMENoOEU4OE92ZS1KMmhjVWkwZkptYjNIcmh1ZkxUdmpmc05kNVpSSUszTWcyMG1RR2ZERHlvcDhxUHJwb2RtMUE0Y9IBVkFVX3lxTE1ib0hIYl9tOG10bHk5NkVyY3BYUlBpY19HTml5U3cwLXRYOGhxdUMwOXlFdHp0T2prS016VTAtaXZKZUFPSXhra0VaQWtQZlNxUUVlZi13?oc=5",
-      "tags": [
-        "#solarpanel",
         "#solarPakistan",
         "#solarenergy"
       ]
@@ -57,18 +56,6 @@
     },
     {
       "id": "tn-5",
-      "title": "Rs60 Billion Money Laundering Uncovered Through Solar Panel Imports, Senate Panel Told",
-      "summary": "Trending solar coverage from Energy Update — use this Pakistan topic for your own posts and SEO content.",
-      "source": "Energy Update",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdFVtMkR5N1o2M2VPX2VsZGF5enM2VDBRSTVOZktzOWVleXViQmI4U2lEWkJDdV81Ql9XaDZrNlZIUGN6dmtEZGZRMTUxR1BBbG8zOWRnQk9mUnlZOXJkNFdmWEo5Q2lId3dNUzN1QVg3a1ZRNGF4WkdDbWRNa1dVZThYOFJWZk53RUJEX0tIUW4td0pXakFEMXAyODY2c1ZIMndFeHdMZHpib2thcWJ3amxhbFZpZDNDSWc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarPakistan",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "Pakistan’s Solar Boom Is Moving Faster Than Its Power Grid",
       "summary": "Trending solar coverage from The Friday Times — use this Pakistan topic for your own posts and SEO content.",
       "source": "The Friday Times",
@@ -77,6 +64,17 @@
         "#solarboom",
         "#solarPakistan",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "PM highlights Pakistan’s solar energy revolution at COP31",
+      "summary": "Trending solar coverage from The Nation (Pakistan ) — use this Pakistan topic for your own posts and SEO content.",
+      "source": "The Nation (Pakistan )",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUlBpRnA3cEk1dnloeEE1OC12SjgzWG9aMlZGNVhlc2lVRmZXOUkwUERYd2hpRFEyMzdYNkJYaXNQXzRfbnF3RURyZ0t4OERYRjVWZnBnR0I0Y0ZELWdmblFTVnJOMDhrSS1wOUpKR2lJZmRObXF0ZGt1dm1iSmdKcWpQeDVMeVlITkxRNGxicEtxVFBJQ19r?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarPakistan"
       ]
     }
   ],
@@ -176,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "512K+"
+          "posts": "510K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpakistan/"
@@ -226,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "18K+"
+          "posts": "19K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarrevolution/"
@@ -236,7 +234,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "43K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
@@ -246,7 +244,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "GB",
   "location": "United Kingdom",
-  "lastUpdated": "2026-12-12T15:24:34+05:00",
-  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
+  "lastUpdated": "2026-12-14T13:52:41+05:00",
+  "lastUpdatedLabel": "14 Dec 2026, 1:52 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarrevolution, solarpanel, solarfires, plugsolar",
   "trendingNews": [
@@ -21,6 +21,18 @@
     },
     {
       "id": "tn-2",
+      "title": "The best solar panels in the UK 2026, according to solar experts",
+      "summary": "Trending solar coverage from FMB, Federation of Master Builders — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "FMB, Federation of Master Builders",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE93TGJCUGxFSDc5LWxaQ05NakdrRmdPUUdEZXhjeWFOcE1FbGNHeGJtblJHcG9qamxuVE84THJXRmo2OHJrTS1rMVdYZkludGFBUjJVQjhtSExkUEZ4UjB5WXhsNkY3NUxuTGEzS2plejg2QQ?oc=5",
+      "tags": [
+        "#solarpanels",
+        "#solarUK",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Which areas of the UK have the most solar panels in 2026?",
       "summary": "Trending solar coverage from Energy Saving Trust — use this United Kingdom topic for your own posts and SEO content.",
       "source": "Energy Saving Trust",
@@ -32,7 +44,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "Analysis: UK solar power hits record high over summer 2026",
       "summary": "Trending solar coverage from Carbon Brief — use this United Kingdom topic for your own posts and SEO content.",
       "source": "Carbon Brief",
@@ -44,7 +56,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "Plug-in solar panels are coming to a shop near you - here's what to know",
       "summary": "Trending solar coverage from BBC — use this United Kingdom topic for your own posts and SEO content.",
       "source": "BBC",
@@ -56,25 +68,13 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Why global conflicts have sparked a major rise in solar power",
       "summary": "Trending solar coverage from BBC — use this United Kingdom topic for your own posts and SEO content.",
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85OHZMRWwxZEJoY2hKM3hJS1c2RGhfU2hpWC1PcHVmOEVVNmhlT1RsQUVwbGRFdWRqNTJ5VDVyNUMyMjZXTi03NDgyVll2LVlGWDAwZExTeW9BZw?oc=5",
       "tags": [
         "#solarpower",
-        "#solarUK",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Cut cost of loans for solar panels on UK homes, ministers urged",
-      "summary": "Trending solar coverage from The Guardian — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNHp0OEFKampEY1hXNHNrd0dtYjRLYk1LMGZGY0MxRm9oSFlPb0tsMVpLcWFrTWRtQ3BzS1Z3dzMzVURQN1U3bFVnUG4yNUdCaFlrd2JCUVp4azQ5dWl3a3pjR3UxdFUyMmo1N3AyM2QxUWY1cFpVcDdrVlFHcWV6RWUzVzhRbTd1UXhyallRRjlQc3NIYUhLUmROY3RNUkNmckdDWEQ5Q2tFQ1RPckZwWjhmZHM?oc=5",
-      "tags": [
-        "#solarpanels",
         "#solarUK",
         "#solarenergy"
       ]
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "512K+"
+          "posts": "510K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaruk/"
@@ -226,7 +226,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "18K+"
+          "posts": "19K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarrevolution/"
@@ -236,7 +236,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -246,7 +246,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "43K+"
+          "posts": "42K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarfires/"

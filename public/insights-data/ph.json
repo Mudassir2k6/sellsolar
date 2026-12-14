@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "PH",
   "location": "Philippines",
-  "lastUpdated": "2026-12-12T15:24:34+05:00",
-  "lastUpdatedLabel": "12 Dec 2026, 3:24 pm PKT",
+  "lastUpdated": "2026-12-14T13:52:41+05:00",
+  "lastUpdatedLabel": "14 Dec 2026, 1:52 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, solarboom, solarsurge",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solarsurge, solarboom, solaraffordable",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "DOE drafts ordinance to streamline solar panel installation requirements",
+      "summary": "Trending solar coverage from Philippine News Agency — use this Philippines topic for your own posts and SEO content.",
+      "source": "Philippine News Agency",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNa1E3dUtPZk1kaTRuU3h2QjEtSTV4SHRlN01qUE93X3pnTnEyUXZRTzZ3TUxpdTg1ZnRidU9fRmh1N2JRWGluaU9PMzJSZk54aEYwcTFsWWM5T1BEOG1TVWtFUDJsTDlMbTZNTEw0R3V3Ti11ZVRxYTVULUtJRlRPTFNtcVJob2g0N21NdzNaSjUyOFBEV01zRjE1U2xnQnFRNkJkX3Fn?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarPhilippines",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Legarda, Leviste face arrest over ₱35.8-billion solar energy contracts, no record of return to PH",
       "summary": "Trending solar coverage from Philippine Canadian Inquirer — use this Philippines topic for your own posts and SEO content.",
       "source": "Philippine Canadian Inquirer",
@@ -19,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "Vietnam's VinEnergo breaks ground on 126 MWp solar energy project in Philippines",
       "summary": "Trending solar coverage from TNGlobal — use this Philippines topic for your own posts and SEO content.",
       "source": "TNGlobal",
@@ -30,7 +42,19 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
+      "title": "How the Philippines’ rooftop solar surge can flip the energy emergency script",
+      "summary": "Trending solar coverage from Ember Energy — use this Philippines topic for your own posts and SEO content.",
+      "source": "Ember Energy",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd2RnUTBYLVU4cjBYM0Z6OUdhUElZUWxKZWdQNEpSRmRBcXNuUWZBTUdXTkxuOVZ3cGhWM1otT1VkWDhrZXJ4Sjl6cVNDVE5WUnliOXE2T2l0Nk1zSjFubnFYMnZpVlRERzh0QnhHUGw0UFU3ZmliSC03Tl83QVJIYXJEN2lLMUlTdmVZVDN0YWVHOWVzc1BVdnpXUjlhS0Zpb3JnWWRNWkRuR0NZUkVwWFc0SWlRaFRRc2c?oc=5",
+      "tags": [
+        "#solarsurge",
+        "#solarPhilippines",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "Marcos pushes affordable solar panel loans to lower household electricity bills",
       "summary": "Trending solar coverage from thechronicle.com.ph — use this Philippines topic for your own posts and SEO content.",
       "source": "thechronicle.com.ph",
@@ -42,37 +66,15 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Marcos taps state lenders to make rooftop solar affordable",
-      "summary": "Trending solar coverage from Inquirer.net — use this Philippines topic for your own posts and SEO content.",
-      "source": "Inquirer.net",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUlJ4dnMyV19VYUFyLVo2QjlncTlQNDhGREU4MTFzQXlheDFCczJFbmp3X2N4ZERnVGJWUVJxY2x3UDNQbEtwRjl1SWlFd3NFbm9sYjdXUjFwQU5wZW9RZTltTU9UVjh0TXZZRktaMUdkQUR0aFJBbG5ZbkJZNWRuS3RFWXNKdDZiYzVpYlpsdkxWUk92dENQNjhDS1PSAaIBQVVfeXFMTy10TGQyZUxfSnRZUmdFVERYdU9oQUw4bWJjLXc1WHV4UFhFMGNiTnRCVW9oVlV5SjJGamQwZEE4bHppY1NTSm1xNmpXdEg5WlJLdWx5ZkNQMjZBOEoyalRkS29pNVR2MUVaMjc5NzhEazczTFZ4UFhaNFRSRFhJdUk2Yk40eFRQVEF2UVNrLVpVYklucVJMS0lkVFQzMXpyR1BR?oc=5",
+      "id": "tn-6",
+      "title": "China is Supercharging a Rooftop Solar Boom in the Philippines",
+      "summary": "Trending solar coverage from Bloomberg.com — use this Philippines topic for your own posts and SEO content.",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYTcxOWRMNUVmS1BFai01TlJSUFNVTW54UXVpek9PTE1Wbzh3U21URGxmVDhjZFJ1MXExNWtIbkQwTE55ejJpMG9IZnVCMktjTlpmZ3pSaDhkeXpqSzRSOUdCVm13eGxoenJjazFxbVR4SDBUYkFLSG8yOUhZVkUtT3pDZkhOSEtiSTYyVVBRYU5ZTk9VYl9Zc0NCSk1GY2tyOHJWUmZfdnJXOGtFMGIxVnZZRQ?oc=5",
       "tags": [
-        "#solaraffordable",
+        "#solarboom",
         "#solarPhilippines",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "Is solar energy only for the rich?",
-      "summary": "Trending solar coverage from Rappler — use this Philippines topic for your own posts and SEO content.",
-      "source": "Rappler",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5iaGFCWmI5bUJwMzBPM1k0cmxhdHZLdFZ0VDlwNGFNVS1ubC05Y2Jzek9TbExtR2FYU2t3WXdDYkwxbXo3eFRhN3VXUy1GNm8xVVpXVURKRGY2N3hMeDBFZDVsU05lWEt5MW5aN01aTUpzdkpYLUVCWU85LTVHOEU?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarPhilippines"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Climate Investment Funds invests in solar energy in the Philippines",
-      "summary": "Trending solar coverage from Energy Global — use this Philippines topic for your own posts and SEO content.",
-      "source": "Energy Global",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbXNZZzlGVnc2NGRhZ2x2MnhER19yc09sTFpvZTR0QmRodU5TTFVMd3Z0VFhGOXdWVnUyQ0RFbm5ianFKWmFOa3ZsQnlJTVBkUG5zRGF6NUpSbVBjWHk4dDlNa3NXTi1iTUJQOWd6M0tkTHozM18yM2p0aDYzV3hNNGVSeHd6V2RLcjFONF8wQy1sTXdrZU1mR01fdG56UkJwYmc4NXlyaE9NLXdrWTRiNnJtNA?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarPhilippines"
       ]
     }
   ],
@@ -172,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "512K+"
+          "posts": "510K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarphilippines/"
@@ -222,10 +224,30 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarsurge",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "45K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
+    },
+    {
+      "tag": "#solarboom",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "43K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
     },
     {
       "tag": "#solaraffordable",
@@ -236,26 +258,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraffordable/"
-    },
-    {
-      "tag": "#solarboom",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "44K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
-    },
-    {
-      "tag": "#solarsurge",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "48K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
     }
   ],
   "contentIdeas": [

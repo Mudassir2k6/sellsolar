@@ -8,8 +8,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html, body {
+  html {
     overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   body {

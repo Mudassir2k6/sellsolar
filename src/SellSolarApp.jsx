@@ -1769,7 +1769,7 @@ function nx({
   };
 
   return jsxs("section",{
-    className:"relative overflow-x-hidden overflow-y-visible pt-24 sm:pt-28 lg:pt-32 pb-4 sm:pb-5 border-b border-gray-200/60 dark:border-gray-800 transition-colors",children:[
+    className:"relative overflow-x-clip pt-24 sm:pt-28 lg:pt-32 pb-4 sm:pb-5 border-b border-gray-200/60 dark:border-gray-800 transition-colors",children:[
       jsxs("div",{
         className:"absolute inset-0 -z-10",children:[
           heroCms?.heroImageUrl ? jsx("div", {
@@ -4732,7 +4732,7 @@ function yx({
       }),c&&jsx("div",{
         onClick:()=>u(!1),className:"fixed inset-0 top-16 z-20 bg-black/30 lg:hidden"
       }),jsx("main",{
-        className:"min-h-[calc(100vh-4rem)] flex-1 overflow-x-hidden",children:o
+        className:"min-h-[calc(100vh-4rem)] flex-1 overflow-x-clip",children:o
       })]
     })]
   })

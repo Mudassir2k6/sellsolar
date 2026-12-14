@@ -26,6 +26,122 @@ import {
 import { getEquipmentFallbackImage } from '../utils/solarImages';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { getDeletedAds } from '../context/AuthContext';
+import { getActiveDailyRates, SOLAR_PRICES_DATA } from '../data/todayPricesData';
+import { getPakistanDateDetails } from '../lib/dateUtils';
+
+function getRateCategoryKeywords(cat) {
+  switch (cat) {
+    case 'ess':
+      return 'ess energy storage battery storage power station power tank power rover bess combo all in one';
+    case 'panel':
+      return 'panel solar plate pv module';
+    case 'inverter':
+      return 'inverter hybrid on grid off grid string';
+    case 'battery':
+      return 'battery batteries lithium lifepo4 lfp tubular ip20 ip65';
+    case 'cables_wiring':
+      return 'cable cables wire wiring dc ac copper pvc xlpe xlpo';
+    case 'solar_accessories':
+      return 'accessory accessories protection bos breaker mcb mccb spd surge db box changeover mts protector earthing mc4 fire fuse';
+    case 'complete_system':
+      return 'system complete package turnkey setup net metering';
+    case 'structure_accessories':
+      return 'structure mount mounting frame girder c channel clamp bolt nut earthing';
+    default:
+      return '';
+  }
+}
+
+function buildDailyRateSearchPool(todayLabel) {
+  const sheet = getActiveDailyRates(todayLabel || 'today');
+  const pool = [];
+  const seen = new Set();
+
+  const pushItem = (item, category, categoryLabel, formattedRate, defaultUnit, defaultBadge) => {
+    const key = `${category}-${item.brand}-${item.model}`.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    pool.push({
+      id: `rate-${pool.length}-${key.replace(/[^a-z0-9]+/g, '-')}`,
+      brand: item.brand || 'Solar',
+      model: item.model || '',
+      fullName: `${item.brand || ''} ${item.model || ''}`.trim(),
+      category,
+      categoryLabel,
+      type: item.type || '',
+      rate: item.rate,
+      formattedRate,
+      unit: item.capacity || item.type || defaultUnit,
+      badge: item.badge || defaultBadge,
+      change: item.change,
+      source: 'sheet',
+      searchKeywords: `${getRateCategoryKeywords(category)} ${item.note || ''}`,
+    });
+  };
+
+  (sheet?.rates || []).forEach((i) =>
+    pushItem(i, 'panel', 'Solar Panel', typeof i.rate === 'number' ? `Rs ${i.rate}/W` : 'Rs N/A', 'Per Watt Wholesale', 'Ready Stock')
+  );
+  (sheet?.inverterRates || []).forEach((i) =>
+    pushItem(i, 'inverter', 'Inverter', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Inverter', 'Ready Stock')
+  );
+  (sheet?.batteryRates || []).forEach((i) =>
+    pushItem(i, 'battery', 'Battery', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Battery', 'Ready Stock')
+  );
+  (sheet?.essRates || []).forEach((i) =>
+    pushItem(i, 'ess', 'ESS / Energy Storage', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Energy Storage', 'ESS')
+  );
+  (sheet?.cableRates || []).forEach((i) =>
+    pushItem(i, 'cables_wiring', 'Solar Cable', typeof i.rate === 'number' ? `Rs ${i.rate}/M` : (i.priceDisplay || 'Rs N/A'), 'Solar Cable', 'Pure Copper')
+  );
+  (sheet?.accessoriesRates || []).forEach((i) =>
+    pushItem(i, 'solar_accessories', 'Protection & BOS', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Protection & BOS', 'DC Protection')
+  );
+  (sheet?.systemRates || []).forEach((i) =>
+    pushItem(i, 'complete_system', 'Solar System', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Turnkey System', 'Complete Setup')
+  );
+  (sheet?.structureRates || []).forEach((i) =>
+    pushItem(i, 'structure_accessories', 'GI Structure', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Mounting Frame', 'Galvanized')
+  );
+
+  (SOLAR_PRICES_DATA || []).forEach((catItem) => {
+    const key = `${catItem.category}-${catItem.brand}-${catItem.model}`.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    const fRate = catItem.pricePerWatt
+      ? `Rs ${catItem.pricePerWatt}/W`
+      : catItem.unitPriceMin
+      ? `Rs ${formatPrice(catItem.unitPriceMin)}`
+      : 'Market Rate';
+    const catLabel =
+      catItem.category === 'panel' ? 'Solar Panel'
+      : catItem.category === 'inverter' ? 'Inverter'
+      : catItem.category === 'battery' ? 'Battery'
+      : catItem.category === 'ess' ? 'ESS / Energy Storage'
+      : catItem.category === 'complete_system' ? 'Solar System'
+      : catItem.category === 'structure_accessories' ? 'GI Structure'
+      : catItem.category === 'cables_wiring' ? 'Solar Cable'
+      : catItem.category === 'solar_accessories' ? 'Protection & BOS'
+      : 'Equipment';
+    pool.push({
+      id: `rate-cat-${catItem.id}`,
+      brand: catItem.brand,
+      model: catItem.model,
+      fullName: `${catItem.brand} ${catItem.model}`,
+      category: catItem.category,
+      categoryLabel: catLabel,
+      type: catItem.type || '',
+      rate: catItem.pricePerWatt || catItem.unitPriceMin,
+      formattedRate: fRate,
+      unit: catItem.capacity || catItem.type || 'Verified Spec',
+      badge: catItem.badge || 'Benchmark',
+      source: 'catalog',
+      searchKeywords: `${getRateCategoryKeywords(catItem.category)} ${catItem.description || ''}`,
+    });
+  });
+
+  return pool;
+}
 
 const SEARCH_COLUMNS =
   'id, title, brand, category, condition, price, city, capacity_kw, warranty_years, image_url, featured, featured_until, views, created_at, status, is_deleted';
@@ -71,17 +187,19 @@ function withoutDeleted(list) {
 }
 
 const POPULAR_SEARCHES = [
-  { label: 'Longi Hi-MO 6 585W', brand: 'Longi', category: 'panel' },
+  { label: 'ESS / Energy Storage (Power Tank & Combos)', brand: 'Energy Storage', category: 'ess', isRateSearch: true },
+  { label: 'Longi Hi-MO 6 585W / 645W', brand: 'Longi', category: 'panel' },
   { label: 'Inverex Nitrox 6kW / 10kW', brand: 'Inverex', category: 'inverter' },
+  { label: 'Itel Hybrid IP54/IP66 & Lithium Batteries', brand: 'Itel', category: 'inverter', isRateSearch: true },
   { label: 'Crown Elego 3.2kW / 6kW', brand: 'Crown', category: 'inverter' },
-  { label: 'Narada Lithium 48V 100Ah', brand: 'Narada', category: 'battery' },
-  { label: 'Phoenix TX-1800 Tubular', brand: 'Phoenix', category: 'battery' },
-  { label: 'Canadian Solar TopCon 585W', brand: 'Canadian Solar', category: 'panel' },
+  { label: 'Narada / Dyness Lithium Batteries', brand: 'Dyness', category: 'battery', isRateSearch: true },
+  { label: 'Canadian Solar TopCon 585W / 625W', brand: 'Canadian Solar', category: 'panel' },
   { label: '10kW On-Grid Net Metering', brand: '', category: 'complete_system' },
 ];
 
 const CATEGORY_TABS = [
   { id: 'all', label: 'All Items', icon: Sparkles },
+  { id: 'ess', label: 'ESS / Energy Storage', icon: BatteryCharging },
   { id: 'panel', label: 'Solar Panels', icon: Sun },
   { id: 'inverter', label: 'Inverters', icon: Zap },
   { id: 'battery', label: 'Batteries', icon: BatteryCharging },
@@ -94,6 +212,7 @@ const CATEGORY_TABS = [
 export default function GlobalNavbarSearch({
   onSelectListing,
   onSearchSubmit,
+  onNavigateToRates,
   className = '',
   mobileOpen = false,
   onCloseMobile,
@@ -107,9 +226,21 @@ export default function GlobalNavbarSearch({
   const [remoteResults, setRemoteResults] = useState([]);
   const [isSearchingRemote, setIsSearchingRemote] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
+  const [ratesVersion, setRatesVersion] = useState(0);
   // Keep typing instant: heavy list work runs on a deferred copy of the text.
   const deferredQuery = useDeferredValue(query);
   const remoteSeq = useRef(0);
+
+  useEffect(() => {
+    const onRatesUpdate = () => setRatesVersion((v) => v + 1);
+    window.addEventListener('sellsolar_daily_rates_updated', onRatesUpdate);
+    return () => window.removeEventListener('sellsolar_daily_rates_updated', onRatesUpdate);
+  }, []);
+
+  const dailyRatePool = useMemo(() => {
+    const todayLabel = getPakistanDateDetails()?.shortDate || 'today';
+    return buildDailyRateSearchPool(todayLabel);
+  }, [ratesVersion]);
 
   const containerRef = useRef(null);
   const inputRef = useRef(null);
@@ -250,6 +381,71 @@ export default function GlobalNavbarSearch({
 
   const displayedResults = useMemo(() => filteredResults.slice(0, MAX_RESULTS), [filteredResults]);
 
+  // Matching Today's Live Rate Benchmarks (Panels, Inverters, Batteries, ESS / Energy Storage, Cables, Accessories, Structures)
+  const matchingRateItems = useMemo(() => {
+    const cleanTerms = deferredQuery
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+    if (cleanTerms.length === 0 && activeCategory !== 'ess') return [];
+
+    return dailyRatePool
+      .filter((item) => {
+        if (activeCategory !== 'all') {
+          if (activeCategory === 'electric_equipment') {
+            if (item.category !== 'cables_wiring' && item.category !== 'solar_accessories') return false;
+          } else if (item.category !== activeCategory) {
+            return false;
+          }
+        }
+        if (cleanTerms.length === 0) return true;
+        const haystack = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel} ${item.type} ${item.unit} ${item.badge} ${item.searchKeywords}`
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, ' ');
+        return cleanTerms.every((t) => haystack.includes(t));
+      })
+      .sort((a, b) => {
+        // Prioritize exact model/brand hits and ESS portable power tanks when searching ESS
+        const aExact = cleanTerms.every((t) => a.fullName.toLowerCase().includes(t)) ? 1 : 0;
+        const bExact = cleanTerms.every((t) => b.fullName.toLowerCase().includes(t)) ? 1 : 0;
+        if (aExact !== bExact) return bExact - aExact;
+        if (a.source !== b.source) return a.source === 'sheet' ? -1 : 1;
+        return 0;
+      });
+  }, [dailyRatePool, deferredQuery, activeCategory]);
+
+  const displayedRateItems = useMemo(
+    () => matchingRateItems.slice(0, displayedResults.length > 0 ? 4 : 8),
+    [matchingRateItems, displayedResults.length]
+  );
+
+  const handleSelectRateItem = (rateItem) => {
+    setIsOpen(false);
+    if (onCloseMobile) onCloseMobile();
+    if (onNavigateToRates) {
+      onNavigateToRates({
+        category: rateItem?.category || 'all',
+        search: rateItem?.model || rateItem?.fullName || query.trim(),
+        directRate: rateItem || null,
+      });
+    }
+  };
+
+  const handleOpenRatesSearch = (searchStr = query, categoryId = activeCategory) => {
+    setIsOpen(false);
+    if (onCloseMobile) onCloseMobile();
+    if (onNavigateToRates) {
+      onNavigateToRates({
+        category: categoryId === 'all' || categoryId === 'electric_equipment' ? 'all' : categoryId,
+        search: (searchStr || '').trim(),
+        directRate: null,
+      });
+    }
+  };
+
   const handleSelect = (listingId) => {
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();
@@ -259,6 +455,15 @@ export default function GlobalNavbarSearch({
   };
 
   const handleSubmitSearch = (searchQuery = query, categoryId = activeCategory, brandName = '') => {
+    // If user is specifically browsing ESS or query matches Today's Rates with no classified ads, open Today's Rates
+    const trimmed = (searchQuery || '').trim();
+    if (
+      onNavigateToRates &&
+      (categoryId === 'ess' || (trimmed && filteredResults.length === 0 && matchingRateItems.length > 0))
+    ) {
+      handleOpenRatesSearch(trimmed, categoryId);
+      return;
+    }
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();
     if (onSearchSubmit) {
@@ -270,17 +475,21 @@ export default function GlobalNavbarSearch({
     }
   };
 
+  const totalNavigableCount = displayedRateItems.length + displayedResults.length;
+
   const handleKeyDownInInput = (e) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev < displayedResults.length - 1 ? prev + 1 : prev));
+      setSelectedIndex((prev) => (prev < totalNavigableCount - 1 ? prev + 1 : prev));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setSelectedIndex((prev) => (prev > 0 ? prev - 1 : -1));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (selectedIndex >= 0 && displayedResults[selectedIndex]) {
-        handleSelect(displayedResults[selectedIndex].id);
+      if (selectedIndex >= 0 && selectedIndex < displayedRateItems.length) {
+        handleSelectRateItem(displayedRateItems[selectedIndex]);
+      } else if (selectedIndex >= displayedRateItems.length && displayedResults[selectedIndex - displayedRateItems.length]) {
+        handleSelect(displayedResults[selectedIndex - displayedRateItems.length].id);
       } else {
         handleSubmitSearch();
       }
@@ -291,8 +500,14 @@ export default function GlobalNavbarSearch({
 
   // Quick category badges with count
   const categoryCounts = useMemo(() => {
-    const counts = { all: 0, panel: 0, inverter: 0, battery: 0, complete_system: 0, services: 0, electric_equipment: 0, others: 0 };
-    const hasQuery = tokenizeSearchQuery(deferredQuery).length > 0;
+    const counts = { all: 0, ess: 0, panel: 0, inverter: 0, battery: 0, complete_system: 0, services: 0, electric_equipment: 0, others: 0 };
+    const cleanTerms = deferredQuery
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+    const hasQuery = cleanTerms.length > 0;
     const seen = new Set();
     const tally = (item) => {
       if (!item || seen.has(String(item.id))) return;
@@ -303,8 +518,19 @@ export default function GlobalNavbarSearch({
     };
     allListings.forEach(tally);
     remoteResults.forEach(tally);
+
+    // Count matching ESS rate benchmarks on the ESS chip
+    counts.ess = dailyRatePool.filter((item) => {
+      if (item.category !== 'ess') return false;
+      if (!hasQuery) return true;
+      const haystack = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel} ${item.type} ${item.unit} ${item.badge} ${item.searchKeywords}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, ' ');
+      return cleanTerms.every((t) => haystack.includes(t));
+    }).length;
+
     return counts;
-  }, [allListings, remoteResults, deferredQuery]);
+  }, [allListings, remoteResults, deferredQuery, dailyRatePool]);
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
@@ -429,22 +655,89 @@ export default function GlobalNavbarSearch({
 
           {/* Results List or Popular/Trending */}
           <div className="max-h-[50vh] sm:max-h-[380px] overflow-y-auto p-2 divide-y divide-gray-100 dark:divide-gray-800/60">
-            {displayedResults.length > 0 ? (
-              <div className="space-y-1">
-                {displayedResults.map((item, idx) => {
-                  const isSelected = selectedIndex === idx;
-                  const itemImg = item.image_url || getEquipmentFallbackImage(item.category, item.title);
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => handleSelect(item.id)}
-                      onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`group flex items-center gap-3 p-2 rounded-xl cursor-pointer transition-all ${
-                        isSelected
-                          ? 'bg-primary-50 dark:bg-primary-950/40 ring-1 ring-primary-300 dark:ring-primary-800'
-                          : 'hover:bg-gray-50 dark:hover:bg-gray-800/60'
-                      }`}
-                    >
+            {displayedRateItems.length > 0 || displayedResults.length > 0 ? (
+              <div className="space-y-2.5">
+                {displayedRateItems.length > 0 && (
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between px-2 py-1">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                        <TrendingUp className="h-3 w-3" />
+                        Today's Wholesale Rates ({matchingRateItems.length})
+                      </span>
+                      {onNavigateToRates && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenRatesSearch()}
+                          className="text-[10px] font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+                        >
+                          Open Rate Sheet &rarr;
+                        </button>
+                      )}
+                    </div>
+                    {displayedRateItems.map((rateItem, rIdx) => {
+                      const isSelected = selectedIndex === rIdx;
+                      return (
+                        <div
+                          key={rateItem.id}
+                          onClick={() => handleSelectRateItem(rateItem)}
+                          onMouseEnter={() => setSelectedIndex(rIdx)}
+                          className={`group flex items-center justify-between gap-2.5 p-2 rounded-xl cursor-pointer transition-all border ${
+                            isSelected
+                              ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700'
+                              : 'bg-amber-50/40 dark:bg-amber-950/15 border-amber-200/50 dark:border-amber-800/30 hover:bg-amber-50 dark:hover:bg-amber-950/35'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 mb-0.5">
+                              <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                                {rateItem.categoryLabel}
+                              </span>
+                              <span className="text-[10px] font-semibold text-gray-500 dark:text-gray-400 truncate">
+                                {rateItem.brand}
+                              </span>
+                            </div>
+                            <h4 className="text-xs font-bold text-gray-900 dark:text-white truncate group-hover:text-amber-600 dark:group-hover:text-amber-300">
+                              {rateItem.fullName}
+                            </h4>
+                            <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">
+                              {rateItem.unit}
+                            </p>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <div className="text-xs font-extrabold text-amber-700 dark:text-amber-300 font-mono">
+                              {rateItem.formattedRate}
+                            </div>
+                            <div className="text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">
+                              Live Rate &rarr;
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {displayedResults.length > 0 && (
+                  <div className="space-y-1">
+                    {displayedRateItems.length > 0 && (
+                      <div className="px-2 pt-1 text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                        Marketplace Ads ({filteredResults.length})
+                      </div>
+                    )}
+                    {displayedResults.map((item, idx) => {
+                      const isSelected = selectedIndex === displayedRateItems.length + idx;
+                      const itemImg = item.image_url || getEquipmentFallbackImage(item.category, item.title);
+                      return (
+                        <div
+                          key={item.id}
+                          onClick={() => handleSelect(item.id)}
+                          onMouseEnter={() => setSelectedIndex(displayedRateItems.length + idx)}
+                          className={`group flex items-center gap-3 p-2 rounded-xl cursor-pointer transition-all ${
+                            isSelected
+                              ? 'bg-primary-50 dark:bg-primary-950/40 ring-1 ring-primary-300 dark:ring-primary-800'
+                              : 'hover:bg-gray-50 dark:hover:bg-gray-800/60'
+                          }`}
+                        >
                       <div className="relative h-12 w-12 shrink-0 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200/60 dark:border-gray-700">
                         <img
                           src={itemImg}
@@ -499,6 +792,8 @@ export default function GlobalNavbarSearch({
                     </div>
                   );
                 })}
+                  </div>
+                )}
               </div>
             ) : query.trim() && isSearchingRemote ? (
               <div className="py-8 text-center text-xs font-semibold text-gray-400">Searching all listings…</div>
@@ -535,7 +830,14 @@ export default function GlobalNavbarSearch({
                         type="button"
                         onClick={() => {
                           setQuery(item.brand || item.label);
-                          handleSubmitSearch(item.brand || item.label, item.category);
+                          if (item.isRateSearch && onNavigateToRates) {
+                            handleOpenRatesSearch(
+                              item.category === 'ess' ? 'ess' : (item.brand || item.label),
+                              item.category
+                            );
+                          } else {
+                            handleSubmitSearch(item.brand || item.label, item.category);
+                          }
                         }}
                         className="flex items-center justify-between p-2 rounded-lg text-left hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors group cursor-pointer"
                       >
@@ -543,7 +845,7 @@ export default function GlobalNavbarSearch({
                           {item.label}
                         </span>
                         <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">
-                          {CATEGORIES[item.category] || 'Solar'}
+                          {item.category === 'ess' ? 'ESS / Energy Storage' : (CATEGORIES[item.category] || 'Solar')}
                         </span>
                       </button>
                     ))}
@@ -556,7 +858,7 @@ export default function GlobalNavbarSearch({
                     Browse Top Brands
                   </div>
                   <div className="flex flex-wrap gap-1.5 px-2">
-                    {['Longi', 'Inverex', 'Canadian Solar', 'Crown', 'Trina', 'Jinko', 'Huawei', 'Narada', 'Phoenix'].map(
+                    {['Longi', 'Inverex', 'Canadian Solar', 'Itel', 'Dyness', 'GoodWe', 'Solis', 'Crown', 'Narada'].map(
                       (brand) => (
                         <button
                           key={brand}
@@ -580,18 +882,30 @@ export default function GlobalNavbarSearch({
           {/* Bottom Footer Actions */}
           <div className="flex items-center justify-between p-2.5 sm:p-3 bg-gray-50 dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 text-xs">
             <span className="text-gray-400 dark:text-gray-500 font-medium text-[11px] sm:text-xs">
-              {isSearchingRemote && filteredResults.length === 0
+              {isSearchingRemote && filteredResults.length === 0 && matchingRateItems.length === 0
                 ? 'Searching…'
-                : `Found ${filteredResults.length}${isSearchingRemote ? '+' : ''} matching items`}
+                : `${matchingRateItems.length > 0 ? `${matchingRateItems.length} live rates • ` : ''}${filteredResults.length}${isSearchingRemote ? '+' : ''} ads`}
             </span>
-            <button
-              type="button"
-              onClick={() => handleSubmitSearch()}
-              className="flex items-center gap-1 font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 transition-colors cursor-pointer"
-            >
-              <span>View all</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            <div className="flex items-center gap-3">
+              {onNavigateToRates && (query.trim() || activeCategory === 'ess') && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenRatesSearch()}
+                  className="flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400 hover:underline transition-colors cursor-pointer"
+                >
+                  <span>Today's Rates</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => handleSubmitSearch()}
+                className="flex items-center gap-1 font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 transition-colors cursor-pointer"
+              >
+                <span>View all</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -684,51 +998,107 @@ export default function GlobalNavbarSearch({
 
           {/* Results / Suggestions Container */}
           <div className="flex-1 overflow-y-auto p-3 divide-y divide-gray-100 dark:divide-gray-800/60">
-            {displayedResults.length > 0 ? (
-              <div className="space-y-1.5">
-                {displayedResults.map((item) => {
-                  const itemImg = item.image_url || getEquipmentFallbackImage(item.category, item.title);
-                  return (
-                    <div
-                      key={`mob-item-${item.id}`}
-                      onClick={() => handleSelect(item.id)}
-                      className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/60 cursor-pointer active:scale-[0.99] transition-all"
-                    >
-                      <div className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200/60 dark:border-gray-700">
-                        <img
-                          src={itemImg}
-                          alt={item.title}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = getEquipmentFallbackImage(item.category, item.title);
-                          }}
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1 mb-0.5">
+            {displayedRateItems.length > 0 || displayedResults.length > 0 ? (
+              <div className="space-y-3">
+                {displayedRateItems.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between px-1">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                        <TrendingUp className="h-3.5 w-3.5" />
+                        Today's Wholesale Rates ({matchingRateItems.length})
+                      </span>
+                      {onNavigateToRates && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenRatesSearch()}
+                          className="text-[11px] font-bold text-amber-600 dark:text-amber-400"
+                        >
+                          Open Sheet &rarr;
+                        </button>
+                      )}
+                    </div>
+                    {displayedRateItems.map((rateItem) => (
+                      <div
+                        key={`mob-${rateItem.id}`}
+                        onClick={() => handleSelectRateItem(rateItem)}
+                        className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40 active:scale-[0.99] transition-all cursor-pointer"
+                      >
+                        <div className="flex-1 min-w-0">
+                          <div className="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase">
+                            {rateItem.categoryLabel} &bull; {rateItem.brand}
+                          </div>
                           <h4 className="text-xs font-bold text-gray-900 dark:text-white truncate">
-                            {item.title}
+                            {rateItem.fullName}
                           </h4>
-                          <span className="text-xs font-black text-primary-600 dark:text-primary-400 shrink-0">
-                            {formatPrice(item.price)}
+                          <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
+                            {rateItem.unit}
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="text-xs font-black text-amber-700 dark:text-amber-300 font-mono block">
+                            {rateItem.formattedRate}
+                          </span>
+                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                            Live Rate &rarr;
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400">
-                          {item.brand && <span className="font-semibold">{item.brand}</span>}
-                          {item.city && (
-                            <span className="flex items-center gap-0.5">
-                              <MapPin className="h-3 w-3" />
-                              {item.city}
-                            </span>
-                          )}
-                        </div>
                       </div>
-                      <ChevronRight className="h-4 w-4 text-gray-400 shrink-0" />
-                    </div>
-                  );
-                })}
+                    ))}
+                  </div>
+                )}
+
+                {displayedResults.length > 0 && (
+                  <div className="space-y-1.5">
+                    {displayedRateItems.length > 0 && (
+                      <div className="px-1 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-gray-500">
+                        Marketplace Ads ({filteredResults.length})
+                      </div>
+                    )}
+                    {displayedResults.map((item) => {
+                      const itemImg = item.image_url || getEquipmentFallbackImage(item.category, item.title);
+                      return (
+                        <div
+                          key={`mob-item-${item.id}`}
+                          onClick={() => handleSelect(item.id)}
+                          className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/60 cursor-pointer active:scale-[0.99] transition-all"
+                        >
+                          <div className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200/60 dark:border-gray-700">
+                            <img
+                              src={itemImg}
+                              alt={item.title}
+                              referrerPolicy="no-referrer"
+                              className="h-full w-full object-cover"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = getEquipmentFallbackImage(item.category, item.title);
+                              }}
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-1 mb-0.5">
+                              <h4 className="text-xs font-bold text-gray-900 dark:text-white truncate">
+                                {item.title}
+                              </h4>
+                              <span className="text-xs font-black text-primary-600 dark:text-primary-400 shrink-0">
+                                {formatPrice(item.price)}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400">
+                              {item.brand && <span className="font-semibold">{item.brand}</span>}
+                              {item.city && (
+                                <span className="flex items-center gap-0.5">
+                                  <MapPin className="h-3 w-3" />
+                                  {item.city}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <ChevronRight className="h-4 w-4 text-gray-400 shrink-0" />
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             ) : query.trim() && isSearchingRemote ? (
               <div className="py-12 text-center text-xs font-semibold text-gray-400">Searching all listings…</div>
@@ -756,7 +1126,14 @@ export default function GlobalNavbarSearch({
                         type="button"
                         onClick={() => {
                           setQuery(item.brand || item.label);
-                          handleSubmitSearch(item.brand || item.label, item.category, item.brand);
+                          if (item.isRateSearch && onNavigateToRates) {
+                            handleOpenRatesSearch(
+                              item.category === 'ess' ? 'ess' : (item.brand || item.label),
+                              item.category
+                            );
+                          } else {
+                            handleSubmitSearch(item.brand || item.label, item.category, item.brand);
+                          }
                         }}
                         className="rounded-lg bg-gray-100 dark:bg-gray-800 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-gray-300"
                       >
@@ -771,7 +1148,7 @@ export default function GlobalNavbarSearch({
                     Top Solar Brands
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {['Longi', 'Inverex', 'Canadian Solar', 'Crown', 'Trina', 'Jinko', 'Huawei', 'Narada', 'Phoenix'].map(
+                    {['Longi', 'Inverex', 'Canadian Solar', 'Itel', 'Dyness', 'GoodWe', 'Solis', 'Crown', 'Narada'].map(
                       (brand) => (
                         <button
                           key={`mob-brand-${brand}`}
@@ -795,7 +1172,7 @@ export default function GlobalNavbarSearch({
           {/* Mobile Footer */}
           <div className="p-3 bg-gray-50 dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
             <span className="text-xs text-gray-500 font-medium">
-              {filteredResults.length} matching items
+              {matchingRateItems.length > 0 ? `${matchingRateItems.length} rates • ` : ''}{filteredResults.length} ads
             </span>
             <button
               type="button"

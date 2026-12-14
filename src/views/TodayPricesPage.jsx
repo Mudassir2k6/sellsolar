@@ -44,19 +44,49 @@ import { syncDailyRatesFromSupabase } from '../lib/dailyRatesSync';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 import { formatPrice } from '../lib/constants';
 
+function getCategorySearchKeywords(category) {
+  switch (category) {
+    case 'ess':
+      return 'ess energy storage battery storage power station power tank power rover bess combo hybrid battery all in one';
+    case 'panel':
+      return 'panel solar plate pv module tier 1';
+    case 'inverter':
+      return 'inverter inverters hybrid on grid off grid string';
+    case 'battery':
+      return 'battery batteries lithium lifepo4 lfp tubular ip20 ip65 storage';
+    case 'cables_wiring':
+      return 'cable cables wire wiring dc ac pure copper pvc xlpe xlpo';
+    case 'solar_accessories':
+      return 'accessory accessories protection bos breaker mcb mccb spd surge db box changeover mts protector earthing mc4 fire fuse';
+    case 'complete_system':
+      return 'system systems complete package turnkey setup net metering';
+    case 'structure_accessories':
+      return 'structure structures mount mounting frame girder c channel clamp bolt nut earthing';
+    default:
+      return '';
+  }
+}
+
 function PaginationControls({
   currentPage,
   totalPages,
   totalItems,
   pageSize,
   onPageChange,
+  onPageSizeChange,
+  pageSizeOptions = [],
   targetScrollId,
   itemLabel = 'items',
 }) {
-  if (totalItems <= pageSize) return null;
+  const numericOptions = pageSizeOptions.filter((opt) => typeof opt === 'number');
+  const minThreshold = numericOptions.length > 0 ? Math.min(...numericOptions) : (typeof pageSize === 'number' ? pageSize : 10);
 
-  const startIdx = (currentPage - 1) * pageSize + 1;
-  const endIdx = Math.min(currentPage * pageSize, totalItems);
+  if (totalItems === 0) return null;
+  if (totalItems <= minThreshold && totalPages <= 1) return null;
+
+  const numericSize = pageSize === 'all' ? Math.max(1, totalItems) : pageSize;
+  const startIdx = (currentPage - 1) * numericSize + 1;
+  const endIdx = Math.min(currentPage * numericSize, totalItems);
 
   const getPageNumbers = () => {
     if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
@@ -76,77 +106,130 @@ function PaginationControls({
     }
   };
 
+  const handleSizeSelect = (opt) => {
+    if (!onPageSizeChange || opt === pageSize) return;
+    const isShrinking = opt !== 'all' && (pageSize === 'all' || opt < pageSize);
+    onPageSizeChange(opt);
+    if (isShrinking && targetScrollId && typeof document !== 'undefined') {
+      const el = document.getElementById(targetScrollId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   const pages = getPageNumbers();
 
   return (
-    <div className="p-3.5 sm:p-4 bg-gray-50/90 dark:bg-gray-800/60 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3 flex-wrap">
+    <div className="p-3.5 sm:p-4 bg-gray-50/90 dark:bg-gray-800/60 border-t border-gray-100 dark:border-gray-800 flex flex-col lg:flex-row items-center justify-between gap-3 flex-wrap">
       {/* Items count summary */}
       <div className="text-xs text-gray-500 dark:text-gray-400 font-medium text-center sm:text-left">
-        Showing <span className="font-bold text-gray-900 dark:text-white">{startIdx}</span> to{' '}
-        <span className="font-bold text-gray-900 dark:text-white">{endIdx}</span> of{' '}
-        <span className="font-bold text-gray-900 dark:text-white">{totalItems}</span> {itemLabel}
-        <span className="hidden xs:inline"> • Page <span className="font-bold text-gray-900 dark:text-white">{currentPage}</span> of <span className="font-bold text-gray-900 dark:text-white">{totalPages}</span></span>
+        {pageSize === 'all' || totalPages <= 1 ? (
+          <>
+            Showing all <span className="font-bold text-gray-900 dark:text-white">{totalItems}</span> {itemLabel}
+          </>
+        ) : (
+          <>
+            Showing <span className="font-bold text-gray-900 dark:text-white">{startIdx}</span> to{' '}
+            <span className="font-bold text-gray-900 dark:text-white">{endIdx}</span> of{' '}
+            <span className="font-bold text-gray-900 dark:text-white">{totalItems}</span> {itemLabel}
+            <span className="hidden xs:inline"> • Page <span className="font-bold text-gray-900 dark:text-white">{currentPage}</span> of <span className="font-bold text-gray-900 dark:text-white">{totalPages}</span></span>
+          </>
+        )}
       </div>
 
-      {/* Navigation buttons: Previous, Page Numbers, Next */}
-      <div className="flex items-center gap-1.5 flex-wrap justify-center">
-        {/* Previous Button */}
-        <button
-          type="button"
-          onClick={() => handlePageClick(currentPage - 1)}
-          disabled={currentPage <= 1}
-          aria-label="Previous Page"
-          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-            currentPage <= 1
-              ? 'text-gray-400 dark:text-gray-600 bg-gray-100/60 dark:bg-gray-800/30 cursor-not-allowed border border-gray-200/50 dark:border-gray-800/60'
-              : 'text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-900 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 border border-gray-300 dark:border-gray-700 shadow-2xs cursor-pointer active:scale-95'
-          }`}
-        >
-          <ChevronLeft className="h-3.5 w-3.5" />
-          <span>Previous</span>
-        </button>
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        {/* Per-page selector (10, 25, 50, 100, All) */}
+        {onPageSizeChange && pageSizeOptions.length > 0 && (
+          <div className="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-1 shadow-2xs">
+            <span className="pl-2 pr-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 select-none">
+              Show:
+            </span>
+            {pageSizeOptions.map((opt) => {
+              const isActive = pageSize === opt;
+              const label = opt === 'all' ? 'All' : String(opt);
+              return (
+                <button
+                  key={`size-${label}`}
+                  type="button"
+                  onClick={() => handleSizeSelect(opt)}
+                  aria-label={`Show ${label} items per page`}
+                  aria-pressed={isActive}
+                  className={`h-6 min-w-7 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-gray-900 dark:bg-amber-500 text-white dark:text-slate-950 shadow-2xs'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
-        {/* Page Numbers */}
-        <div className="flex items-center gap-1">
-          {pages.map((p, idx) =>
-            p === '...' ? (
-              <span key={`ellipsis-${idx}`} className="px-1.5 text-xs font-bold text-gray-400 dark:text-gray-500 select-none">
-                …
-              </span>
-            ) : (
-              <button
-                key={`page-btn-${p}`}
-                type="button"
-                onClick={() => handlePageClick(p)}
-                aria-label={`Page ${p}`}
-                aria-current={p === currentPage ? 'page' : undefined}
-                className={`h-7 min-w-7 px-2 flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  p === currentPage
-                    ? 'bg-amber-500 text-slate-950 shadow-xs ring-1 ring-amber-500 font-extrabold'
-                    : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 border border-gray-200 dark:border-gray-700 active:scale-95'
-                }`}
-              >
-                {p}
-              </button>
-            )
-          )}
-        </div>
+        {/* Navigation buttons: Previous, Page Numbers, Next */}
+        {totalPages > 1 && (
+          <div className="flex items-center gap-1.5 flex-wrap justify-center">
+            {/* Previous Button */}
+            <button
+              type="button"
+              onClick={() => handlePageClick(currentPage - 1)}
+              disabled={currentPage <= 1}
+              aria-label="Previous Page"
+              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                currentPage <= 1
+                  ? 'text-gray-400 dark:text-gray-600 bg-gray-100/60 dark:bg-gray-800/30 cursor-not-allowed border border-gray-200/50 dark:border-gray-800/60'
+                  : 'text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-900 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 border border-gray-300 dark:border-gray-700 shadow-2xs cursor-pointer active:scale-95'
+              }`}
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span>Previous</span>
+            </button>
 
-        {/* Next Button */}
-        <button
-          type="button"
-          onClick={() => handlePageClick(currentPage + 1)}
-          disabled={currentPage >= totalPages}
-          aria-label="Next Page"
-          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-            currentPage >= totalPages
-              ? 'text-gray-400 dark:text-gray-600 bg-gray-100/60 dark:bg-gray-800/30 cursor-not-allowed border border-gray-200/50 dark:border-gray-800/60'
-              : 'text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-900 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 border border-gray-300 dark:border-gray-700 shadow-2xs cursor-pointer active:scale-95'
-          }`}
-        >
-          <span>Next</span>
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
+            {/* Page Numbers */}
+            <div className="flex items-center gap-1">
+              {pages.map((p, idx) =>
+                p === '...' ? (
+                  <span key={`ellipsis-${idx}`} className="px-1.5 text-xs font-bold text-gray-400 dark:text-gray-500 select-none">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={`page-btn-${p}`}
+                    type="button"
+                    onClick={() => handlePageClick(p)}
+                    aria-label={`Page ${p}`}
+                    aria-current={p === currentPage ? 'page' : undefined}
+                    className={`h-7 min-w-7 px-2 flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      p === currentPage
+                        ? 'bg-amber-500 text-slate-950 shadow-xs ring-1 ring-amber-500 font-extrabold'
+                        : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 border border-gray-200 dark:border-gray-700 active:scale-95'
+                    }`}
+                  >
+                    {p}
+                  </button>
+                )
+              )}
+            </div>
+
+            {/* Next Button */}
+            <button
+              type="button"
+              onClick={() => handlePageClick(currentPage + 1)}
+              disabled={currentPage >= totalPages}
+              aria-label="Next Page"
+              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                currentPage >= totalPages
+                  ? 'text-gray-400 dark:text-gray-600 bg-gray-100/60 dark:bg-gray-800/30 cursor-not-allowed border border-gray-200/50 dark:border-gray-800/60'
+                  : 'text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-900 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 border border-gray-300 dark:border-gray-700 shadow-2xs cursor-pointer active:scale-95'
+              }`}
+            >
+              <span>Next</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -172,7 +255,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
   // Pagination state for Daily Rate Sheet & Catalog
   const [sheetCurrentPage, setSheetCurrentPage] = useState(1);
+  const [sheetPageSize, setSheetPageSize] = useState(10); // 10 | 25 | 50 | 100 | 'all'
   const [catalogCurrentPage, setCatalogCurrentPage] = useState(1);
+  const [catalogPageSize, setCatalogPageSize] = useState(9); // 9 | 24 | 50 | 100 | 'all'
   const [isExpandedGuide, setIsExpandedGuide] = useState(false);
   const [ratesVersion, setRatesVersion] = useState(0);
 
@@ -195,33 +280,76 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     setSheetCurrentPage(1);
     setCatalogCurrentPage(1);
   };
-  // Coming from the home hero rate card ("Full ... sheet"): pre-select that category, scroll to the
-  // live rate sheet and flash a highlight around it. Key must match RATES_FOCUS_KEY in HeroSideRatesCard.jsx.
+  // Coming from the home hero rate card or GlobalNavbarSearch: pre-select category/search,
+  // scroll to the live rate sheet, and flash a highlight around it.
   const [flashRateSheet, setFlashRateSheet] = useState(false);
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
+    let scrollTimer = null;
+    let stopTimer = null;
+
+    const applyRatesFocus = (detail = {}) => {
+      const focusCat = detail.category || 'all';
+      const searchText = (detail.search || '').trim();
+      const directItem = detail.directRate || null;
+
+      handleSelectCategory(focusCat);
+      setPageTab('rates');
+      setShowDailySheetDetail(true);
+
+      if (searchText) {
+        setGlobalSearch(directItem?.fullName || searchText);
+        setSheetSearchQuery(searchText);
+        setSearchQuery(searchText);
+        setSearchHintsOpen(false);
+        setActiveHintIndex(-1);
+      } else {
+        setGlobalSearch('');
+      }
+      setSelectedDirectRate(directItem);
+
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      if (stopTimer) window.clearTimeout(stopTimer);
+      scrollTimer = window.setTimeout(() => {
+        const el = document.getElementById('live-rate-sheet');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setFlashRateSheet(true);
+      }, 280);
+      stopTimer = window.setTimeout(() => setFlashRateSheet(false), 4200);
+    };
+
     let focus = null;
+    let search = '';
+    let directRate = null;
     try {
       focus = window.sessionStorage.getItem('sellsolar_rates_focus');
+      search = window.sessionStorage.getItem('sellsolar_rates_search') || '';
+      const rawDirect = window.sessionStorage.getItem('sellsolar_rates_direct');
+      if (rawDirect) directRate = JSON.parse(rawDirect);
       window.sessionStorage.removeItem('sellsolar_rates_focus');
+      window.sessionStorage.removeItem('sellsolar_rates_search');
+      window.sessionStorage.removeItem('sellsolar_rates_direct');
     } catch {
       /* storage unavailable */
     }
-    if (!focus) return undefined;
+    if (focus || search || directRate) {
+      applyRatesFocus({ category: focus || 'all', search, directRate });
+    }
 
-    handleSelectCategory(focus);
-    setPageTab('rates');
-    setShowDailySheetDetail(true);
+    const handleCustomFocus = (ev) => {
+      try {
+        window.sessionStorage.removeItem('sellsolar_rates_focus');
+        window.sessionStorage.removeItem('sellsolar_rates_search');
+        window.sessionStorage.removeItem('sellsolar_rates_direct');
+      } catch {}
+      applyRatesFocus(ev?.detail || {});
+    };
 
-    const scrollTimer = window.setTimeout(() => {
-      const el = document.getElementById('live-rate-sheet');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setFlashRateSheet(true);
-    }, 450);
-    const stopTimer = window.setTimeout(() => setFlashRateSheet(false), 4200);
+    window.addEventListener('sellsolar:rates-focus', handleCustomFocus);
     return () => {
-      window.clearTimeout(scrollTimer);
-      window.clearTimeout(stopTimer);
+      window.removeEventListener('sellsolar:rates-focus', handleCustomFocus);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      if (stopTimer) window.clearTimeout(stopTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -273,14 +401,18 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     if (directItem) {
       setSelectedDirectRate(directItem);
     } else if (term) {
-      // Find closest direct rate from pool
+      // Find closest direct rate from pool (prioritize model/brand match, then category/keyword match)
       const cleanTerms = term.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
-      const matched = allRateItemsPool.find((item) => {
+      const exactMatched = allRateItemsPool.find((item) => {
         const text = `${item.fullName} ${item.brand} ${item.model}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
         return cleanTerms.every((t) => text.includes(t));
       });
-      if (matched) {
-        setSelectedDirectRate(matched);
+      const broadMatched = exactMatched || allRateItemsPool.find((item) => {
+        const text = `${item.fullName} ${item.brand} ${item.model} ${item.categoryLabel || ''} ${item.type || ''} ${item.unit || ''} ${item.badge || ''} ${item.searchKeywords || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
+        return cleanTerms.every((t) => text.includes(t));
+      });
+      if (broadMatched) {
+        setSelectedDirectRate(broadMatched);
       } else {
         setSelectedDirectRate(null);
       }
@@ -361,6 +493,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'panel',
           categoryLabel: 'Solar Panel',
+          type: item.type || 'Solar PV Module',
           rate: item.rate,
           formattedRate: `Rs ${item.rate}/W`,
           unit: 'Per Watt Wholesale',
@@ -369,6 +502,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           badge: item.badge || 'Ready Stock',
           source: 'sheet',
           note: item.note,
+          searchKeywords: getCategorySearchKeywords('panel'),
         });
       }
     });
@@ -386,6 +520,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'inverter',
           categoryLabel: 'Inverter',
+          type: item.type || '',
           rate: item.rate,
           formattedRate: fRate,
           unit: item.type || item.capacity || 'Inverter Unit',
@@ -393,6 +528,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           status: item.status,
           badge: item.badge || item.capacity || 'Ready Stock',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('inverter'),
         });
       }
     });
@@ -410,6 +546,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'battery',
           categoryLabel: 'Battery',
+          type: item.type || '',
           rate: item.rate,
           formattedRate: fRate,
           unit: item.type || item.capacity || 'Battery Unit',
@@ -417,11 +554,12 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           status: item.status,
           badge: item.badge || item.capacity || 'Ready Stock',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('battery'),
         });
       }
     });
 
-    // 4. ESS storage
+    // 4. ESS / Energy Storage
     (sheet?.essRates || []).forEach((item, idx) => {
       const key = `sheet-ess-${item.brand}-${item.model}`.toLowerCase();
       if (!seen.has(key)) {
@@ -433,13 +571,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           model: item.model,
           fullName: `${item.brand} ${item.model}`,
           category: 'ess',
-          categoryLabel: 'ESS Storage',
+          categoryLabel: 'ESS / Energy Storage',
+          type: item.type || 'Energy Storage System (ESS)',
           rate: item.rate,
           formattedRate: fRate,
-          unit: item.capacity || 'Power Station',
+          unit: item.capacity || item.type || 'Power Station / ESS',
           change: item.change,
-          badge: item.badge || 'Storage',
+          badge: item.badge || 'Energy Storage',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('ess'),
         });
       }
     });
@@ -457,11 +597,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'cables_wiring',
           categoryLabel: 'Solar Cable',
+          type: item.type || '',
           rate: item.rate,
           formattedRate: fRate,
           unit: item.type || 'Pure Copper DC Wire',
           badge: item.badge || 'Pure Copper',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('cables_wiring'),
         });
       }
     });
@@ -479,11 +621,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'solar_accessories',
           categoryLabel: 'Protection & BOS',
+          type: item.type || '',
           rate: item.rate,
           formattedRate: fRate,
           unit: item.type || 'Electrical Protection',
           badge: item.badge || 'DC Protection',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('solar_accessories'),
         });
       }
     });
@@ -501,11 +645,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'complete_system',
           categoryLabel: 'Solar System',
+          type: item.type || '',
           rate: item.rate,
           formattedRate: fRate,
           unit: 'Turnkey Installation Package',
           badge: item.badge || 'Complete Setup',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('complete_system'),
         });
       }
     });
@@ -523,11 +669,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           fullName: `${item.brand} ${item.model}`,
           category: 'structure_accessories',
           categoryLabel: 'GI Structure',
+          type: item.type || '',
           rate: item.rate,
           formattedRate: fRate,
           unit: item.type || 'Mounting Frame',
           badge: item.badge || 'Galvanized',
           source: 'sheet',
+          searchKeywords: getCategorySearchKeywords('structure_accessories'),
         });
       }
     });
@@ -542,25 +690,38 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           : catItem.unitPriceMin
           ? `Rs ${formatPrice(catItem.unitPriceMin)}`
           : (catItem.trendPercent === 'Rs. N/A' ? 'Rs. N/A' : 'Market Rate');
+        const catLabel =
+          catItem.category === 'panel'
+            ? 'Solar Panel'
+            : catItem.category === 'inverter'
+            ? 'Inverter'
+            : catItem.category === 'battery'
+            ? 'Battery'
+            : catItem.category === 'ess'
+            ? 'ESS / Energy Storage'
+            : catItem.category === 'complete_system'
+            ? 'Solar System'
+            : catItem.category === 'structure_accessories'
+            ? 'GI Structure'
+            : catItem.category === 'cables_wiring'
+            ? 'Solar Cable'
+            : catItem.category === 'solar_accessories'
+            ? 'Protection & BOS'
+            : 'Equipment';
         pool.push({
           id: `catalog-${catItem.id}`,
           brand: catItem.brand,
           model: catItem.model,
           fullName: `${catItem.brand} ${catItem.model}`,
           category: catItem.category,
-          categoryLabel:
-            catItem.category === 'panel'
-              ? 'Solar Panel'
-              : catItem.category === 'inverter'
-              ? 'Inverter'
-              : catItem.category === 'battery'
-              ? 'Battery'
-              : 'Equipment',
+          categoryLabel: catLabel,
+          type: catItem.type || '',
           rate: catItem.pricePerWatt || catItem.unitPriceMin,
           formattedRate: fRate,
           unit: catItem.capacity || catItem.type || 'Verified Specification',
           badge: catItem.badge || (catItem.popular ? 'Popular' : 'Benchmark'),
           source: 'catalog',
+          searchKeywords: `${getCategorySearchKeywords(catItem.category)} ${catItem.description || ''}`,
         });
       }
     });
@@ -574,7 +735,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     if (!q) {
       return allRateItemsPool
         .filter((item) =>
-          ['645w', '585w', '625w', 'knox', 'nitrox', 'narada', 'fast'].some((k) =>
+          ['645w', '585w', '625w', 'knox', 'nitrox', 'narada', 'power tank', 'fast'].some((k) =>
             item.fullName.toLowerCase().includes(k)
           )
         )
@@ -583,10 +744,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     const cleanTerms = q.replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
     return allRateItemsPool
       .filter((item) => {
-        const text = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel || ''} ${item.unit || ''} ${item.badge || ''} ${item.type || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
+        const text = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel || ''} ${item.unit || ''} ${item.badge || ''} ${item.type || ''} ${item.searchKeywords || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
         return cleanTerms.every((t) => text.includes(t));
       })
-      .slice(0, 10);
+      .slice(0, 12);
   }, [allRateItemsPool, globalSearch]);
 
   // Calculator state removed — full calculator lives at /calculator
@@ -699,7 +860,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     if (searchQuery.trim()) {
       const cleanTerms = searchQuery.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
       result = result.filter((item) => {
-        const combined = `${item.brand} ${item.model} ${item.type || ''} ${item.description || ''} ${item.capacity || ''} ${item.badge || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
+        const combined = `${item.brand} ${item.model} ${item.type || ''} ${item.description || ''} ${item.capacity || ''} ${item.badge || ''} ${getCategorySearchKeywords(item.category)}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
         return cleanTerms.every((t) => combined.includes(t));
       });
     }
@@ -879,25 +1040,28 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
       if (!sheetSearchQuery) return true;
       const cleanTerms = sheetSearchQuery.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
-      const combined = `${item.brand} ${item.model} ${item.type || ''} ${item.capacity || ''} ${item.badge || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
+      const itemCat = item.itemCategory || sheetCategory;
+      const combined = `${item.brand} ${item.model} ${item.type || ''} ${item.capacity || ''} ${item.badge || ''} ${getCategorySearchKeywords(itemCat)}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
       return cleanTerms.every((t) => combined.includes(t));
     });
   }, [dailySheetDate, sheetCategory, sheetFilterStatus, sheetSearchQuery, ratesVersion]);
 
   // Pagination calculations for Daily Rate Sheet (Wholesale Trade Sheet)
-  const sheetPageSize = 10;
-  const totalSheetPages = Math.max(1, Math.ceil(displayedSheetRates.length / sheetPageSize));
+  const effectiveSheetPageSize = sheetPageSize === 'all' ? Math.max(1, displayedSheetRates.length) : sheetPageSize;
+  const totalSheetPages = Math.max(1, Math.ceil(displayedSheetRates.length / effectiveSheetPageSize));
   const safeSheetPage = Math.min(sheetCurrentPage, totalSheetPages);
   const paginatedSheetRates = useMemo(() => {
+    if (sheetPageSize === 'all') return displayedSheetRates;
     const start = (safeSheetPage - 1) * sheetPageSize;
     return displayedSheetRates.slice(start, start + sheetPageSize);
   }, [displayedSheetRates, safeSheetPage, sheetPageSize]);
 
   // Pagination calculations for Product Catalog
-  const catalogPageSize = 9;
-  const totalCatalogPages = Math.max(1, Math.ceil(filteredItems.length / catalogPageSize));
+  const effectiveCatalogPageSize = catalogPageSize === 'all' ? Math.max(1, filteredItems.length) : catalogPageSize;
+  const totalCatalogPages = Math.max(1, Math.ceil(filteredItems.length / effectiveCatalogPageSize));
   const safeCatalogPage = Math.min(catalogCurrentPage, totalCatalogPages);
   const paginatedCatalogItems = useMemo(() => {
+    if (catalogPageSize === 'all') return filteredItems;
     const start = (safeCatalogPage - 1) * catalogPageSize;
     return filteredItems.slice(start, start + catalogPageSize);
   }, [filteredItems, safeCatalogPage, catalogPageSize]);
@@ -954,7 +1118,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       }}
                       onFocus={() => setSearchHintsOpen(true)}
                       onKeyDown={handleSearchKeyDown}
-                      placeholder="Search any item: Longi 645, 585W, Jinko, Knox, Narada..."
+                      placeholder="Search any item: Longi 645, Power Tank, ESS, Dyness, Knox..."
                       autoComplete="off"
                       className="w-full rounded-xl border border-white/20 bg-white/10 py-3 pl-10 pr-24 text-sm text-white placeholder-gray-300 backdrop-blur-md transition-all focus:border-amber-400 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400/40 shadow-inner"
                     />
@@ -991,7 +1155,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
                         {searchHints.length === 0 ? (
                           <div className="p-4 text-center text-xs text-gray-400">
-                            No exact match for "{globalSearch}". Try typing "645", "585W", "Longi", "Knox", "Narada", or "6kW".
+                            No exact match for "{globalSearch}". Try typing "ESS", "Energy Storage", "Power Tank", "Longi", "Dyness", or "6kW".
                           </div>
                         ) : (
                           <div className="divide-y divide-gray-800/60 mt-1">
@@ -1142,11 +1306,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 ) : !selectedDirectRate ? (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span className="text-gray-400">Popular:</span>
-                    {['Longi', 'Jinko', 'Canadian', '585W', '645W', '6kW', 'Hybrid', 'Lithium', 'Narada'].map((term) => (
+                    {['Longi', 'Jinko', 'Canadian', 'ESS', 'Power Tank', 'Dyness', 'Itel', 'Hybrid', 'Lithium'].map((term) => (
                       <button
                         key={term}
                         type="button"
-                        id={`prices-global-search-chip-${term.toLowerCase()}`}
+                        id={`prices-global-search-chip-${term.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                         onClick={() => {
                           setGlobalSearch(term);
                           executeSearch(term);
@@ -1836,7 +2000,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         : sheetCategory === 'battery'
                         ? 'Filter batteries (e.g. Narada, LiFePO4, Phoenix, TX2500...)'
                         : sheetCategory === 'ess'
-                        ? 'Filter ESS & combos (e.g. GoodWe, Soluna, Lynx, Solis, Pylontech, 14.3kWh...)'
+                        ? 'Filter ESS & Storage (e.g. Power Tank, Power Rover, Energy Storage, Itel, GoodWe, Solis...)'
                         : sheetCategory === 'cables_wiring'
                         ? 'Filter cables (e.g. Fast, Pakistan, MCI, Jukai, Newage, 4mm, 6mm...)'
                         : sheetCategory === 'solar_accessories'
@@ -3250,6 +3414,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 totalItems={displayedSheetRates.length}
                 pageSize={sheetPageSize}
                 onPageChange={setSheetCurrentPage}
+                onPageSizeChange={(nextSize) => {
+                  setSheetPageSize(nextSize);
+                  setSheetCurrentPage(1);
+                }}
+                pageSizeOptions={[10, 25, 50, 100, 'all']}
                 targetScrollId="live-rate-sheet"
                 itemLabel={`items in ${sheetCategory === 'all' ? 'All Rates' : sheetCategory}`}
               />
@@ -3450,6 +3619,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 totalItems={filteredItems.length}
                 pageSize={catalogPageSize}
                 onPageChange={setCatalogCurrentPage}
+                onPageSizeChange={(nextSize) => {
+                  setCatalogPageSize(nextSize);
+                  setCatalogCurrentPage(1);
+                }}
+                pageSizeOptions={[9, 24, 50, 100, 'all']}
                 targetScrollId="catalog-results"
                 itemLabel="solar products"
               />
@@ -3559,6 +3733,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               totalItems={filteredItems.length}
               pageSize={catalogPageSize}
               onPageChange={setCatalogCurrentPage}
+              onPageSizeChange={(nextSize) => {
+                setCatalogPageSize(nextSize);
+                setCatalogCurrentPage(1);
+              }}
+              pageSizeOptions={[9, 24, 50, 100, 'all']}
               targetScrollId="catalog-results"
               itemLabel="solar products"
             />

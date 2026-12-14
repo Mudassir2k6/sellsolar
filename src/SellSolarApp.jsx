@@ -625,6 +625,24 @@ function Xy({
                 setIsMobileSearchOpen(!1);
                 searchSub && searchSub(filterObj);
               },
+              onNavigateToRates: ({ category = 'all', search = '', directRate = null } = {}) => {
+                setIsMobileSearchOpen(!1);
+                try {
+                  window.sessionStorage.setItem('sellsolar_rates_focus', category || 'all');
+                  if (search) window.sessionStorage.setItem('sellsolar_rates_search', search);
+                  else window.sessionStorage.removeItem('sellsolar_rates_search');
+                  if (directRate) window.sessionStorage.setItem('sellsolar_rates_direct', JSON.stringify(directRate));
+                  else window.sessionStorage.removeItem('sellsolar_rates_direct');
+                } catch {}
+                h('prices');
+                try {
+                  window.dispatchEvent(
+                    new CustomEvent('sellsolar:rates-focus', {
+                      detail: { category: category || 'all', search, directRate },
+                    })
+                  );
+                } catch {}
+              },
               mobileOpen: isMobileSearchOpen,
               onCloseMobile: () => setIsMobileSearchOpen(!1),
               className:

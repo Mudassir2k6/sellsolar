@@ -2100,7 +2100,71 @@ ISLAMABAD_DAILY_SHEETS["03-Dec-2026"] = {
   "structureRates": ISLAMABAD_DAILY_SHEETS["01-Dec-2026"].structureRates
 };
 
-export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["03-Dec-2026"];
+// 04-Dec-2026 rates (Updated Ready Stock Panel Sheet; all existing brands/models/combos preserved)
+ISLAMABAD_DAILY_SHEETS["04-Dec-2026"] = {
+  "sheetVersion": "04-Dec-2026-v2",
+  "publishedIso": "2026-12-04T15:00:00+05:00",
+  "date": "04-December-2026",
+  "label": "04-Dec-2026 (Ready Stock)",
+  "rates": [
+    {"brand": "LONGi", "model": "Longi 645W BF", "rate": 41.25, "prevRate": 41.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 620W", "rate": 37.00, "prevRate": 37.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 625W", "rate": 37.00, "prevRate": 37.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 720W", "rate": 38.50, "prevRate": 38.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Jinko Solar", "model": "Jinko 585W", "rate": 38.00, "prevRate": 38.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Jinko Solar", "model": "Jinko 645W", "rate": 39.25, "prevRate": 39.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 585W", "rate": 40.25, "prevRate": 40.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 625W", "rate": 40.00, "prevRate": 40.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 630W HJT", "rate": 40.00, "prevRate": 40.00, "change": 0, "status": "stable", "badge": "HJT Series"},
+    {"brand": "OSDA", "model": "Osda 585W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "OSDA", "model": "Osda 615W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Trox", "model": "Trox 590W", "rate": 34.50, "prevRate": 35.00, "change": -0.50, "status": "down", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 585W", "rate": 35.00, "prevRate": 35.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 615W", "rate": 35.50, "prevRate": 35.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 670W", "rate": 40.50, "prevRate": 40.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 715W", "rate": 38.50, "prevRate": 38.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Inverex", "model": "Inverex Mustang 620W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Inverex", "model": "Inverex Jollywood 625W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Inverex", "model": "Inverex Mustang 720W", "rate": 42.50, "prevRate": 42.50, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Yingli", "model": "Yingli 630W", "rate": 36.25, "prevRate": 36.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 640W", "rate": 42.00, "prevRate": 41.75, "change": 0.25, "status": "up", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 650W", "rate": 42.00, "prevRate": 41.75, "change": 0.25, "status": "up", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 665W", "rate": 42.50, "prevRate": 42.50, "change": 0, "status": "stable", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 770W", "rate": 43.85, "prevRate": 43.50, "change": 0.35, "status": "up", "badge": "ABC Commercial"},
+    {"brand": "LEFN", "model": "LEFN 640W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "JA Solar", "model": "JA 590W", "rate": 36.50, "prevRate": 36.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "JA Solar", "model": "JA 625W", "rate": 37.10, "prevRate": 37.10, "change": 0, "status": "stable", "badge": "Ready Stock"}
+  ],
+  "inverterRates": [
+    {"brand": "GoodWe", "model": "GOODWE 6KW 1-Phase Hybrid (IP66)", "capacity": "6.0 kW Single Phase", "type": "Single Phase IP66 Hybrid Inverter", "rate": 177000, "prevRate": 177000, "change": 0, "status": "new", "badge": "IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    {"brand": "GoodWe", "model": "GOODWE 8KW 1-Phase Hybrid (IP66)", "capacity": "8.0 kW Single Phase", "type": "Single Phase IP66 Hybrid Inverter", "rate": 288000, "prevRate": 288000, "change": 0, "status": "new", "badge": "IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    {"brand": "GoodWe", "model": "GOODWE 10KW 1-Phase Hybrid (IP66)", "capacity": "10.0 kW Single Phase", "type": "Single Phase IP66 Hybrid Inverter", "rate": 350000, "prevRate": 350000, "change": 0, "status": "new", "badge": "IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    {"brand": "GoodWe", "model": "GOODWE 12KW 1-Phase Hybrid (IP66)", "capacity": "12.0 kW Single Phase", "type": "Single Phase IP66 Hybrid Inverter", "rate": 378000, "prevRate": 378000, "change": 0, "status": "new", "badge": "IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    {"brand": "GoodWe", "model": "GOODWE 12KW 3-Phase Hybrid (IP66)", "capacity": "12.0 kW Three Phase", "type": "3-Phase IP66 Hybrid Inverter", "rate": 455000, "prevRate": 455000, "change": 0, "status": "new", "badge": "3P IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    {"brand": "GoodWe", "model": "GOODWE 15KW 3-Phase Hybrid (IP66)", "capacity": "15.0 kW Three Phase", "type": "3-Phase IP66 Hybrid Inverter", "rate": 550000, "prevRate": 550000, "change": 0, "status": "new", "badge": "3P IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    {"brand": "GoodWe", "model": "GOODWE 20KW 3-Phase Hybrid (IP66)", "capacity": "20.0 kW Three Phase", "type": "3-Phase IP66 Hybrid Inverter", "rate": 670000, "prevRate": 670000, "change": 0, "status": "new", "badge": "3P IP66 • 5-Yr Replacement", "warranty": "05-Year Replacement Warranty", "popular": true},
+    ...ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].inverterRates
+  ],
+  "batteryRates": [
+    {"brand": "GoodWe", "model": "GoodWe 5KWh IP20 Lithium Battery", "capacity": "5.0 kWh (IP20)", "type": "Indoor IP20 Modular LiFePO4", "rate": 255000, "prevRate": 255000, "change": 0, "status": "new", "badge": "5kWh IP20", "warranty": "Official Replacement Warranty", "popular": true},
+    ...ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].batteryRates.map((item) =>
+      item.brand === "GoodWe" && item.model === "GoodWe 16KWh IP65 Battery (Low Voltage)"
+        ? { ...item, rate: 675000, prevRate: 580000, change: 95000, status: "up", badge: "16kWh IP65" }
+        : item
+    )
+  ],
+  "essRates": ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].essRates.map((item) =>
+    item.brand === "GoodWe" && item.model === "GoodWe 12kW ES Uniq 1-Phase + 14.3kWh BAT Series"
+      ? { ...item, rate: 980000, prevRate: 960000, change: 20000, status: "up" }
+      : { ...item, prevRate: item.rate, change: 0, status: "stable" }
+  ),
+  "cableRates": ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].cableRates,
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].accessoriesRates,
+  "systemRates": ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].systemRates,
+  "structureRates": ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].structureRates
+};
+
+export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["04-Dec-2026"];
 
 export function makeRateItemKey(category, brand, model) {
   return [
@@ -2177,9 +2241,9 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   return nextSheet;
 }
 
-// Active sheet aliases (Latest sheet is 03-Dec-2026 + automated nightly Option B overlay)
+// Active sheet aliases (Latest sheet is 04-Dec-2026 + automated nightly Option B overlay)
 ISLAMABAD_DAILY_SHEETS["today"] = applyAutoFetchedRatesToSheet(RAW_BASE_DAILY_SHEET, AUTO_FETCHED_RATES);
-ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["01-Dec-2026"];
+ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["03-Dec-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["06-Oct-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["16-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
@@ -2187,13 +2251,13 @@ ISLAMABAD_DAILY_SHEETS["15-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["14-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sept-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 
-const todayKey = _currentPkt?.shortDate || "03-Dec-2026";
-const yesterdayKey = _currentPkt?.yesterdayShortDate || "01-Dec-2026";
+const todayKey = _currentPkt?.shortDate || "04-Dec-2026";
+const yesterdayKey = _currentPkt?.yesterdayShortDate || "03-Dec-2026";
 
 if (!ISLAMABAD_DAILY_SHEETS[todayKey]) {
   ISLAMABAD_DAILY_SHEETS[todayKey] = {
     ...ISLAMABAD_DAILY_SHEETS["today"],
-    date: _currentPkt?.todayStr || "03 December 2026",
+    date: _currentPkt?.todayStr || "04 December 2026",
     label: `${todayKey} (Ready Stock)`
   };
 }
@@ -2205,13 +2269,13 @@ if (_currentPkt?.yesterdayShortDate && !ISLAMABAD_DAILY_SHEETS[_currentPkt.yeste
 }
 
 export const MARKET_SUMMARY = {
-  "panelsPerWattAvg": "Rs 34.50 – 43.50 / W",
-  "panelsAvgRate": "Rs 38.61 / W",
+  "panelsPerWattAvg": "Rs 34.50 – 43.85 / W",
+  "panelsAvgRate": "Rs 38.72 / W",
   "invertersAvg": "Rs 42,500 – 6,930,000",
   "invertersAvgDetail": "Inverex Veyron/Yukon/Nitrox ~Rs 75k–6.93M • Itel IP-54/66 ~Rs 42.5k–310k • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k • Knox/Zapher",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
   "batteriesAvgDetail": "Inverex Lithium IP20/IP65 ~Rs 69k–690k • Itel IP-20 ~Rs 54k–558k • Daewoo Lithion ~Rs 56k–660k • Growatt 5kW/16kW ~Rs 207k–555k • Knox HV",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.25 (625W at Rs 40.00, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 640W/650W at Rs 41.75 (665W at Rs 42.50, 770W at Rs 43.50), Inverex 620W/625W at Rs 42.00 (720W at Rs 42.50), Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.50, Trox 590W at Rs 35.00, Yingli 630W at Rs 36.25, LEFN 640W at Rs 34.50.`,
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.25 (625W at Rs 40.00, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 640W/650W at Rs 42.00 (665W at Rs 42.50, 770W at Rs 43.85), Inverex 620W/625W at Rs 42.00 (720W at Rs 42.50), Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.50, Trox 590W at Rs 34.50, Yingli 630W at Rs 36.25, LEFN 640W at Rs 34.50.`,
   "invertersTrend": "Inverex Veyron IP21 (Rs 75k–155k), Yukon 5.6kW (Rs 95k), Nitrox IP65 1P (Rs 195k–415k), Nitrox 3P (Rs 455k–905k), HV w/ Backup (Rs 2.93M–6.93M) + Itel, Daewoo & Growatt updated.",
   "batteriesTrend": "Inverex Lithium IP20 (1.2kWh–16kWh Rs 69k–690k) & IP65 5.3kWh (Rs 315k), BESS 125kW/256kWh (Rs 13.655M), Itel IP-20, Daewoo Lithion CATL, and Growatt active.",
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
@@ -2342,6 +2406,158 @@ export const SOLAR_PRICES_DATA = [
   "popular": false
 },
   {
+  "id": "inv-goodwe-6kw-1p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 6KW 1-Phase Hybrid (IP66)",
+  "type": "Single Phase IP66 Hybrid Inverter",
+  "capacity": "6.0 kW",
+  "pricePerWatt": 29.5,
+  "pricePerWattRange": "IP66 • 5-Yr Replacement",
+  "unitPriceMin": 177000,
+  "unitPriceMax": 177000,
+  "trend": "new",
+  "trendPercent": "Rs 177,000",
+  "efficiency": "98.0%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "IP66 • 5-Yr Replacement",
+  "description": "GoodWe 6kW Single Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "inv-goodwe-8kw-1p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 8KW 1-Phase Hybrid (IP66)",
+  "type": "Single Phase IP66 Hybrid Inverter",
+  "capacity": "8.0 kW",
+  "pricePerWatt": 36.0,
+  "pricePerWattRange": "IP66 • 5-Yr Replacement",
+  "unitPriceMin": 288000,
+  "unitPriceMax": 288000,
+  "trend": "new",
+  "trendPercent": "Rs 288,000",
+  "efficiency": "98.1%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "IP66 • 5-Yr Replacement",
+  "description": "GoodWe 8kW Single Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "inv-goodwe-10kw-1p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 10KW 1-Phase Hybrid (IP66)",
+  "type": "Single Phase IP66 Hybrid Inverter",
+  "capacity": "10.0 kW",
+  "pricePerWatt": 35.0,
+  "pricePerWattRange": "IP66 • 5-Yr Replacement",
+  "unitPriceMin": 350000,
+  "unitPriceMax": 350000,
+  "trend": "new",
+  "trendPercent": "Rs 350,000",
+  "efficiency": "98.2%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "IP66 • 5-Yr Replacement",
+  "description": "GoodWe 10kW Single Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "inv-goodwe-12kw-1p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 12KW 1-Phase Hybrid (IP66)",
+  "type": "Single Phase IP66 Hybrid Inverter",
+  "capacity": "12.0 kW",
+  "pricePerWatt": 31.5,
+  "pricePerWattRange": "IP66 • 5-Yr Replacement",
+  "unitPriceMin": 378000,
+  "unitPriceMax": 378000,
+  "trend": "new",
+  "trendPercent": "Rs 378,000",
+  "efficiency": "98.2%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "IP66 • 5-Yr Replacement",
+  "description": "GoodWe 12kW Single Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "inv-goodwe-12kw-3p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 12KW 3-Phase Hybrid (IP66)",
+  "type": "3-Phase IP66 Hybrid Inverter",
+  "capacity": "12.0 kW",
+  "pricePerWatt": 37.92,
+  "pricePerWattRange": "3P IP66 • 5-Yr Replacement",
+  "unitPriceMin": 455000,
+  "unitPriceMax": 455000,
+  "trend": "new",
+  "trendPercent": "Rs 455,000",
+  "efficiency": "98.3%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "3P IP66 • 5-Yr Replacement",
+  "description": "GoodWe 12kW Three-Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "inv-goodwe-15kw-3p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 15KW 3-Phase Hybrid (IP66)",
+  "type": "3-Phase IP66 Hybrid Inverter",
+  "capacity": "15.0 kW",
+  "pricePerWatt": 36.67,
+  "pricePerWattRange": "3P IP66 • 5-Yr Replacement",
+  "unitPriceMin": 550000,
+  "unitPriceMax": 550000,
+  "trend": "new",
+  "trendPercent": "Rs 550,000",
+  "efficiency": "98.4%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "3P IP66 • 5-Yr Replacement",
+  "description": "GoodWe 15kW Three-Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "inv-goodwe-20kw-3p-ip66",
+  "category": "inverter",
+  "brand": "GoodWe",
+  "model": "GOODWE 20KW 3-Phase Hybrid (IP66)",
+  "type": "3-Phase IP66 Hybrid Inverter",
+  "capacity": "20.0 kW",
+  "pricePerWatt": 33.5,
+  "pricePerWattRange": "3P IP66 • 5-Yr Replacement",
+  "unitPriceMin": 670000,
+  "unitPriceMax": 670000,
+  "trend": "new",
+  "trendPercent": "Rs 670,000",
+  "efficiency": "98.5%",
+  "warranty": "05-Year Replacement Warranty",
+  "badge": "3P IP66 • 5-Yr Replacement",
+  "description": "GoodWe 20kW Three-Phase IP66 Hybrid Solar Inverter with 05-Year Replacement Warranty.",
+  "popular": true
+},
+  {
+  "id": "bat-goodwe-5kwh-ip20",
+  "category": "battery",
+  "brand": "GoodWe",
+  "model": "GoodWe 5KWh IP20 Lithium Battery",
+  "type": "Indoor IP20 Modular LiFePO4 Battery",
+  "capacity": "5.0 kWh",
+  "pricePerWatt": null,
+  "pricePerWattRange": "IP20 LiFePO4",
+  "unitPriceMin": 255000,
+  "unitPriceMax": 255000,
+  "trend": "new",
+  "trendPercent": "Rs 255,000",
+  "efficiency": "96.5%",
+  "warranty": "Official Replacement Warranty",
+  "badge": "5kWh IP20",
+  "description": "GoodWe 5kWh IP20 indoor lithium battery module for hybrid solar backup setups.",
+  "popular": true
+},
+  {
   "id": "bat-goodwe-16kwh-ip65-lv",
   "category": "battery",
   "brand": "GoodWe",
@@ -2350,13 +2566,13 @@ export const SOLAR_PRICES_DATA = [
   "capacity": "16.0 kWh",
   "pricePerWatt": null,
   "pricePerWattRange": "IP65 Outdoor 48V",
-  "unitPriceMin": 580000,
-  "unitPriceMax": 580000,
-  "trend": "hot",
-  "trendPercent": "Ready Stock",
+  "unitPriceMin": 675000,
+  "unitPriceMax": 675000,
+  "trend": "up",
+  "trendPercent": "+Rs 95,000",
   "efficiency": "96.0%",
   "warranty": "10 Years Official Warranty",
-  "badge": "16kWh IP65 Outdoor",
+  "badge": "16kWh IP65",
   "description": "GoodWe 16kWh IP65 Weatherproof Low Voltage (48V) Lithium Battery designed for outdoor installations and all-night whole-house backup.",
   "popular": true
 },
@@ -3511,16 +3727,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Aiko Neostar ABC (640W)",
     "type": "ABC All-Back-Contact N-Type Bifacial",
     "capacity": "640W",
-    "pricePerWatt": 41.75,
-    "pricePerWattRange": "Rs 41.75 / W",
-    "unitPriceMin": 26720,
-    "unitPriceMax": 26720,
-    "trend": "down",
-    "trendPercent": "Rs 41.75/W",
+    "pricePerWatt": 42.00,
+    "pricePerWattRange": "Rs 42.00 / W",
+    "unitPriceMin": 26880,
+    "unitPriceMax": 26880,
+    "trend": "up",
+    "trendPercent": "+Rs 0.25/W",
     "efficiency": "23.8%",
     "warranty": "15 Yrs Product / 30 Yrs Performance",
     "badge": "ABC Ready Stock",
-    "description": "Aiko All-Back-Contact (ABC) technology 640W panel with sleek gridless aesthetic and ultra-high shade tolerance at Rs 41.75/W.",
+    "description": "Aiko All-Back-Contact (ABC) technology 640W panel with sleek gridless aesthetic and ultra-high shade tolerance at Rs 42.00/W.",
     "popular": true
   },
   {
@@ -3530,16 +3746,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Aiko Neostar ABC (650W)",
     "type": "ABC All-Back-Contact N-Type Bifacial",
     "capacity": "650W",
-    "pricePerWatt": 41.75,
-    "pricePerWattRange": "Rs 41.75 / W",
-    "unitPriceMin": 27138,
-    "unitPriceMax": 27138,
-    "trend": "new",
-    "trendPercent": "Rs 41.75/W",
+    "pricePerWatt": 42.00,
+    "pricePerWattRange": "Rs 42.00 / W",
+    "unitPriceMin": 27300,
+    "unitPriceMax": 27300,
+    "trend": "up",
+    "trendPercent": "+Rs 0.25/W",
     "efficiency": "23.9%",
     "warranty": "15 Yrs Product / 30 Yrs Performance",
     "badge": "ABC Ready Stock",
-    "description": "Aiko 650W All-Back-Contact (ABC) high-yield solar module in ready stock at Rs 41.75/W.",
+    "description": "Aiko 650W All-Back-Contact (ABC) high-yield solar module in ready stock at Rs 42.00/W.",
     "popular": true
   },
   {
@@ -3568,16 +3784,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Aiko Infinite ABC Commercial (770W)",
     "type": "ABC High-Power Commercial Bifacial",
     "capacity": "770W",
-    "pricePerWatt": 43.50,
-    "pricePerWattRange": "Rs 43.50 / W",
-    "unitPriceMin": 33495,
-    "unitPriceMax": 33495,
-    "trend": "down",
-    "trendPercent": "-Rs 1.00/W",
+    "pricePerWatt": 43.85,
+    "pricePerWattRange": "Rs 43.85 / W",
+    "unitPriceMin": 33765,
+    "unitPriceMax": 33765,
+    "trend": "up",
+    "trendPercent": "+Rs 0.35/W",
     "efficiency": "24.2%",
     "warranty": "15 Yrs Product / 30 Yrs Performance",
     "badge": "770W Flagship",
-    "description": "Massive 770W capacity Aiko ABC module engineered for industrial rooftop and large commercial setups at Rs 43.50/W.",
+    "description": "Massive 770W capacity Aiko ABC module engineered for industrial rooftop and large commercial setups at Rs 43.85/W.",
     "popular": true
   },
 
@@ -3983,16 +4199,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Trox Solar N-Type (590W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "590W",
-    "pricePerWatt": 35.00,
-    "pricePerWattRange": "Rs 35.00 / W",
-    "unitPriceMin": 20650,
-    "unitPriceMax": 20650,
-    "trend": "stable",
-    "trendPercent": "Rs 35.00/W",
+    "pricePerWatt": 34.50,
+    "pricePerWattRange": "Rs 34.50 / W",
+    "unitPriceMin": 20355,
+    "unitPriceMax": 20355,
+    "trend": "down",
+    "trendPercent": "-Rs 0.50/W",
     "efficiency": "22.6%",
     "warranty": "12 Yrs Product / 25 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Trox 590W N-Type bifacial module available in ready stock at Rs 35.00/W.",
+    "description": "Trox 590W N-Type bifacial module available in ready stock at Rs 34.50/W.",
     "popular": true
   },
   {
@@ -6489,10 +6705,10 @@ export const SOLAR_PRICES_DATA = [
     "model": "GoodWe 12kW ES Uniq 1-Phase + 14.3kWh BAT Series",
     "type": "GoodWe Official 14.3kWh Battery Combo Deal",
     "capacity": "12kW IP66 + 14.3kWh GW14.3-BAT-LV-G10",
-    "unitPriceMin": 960000,
-    "unitPriceMax": 960000,
-    "trend": "new",
-    "trendPercent": "Rs 960,000",
+    "unitPriceMin": 980000,
+    "unitPriceMax": 980000,
+    "trend": "up",
+    "trendPercent": "Rs 980,000",
     "efficiency": "IP66 Inverter + 14.3kWh LFP",
     "warranty": "10 Years Replacement Warranty",
     "badge": "14.3kWh Combo",

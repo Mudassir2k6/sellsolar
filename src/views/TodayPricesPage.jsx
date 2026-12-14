@@ -1456,9 +1456,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Aiko ABC & Canadian Solar</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.00 – 43.50/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.00 – 43.85/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 640/650W (41.75) • 770W (43.50) • Canadian HJT (40.00)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 640/650W (42.00) • 770W (43.85) • Canadian HJT (40.00)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1469,7 +1469,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                     Best Value
                   </span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.50) • Trox (35) • Yingli 630 (36.25) • LEFN (34.50)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.50) • Trox (34.50) • Yingli 630 (36.25) • LEFN (34.50)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1507,11 +1507,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">GoodWe HV & Zapher IP66</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">GoodWe IP66 & Zapher</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 164k – 1.33M</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Zapher 6.6k IP66 (164k) • GoodWe 15k HV (625k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">GoodWe 6–12kW 1P (177k–378k) • 12–20kW 3P (455k–670k)</span>
               </div>
             </div>
           ) : sheetCategory === 'battery' ? (
@@ -1770,7 +1770,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solar Plates Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 43.50/W</span>
+                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 43.85/W</span>
                 </div>
                 <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.50) • Jinko 585 (38.00) • Longi 645 (41.25)</span>
               </div>
@@ -3703,7 +3703,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <span className="ml-2 text-gray-400 group-open:rotate-180 transition-transform">▼</span>
                 </summary>
                 <div className="mt-3 text-xs text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-3">
-                  Today's verified wholesale benchmark rates for Tier-1 A-grade mono PERC and TopCon bi-facial solar plates (Canadian Solar, LONGi, Jinko, JA Solar, Astronergy) range between <strong>Rs 33.50 and Rs 43.50 per watt</strong> in Pakistan. A standard 585W panel costs around <strong>Rs 19,600 to Rs 24,500</strong>.
+                  Today's verified wholesale benchmark rates for Tier-1 A-grade mono PERC and TopCon bi-facial solar plates (Canadian Solar, LONGi, Jinko, JA Solar, Astronergy) range between <strong>Rs 34.50 and Rs 43.85 per watt</strong> in Pakistan. A standard 585W panel costs around <strong>Rs 20,180 to Rs 24,500</strong>.
                 </div>
               </details>
 

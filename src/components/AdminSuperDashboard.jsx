@@ -8073,7 +8073,7 @@ export default function AdminSuperDashboard({
               } else if (myAdsFilter === 'hot_sell') {
                 if (!ad.is_hot_sell) return false;
               } else if (myAdsFilter === 'disabled') {
-                if (!ad.is_ad_disabled && ad.status !== 'disabled') return false;
+                if (!(ad.is_ad_disabled || ad.status === 'disabled' || ad.status === 'inactive')) return false;
               }
 
               if (adsSearchQuery && adsSearchQuery.trim()) {

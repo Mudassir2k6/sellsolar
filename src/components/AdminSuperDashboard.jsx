@@ -2754,6 +2754,7 @@ export default function AdminSuperDashboard({
     if (productFilter === 'hot_sell') return !!item.is_hot_sell;
     if (productFilter === 'pending') return item.status === 'pending';
     if (productFilter === 'approved') return item.status === 'approved' || !item.status;
+    if (productFilter === 'inactive') return !!(item.is_ad_disabled || item.status === 'disabled' || item.status === 'inactive');
     return true;
   }).filter((item) => {
     if (productCategoryFilter !== 'all') {
@@ -6522,7 +6523,7 @@ export default function AdminSuperDashboard({
 
                   {/* Filter Tabs */}
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                    {['all', 'featured', 'hot_sell', 'pending', 'approved'].map((f) => (
+                    {['all', 'featured', 'hot_sell', 'pending', 'approved', 'inactive'].map((f) => (
                       <button
                         key={f}
                         type="button"
@@ -6533,7 +6534,7 @@ export default function AdminSuperDashboard({
                             : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
                         }`}
                       >
-                        {f.replace('_', ' ')}
+                        {f === 'inactive' ? 'In-Active' : f.replace('_', ' ')}
                       </button>
                     ))}
                   </div>
@@ -6571,7 +6572,9 @@ export default function AdminSuperDashboard({
                                   src={item.image_url}
                                   alt=""
                                   referrerPolicy="no-referrer"
-                                  className="w-10 h-10 rounded-xl object-cover shrink-0"
+                                  onClick={() => onNavigateToListing && onNavigateToListing(item.id)}
+                                  title="Open ad page"
+                                  className="w-10 h-10 rounded-xl object-cover shrink-0 cursor-pointer hover:opacity-85 transition-opacity"
                                   onError={(e) => {
                                     e.currentTarget.onerror = null;
                                     e.currentTarget.src = getEquipmentFallbackImage(item.category, item.title);
@@ -6579,7 +6582,14 @@ export default function AdminSuperDashboard({
                                 />
                               ) : null}
                               <div>
-                                <p className="font-bold text-gray-900 dark:text-white truncate max-w-xs">{item.title}</p>
+                                <button
+                                  type="button"
+                                  onClick={() => onNavigateToListing && onNavigateToListing(item.id)}
+                                  title="Open ad page"
+                                  className="font-bold text-left text-gray-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 hover:underline truncate max-w-xs block cursor-pointer"
+                                >
+                                  {item.title}
+                                </button>
                                 <div className="mt-0.5 flex items-center gap-1.5 flex-wrap">
                                   <select
                                     value={CATEGORIES[item.category] ? item.category : (item.category || 'panel')}
@@ -6597,6 +6607,22 @@ export default function AdminSuperDashboard({
                                   </select>
                                   <span className="text-[11px] text-gray-400 capitalize">• {item.condition}</span>
                                 </div>
+                                {(item.seller_phone || item.phone || item.seller_email) && (
+                                  <div className="mt-1 flex items-center gap-2.5 flex-wrap text-[11px] text-gray-500 dark:text-gray-400">
+                                    {(item.seller_phone || item.phone) && (
+                                      <span className="inline-flex items-center gap-1 font-mono font-semibold text-gray-700 dark:text-gray-300">
+                                        <Phone className="h-3 w-3 text-emerald-500 shrink-0" />
+                                        {item.seller_phone || item.phone}
+                                      </span>
+                                    )}
+                                    {item.seller_email && (
+                                      <span className="inline-flex items-center gap-1 truncate max-w-[200px]">
+                                        <Mail className="h-3 w-3 text-amber-500 shrink-0" />
+                                        {item.seller_email}
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </td>
@@ -6665,10 +6691,11 @@ export default function AdminSuperDashboard({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleApproved(item.id, 'approved')}
-                                  className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 hover:bg-emerald-100 transition-colors"
-                                  title="Approve Listing"
+                                  className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-[10px] font-black inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                  title={item.status === 'inactive' || item.status === 'disabled' || item.is_ad_disabled ? 'Activate Listing' : 'Approve Listing'}
                                 >
-                                  <Check className="h-3.5 w-3.5 stroke-[3]" />
+                                  <Check className="h-3 w-3 stroke-[3]" />
+                                  <span>{item.status === 'inactive' || item.status === 'disabled' || item.is_ad_disabled ? 'Activate' : 'Approve'}</span>
                                 </button>
                               )}
                               {item.status !== 'rejected' && (

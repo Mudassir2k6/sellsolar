@@ -1851,10 +1851,10 @@ ISLAMABAD_DAILY_SHEETS["24-Nov-2026"] = {
     ...ISLAMABAD_DAILY_SHEETS["23-Nov-2026"].batteryRates.filter((bat) => bat.brand !== "Daewoo" && bat.brand !== "Itel")
   ],
   "essRates": [
-    {"brand": "Itel", "model": "Power Tank 500W/1KWh", "capacity": "500W Inverter / 1kWh Storage", "type": "Portable ESS Power Tank", "rate": 66000, "prevRate": 66000, "change": 0, "status": "stable", "badge": "Portable Power Tank"},
-    {"brand": "Itel", "model": "Power Rover", "capacity": "Portable Solar ESS", "type": "Portable Solar Power Rover ESS", "rate": 68000, "prevRate": 68000, "change": 0, "status": "new", "badge": "New ESS Arrival"},
-    {"brand": "Itel", "model": "Power Tank 1000", "capacity": "1000W Portable ESS", "type": "Portable Power Tank 1000 ESS", "rate": 124000, "prevRate": 124000, "change": 0, "status": "new", "badge": "Power Tank 1000"},
-    {"brand": "Itel", "model": "3.6KW + 8KWh ESS", "capacity": "3.6kW + 8kWh All-in-One", "type": "All-in-One Energy Storage Cabinet", "rate": 325000, "prevRate": 325000, "change": 0, "status": "stable", "badge": "All-in-One 8kWh"}
+    {"brand": "Itel", "model": "Power Tank 500W/1KWh", "capacity": "500W Inverter / 1kWh Storage", "type": "Portable ESS Power Tank", "rate": 66000, "prevRate": 66000, "change": 0, "status": "stable", "badge": "Portable Power Tank", "warranty": "3-Year Replacement Warranty", "note": "500W Pure Sine Wave AC • Built-in 1kWh LiFePO4 • Solar + AC Charging"},
+    {"brand": "Itel", "model": "Power Rover", "capacity": "Portable Solar ESS", "type": "Portable Solar Power Rover ESS", "rate": 68000, "prevRate": 68000, "change": 0, "status": "new", "badge": "New ESS Arrival", "warranty": "3-Year Replacement Warranty", "note": "Compact Portable Solar Station • Home Emergency, Router/Fan/Laptop Backup"},
+    {"brand": "Itel", "model": "Power Tank 1000", "capacity": "1000W Portable ESS", "type": "Portable Power Tank 1000 ESS", "rate": 124000, "prevRate": 124000, "change": 0, "status": "new", "badge": "Power Tank 1000", "warranty": "3-Year Replacement Warranty", "note": "1000W Pure Sine Wave AC • Heavy-Duty LiFePO4 Portable Solar Station"},
+    {"brand": "Itel", "model": "3.6KW + 8KWh ESS", "capacity": "3.6kW + 8kWh All-in-One", "type": "All-in-One Energy Storage Cabinet", "rate": 325000, "prevRate": 325000, "change": 0, "status": "stable", "badge": "All-in-One 8kWh", "warranty": "5-Year Replacement Warranty", "note": "Integrated 3.6kW Hybrid Inverter + 8kWh Lithium Storage Cabinet"}
   ],
   "cableRates": ISLAMABAD_DAILY_SHEETS["23-Nov-2026"].cableRates,
   "accessoriesRates": ISLAMABAD_DAILY_SHEETS["23-Nov-2026"].accessoriesRates,
@@ -2271,7 +2271,7 @@ ISLAMABAD_DAILY_SHEETS["11-Dec-2026"] = {
 
 // 14-Dec-2026 rates (EX - Islamabad Ready Stock Panels + N-Tech Cables/Accessories + Structure/Girder verified)
 ISLAMABAD_DAILY_SHEETS["14-Dec-2026"] = {
-  "sheetVersion": "14-Dec-2026-v2",
+  "sheetVersion": "14-Dec-2026-v3",
   "publishedIso": "2026-12-14T11:55:00+05:00",
   "date": "14-December-2026",
   "label": "14-Dec-2026 (Ready Stock)",
@@ -7117,3 +7117,66 @@ export function saveCustomDailyRates(updatedSheetData) {
     console.error('Failed to persist custom daily rates:', err);
   }
 }
+
+export function getCategorySearchKeywords(category) {
+  switch (category) {
+    case 'ess':
+      return 'ess energy storage battery storage power station bess';
+    case 'panel':
+      return 'panel panels solar plate plates pv module modules';
+    case 'inverter':
+      return 'inverter inverters solar inverter';
+    case 'battery':
+      return 'battery batteries storage';
+    case 'cables_wiring':
+      return 'cable cables wire wiring';
+    case 'solar_accessories':
+      return 'accessory accessories protection bos switchgear';
+    case 'complete_system':
+      return 'system systems complete package packages turnkey setup';
+    case 'structure_accessories':
+      return 'structure structures mount mounts mounting hardware';
+    default:
+      return '';
+  }
+}
+
+export function matchesRateSearchQuery(rawParts, query) {
+  const cleanTerms = String(query || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+  if (cleanTerms.length === 0) return true;
+
+  const rawText = Array.isArray(rawParts)
+    ? rawParts.filter(Boolean).join(' ')
+    : String(rawParts || '');
+  const lower = rawText
+    .toLowerCase()
+    .replace(/²/g, '2')
+    .replace(/³/g, '3')
+    .replace(/\b(\d+)\s*[-\s]*(?:gauge|guage)\b/gi, '$1g $1 gauge');
+  const spaced = lower.replace(/[^a-z0-9]+/g, ' ');
+  const compact = lower.replace(/[^a-z0-9]+/g, '');
+  const compactClean = lower.replace(/\.0+(?=\s*(kw|kwh|w|ah|v)\b)/gi, '').replace(/[^a-z0-9]+/g, '');
+
+  const matchSingleToken = (tok) =>
+    spaced.includes(tok) || compact.includes(tok) || compactClean.includes(tok);
+
+  return cleanTerms.every((t) => {
+    if (matchSingleToken(t)) return true;
+    if (t.length > 4 && t.endsWith('ies')) {
+      return matchSingleToken(`${t.slice(0, -3)}y`);
+    }
+    if (t.length > 3 && t.endsWith('es')) {
+      return matchSingleToken(t.slice(0, -1)) || matchSingleToken(t.slice(0, -2));
+    }
+    if (t.length > 3 && t.endsWith('s')) {
+      return matchSingleToken(t.slice(0, -1));
+    }
+    return false;
+  });
+}
+

@@ -39,33 +39,12 @@ import {
   ISLAMABAD_DAILY_SHEETS,
   getActiveDailyRates,
   getSyncedSolarCatalog,
+  getCategorySearchKeywords,
+  matchesRateSearchQuery,
 } from '../data/todayPricesData';
 import { syncDailyRatesFromSupabase } from '../lib/dailyRatesSync';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 import { formatPrice } from '../lib/constants';
-
-function getCategorySearchKeywords(category) {
-  switch (category) {
-    case 'ess':
-      return 'ess energy storage battery storage power station power tank power rover bess combo hybrid battery all in one';
-    case 'panel':
-      return 'panel solar plate pv module tier 1';
-    case 'inverter':
-      return 'inverter inverters hybrid on grid off grid string';
-    case 'battery':
-      return 'battery batteries lithium lifepo4 lfp tubular ip20 ip65 storage';
-    case 'cables_wiring':
-      return 'cable cables wire wiring dc ac pure copper pvc xlpe xlpo';
-    case 'solar_accessories':
-      return 'accessory accessories protection bos breaker mcb mccb spd surge db box changeover mts protector earthing mc4 fire fuse';
-    case 'complete_system':
-      return 'system systems complete package turnkey setup net metering';
-    case 'structure_accessories':
-      return 'structure structures mount mounting frame girder c channel clamp bolt nut earthing';
-    default:
-      return '';
-  }
-}
 
 function PaginationControls({
   currentPage,
@@ -402,15 +381,24 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       setSelectedDirectRate(directItem);
     } else if (term) {
       // Find closest direct rate from pool (prioritize model/brand match, then category/keyword match)
-      const cleanTerms = term.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
-      const exactMatched = allRateItemsPool.find((item) => {
-        const text = `${item.fullName} ${item.brand} ${item.model}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
-        return cleanTerms.every((t) => text.includes(t));
-      });
-      const broadMatched = exactMatched || allRateItemsPool.find((item) => {
-        const text = `${item.fullName} ${item.brand} ${item.model} ${item.categoryLabel || ''} ${item.type || ''} ${item.unit || ''} ${item.badge || ''} ${item.searchKeywords || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
-        return cleanTerms.every((t) => text.includes(t));
-      });
+      const exactMatched = allRateItemsPool.find((item) =>
+        matchesRateSearchQuery([item.fullName, item.brand, item.model], term)
+      );
+      const broadMatched = exactMatched || allRateItemsPool.find((item) =>
+        matchesRateSearchQuery(
+          [
+            item.fullName,
+            item.brand,
+            item.model,
+            item.categoryLabel,
+            item.type,
+            item.unit,
+            item.badge,
+            item.searchKeywords,
+          ],
+          term
+        )
+      );
       if (broadMatched) {
         setSelectedDirectRate(broadMatched);
       } else {
@@ -468,7 +456,35 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     window.setTimeout(() => {
       const el = document.getElementById(tab === 'catalog' ? 'catalog-results' : 'live-rate-sheet');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
+    }, 70);
+  };
+
+  // Switch to Equipment Catalog pre-filtered to a specific item (falling back cleanly to brand/category if no exact model entry)
+  const openItemInCatalog = (itemCat, brand = '', model = '') => {
+    const targetCat = itemCat || 'all';
+    const catPool = SOLAR_PRICES_DATA.filter((i) => targetCat === 'all' || i.category === targetCat);
+    const hasModelMatch =
+      model &&
+      catPool.some((i) =>
+        matchesRateSearchQuery([i.brand, i.model, i.type, i.capacity, i.badge], model)
+      );
+    const hasBrandMatch =
+      brand &&
+      catPool.some((i) =>
+        matchesRateSearchQuery([i.brand, i.model], brand)
+      );
+
+    setPageTab('catalog');
+    setSelectedCategory(targetCat);
+    setSelectedBrand('');
+    setSearchQuery(hasModelMatch ? model : hasBrandMatch ? brand : '');
+    setCatalogCurrentPage(1);
+
+    if (typeof window === 'undefined') return;
+    window.setTimeout(() => {
+      const target = document.getElementById('catalog-results');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
   };
 
   // Unified searchable item pool with live rates for direct search & hints
@@ -501,8 +517,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           status: item.status,
           badge: item.badge || 'Ready Stock',
           source: 'sheet',
+          prevRate: item.prevRate,
+          warranty: item.warranty || '12-Yr Product, 25-30 Yr Performance',
           note: item.note,
-          searchKeywords: getCategorySearchKeywords('panel'),
+          searchKeywords: `${getCategorySearchKeywords('panel')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -522,13 +540,16 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'Inverter',
           type: item.type || '',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
-          unit: item.type || item.capacity || 'Inverter Unit',
+          unit: item.capacity || item.type || 'Inverter Unit',
           change: item.change,
           status: item.status,
           badge: item.badge || item.capacity || 'Ready Stock',
+          warranty: item.warranty || '5 Years Warranty',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('inverter'),
+          searchKeywords: `${getCategorySearchKeywords('inverter')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -548,13 +569,16 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'Battery',
           type: item.type || '',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
-          unit: item.type || item.capacity || 'Battery Unit',
+          unit: item.capacity || item.type || 'Battery Unit',
           change: item.change,
           status: item.status,
           badge: item.badge || item.capacity || 'Ready Stock',
+          warranty: item.warranty || '10 Years (6000 Cycles)',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('battery'),
+          searchKeywords: `${getCategorySearchKeywords('battery')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -574,12 +598,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'ESS / Energy Storage',
           type: item.type || 'Energy Storage System (ESS)',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
           unit: item.capacity || item.type || 'Power Station / ESS',
           change: item.change,
           badge: item.badge || 'Energy Storage',
+          warranty: item.warranty || '3-Year Replacement Warranty',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('ess'),
+          searchKeywords: `${getCategorySearchKeywords('ess')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -599,11 +626,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'Solar Cable',
           type: item.type || '',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
-          unit: item.type || 'Pure Copper DC Wire',
+          unit: item.capacity || item.type || 'Pure Copper DC Wire',
           badge: item.badge || 'Pure Copper',
+          warranty: item.warranty || '25-Yr Outdoor Rating',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('cables_wiring'),
+          searchKeywords: `${getCategorySearchKeywords('cables_wiring')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -623,11 +653,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'Protection & BOS',
           type: item.type || '',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
-          unit: item.type || 'Electrical Protection',
+          unit: item.capacity || item.type || 'Electrical Protection',
           badge: item.badge || 'DC Protection',
+          warranty: item.warranty || '2-Yr Replacement',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('solar_accessories'),
+          searchKeywords: `${getCategorySearchKeywords('solar_accessories')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -647,11 +680,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'Solar System',
           type: item.type || '',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
-          unit: 'Turnkey Installation Package',
+          unit: item.capacity || 'Turnkey Installation Package',
           badge: item.badge || 'Complete Setup',
+          warranty: item.warranty || '25-Yr Panels, 5-Yr Inverter',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('complete_system'),
+          searchKeywords: `${getCategorySearchKeywords('complete_system')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -671,11 +707,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           categoryLabel: 'GI Structure',
           type: item.type || '',
           rate: item.rate,
+          prevRate: item.prevRate,
           formattedRate: fRate,
-          unit: item.type || 'Mounting Frame',
+          unit: item.capacity || item.type || 'Mounting Frame',
           badge: item.badge || 'Galvanized',
+          warranty: item.warranty || 'Hot-Dip Galvanized Finish',
+          note: item.note,
           source: 'sheet',
-          searchKeywords: getCategorySearchKeywords('structure_accessories'),
+          searchKeywords: `${getCategorySearchKeywords('structure_accessories')} ${item.capacity || ''} ${item.note || ''}`,
         });
       }
     });
@@ -720,6 +759,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           formattedRate: fRate,
           unit: catItem.capacity || catItem.type || 'Verified Specification',
           badge: catItem.badge || (catItem.popular ? 'Popular' : 'Benchmark'),
+          warranty: catItem.warranty || '',
+          note: catItem.description || '',
           source: 'catalog',
           searchKeywords: `${getCategorySearchKeywords(catItem.category)} ${catItem.description || ''}`,
         });
@@ -728,6 +769,35 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
     return pool;
   }, [dailySheetDate, todayDateLabel, yesterdayDateLabel, ratesVersion]);
+
+  // All matching rate spotlight items for the executed query (e.g. both Power Tank 500W/1KWh & Power Tank 1000)
+  const matchedDirectRates = useMemo(() => {
+    const q = sheetSearchQuery.trim();
+    if (!q) return [];
+    const matches = allRateItemsPool.filter((item) =>
+      matchesRateSearchQuery(
+        [
+          item.fullName,
+          item.brand,
+          item.model,
+          item.categoryLabel,
+          item.type,
+          item.unit,
+          item.badge,
+          item.note,
+          item.searchKeywords,
+        ],
+        q
+      )
+    );
+    return matches.sort((a, b) => {
+      const aExact = matchesRateSearchQuery([a.fullName, a.brand, a.model], q) ? 1 : 0;
+      const bExact = matchesRateSearchQuery([b.fullName, b.brand, b.model], q) ? 1 : 0;
+      if (aExact !== bExact) return bExact - aExact;
+      if (a.source !== b.source) return a.source === 'sheet' ? -1 : 1;
+      return 0;
+    });
+  }, [allRateItemsPool, sheetSearchQuery]);
 
   // Autocomplete hints filtered from pool
   const searchHints = useMemo(() => {
@@ -741,12 +811,23 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         )
         .slice(0, 8);
     }
-    const cleanTerms = q.replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
     return allRateItemsPool
-      .filter((item) => {
-        const text = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel || ''} ${item.unit || ''} ${item.badge || ''} ${item.type || ''} ${item.searchKeywords || ''}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
-        return cleanTerms.every((t) => text.includes(t));
-      })
+      .filter((item) =>
+        matchesRateSearchQuery(
+          [
+            item.fullName,
+            item.brand,
+            item.model,
+            item.category,
+            item.categoryLabel,
+            item.unit,
+            item.badge,
+            item.type,
+            item.searchKeywords,
+          ],
+          q
+        )
+      )
       .slice(0, 12);
   }, [allRateItemsPool, globalSearch]);
 
@@ -858,11 +939,20 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     }
 
     if (searchQuery.trim()) {
-      const cleanTerms = searchQuery.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
-      result = result.filter((item) => {
-        const combined = `${item.brand} ${item.model} ${item.type || ''} ${item.description || ''} ${item.capacity || ''} ${item.badge || ''} ${getCategorySearchKeywords(item.category)}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
-        return cleanTerms.every((t) => combined.includes(t));
-      });
+      result = result.filter((item) =>
+        matchesRateSearchQuery(
+          [
+            item.brand,
+            item.model,
+            item.type,
+            item.description,
+            item.capacity,
+            item.badge,
+            getCategorySearchKeywords(item.category),
+          ],
+          searchQuery
+        )
+      );
     }
 
     // Sorting
@@ -1036,13 +1126,23 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'itel' && !item.brand.toLowerCase().includes('itel')) return false;
         if (sheetFilterStatus === 'solis' && !item.brand.toLowerCase().includes('solis')) return false;
         if (sheetFilterStatus === 'system' && item.itemCategory !== 'complete_system') return false;
+        if (sheetFilterStatus === 'structure_accessories' && item.itemCategory !== 'structure_accessories') return false;
       }
 
       if (!sheetSearchQuery) return true;
-      const cleanTerms = sheetSearchQuery.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(Boolean);
       const itemCat = item.itemCategory || sheetCategory;
-      const combined = `${item.brand} ${item.model} ${item.type || ''} ${item.capacity || ''} ${item.badge || ''} ${getCategorySearchKeywords(itemCat)}`.toLowerCase().replace(/[^a-z0-9]/g, ' ');
-      return cleanTerms.every((t) => combined.includes(t));
+      return matchesRateSearchQuery(
+        [
+          item.brand,
+          item.model,
+          item.type,
+          item.capacity,
+          item.badge,
+          item.note,
+          getCategorySearchKeywords(itemCat),
+        ],
+        sheetSearchQuery
+      );
     });
   }, [dailySheetDate, sheetCategory, sheetFilterStatus, sheetSearchQuery, ratesVersion]);
 
@@ -1219,8 +1319,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 {/* Direct Selected Rate Spotlight Card */}
                 {selectedDirectRate && (
                   <div className="mt-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-gray-900 to-gray-900 border-2 border-amber-400/50 shadow-xl backdrop-blur-md">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                      <div>
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5 mb-1">
                           <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/25 px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-400/40 uppercase tracking-wide">
                             Direct Rate Result
@@ -1237,9 +1337,33 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         <div className="text-sm sm:text-base font-extrabold text-white">
                           {selectedDirectRate.fullName}
                         </div>
-                        <div className="text-[11px] text-gray-300 mt-0.5">
-                          Verified wholesale ready stock benchmark &bull; Updated {TODAY_DATE_STR}
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-200">
+                          {selectedDirectRate.unit && (
+                            <span className="rounded-md bg-white/10 px-2 py-0.5 font-semibold text-amber-200">
+                              {selectedDirectRate.unit}
+                            </span>
+                          )}
+                          {selectedDirectRate.type && selectedDirectRate.type !== selectedDirectRate.unit && (
+                            <span className="rounded-md bg-white/10 px-2 py-0.5 text-gray-200">
+                              {selectedDirectRate.type}
+                            </span>
+                          )}
+                          {selectedDirectRate.warranty && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300 border border-emerald-500/30">
+                              <ShieldCheck className="h-3 w-3 shrink-0" />
+                              {selectedDirectRate.warranty}
+                            </span>
+                          )}
                         </div>
+                        {selectedDirectRate.note ? (
+                          <div className="text-[11px] text-gray-300 mt-1.5 leading-relaxed">
+                            {selectedDirectRate.note}
+                          </div>
+                        ) : (
+                          <div className="text-[11px] text-gray-300 mt-1">
+                            Verified wholesale ready stock benchmark &bull; Updated {TODAY_DATE_STR}
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex items-center gap-3 sm:self-center shrink-0">
@@ -1267,30 +1391,76 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         </button>
                       </div>
                     </div>
+
+                    {/* Multiple Matched Models Comparison Strip (e.g. Power Tank 500W/1KWh + Power Tank 1000) */}
+                    {matchedDirectRates.length > 1 && (
+                      <div className="mt-3 pt-2.5 border-t border-white/10">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                          All Matching Models ({matchedDirectRates.length}) — Click to inspect specs:
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                          {matchedDirectRates.slice(0, 6).map((mItem) => {
+                            const isCurrent = selectedDirectRate?.id === mItem.id;
+                            return (
+                              <button
+                                key={mItem.id}
+                                type="button"
+                                onClick={() => setSelectedDirectRate(mItem)}
+                                className={`flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer border ${
+                                  isCurrent
+                                    ? 'bg-amber-500/20 border-amber-400 text-white shadow-sm'
+                                    : 'bg-white/5 hover:bg-white/10 border-white/10 text-gray-200'
+                                }`}
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-xs font-bold truncate">{mItem.fullName}</div>
+                                  <div className="text-[10px] text-gray-400 truncate">{mItem.unit}</div>
+                                </div>
+                                <div className="text-xs font-extrabold text-amber-400 font-mono shrink-0">
+                                  {mItem.formattedRate}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
                     <div className="mt-2.5 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <span className="text-gray-300">
-                        Filtered in Daily Rate Sheet & Equipment Catalog
+                        Showing {displayedSheetRates.length} in Daily Rate Sheet &bull; {filteredItems.length} in Equipment Catalog
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => jumpToResults(selectedDirectRate.source === 'sheet' ? 'rates' : 'catalog')}
-                        className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 hover:underline cursor-pointer"
-                      >
-                        View in {selectedDirectRate.source === 'sheet' ? 'Daily Rate Sheet' : 'Catalog'} &darr;
-                      </button>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => jumpToResults('rates')}
+                          className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 hover:underline cursor-pointer"
+                        >
+                          View in Daily Rate Sheet ({displayedSheetRates.length}) &darr;
+                        </button>
+                        {filteredItems.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => jumpToResults('catalog')}
+                            className="inline-flex items-center gap-1 font-bold text-emerald-300 hover:text-emerald-200 hover:underline cursor-pointer"
+                          >
+                            View Spec Cards ({filteredItems.length}) &darr;
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 )}
 
-                {/* Search Results Summary (only shown when search is executed) / Popular Badges */}
-                {sheetSearchQuery.trim() && !selectedDirectRate ? (
+                {/* Search Results Summary (always shown when search is active) / Popular Badges */}
+                {sheetSearchQuery.trim() ? (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="text-gray-400">Results for "{sheetSearchQuery.trim()}":</span>
+                    <span className="text-gray-300">Results for "{sheetSearchQuery.trim()}":</span>
                     <button
                       type="button"
                       id="prices-global-search-goto-rates"
                       onClick={() => jumpToResults('rates')}
-                      className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-semibold text-emerald-300 hover:brightness-110 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-0.5 font-semibold text-emerald-200 hover:brightness-110 cursor-pointer"
                     >
                       {displayedSheetRates.length} in Daily Rate Sheet <ArrowRight className="h-3 w-3" />
                     </button>
@@ -1298,9 +1468,16 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       type="button"
                       id="prices-global-search-goto-catalog"
                       onClick={() => jumpToResults('catalog')}
-                      className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-0.5 font-semibold text-amber-300 hover:brightness-110 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 font-semibold text-amber-200 hover:brightness-110 cursor-pointer"
                     >
                       {filteredItems.length} in Equipment Catalog <ArrowRight className="h-3 w-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={clearSearch}
+                      className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-semibold text-gray-200 hover:bg-white/20 cursor-pointer"
+                    >
+                      <X className="h-3 w-3" /> Clear
                     </button>
                   </div>
                 ) : !selectedDirectRate ? (
@@ -1487,7 +1664,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         {pageTab === 'rates' && (
         <>
         {/* Verified Live Daily Trade Sheet & Date Comparison */}
-        <div id="live-rate-sheet" className={`rounded-2xl bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-5 sm:p-6 shadow-sm border border-gray-200/90 dark:border-gray-800 mb-8 transition-all duration-500 scroll-mt-24 ${flashRateSheet ? 'ring-4 ring-amber-400 ring-offset-2 dark:ring-offset-gray-950 shadow-2xl shadow-amber-500/30' : ''}`}>
+        <div id="live-rate-sheet" className={`rounded-2xl bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-5 sm:p-6 shadow-sm border border-gray-200/90 dark:border-gray-800 mb-8 transition-all duration-500 scroll-mt-36 sm:scroll-mt-40 lg:scroll-mt-44 ${flashRateSheet ? 'ring-4 ring-amber-400 ring-offset-2 dark:ring-offset-gray-950 shadow-2xl shadow-amber-500/30' : ''}`}>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 dark:bg-amber-400/10 px-3.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-500/30 shadow-2xs">
               <MapPin className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
@@ -1510,7 +1687,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 </span>
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
-                {sheetCategory === 'panel'
+                {sheetSearchQuery.trim()
+                  ? `Search Results for "${sheetSearchQuery.trim()}" (${displayedSheetRates.length})`
+                  : sheetCategory === 'panel'
                   ? 'Solar Panels — Ready Stock Available'
                   : sheetCategory === 'inverter'
                   ? 'Solar Inverters — Verified Ready Stock & Daily Benchmarks'
@@ -1529,7 +1708,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   : 'All Solar Equipment — Verified Ready Stock Trade Rates'}
               </h2>
               <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-                {sheetCategory === 'panel'
+                {sheetSearchQuery.trim()
+                  ? `Showing verified ${todayDateLabel} wholesale rate entries matching "${sheetSearchQuery.trim()}" with full specifications, warranty & comparison.`
+                  : sheetCategory === 'panel'
                   ? `Wholesale ready stock trade sheet (${todayDateLabel}) for Tier-1 N-Type TOPCon & Bifacial modules.`
                   : sheetCategory === 'inverter'
                   ? `Wholesale ready stock trade sheet (${todayDateLabel}) for Hybrid (IP65) & On-Grid Net Metering Inverters.`
@@ -1584,7 +1765,46 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
             </div>
           </div>
 
-          {/* Tier-1 Verification Callout */}
+          {/* Active Search Filter Callout (brings matched rate rows directly into view when searching) */}
+          {sheetSearchQuery.trim() && (
+            <div className="my-3.5 p-3.5 sm:p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-2.5">
+                <div className="h-8 w-8 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <Search className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
+                    Filtered by "{sheetSearchQuery.trim()}" — {displayedSheetRates.length} verified rate{displayedSheetRates.length === 1 ? '' : 's'}
+                  </div>
+                  <div className="text-[11px] text-gray-600 dark:text-gray-300">
+                    Showing detailed model specs, live {todayDateLabel} price, warranty, and catalog match links below.
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {filteredItems.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => jumpToResults('catalog')}
+                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition-colors cursor-pointer"
+                  >
+                    Open Spec Cards ({filteredItems.length}) <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  className="inline-flex items-center gap-1 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 px-3 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" /> Show All Rates
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Tier-1 Verification Callout & Quick Summary (hidden while a focused search is active so matched rows appear immediately) */}
+          {!sheetSearchQuery.trim() && (
+          <>
           <div className="my-4 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-gray-900 to-gray-900 border border-emerald-500/30 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-white">
             <div className="flex items-start gap-3">
               <div className="h-9 w-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
@@ -1980,6 +2200,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
             </div>
           )}
+          </>
+          )}
 
           {/* Collapsible Sheet Table */}
           {showDailySheetDetail && (
@@ -2249,6 +2471,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'itel', label: 'Itel' },
                       { id: 'solis', label: 'Solis Combo' },
                       { id: 'system', label: 'Complete Systems' },
+                      { id: 'structure_accessories', label: 'Structures & Mounts' },
                     ].map((f) => (
                       <button
                         key={f.id}
@@ -2391,13 +2614,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                                 </span>
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    setSelectedCategory('panel');
-                                    setSelectedBrand(item.brand.replace(' Solar', ''));
-                                    setSearchQuery(item.model.split(' ')[0]);
-                                    const target = document.getElementById('catalog-results');
-                                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                  }}
+                                  onClick={() => openItemInCatalog('panel', item.brand, item.model)}
                                   className="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-0.5 cursor-pointer"
                                 >
                                   Stock <ChevronRight className="h-3 w-3" />
@@ -2410,6 +2627,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
                       // Inverter Card
                       if (itemCat === 'inverter') {
+                        const invSpecs = item.specs || [item.capacity, item.type].filter(Boolean).join(' • ');
                         return (
                           <div
                             key={idx}
@@ -2441,9 +2659,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                                 <div className="text-xs text-gray-700 dark:text-gray-300 font-semibold mt-1">
                                   {item.model}
                                 </div>
-                                {item.specs && (
+                                {invSpecs && (
                                   <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                                    {item.specs}
+                                    {invSpecs}
+                                  </div>
+                                )}
+                                {(item.warranty || item.note) && (
+                                  <div className="text-[10px] text-emerald-700 dark:text-emerald-400 mt-0.5 font-medium">
+                                    {[item.warranty, item.note].filter(Boolean).join(' • ')}
                                   </div>
                                 )}
                               </div>
@@ -2483,13 +2706,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </div>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setSelectedCategory('inverter');
-                                  setSelectedBrand(item.brand);
-                                  setSearchQuery(item.model.split(' ')[0]);
-                                  const target = document.getElementById('catalog-results');
-                                  if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                }}
+                                onClick={() => openItemInCatalog('inverter', item.brand, item.model)}
                                 className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5 cursor-pointer"
                               >
                                 Stock <ChevronRight className="h-3 w-3" />
@@ -2501,6 +2718,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
                       // Battery Card
                       if (itemCat === 'battery') {
+                        const batSpecs = item.specs || [item.capacity, item.type].filter(Boolean).join(' • ');
                         return (
                           <div
                             key={idx}
@@ -2524,9 +2742,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                                 <div className="text-xs text-gray-700 dark:text-gray-300 font-semibold mt-1">
                                   {item.model}
                                 </div>
-                                {item.specs && (
+                                {batSpecs && (
                                   <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                                    {item.specs}
+                                    {batSpecs}
+                                  </div>
+                                )}
+                                {(item.warranty || item.note) && (
+                                  <div className="text-[10px] text-emerald-700 dark:text-emerald-400 mt-0.5 font-medium">
+                                    {[item.warranty, item.note].filter(Boolean).join(' • ')}
                                   </div>
                                 )}
                               </div>
@@ -2570,13 +2793,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </div>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setSelectedCategory('battery');
-                                  setSelectedBrand(item.brand);
-                                  setSearchQuery(item.model.split(' ')[0]);
-                                  const target = document.getElementById('catalog-results');
-                                  if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                }}
+                                onClick={() => openItemInCatalog('battery', item.brand, item.model)}
                                 className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-0.5 cursor-pointer"
                               >
                                 Stock <ChevronRight className="h-3 w-3" />
@@ -2586,7 +2803,20 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         );
                       }
 
-                      // ESS / Complete System / Structure Card
+                      // ESS / Complete System / Structure / Cable / Accessories Card
+                      const catTagLabel =
+                        itemCat === 'ess'
+                          ? 'ESS / Storage'
+                          : itemCat === 'complete_system'
+                          ? 'Solar System'
+                          : itemCat === 'cables_wiring'
+                          ? 'Solar Cable'
+                          : itemCat === 'solar_accessories'
+                          ? 'Protection & BOS'
+                          : itemCat === 'structure_accessories'
+                          ? 'GI Structure'
+                          : itemCat.replace(/_/g, ' ');
+                      const detailLine = item.specs || [item.capacity, item.type].filter(Boolean).join(' • ');
                       return (
                         <div
                           key={idx}
@@ -2595,8 +2825,16 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="text-[10px] bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 px-1.5 py-0.5 rounded font-bold uppercase">
-                                  {itemCat.replace('_', ' ')}
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold uppercase ${
+                                  itemCat === 'ess'
+                                    ? 'bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300'
+                                    : itemCat === 'cables_wiring'
+                                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                                    : itemCat === 'solar_accessories'
+                                    ? 'bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300'
+                                    : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300'
+                                }`}>
+                                  {catTagLabel}
                                 </span>
                                 <span className="font-bold text-sm text-gray-900 dark:text-white">
                                   {item.brand || item.systemType || 'Equipment'}
@@ -2607,12 +2845,17 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                                   </span>
                                 )}
                               </div>
-                              <div className="text-xs text-gray-700 dark:text-gray-300 font-semibold mt-1">
+                              <div className="text-xs text-gray-800 dark:text-gray-200 font-semibold mt-1">
                                 {item.model || item.capacity || item.systemType}
                               </div>
-                              {item.specs && (
+                              {detailLine && (
                                 <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                                  {item.specs}
+                                  {detailLine}
+                                </div>
+                              )}
+                              {(item.warranty || item.note) && (
+                                <div className="text-[10px] text-emerald-700 dark:text-emerald-400 mt-0.5 font-medium">
+                                  {[item.warranty, item.note].filter(Boolean).join(' • ')}
                                 </div>
                               )}
                             </div>
@@ -2658,10 +2901,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                             </div>
                             <button
                               type="button"
-                              onClick={() => {
-                                const target = document.getElementById('catalog-results');
-                                if (target) target.scrollIntoView({ behavior: 'smooth' });
-                              }}
+                              onClick={() => openItemInCatalog(itemCat, item.brand, item.model)}
                               className="text-[11px] font-bold text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-0.5 cursor-pointer"
                             >
                               View Deals <ChevronRight className="h-3 w-3" />
@@ -2939,13 +3179,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </td>
                               <td className="px-3 py-2.5 text-right">
                                 <button
-                                  onClick={() => {
-                                    setSelectedCategory('panel');
-                                    setSelectedBrand(item.brand.replace(' Solar', ''));
-                                    setSearchQuery(item.model.split(' ')[0]);
-                                    const target = document.getElementById('catalog-results');
-                                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                  }}
+                                  onClick={() => openItemInCatalog('panel', item.brand, item.model)}
                                   className="inline-flex items-center gap-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 transition-colors cursor-pointer"
                                 >
                                   View Stock
@@ -3036,13 +3270,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </td>
                               <td className="px-3 py-2.5 text-right">
                                 <button
-                                  onClick={() => {
-                                    setSelectedCategory('inverter');
-                                    setSelectedBrand(item.brand);
-                                    setSearchQuery(item.brand);
-                                    const target = document.getElementById('catalog-results');
-                                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                  }}
+                                  onClick={() => openItemInCatalog('inverter', item.brand, item.model)}
                                   className="inline-flex items-center gap-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:text-blue-300 transition-colors cursor-pointer"
                                 >
                                   View Stock
@@ -3128,13 +3356,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </td>
                               <td className="px-3 py-2.5 text-right">
                                 <button
-                                  onClick={() => {
-                                    setSelectedCategory('battery');
-                                    setSelectedBrand(item.brand);
-                                    setSearchQuery(item.brand);
-                                    const target = document.getElementById('catalog-results');
-                                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                  }}
+                                  onClick={() => openItemInCatalog('battery', item.brand, item.model)}
                                   className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer"
                                 >
                                   View Stock
@@ -3176,6 +3398,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               <td className="px-3 py-2.5 text-gray-800 dark:text-gray-200">
                                 <div className="font-semibold text-xs text-gray-900 dark:text-white">{item.model}</div>
                                 <div className="text-[11px] text-gray-500 dark:text-gray-400">{item.capacity} • {item.type}</div>
+                                {item.note && (
+                                  <div className="text-[10px] text-violet-700 dark:text-violet-300 mt-0.5 font-medium">{item.note}</div>
+                                )}
                               </td>
                               <td className="px-3 py-2.5 font-bold text-violet-600 dark:text-violet-400">
                                 {item.rate != null ? `Rs. ${item.rate.toLocaleString()}` : 'Rs. N/A'}
@@ -3214,13 +3439,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </td>
                               <td className="px-3 py-2.5 text-right">
                                 <button
-                                  onClick={() => {
-                                    setSelectedCategory('ess');
-                                    setSelectedBrand(item.brand);
-                                    setSearchQuery(item.brand);
-                                    const target = document.getElementById('catalog-results');
-                                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                  }}
+                                  onClick={() => openItemInCatalog('ess', item.brand, item.model)}
                                   className="inline-flex items-center gap-1 rounded-lg bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/60 px-2.5 py-1 text-[11px] font-semibold text-violet-700 dark:text-violet-300 transition-colors cursor-pointer"
                                 >
                                   View Stock
@@ -3298,13 +3517,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               </td>
                               <td className="px-3 py-2.5 text-right">
                                 <button
-                                  onClick={() => {
-                                    setSelectedCategory('complete_system');
-                                    setSelectedBrand(item.brand);
-                                    setSearchQuery(item.brand);
-                                    const target = document.getElementById('catalog-results');
-                                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                  }}
+                                  onClick={() => openItemInCatalog('complete_system', item.brand, item.model)}
                                   className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 transition-colors cursor-pointer"
                                 >
                                   View Stock
@@ -3385,13 +3598,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                             </td>
                             <td className="px-3 py-2.5 text-right">
                               <button
-                                onClick={() => {
-                                  setSelectedCategory(item.itemCategory || 'cables_wiring');
-                                  setSelectedBrand(item.brand);
-                                  setSearchQuery(item.brand);
-                                  const target = document.getElementById('catalog-results');
-                                  if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                }}
+                                onClick={() => openItemInCatalog(item.itemCategory || 'structure_accessories', item.brand, item.model)}
                                 className="inline-flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                               >
                                 View Stock
@@ -3453,7 +3660,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         {pageTab === 'catalog' && (
         <>
         {/* Filter controls & Search */}
-        <div id="catalog-results" className="rounded-2xl bg-white dark:bg-gray-900 p-4 sm:p-5 shadow-sm ring-1 ring-gray-200/70 dark:ring-gray-800 mb-8">
+        <div id="catalog-results" className="rounded-2xl bg-white dark:bg-gray-900 p-4 sm:p-5 shadow-sm ring-1 ring-gray-200/70 dark:ring-gray-800 mb-8 scroll-mt-36 sm:scroll-mt-40 lg:scroll-mt-44">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             {/* Search Input */}
             <div className="relative flex-1">
@@ -4033,26 +4240,26 @@ function PriceCard({ item, onExploreMarket }) {
   const isDrop = item.trend === 'drop';
 
   return (
-    <div className="card group relative flex flex-col justify-between overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <div className="card group relative flex flex-col justify-between overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800">
       <div>
         {/* Top Header & Badge */}
         <div className="flex items-start justify-between gap-2 mb-3">
-          <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-bold text-gray-800">
+          <span className="rounded-lg bg-gray-100 dark:bg-gray-800 px-2.5 py-1 text-xs font-bold text-gray-800 dark:text-gray-200">
             {item.brand}
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
             {item.badge && (
-              <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-[11px] font-bold text-primary-700 border border-primary-200/50">
+              <span className="rounded-full bg-primary-50 dark:bg-primary-950/50 px-2.5 py-0.5 text-[11px] font-bold text-primary-700 dark:text-primary-300 border border-primary-200/50 dark:border-primary-800/50">
                 {item.badge}
               </span>
             )}
             <span
               className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold ${
                 isDrop
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
                   : isHot
-                  ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                  : 'bg-blue-50 text-blue-700 border border-blue-200'
+                  ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+                  : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
               }`}
             >
               {isDrop && <TrendingDown className="h-3 w-3" />}
@@ -4063,24 +4270,24 @@ function PriceCard({ item, onExploreMarket }) {
         </div>
 
         {/* Model Title */}
-        <h3 className="text-base font-extrabold text-gray-900 group-hover:text-primary-600 transition-colors leading-snug">
+        <h3 className="text-base font-extrabold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug">
           {item.model}
         </h3>
-        <p className="mt-1 text-xs text-gray-500 line-clamp-1">{item.type}</p>
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 line-clamp-1">{item.type}</p>
 
         {/* Price Section */}
-        <div className="mt-4 rounded-xl bg-gray-50 p-3 border border-gray-100">
+        <div className="mt-4 rounded-xl bg-gray-50 dark:bg-gray-800/70 p-3 border border-gray-100 dark:border-gray-700/70">
           {isPanel && item.pricePerWattRange ? (
             <div>
               <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
                 Price Per Watt (Live)
               </div>
-              <div className="text-xl font-extrabold text-amber-600">
+              <div className="text-xl font-extrabold text-amber-600 dark:text-amber-400">
                 {item.pricePerWattRange}
               </div>
-              <div className="mt-1 flex items-center justify-between text-xs text-gray-600 border-t border-gray-200/60 pt-1.5">
+              <div className="mt-1 flex items-center justify-between text-xs text-gray-600 dark:text-gray-300 border-t border-gray-200/60 dark:border-gray-700 pt-1.5">
                 <span>Single Plate Rate:</span>
-                <span className="font-bold text-gray-900">
+                <span className="font-bold text-gray-900 dark:text-white">
                   {item.unitPriceMin === item.unitPriceMax
                     ? formatPrice(item.unitPriceMin)
                     : `${formatPrice(item.unitPriceMin)} – ${formatPrice(item.unitPriceMax)}`}
@@ -4092,15 +4299,15 @@ function PriceCard({ item, onExploreMarket }) {
               <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
                 Complete Turnkey Package Cost
               </div>
-              <div className="text-xl font-extrabold text-indigo-600">
+              <div className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">
                 {!item.unitPriceMin
                   ? (item.trendPercent === 'Rs. N/A' ? 'Rs. N/A' : 'Call for Quote')
                   : item.unitPriceMin === item.unitPriceMax
                   ? formatPrice(item.unitPriceMin)
                   : `${formatPrice(item.unitPriceMin)} – ${formatPrice(item.unitPriceMax)}`}
               </div>
-              <div className="mt-1 text-[11px] text-gray-600 font-semibold">
-                Daily Generation: <span className="text-emerald-600">{item.capacity}</span>
+              <div className="mt-1 text-[11px] text-gray-600 dark:text-gray-300 font-semibold">
+                Daily Generation: <span className="text-emerald-600 dark:text-emerald-400">{item.capacity}</span>
               </div>
             </div>
           ) : isStructure ? (
@@ -4108,15 +4315,15 @@ function PriceCard({ item, onExploreMarket }) {
               <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
                 Mounting & BOS Trade Rate
               </div>
-              <div className="text-xl font-extrabold text-slate-800">
+              <div className="text-xl font-extrabold text-slate-800 dark:text-slate-200">
                 {!item.unitPriceMin
                   ? (item.trendPercent === 'Rs. N/A' ? 'Rs. N/A' : 'Call for Rate')
                   : item.unitPriceMin === item.unitPriceMax
                   ? formatPrice(item.unitPriceMin)
                   : `${formatPrice(item.unitPriceMin)} – ${formatPrice(item.unitPriceMax)}`}
               </div>
-              <div className="mt-1 text-[11px] text-gray-500">
-                Rating / Size: <span className="font-semibold text-gray-800">{item.capacity}</span>
+              <div className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                Rating / Size: <span className="font-semibold text-gray-800 dark:text-gray-200">{item.capacity}</span>
               </div>
             </div>
           ) : (
@@ -4124,34 +4331,34 @@ function PriceCard({ item, onExploreMarket }) {
               <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
                 Estimated Trade Price
               </div>
-              <div className="text-xl font-extrabold text-primary-600">
+              <div className="text-xl font-extrabold text-primary-600 dark:text-primary-400">
                 {!item.unitPriceMin
                   ? (item.trendPercent === 'Rs. N/A' ? 'Rs. N/A' : 'Call for Rate')
                   : item.unitPriceMin === item.unitPriceMax
                   ? formatPrice(item.unitPriceMin)
                   : `${formatPrice(item.unitPriceMin)} – ${formatPrice(item.unitPriceMax)}`}
               </div>
-              <div className="mt-1 text-[11px] text-gray-500">
-                Capacity / Rating: <span className="font-semibold text-gray-800">{item.capacity}</span>
+              <div className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                Capacity / Rating: <span className="font-semibold text-gray-800 dark:text-gray-200">{item.capacity}</span>
               </div>
             </div>
           )}
         </div>
 
         {/* Specs List */}
-        <div className="mt-3.5 space-y-1.5 text-xs text-gray-600">
+        <div className="mt-3.5 space-y-1.5 text-xs text-gray-600 dark:text-gray-300">
           {item.efficiency && (
             <div className="flex items-center justify-between">
-              <span className="text-gray-400">
+              <span className="text-gray-400 dark:text-gray-500">
                 {isBattery ? 'Life Cycle / DoD:' : isSystem ? 'Efficiency:' : isStructure ? 'Specification:' : 'Efficiency:'}
               </span>
-              <span className="font-semibold text-gray-800">{item.efficiency}</span>
+              <span className="font-semibold text-gray-800 dark:text-gray-200">{item.efficiency}</span>
             </div>
           )}
           {item.warranty && (
             <div className="flex items-center justify-between">
-              <span className="text-gray-400">Warranty:</span>
-              <span className="font-semibold text-secondary-600 flex items-center gap-1">
+              <span className="text-gray-400 dark:text-gray-500">Warranty:</span>
+              <span className="font-semibold text-secondary-600 dark:text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 {item.warranty}
               </span>
@@ -4159,16 +4366,16 @@ function PriceCard({ item, onExploreMarket }) {
           )}
         </div>
 
-        <p className="mt-3 text-xs text-gray-500 line-clamp-2 leading-relaxed">
+        <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 line-clamp-3 leading-relaxed">
           {item.description}
         </p>
       </div>
 
       {/* Action Footer */}
-      <div className="mt-5 border-t border-gray-100 pt-3 flex items-center justify-between gap-2">
+      <div className="mt-5 border-t border-gray-100 dark:border-gray-800 pt-3 flex items-center justify-between gap-2">
         <button
           onClick={onExploreMarket}
-          className="flex-1 rounded-xl bg-gray-900 py-2 text-xs font-bold text-white hover:bg-primary-600 transition-colors text-center"
+          className="flex-1 rounded-xl bg-gray-900 dark:bg-primary-600 py-2 text-xs font-bold text-white hover:bg-primary-600 dark:hover:bg-primary-500 transition-colors text-center cursor-pointer"
         >
           Browse Deals in Market
         </button>

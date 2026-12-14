@@ -13,6 +13,8 @@ import {
   TrendingUp,
   ChevronRight,
   Wrench,
+  Cable,
+  ShieldCheck,
 } from 'lucide-react';
 import { CATEGORIES, formatPrice } from '../lib/constants';
 import {
@@ -26,31 +28,32 @@ import {
 import { getEquipmentFallbackImage } from '../utils/solarImages';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { getDeletedAds } from '../context/AuthContext';
-import { getActiveDailyRates, SOLAR_PRICES_DATA } from '../data/todayPricesData';
+import {
+  getActiveDailyRates,
+  SOLAR_PRICES_DATA,
+  getCategorySearchKeywords,
+  matchesRateSearchQuery,
+} from '../data/todayPricesData';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 
-function getRateCategoryKeywords(cat) {
-  switch (cat) {
-    case 'ess':
-      return 'ess energy storage battery storage power station power tank power rover bess combo all in one';
-    case 'panel':
-      return 'panel solar plate pv module';
-    case 'inverter':
-      return 'inverter hybrid on grid off grid string';
-    case 'battery':
-      return 'battery batteries lithium lifepo4 lfp tubular ip20 ip65';
-    case 'cables_wiring':
-      return 'cable cables wire wiring dc ac copper pvc xlpe xlpo';
-    case 'solar_accessories':
-      return 'accessory accessories protection bos breaker mcb mccb spd surge db box changeover mts protector earthing mc4 fire fuse';
-    case 'complete_system':
-      return 'system complete package turnkey setup net metering';
-    case 'structure_accessories':
-      return 'structure mount mounting frame girder c channel clamp bolt nut earthing';
-    default:
-      return '';
-  }
-}
+const RATE_ONLY_CATEGORIES = new Set([
+  'ess',
+  'cables_wiring',
+  'solar_accessories',
+  'structure_accessories',
+]);
+
+const RATE_ENABLED_CATEGORIES = new Set([
+  'panel',
+  'inverter',
+  'battery',
+  'ess',
+  'complete_system',
+  'cables_wiring',
+  'solar_accessories',
+  'structure_accessories',
+  'electric_equipment',
+]);
 
 function buildDailyRateSearchPool(todayLabel) {
   const sheet = getActiveDailyRates(todayLabel || 'today');
@@ -75,7 +78,7 @@ function buildDailyRateSearchPool(todayLabel) {
       badge: item.badge || defaultBadge,
       change: item.change,
       source: 'sheet',
-      searchKeywords: `${getRateCategoryKeywords(category)} ${item.note || ''}`,
+      searchKeywords: `${getCategorySearchKeywords(category)} ${item.capacity || ''} ${item.note || ''}`,
     });
   };
 
@@ -83,25 +86,25 @@ function buildDailyRateSearchPool(todayLabel) {
     pushItem(i, 'panel', 'Solar Panel', typeof i.rate === 'number' ? `Rs ${i.rate}/W` : 'Rs N/A', 'Per Watt Wholesale', 'Ready Stock')
   );
   (sheet?.inverterRates || []).forEach((i) =>
-    pushItem(i, 'inverter', 'Inverter', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Inverter', 'Ready Stock')
+    pushItem(i, 'inverter', 'Inverter', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), i.capacity || i.type || 'Inverter', 'Ready Stock')
   );
   (sheet?.batteryRates || []).forEach((i) =>
-    pushItem(i, 'battery', 'Battery', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Battery', 'Ready Stock')
+    pushItem(i, 'battery', 'Battery', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), i.capacity || i.type || 'Battery', 'Ready Stock')
   );
   (sheet?.essRates || []).forEach((i) =>
-    pushItem(i, 'ess', 'ESS / Energy Storage', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Energy Storage', 'ESS')
+    pushItem(i, 'ess', 'ESS / Energy Storage', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), i.capacity || i.type || 'Energy Storage', 'ESS')
   );
   (sheet?.cableRates || []).forEach((i) =>
-    pushItem(i, 'cables_wiring', 'Solar Cable', typeof i.rate === 'number' ? `Rs ${i.rate}/M` : (i.priceDisplay || 'Rs N/A'), 'Solar Cable', 'Pure Copper')
+    pushItem(i, 'cables_wiring', 'Solar Cable', typeof i.rate === 'number' ? `Rs ${i.rate}/M` : (i.priceDisplay || 'Rs N/A'), i.capacity || i.type || 'Solar Cable', 'Pure Copper')
   );
   (sheet?.accessoriesRates || []).forEach((i) =>
-    pushItem(i, 'solar_accessories', 'Protection & BOS', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Protection & BOS', 'DC Protection')
+    pushItem(i, 'solar_accessories', 'Protection & BOS', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), i.capacity || i.type || 'Protection & BOS', 'DC Protection')
   );
   (sheet?.systemRates || []).forEach((i) =>
-    pushItem(i, 'complete_system', 'Solar System', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Turnkey System', 'Complete Setup')
+    pushItem(i, 'complete_system', 'Solar System', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), i.capacity || 'Turnkey System', 'Complete Setup')
   );
   (sheet?.structureRates || []).forEach((i) =>
-    pushItem(i, 'structure_accessories', 'GI Structure', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), 'Mounting Frame', 'Galvanized')
+    pushItem(i, 'structure_accessories', 'GI Structure', typeof i.rate === 'number' ? `Rs ${i.rate.toLocaleString('en-PK')}` : (i.priceDisplay || 'Rs N/A'), i.capacity || i.type || 'Mounting Frame', 'Galvanized')
   );
 
   (SOLAR_PRICES_DATA || []).forEach((catItem) => {
@@ -136,7 +139,7 @@ function buildDailyRateSearchPool(todayLabel) {
       unit: catItem.capacity || catItem.type || 'Verified Spec',
       badge: catItem.badge || 'Benchmark',
       source: 'catalog',
-      searchKeywords: `${getRateCategoryKeywords(catItem.category)} ${catItem.description || ''}`,
+      searchKeywords: `${getCategorySearchKeywords(catItem.category)} ${catItem.description || ''}`,
     });
   });
 
@@ -191,18 +194,22 @@ const POPULAR_SEARCHES = [
   { label: 'Longi Hi-MO 6 585W / 645W', brand: 'Longi', category: 'panel' },
   { label: 'Inverex Nitrox 6kW / 10kW', brand: 'Inverex', category: 'inverter' },
   { label: 'Itel Hybrid IP54/IP66 & Lithium Batteries', brand: 'Itel', category: 'inverter', isRateSearch: true },
-  { label: 'Crown Elego 3.2kW / 6kW', brand: 'Crown', category: 'inverter' },
   { label: 'Narada / Dyness Lithium Batteries', brand: 'Dyness', category: 'battery', isRateSearch: true },
-  { label: 'Canadian Solar TopCon 585W / 625W', brand: 'Canadian Solar', category: 'panel' },
-  { label: '10kW On-Grid Net Metering', brand: '', category: 'complete_system' },
+  { label: 'DC Cables (Fast, MCI, Jukai 4mm/6mm)', brand: '4mm', category: 'cables_wiring', isRateSearch: true },
+  { label: 'Breakers, SPDs & DB Box (Chint / Tomzen / CNC)', brand: 'Chint', category: 'solar_accessories', isRateSearch: true },
+  { label: 'Solar Structures (14G L2/L3, Girder, C-Channel)', brand: 'Girder', category: 'structure_accessories', isRateSearch: true },
+  { label: '10kW On-Grid / Complete Systems', brand: '', category: 'complete_system' },
 ];
 
 const CATEGORY_TABS = [
   { id: 'all', label: 'All Items', icon: Sparkles },
-  { id: 'ess', label: 'ESS / Energy Storage', icon: BatteryCharging },
   { id: 'panel', label: 'Solar Panels', icon: Sun },
   { id: 'inverter', label: 'Inverters', icon: Zap },
   { id: 'battery', label: 'Batteries', icon: BatteryCharging },
+  { id: 'ess', label: 'ESS / Energy Storage', icon: BatteryCharging },
+  { id: 'cables_wiring', label: 'Cables & Wiring', icon: Cable },
+  { id: 'solar_accessories', label: 'Protection & BOS', icon: ShieldCheck },
+  { id: 'structure_accessories', label: 'Structures & Mounts', icon: Wrench },
   { id: 'complete_system', label: 'Systems', icon: Boxes },
   { id: 'services', label: 'Services', icon: Wrench },
   { id: 'electric_equipment', label: 'Electric Equipment', icon: Zap },
@@ -386,11 +393,11 @@ export default function GlobalNavbarSearch({
     const cleanTerms = deferredQuery
       .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9]/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ')
       .split(/\s+/)
       .filter(Boolean);
 
-    if (cleanTerms.length === 0 && activeCategory !== 'ess') return [];
+    if (cleanTerms.length === 0 && !RATE_ENABLED_CATEGORIES.has(activeCategory)) return [];
 
     return dailyRatePool
       .filter((item) => {
@@ -402,15 +409,25 @@ export default function GlobalNavbarSearch({
           }
         }
         if (cleanTerms.length === 0) return true;
-        const haystack = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel} ${item.type} ${item.unit} ${item.badge} ${item.searchKeywords}`
-          .toLowerCase()
-          .replace(/[^a-z0-9]/g, ' ');
-        return cleanTerms.every((t) => haystack.includes(t));
+        return matchesRateSearchQuery(
+          [
+            item.fullName,
+            item.brand,
+            item.model,
+            item.category,
+            item.categoryLabel,
+            item.type,
+            item.unit,
+            item.badge,
+            item.searchKeywords,
+          ],
+          deferredQuery
+        );
       })
       .sort((a, b) => {
-        // Prioritize exact model/brand hits and ESS portable power tanks when searching ESS
-        const aExact = cleanTerms.every((t) => a.fullName.toLowerCase().includes(t)) ? 1 : 0;
-        const bExact = cleanTerms.every((t) => b.fullName.toLowerCase().includes(t)) ? 1 : 0;
+        // Prioritize exact model/brand hits first, then sheet benchmarks over catalog entries
+        const aExact = cleanTerms.length > 0 && matchesRateSearchQuery([a.fullName, a.brand, a.model], deferredQuery) ? 1 : 0;
+        const bExact = cleanTerms.length > 0 && matchesRateSearchQuery([b.fullName, b.brand, b.model], deferredQuery) ? 1 : 0;
         if (aExact !== bExact) return bExact - aExact;
         if (a.source !== b.source) return a.source === 'sheet' ? -1 : 1;
         return 0;
@@ -438,8 +455,14 @@ export default function GlobalNavbarSearch({
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();
     if (onNavigateToRates) {
+      const mappedCat =
+        categoryId === 'electric_equipment'
+          ? 'solar_accessories'
+          : categoryId === 'services' || categoryId === 'others' || !categoryId
+          ? 'all'
+          : categoryId;
       onNavigateToRates({
-        category: categoryId === 'all' || categoryId === 'electric_equipment' ? 'all' : categoryId,
+        category: mappedCat,
         search: (searchStr || '').trim(),
         directRate: null,
       });
@@ -455,11 +478,12 @@ export default function GlobalNavbarSearch({
   };
 
   const handleSubmitSearch = (searchQuery = query, categoryId = activeCategory, brandName = '') => {
-    // If user is specifically browsing ESS or query matches Today's Rates with no classified ads, open Today's Rates
+    // If user is browsing a rate-only category or query matches Today's Rates with no classified ads, open Today's Rates
     const trimmed = (searchQuery || '').trim();
     if (
       onNavigateToRates &&
-      (categoryId === 'ess' || (trimmed && filteredResults.length === 0 && matchingRateItems.length > 0))
+      (RATE_ONLY_CATEGORIES.has(categoryId) ||
+        (trimmed && filteredResults.length === 0 && matchingRateItems.length > 0))
     ) {
       handleOpenRatesSearch(trimmed, categoryId);
       return;
@@ -498,16 +522,23 @@ export default function GlobalNavbarSearch({
     }
   };
 
-  // Quick category badges with count
+  // Quick category badges with count (marketplace ads + live Today's Rates fallback)
   const categoryCounts = useMemo(() => {
-    const counts = { all: 0, ess: 0, panel: 0, inverter: 0, battery: 0, complete_system: 0, services: 0, electric_equipment: 0, others: 0 };
-    const cleanTerms = deferredQuery
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, ' ')
-      .split(/\s+/)
-      .filter(Boolean);
-    const hasQuery = cleanTerms.length > 0;
+    const counts = {
+      all: 0,
+      panel: 0,
+      inverter: 0,
+      battery: 0,
+      ess: 0,
+      cables_wiring: 0,
+      solar_accessories: 0,
+      structure_accessories: 0,
+      complete_system: 0,
+      services: 0,
+      electric_equipment: 0,
+      others: 0,
+    };
+    const hasQuery = deferredQuery.trim().length > 0;
     const seen = new Set();
     const tally = (item) => {
       if (!item || seen.has(String(item.id))) return;
@@ -519,15 +550,48 @@ export default function GlobalNavbarSearch({
     allListings.forEach(tally);
     remoteResults.forEach(tally);
 
-    // Count matching ESS rate benchmarks on the ESS chip
-    counts.ess = dailyRatePool.filter((item) => {
-      if (item.category !== 'ess') return false;
-      if (!hasQuery) return true;
-      const haystack = `${item.fullName} ${item.brand} ${item.model} ${item.category} ${item.categoryLabel} ${item.type} ${item.unit} ${item.badge} ${item.searchKeywords}`
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, ' ');
-      return cleanTerms.every((t) => haystack.includes(t));
-    }).length;
+    const rateCounts = {
+      panel: 0,
+      inverter: 0,
+      battery: 0,
+      ess: 0,
+      cables_wiring: 0,
+      solar_accessories: 0,
+      structure_accessories: 0,
+      complete_system: 0,
+      electric_equipment: 0,
+    };
+    dailyRatePool.forEach((item) => {
+      const matched =
+        !hasQuery ||
+        matchesRateSearchQuery(
+          [
+            item.fullName,
+            item.brand,
+            item.model,
+            item.category,
+            item.categoryLabel,
+            item.type,
+            item.unit,
+            item.badge,
+            item.searchKeywords,
+          ],
+          deferredQuery
+        );
+      if (!matched) return;
+      if (rateCounts[item.category] !== undefined) rateCounts[item.category] += 1;
+      if (item.category === 'cables_wiring' || item.category === 'solar_accessories') {
+        rateCounts.electric_equipment += 1;
+      }
+    });
+
+    Object.keys(rateCounts).forEach((cat) => {
+      if (RATE_ONLY_CATEGORIES.has(cat)) {
+        counts[cat] = rateCounts[cat];
+      } else if (counts[cat] === 0 && rateCounts[cat] > 0) {
+        counts[cat] = rateCounts[cat];
+      }
+    });
 
     return counts;
   }, [allListings, remoteResults, deferredQuery, dailyRatePool]);
@@ -845,7 +909,15 @@ export default function GlobalNavbarSearch({
                           {item.label}
                         </span>
                         <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">
-                          {item.category === 'ess' ? 'ESS / Energy Storage' : (CATEGORIES[item.category] || 'Solar')}
+                          {item.category === 'ess'
+                            ? 'ESS / Energy Storage'
+                            : item.category === 'cables_wiring'
+                            ? 'Cables & Wiring'
+                            : item.category === 'solar_accessories'
+                            ? 'Protection & BOS'
+                            : item.category === 'structure_accessories'
+                            ? 'Structures & Mounts'
+                            : (CATEGORIES[item.category] || 'Solar')}
                         </span>
                       </button>
                     ))}
@@ -887,7 +959,7 @@ export default function GlobalNavbarSearch({
                 : `${matchingRateItems.length > 0 ? `${matchingRateItems.length} live rates • ` : ''}${filteredResults.length}${isSearchingRemote ? '+' : ''} ads`}
             </span>
             <div className="flex items-center gap-3">
-              {onNavigateToRates && (query.trim() || activeCategory === 'ess') && (
+              {onNavigateToRates && (query.trim() || RATE_ENABLED_CATEGORIES.has(activeCategory)) && (
                 <button
                   type="button"
                   onClick={() => handleOpenRatesSearch()}

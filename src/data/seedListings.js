@@ -356,16 +356,37 @@ const SEARCH_SYNONYMS = {
   batteries: ['battery'],
   bateri: ['battery'],
   systems: ['system'],
+  lifepo4: ['lithium', 'lfp'],
+  lfp: ['lithium', 'lifepo4'],
+  ongrid: ['on-grid', 'grid'],
+  bf: ['bifacial'],
+  bifacial: ['bf'],
+  ess: ['storage', 'bess'],
+  wire: ['cable'],
+  taar: ['cable', 'wire'],
+  guage: ['gauge'],
 };
+
+const tokenQueryCache = new Map();
 
 /** Lowercase tokens (max 6), punctuation stripped. "Longi 585W" -> ["longi", "585w"]. */
 export function tokenizeSearchQuery(query) {
-  return String(query || '')
-    .toLowerCase()
+  const key = String(query || '').trim().toLowerCase();
+  if (!key) return [];
+  const cached = tokenQueryCache.get(key);
+  if (cached) return cached;
+
+  const tokens = key
     .replace(/[^a-z0-9.+\-\u0600-\u06FF\s]/g, ' ')
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 6);
+
+  if (tokenQueryCache.size > 64) {
+    tokenQueryCache.delete(tokenQueryCache.keys().next().value);
+  }
+  tokenQueryCache.set(key, tokens);
+  return tokens;
 }
 
 export function expandSearchToken(token) {
@@ -374,6 +395,7 @@ export function expandSearchToken(token) {
 }
 
 const haystackCache = new WeakMap();
+const titleBrandCache = new WeakMap();
 
 function capacityWords(capacityKw) {
   const kw = Number(capacityKw);
@@ -405,29 +427,53 @@ export function getSearchHaystack(item) {
   return text;
 }
 
+function getTitleBrandLower(item) {
+  if (!item || typeof item !== 'object') return { title: '', brand: '' };
+  let cached = titleBrandCache.get(item);
+  if (!cached) {
+    cached = {
+      title: String(item.title || '').toLowerCase(),
+      brand: String(item.brand || '').toLowerCase(),
+    };
+    titleBrandCache.set(item, cached);
+  }
+  return cached;
+}
+
 /** Every typed word must appear somewhere (title, brand, city, category, capacity...). */
 export function matchesSearchQuery(item, query) {
   const tokens = tokenizeSearchQuery(query);
   if (tokens.length === 0) return true;
   const hay = getSearchHaystack(item);
-  return tokens.every((t) => expandSearchToken(t).some((alt) => hay.includes(alt)));
+  for (let i = 0; i < tokens.length; i += 1) {
+    const alts = expandSearchToken(tokens[i]);
+    let hit = false;
+    for (let j = 0; j < alts.length; j += 1) {
+      if (hay.includes(alts[j])) {
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) return false;
+  }
+  return true;
 }
 
 /** Higher = better. Brand/title hits and featured ads first, then newest. */
 export function scoreSearchMatch(item, query) {
   const tokens = tokenizeSearchQuery(query);
   if (tokens.length === 0) return isFeaturedActive(item) ? 1 : 0;
-  const title = String(item.title || '').toLowerCase();
-  const brand = String(item.brand || '').toLowerCase();
+  const { title, brand } = getTitleBrandLower(item);
   const phrase = tokens.join(' ');
   let score = 0;
   if (title.startsWith(phrase)) score += 6;
   else if (title.includes(phrase)) score += 4;
-  tokens.forEach((t) => {
+  for (let i = 0; i < tokens.length; i += 1) {
+    const t = tokens[i];
     if (brand === t) score += 4;
     else if (brand.includes(t)) score += 2;
     if (title.includes(t)) score += 2;
-  });
+  }
   if (isFeaturedActive(item)) score += 2;
   return score;
 }

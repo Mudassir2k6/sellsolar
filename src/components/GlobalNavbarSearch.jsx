@@ -32,7 +32,10 @@ import {
   getActiveDailyRates,
   SOLAR_PRICES_DATA,
   getCategorySearchKeywords,
-  matchesRateSearchQuery,
+  prepareRateSearchQuery,
+  compileRateSearchIndex,
+  matchesCompiledRateSearch,
+  scoreRateSearchMatch,
 } from '../data/todayPricesData';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 
@@ -64,21 +67,32 @@ function buildDailyRateSearchPool(todayLabel) {
     const key = `${category}-${item.brand}-${item.model}`.toLowerCase();
     if (seen.has(key)) return;
     seen.add(key);
+    const brand = item.brand || 'Solar';
+    const model = item.model || '';
+    const fullName = `${item.brand || ''} ${model}`.trim();
+    const unit = item.capacity || item.type || defaultUnit;
+    const badge = item.badge || defaultBadge;
+    const type = item.type || '';
+    const searchKeywords = `${getCategorySearchKeywords(category)} ${item.capacity || ''} ${item.note || ''}`;
     pool.push({
       id: `rate-${pool.length}-${key.replace(/[^a-z0-9]+/g, '-')}`,
-      brand: item.brand || 'Solar',
-      model: item.model || '',
-      fullName: `${item.brand || ''} ${item.model || ''}`.trim(),
+      brand,
+      model,
+      fullName,
       category,
       categoryLabel,
-      type: item.type || '',
+      type,
       rate: item.rate,
       formattedRate,
-      unit: item.capacity || item.type || defaultUnit,
-      badge: item.badge || defaultBadge,
+      unit,
+      badge,
       change: item.change,
+      warranty: item.warranty || '',
+      note: item.note || '',
       source: 'sheet',
-      searchKeywords: `${getCategorySearchKeywords(category)} ${item.capacity || ''} ${item.note || ''}`,
+      searchKeywords,
+      _exactIdx: compileRateSearchIndex([fullName, brand, model]),
+      _searchIdx: compileRateSearchIndex([fullName, brand, model, category, categoryLabel, type, unit, badge, searchKeywords]),
     });
   };
 
@@ -126,20 +140,29 @@ function buildDailyRateSearchPool(todayLabel) {
       : catItem.category === 'cables_wiring' ? 'Solar Cable'
       : catItem.category === 'solar_accessories' ? 'Protection & BOS'
       : 'Equipment';
+    const fullName = `${catItem.brand} ${catItem.model}`;
+    const unit = catItem.capacity || catItem.type || 'Verified Spec';
+    const badge = catItem.badge || 'Benchmark';
+    const type = catItem.type || '';
+    const searchKeywords = `${getCategorySearchKeywords(catItem.category)} ${catItem.description || ''}`;
     pool.push({
       id: `rate-cat-${catItem.id}`,
       brand: catItem.brand,
       model: catItem.model,
-      fullName: `${catItem.brand} ${catItem.model}`,
+      fullName,
       category: catItem.category,
       categoryLabel: catLabel,
-      type: catItem.type || '',
+      type,
       rate: catItem.pricePerWatt || catItem.unitPriceMin,
       formattedRate: fRate,
-      unit: catItem.capacity || catItem.type || 'Verified Spec',
-      badge: catItem.badge || 'Benchmark',
+      unit,
+      badge,
+      warranty: catItem.warranty || '',
+      note: catItem.description || '',
       source: 'catalog',
-      searchKeywords: `${getCategorySearchKeywords(catItem.category)} ${catItem.description || ''}`,
+      searchKeywords,
+      _exactIdx: compileRateSearchIndex([fullName, catItem.brand, catItem.model]),
+      _searchIdx: compileRateSearchIndex([fullName, catItem.brand, catItem.model, catItem.category, catLabel, type, unit, badge, searchKeywords]),
     });
   });
 
@@ -359,80 +382,112 @@ export default function GlobalNavbarSearch({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Cached listings that match every typed word, best matches first; cloud results fill the gaps.
-  const filteredResults = useMemo(() => {
-    const cat = activeCategory === 'all' ? '' : activeCategory;
+  // Single-pass marketplace matching + tallying across all categories (avoids scanning twice per keystroke).
+  const listingsSearchIndex = useMemo(() => {
     const hasQuery = tokenizeSearchQuery(deferredQuery).length > 0;
-
     const seen = new Set();
-    const merged = [];
+    const matchedAll = [];
+    const counts = {
+      all: 0,
+      panel: 0,
+      inverter: 0,
+      battery: 0,
+      ess: 0,
+      cables_wiring: 0,
+      solar_accessories: 0,
+      structure_accessories: 0,
+      complete_system: 0,
+      services: 0,
+      electric_equipment: 0,
+      others: 0,
+    };
+
     const consider = (item) => {
       if (!item || seen.has(String(item.id))) return;
-      if (cat && item.category !== cat) return;
       if (hasQuery && !matchesSearchQuery(item, deferredQuery)) return;
       seen.add(String(item.id));
-      merged.push(item);
+      matchedAll.push(item);
+      counts.all += 1;
+      if (counts[item.category] !== undefined) counts[item.category] += 1;
     };
     allListings.forEach(consider);
     remoteResults.forEach(consider);
 
-    if (hasQuery) {
+    return { matchedAll, counts, hasQuery };
+  }, [allListings, remoteResults, deferredQuery]);
+
+  // Cached listings that match every typed word, best matches first; cloud results fill the gaps.
+  const filteredResults = useMemo(() => {
+    const cat = activeCategory === 'all' ? '' : activeCategory;
+    const subset = cat
+      ? listingsSearchIndex.matchedAll.filter((item) => item.category === cat)
+      : listingsSearchIndex.matchedAll;
+
+    if (listingsSearchIndex.hasQuery) {
       // Decorate-sort-undecorate: score each match once instead of inside the comparator.
-      return merged
+      return subset
         .map((item) => ({ item, score: scoreSearchMatch(item, deferredQuery) }))
         .sort((a, b) => b.score - a.score)
         .map((entry) => entry.item);
     }
-    return merged;
-  }, [allListings, remoteResults, deferredQuery, activeCategory]);
+    return subset;
+  }, [listingsSearchIndex, deferredQuery, activeCategory]);
 
   const displayedResults = useMemo(() => filteredResults.slice(0, MAX_RESULTS), [filteredResults]);
 
-  // Matching Today's Live Rate Benchmarks (Panels, Inverters, Batteries, ESS / Energy Storage, Cables, Accessories, Structures)
+  // Single-pass pre-indexed rate benchmark search + per-category count tallying
+  const ratesSearchAnalysis = useMemo(() => {
+    const prepared = prepareRateSearchQuery(deferredQuery);
+    const rateCounts = {
+      panel: 0,
+      inverter: 0,
+      battery: 0,
+      ess: 0,
+      cables_wiring: 0,
+      solar_accessories: 0,
+      structure_accessories: 0,
+      complete_system: 0,
+      electric_equipment: 0,
+    };
+    const allMatched = [];
+
+    for (let i = 0; i < dailyRatePool.length; i += 1) {
+      const item = dailyRatePool[i];
+      if (!prepared.empty && !matchesCompiledRateSearch(item._searchIdx, prepared)) {
+        continue;
+      }
+      if (rateCounts[item.category] !== undefined) rateCounts[item.category] += 1;
+      if (item.category === 'cables_wiring' || item.category === 'solar_accessories') {
+        rateCounts.electric_equipment += 1;
+      }
+      allMatched.push(item);
+    }
+
+    return { prepared, rateCounts, allMatched };
+  }, [dailyRatePool, deferredQuery]);
+
+  // Matching Today's Live Rate Benchmarks ranked by relevance (Panels, Inverters, Batteries, ESS, Cables, BOS, Structures)
   const matchingRateItems = useMemo(() => {
-    const cleanTerms = deferredQuery
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, ' ')
-      .split(/\s+/)
-      .filter(Boolean);
+    const { prepared, allMatched } = ratesSearchAnalysis;
+    if (prepared.empty && !RATE_ENABLED_CATEGORIES.has(activeCategory)) return [];
 
-    if (cleanTerms.length === 0 && !RATE_ENABLED_CATEGORIES.has(activeCategory)) return [];
+    const catFiltered =
+      activeCategory === 'all'
+        ? allMatched
+        : activeCategory === 'electric_equipment'
+        ? allMatched.filter((item) => item.category === 'cables_wiring' || item.category === 'solar_accessories')
+        : allMatched.filter((item) => item.category === activeCategory);
 
-    return dailyRatePool
-      .filter((item) => {
-        if (activeCategory !== 'all') {
-          if (activeCategory === 'electric_equipment') {
-            if (item.category !== 'cables_wiring' && item.category !== 'solar_accessories') return false;
-          } else if (item.category !== activeCategory) {
-            return false;
-          }
-        }
-        if (cleanTerms.length === 0) return true;
-        return matchesRateSearchQuery(
-          [
-            item.fullName,
-            item.brand,
-            item.model,
-            item.category,
-            item.categoryLabel,
-            item.type,
-            item.unit,
-            item.badge,
-            item.searchKeywords,
-          ],
-          deferredQuery
-        );
-      })
-      .sort((a, b) => {
-        // Prioritize exact model/brand hits first, then sheet benchmarks over catalog entries
-        const aExact = cleanTerms.length > 0 && matchesRateSearchQuery([a.fullName, a.brand, a.model], deferredQuery) ? 1 : 0;
-        const bExact = cleanTerms.length > 0 && matchesRateSearchQuery([b.fullName, b.brand, b.model], deferredQuery) ? 1 : 0;
-        if (aExact !== bExact) return bExact - aExact;
-        if (a.source !== b.source) return a.source === 'sheet' ? -1 : 1;
-        return 0;
-      });
-  }, [dailyRatePool, deferredQuery, activeCategory]);
+    if (prepared.empty) return catFiltered;
+
+    return catFiltered
+      .map((item) => ({
+        item,
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet'),
+      }))
+      .sort((a, b) => b.score - a.score)
+      .map((entry) => entry.item);
+  }, [ratesSearchAnalysis, activeCategory]);
 
   const displayedRateItems = useMemo(
     () => matchingRateItems.slice(0, displayedResults.length > 0 ? 4 : 8),
@@ -522,68 +577,10 @@ export default function GlobalNavbarSearch({
     }
   };
 
-  // Quick category badges with count (marketplace ads + live Today's Rates fallback)
+  // Quick category badges with count (reuses single-pass counts from listingsSearchIndex + ratesSearchAnalysis)
   const categoryCounts = useMemo(() => {
-    const counts = {
-      all: 0,
-      panel: 0,
-      inverter: 0,
-      battery: 0,
-      ess: 0,
-      cables_wiring: 0,
-      solar_accessories: 0,
-      structure_accessories: 0,
-      complete_system: 0,
-      services: 0,
-      electric_equipment: 0,
-      others: 0,
-    };
-    const hasQuery = deferredQuery.trim().length > 0;
-    const seen = new Set();
-    const tally = (item) => {
-      if (!item || seen.has(String(item.id))) return;
-      if (hasQuery && !matchesSearchQuery(item, deferredQuery)) return;
-      seen.add(String(item.id));
-      counts.all += 1;
-      if (counts[item.category] !== undefined) counts[item.category] += 1;
-    };
-    allListings.forEach(tally);
-    remoteResults.forEach(tally);
-
-    const rateCounts = {
-      panel: 0,
-      inverter: 0,
-      battery: 0,
-      ess: 0,
-      cables_wiring: 0,
-      solar_accessories: 0,
-      structure_accessories: 0,
-      complete_system: 0,
-      electric_equipment: 0,
-    };
-    dailyRatePool.forEach((item) => {
-      const matched =
-        !hasQuery ||
-        matchesRateSearchQuery(
-          [
-            item.fullName,
-            item.brand,
-            item.model,
-            item.category,
-            item.categoryLabel,
-            item.type,
-            item.unit,
-            item.badge,
-            item.searchKeywords,
-          ],
-          deferredQuery
-        );
-      if (!matched) return;
-      if (rateCounts[item.category] !== undefined) rateCounts[item.category] += 1;
-      if (item.category === 'cables_wiring' || item.category === 'solar_accessories') {
-        rateCounts.electric_equipment += 1;
-      }
-    });
+    const counts = { ...listingsSearchIndex.counts };
+    const { rateCounts } = ratesSearchAnalysis;
 
     Object.keys(rateCounts).forEach((cat) => {
       if (RATE_ONLY_CATEGORIES.has(cat)) {
@@ -594,7 +591,7 @@ export default function GlobalNavbarSearch({
     });
 
     return counts;
-  }, [allListings, remoteResults, deferredQuery, dailyRatePool]);
+  }, [listingsSearchIndex, ratesSearchAnalysis]);
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
@@ -1006,7 +1003,10 @@ export default function GlobalNavbarSearch({
                 ref={mobileInputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedIndex(-1);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();

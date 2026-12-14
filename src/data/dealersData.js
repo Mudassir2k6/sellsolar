@@ -1405,6 +1405,28 @@ export const VERIFIED_DEALERS = [
   }
 ];
 
+const dealerHaystackCache = new WeakMap();
+
+function getDealerSearchHaystack(dealer) {
+  if (!dealer || typeof dealer !== 'object') return '';
+  let cached = dealerHaystackCache.get(dealer);
+  if (cached !== undefined) return cached;
+  cached = [
+    dealer.full_name,
+    dealer.business_name,
+    dealer.business_address,
+    dealer.city,
+    dealer.phone,
+    Array.isArray(dealer.brands) ? dealer.brands.join(' ') : '',
+    dealer.specialties,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  dealerHaystackCache.set(dealer, cached);
+  return cached;
+}
+
 /**
  * Filter dealers by city, search query, registration source, and verification status.
  */
@@ -1415,9 +1437,14 @@ export function getFilteredDealers({
   source = 'all',
   verifiedOnly = false
 } = {}) {
+  const cityNorm = city && city.trim() !== '' ? city.trim().toLowerCase() : '';
+  const searchTokens = search && search.trim() !== ''
+    ? search.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    : [];
+
   return dealers.filter((dealer) => {
     // City filter
-    if (city && city.trim() !== '' && dealer.city?.toLowerCase() !== city.trim().toLowerCase()) {
+    if (cityNorm && dealer.city?.toLowerCase() !== cityNorm) {
       return false;
     }
 
@@ -1431,19 +1458,11 @@ export function getFilteredDealers({
       return false;
     }
 
-    // Search query
-    if (search && search.trim() !== '') {
-      const q = search.trim().toLowerCase();
-      const matchName = dealer.full_name?.toLowerCase().includes(q);
-      const matchBiz = dealer.business_name?.toLowerCase().includes(q);
-      const matchAddr = dealer.business_address?.toLowerCase().includes(q);
-      const matchCity = dealer.city?.toLowerCase().includes(q);
-      const matchPhone = dealer.phone?.includes(q);
-      const matchBrands = Array.isArray(dealer.brands) && dealer.brands.some((b) => b.toLowerCase().includes(q));
-      const matchSpecs = dealer.specialties?.toLowerCase().includes(q);
-
-      if (!matchName && !matchBiz && !matchAddr && !matchCity && !matchPhone && !matchBrands && !matchSpecs) {
-        return false;
+    // Multi-word fast search across all dealer fields
+    if (searchTokens.length > 0) {
+      const hay = getDealerSearchHaystack(dealer);
+      for (let i = 0; i < searchTokens.length; i += 1) {
+        if (!hay.includes(searchTokens[i])) return false;
       }
     }
 

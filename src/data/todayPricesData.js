@@ -7125,31 +7125,111 @@ export function getCategorySearchKeywords(category) {
     case 'panel':
       return 'panel panels solar plate plates pv module modules';
     case 'inverter':
-      return 'inverter inverters solar inverter';
+      return 'inverter inverters invertor solar inverter';
     case 'battery':
-      return 'battery batteries storage';
+      return 'battery batteries battries storage';
     case 'cables_wiring':
-      return 'cable cables wire wiring';
+      return 'cable cables wire wiring taar';
     case 'solar_accessories':
-      return 'accessory accessories protection bos switchgear';
+      return 'accessory accessories protection bos switchgear breaker spd fuse db';
     case 'complete_system':
       return 'system systems complete package packages turnkey setup';
     case 'structure_accessories':
-      return 'structure structures mount mounts mounting hardware';
+      return 'structure structures mount mounts mounting hardware girder frame';
     default:
       return '';
   }
 }
 
-export function matchesRateSearchQuery(rawParts, query) {
-  const cleanTerms = String(query || '')
-    .trim()
-    .toLowerCase()
+const RATE_QUERY_SYNONYMS = {
+  plate: ['panel'],
+  plates: ['panel'],
+  panel: ['plate'],
+  panels: ['plate', 'panel'],
+  invertor: ['inverter'],
+  invertors: ['inverter'],
+  battry: ['battery'],
+  battries: ['battery'],
+  bateri: ['battery'],
+  wire: ['cable'],
+  taar: ['cable', 'wire'],
+  guage: ['gauge', 'g'],
+  gauge: ['guage', 'g'],
+  bf: ['bifacial'],
+  bifacial: ['bf'],
+  lfp: ['lithium', 'lifepo4'],
+  lifepo4: ['lithium', 'lfp'],
+  ongrid: ['grid'],
+  spd: ['surge'],
+  mcb: ['breaker'],
+  mccb: ['breaker'],
+  bess: ['ess', 'storage'],
+};
+
+const preparedRateQueryCache = new Map();
+
+function buildTokenVariants(tok) {
+  const variants = new Set([tok]);
+  if (tok.length > 4 && tok.endsWith('ies')) {
+    variants.add(`${tok.slice(0, -3)}y`);
+  } else if (tok.length > 3 && tok.endsWith('es')) {
+    variants.add(tok.slice(0, -1));
+    variants.add(tok.slice(0, -2));
+  } else if (tok.length > 3 && tok.endsWith('s')) {
+    variants.add(tok.slice(0, -1));
+  }
+  const syns = RATE_QUERY_SYNONYMS[tok];
+  if (syns) {
+    for (let i = 0; i < syns.length; i += 1) {
+      variants.add(syns[i]);
+    }
+  }
+  return Array.from(variants);
+}
+
+/**
+ * Parse and cache a search query once so filtering hundreds of items never re-runs regexes per item.
+ */
+export function prepareRateSearchQuery(query) {
+  const rawKey = String(query || '').trim().toLowerCase();
+  if (!rawKey) return { empty: true, phrase: '', compactPhrase: '', tokens: [] };
+
+  const cached = preparedRateQueryCache.get(rawKey);
+  if (cached) return cached;
+
+  const cleanTerms = rawKey
+    .replace(/²/g, '2')
+    .replace(/³/g, '3')
     .replace(/[^a-z0-9]+/g, ' ')
     .split(/\s+/)
-    .filter(Boolean);
-  if (cleanTerms.length === 0) return true;
+    .filter(Boolean)
+    .slice(0, 8);
 
+  const compiled =
+    cleanTerms.length === 0
+      ? { empty: true, phrase: '', compactPhrase: '', tokens: [] }
+      : {
+          empty: false,
+          phrase: cleanTerms.join(' '),
+          compactPhrase: cleanTerms.join(''),
+          tokens: cleanTerms.map((t) => ({
+            raw: t,
+            variants: buildTokenVariants(t),
+          })),
+        };
+
+  if (preparedRateQueryCache.size > 64) {
+    const firstKey = preparedRateQueryCache.keys().next().value;
+    preparedRateQueryCache.delete(firstKey);
+  }
+  preparedRateQueryCache.set(rawKey, compiled);
+  return compiled;
+}
+
+/**
+ * Build a normalized, regex-normalized search index object once per rate item.
+ */
+export function compileRateSearchIndex(rawParts) {
   const rawText = Array.isArray(rawParts)
     ? rawParts.filter(Boolean).join(' ')
     : String(rawParts || '');
@@ -7158,25 +7238,115 @@ export function matchesRateSearchQuery(rawParts, query) {
     .replace(/²/g, '2')
     .replace(/³/g, '3')
     .replace(/\b(\d+)\s*[-\s]*(?:gauge|guage)\b/gi, '$1g $1 gauge');
-  const spaced = lower.replace(/[^a-z0-9]+/g, ' ');
+  const spaced = lower.replace(/[^a-z0-9]+/g, ' ').trim();
   const compact = lower.replace(/[^a-z0-9]+/g, '');
   const compactClean = lower.replace(/\.0+(?=\s*(kw|kwh|w|ah|v)\b)/gi, '').replace(/[^a-z0-9]+/g, '');
-
-  const matchSingleToken = (tok) =>
-    spaced.includes(tok) || compact.includes(tok) || compactClean.includes(tok);
-
-  return cleanTerms.every((t) => {
-    if (matchSingleToken(t)) return true;
-    if (t.length > 4 && t.endsWith('ies')) {
-      return matchSingleToken(`${t.slice(0, -3)}y`);
-    }
-    if (t.length > 3 && t.endsWith('es')) {
-      return matchSingleToken(t.slice(0, -1)) || matchSingleToken(t.slice(0, -2));
-    }
-    if (t.length > 3 && t.endsWith('s')) {
-      return matchSingleToken(t.slice(0, -1));
-    }
-    return false;
-  });
+  return { spaced, compact, compactClean };
 }
 
+/**
+ * Fast token check against an already-compiled index object ({ spaced, compact, compactClean }).
+ */
+export function matchesCompiledRateSearch(compiledIdx, queryOrPrepared) {
+  const pq =
+    queryOrPrepared && typeof queryOrPrepared === 'object' && 'tokens' in queryOrPrepared
+      ? queryOrPrepared
+      : prepareRateSearchQuery(queryOrPrepared);
+  if (pq.empty) return true;
+  if (!compiledIdx) return false;
+
+  const { spaced, compact, compactClean } = compiledIdx;
+  const tokens = pq.tokens;
+  for (let i = 0; i < tokens.length; i += 1) {
+    const variants = tokens[i].variants;
+    let matched = false;
+    for (let j = 0; j < variants.length; j += 1) {
+      const v = variants[j];
+      if (spaced.includes(v) || compact.includes(v) || compactClean.includes(v)) {
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) return false;
+  }
+  return true;
+}
+
+/**
+ * Relevance score for ranking matched rate items (higher = stronger word/brand/model/phrase hit).
+ */
+export function scoreRateSearchMatch(exactIdx, fullIdx, queryOrPrepared, isSheetSource = false) {
+  const pq =
+    queryOrPrepared && typeof queryOrPrepared === 'object' && 'tokens' in queryOrPrepared
+      ? queryOrPrepared
+      : prepareRateSearchQuery(queryOrPrepared);
+  if (pq.empty) return isSheetSource ? 1 : 0;
+
+  let score = isSheetSource ? 4 : 0;
+  const exactPadded = exactIdx ? ` ${exactIdx.spaced} ` : '';
+  const fullPadded = fullIdx ? ` ${fullIdx.spaced} ` : '';
+
+  if (exactIdx) {
+    if (pq.phrase && exactIdx.spaced === pq.phrase) score += 120;
+    else if (pq.phrase && exactIdx.spaced.startsWith(pq.phrase)) score += 70;
+    else if (pq.phrase && exactPadded.includes(` ${pq.phrase} `)) score += 55;
+    else if (pq.phrase && exactIdx.spaced.includes(pq.phrase)) score += 36;
+    else if (pq.compactPhrase && exactIdx.compactClean.includes(pq.compactPhrase)) score += 32;
+
+    let exactWordHits = 0;
+    for (let i = 0; i < pq.tokens.length; i += 1) {
+      const variants = pq.tokens[i].variants;
+      let tokenBest = 0;
+      for (let j = 0; j < variants.length; j += 1) {
+        const v = variants[j];
+        const synPenalty = j === 0 ? 1 : 0.75;
+        if (exactPadded.includes(` ${v} `)) {
+          tokenBest = Math.max(tokenBest, Math.round(28 * synPenalty));
+          exactWordHits += 1;
+          break;
+        }
+        if (exactPadded.includes(` ${v}`)) {
+          tokenBest = Math.max(tokenBest, Math.round(16 * synPenalty));
+        } else if (exactIdx.spaced.includes(v) || exactIdx.compactClean.includes(v)) {
+          tokenBest = Math.max(tokenBest, Math.round(4 * synPenalty));
+        }
+      }
+      score += tokenBest;
+    }
+    if (exactWordHits === pq.tokens.length) score += 26;
+  }
+
+  if (fullIdx) {
+    if (pq.phrase && fullPadded.includes(` ${pq.phrase} `)) score += 34;
+    else if (pq.phrase && fullIdx.spaced.includes(pq.phrase)) score += 16;
+    else if (pq.compactPhrase && fullIdx.compactClean.includes(pq.compactPhrase)) score += 12;
+
+    for (let i = 0; i < pq.tokens.length; i += 1) {
+      const variants = pq.tokens[i].variants;
+      for (let j = 0; j < variants.length; j += 1) {
+        const v = variants[j];
+        if (fullPadded.includes(` ${v} `)) {
+          score += j === 0 ? 14 : 10;
+          break;
+        }
+        if (fullPadded.includes(` ${v}`)) {
+          score += j === 0 ? 7 : 5;
+          break;
+        }
+      }
+    }
+  }
+  return score;
+}
+
+export function matchesRateSearchQuery(rawParts, query) {
+  const pq =
+    query && typeof query === 'object' && 'tokens' in query
+      ? query
+      : prepareRateSearchQuery(query);
+  if (pq.empty) return true;
+  if (rawParts && typeof rawParts === 'object' && !Array.isArray(rawParts) && 'spaced' in rawParts) {
+    return matchesCompiledRateSearch(rawParts, pq);
+  }
+  return matchesCompiledRateSearch(compileRateSearchIndex(rawParts), pq);
+}

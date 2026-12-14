@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
 import {
   Sun,
   Zap,
@@ -41,6 +41,10 @@ import {
   getSyncedSolarCatalog,
   getCategorySearchKeywords,
   matchesRateSearchQuery,
+  prepareRateSearchQuery,
+  compileRateSearchIndex,
+  matchesCompiledRateSearch,
+  scoreRateSearchMatch,
 } from '../data/todayPricesData';
 import { syncDailyRatesFromSupabase } from '../lib/dailyRatesSync';
 import { getPakistanDateDetails } from '../lib/dateUtils';
@@ -340,6 +344,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
   const [activeHintIndex, setActiveHintIndex] = useState(-1);
   const searchContainerRef = useRef(null);
 
+  // Keep keystrokes instant across all three search inputs via deferred filtering
+  const deferredGlobalSearch = useDeferredValue(globalSearch);
+  const deferredSheetSearchQuery = useDeferredValue(sheetSearchQuery);
+  const deferredCatalogSearchQuery = useDeferredValue(searchQuery);
+
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target)) {
@@ -380,30 +389,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     if (directItem) {
       setSelectedDirectRate(directItem);
     } else if (term) {
-      // Find closest direct rate from pool (prioritize model/brand match, then category/keyword match)
-      const exactMatched = allRateItemsPool.find((item) =>
-        matchesRateSearchQuery([item.fullName, item.brand, item.model], term)
-      );
-      const broadMatched = exactMatched || allRateItemsPool.find((item) =>
-        matchesRateSearchQuery(
-          [
-            item.fullName,
-            item.brand,
-            item.model,
-            item.categoryLabel,
-            item.type,
-            item.unit,
-            item.badge,
-            item.searchKeywords,
-          ],
-          term
-        )
-      );
-      if (broadMatched) {
-        setSelectedDirectRate(broadMatched);
-      } else {
-        setSelectedDirectRate(null);
+      const prepared = prepareRateSearchQuery(term);
+      let bestItem = null;
+      let bestScore = -1;
+      for (let i = 0; i < allRateItemsPool.length; i += 1) {
+        const item = allRateItemsPool[i];
+        if (!matchesCompiledRateSearch(item._searchIdx, prepared)) continue;
+        const sc = scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet');
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestItem = item;
+        }
       }
+      setSelectedDirectRate(bestItem);
     } else {
       setSelectedDirectRate(null);
     }
@@ -487,7 +485,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     }, 80);
   };
 
-  // Unified searchable item pool with live rates for direct search & hints
+  // Pre-indexed unified searchable item pool with live rates for direct search & hints
   const allRateItemsPool = useMemo(() => {
     const isYesterday = dailySheetDate === 'yesterday';
     const sheet = isYesterday
@@ -497,12 +495,29 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     const pool = [];
     const seen = new Set();
 
+    const pushIndexed = (entry) => {
+      entry._exactIdx = compileRateSearchIndex([entry.fullName, entry.brand, entry.model]);
+      entry._searchIdx = compileRateSearchIndex([
+        entry.fullName,
+        entry.brand,
+        entry.model,
+        entry.category,
+        entry.categoryLabel,
+        entry.type,
+        entry.unit,
+        entry.badge,
+        entry.note,
+        entry.searchKeywords,
+      ]);
+      pool.push(entry);
+    };
+
     // 1. Panels from daily sheet
     (sheet?.rates || []).forEach((item, idx) => {
       const key = `sheet-panel-${item.brand}-${item.model}`.toLowerCase();
       if (!seen.has(key)) {
         seen.add(key);
-        pool.push({
+        pushIndexed({
           id: `sheet-panel-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -531,7 +546,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? (item.rate >= 1000 ? `Rs ${item.rate.toLocaleString('en-PK')}` : `Rs ${item.rate}`) : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-inv-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -560,7 +575,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? (item.rate >= 1000 ? `Rs ${item.rate.toLocaleString('en-PK')}` : `Rs ${item.rate}`) : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-bat-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -589,7 +604,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? `Rs ${item.rate.toLocaleString('en-PK')}` : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-ess-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -617,7 +632,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? `Rs ${item.rate}/M` : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-cable-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -644,7 +659,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? `Rs ${item.rate.toLocaleString('en-PK')}` : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-acc-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -671,7 +686,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? `Rs ${item.rate.toLocaleString('en-PK')}` : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-sys-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -698,7 +713,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!seen.has(key)) {
         seen.add(key);
         const fRate = typeof item.rate === 'number' ? `Rs ${item.rate.toLocaleString('en-PK')}` : (item.rate || item.priceDisplay || 'Rs. N/A');
-        pool.push({
+        pushIndexed({
           id: `sheet-struct-${idx}`,
           brand: item.brand,
           model: item.model,
@@ -747,7 +762,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
             : catItem.category === 'solar_accessories'
             ? 'Protection & BOS'
             : 'Equipment';
-        pool.push({
+        pushIndexed({
           id: `catalog-${catItem.id}`,
           brand: catItem.brand,
           model: catItem.model,
@@ -770,66 +785,47 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     return pool;
   }, [dailySheetDate, todayDateLabel, yesterdayDateLabel, ratesVersion]);
 
-  // All matching rate spotlight items for the executed query (e.g. both Power Tank 500W/1KWh & Power Tank 1000)
+  // All matching rate spotlight items ranked by relevance (e.g. both Power Tank 500W/1KWh & Power Tank 1000)
   const matchedDirectRates = useMemo(() => {
-    const q = sheetSearchQuery.trim();
-    if (!q) return [];
-    const matches = allRateItemsPool.filter((item) =>
-      matchesRateSearchQuery(
-        [
-          item.fullName,
-          item.brand,
-          item.model,
-          item.categoryLabel,
-          item.type,
-          item.unit,
-          item.badge,
-          item.note,
-          item.searchKeywords,
-        ],
-        q
-      )
-    );
-    return matches.sort((a, b) => {
-      const aExact = matchesRateSearchQuery([a.fullName, a.brand, a.model], q) ? 1 : 0;
-      const bExact = matchesRateSearchQuery([b.fullName, b.brand, b.model], q) ? 1 : 0;
-      if (aExact !== bExact) return bExact - aExact;
-      if (a.source !== b.source) return a.source === 'sheet' ? -1 : 1;
-      return 0;
-    });
-  }, [allRateItemsPool, sheetSearchQuery]);
+    const prepared = prepareRateSearchQuery(deferredSheetSearchQuery);
+    if (prepared.empty) return [];
+    const scored = [];
+    for (let i = 0; i < allRateItemsPool.length; i += 1) {
+      const item = allRateItemsPool[i];
+      if (!matchesCompiledRateSearch(item._searchIdx, prepared)) continue;
+      scored.push({
+        item,
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet'),
+      });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map((entry) => entry.item);
+  }, [allRateItemsPool, deferredSheetSearchQuery]);
 
-  // Autocomplete hints filtered from pool
+  // Autocomplete hints filtered & relevance-ranked from pre-indexed pool
   const searchHints = useMemo(() => {
-    const q = globalSearch.trim().toLowerCase();
-    if (!q) {
+    const prepared = prepareRateSearchQuery(deferredGlobalSearch);
+    if (prepared.empty) {
       return allRateItemsPool
         .filter((item) =>
           ['645w', '585w', '625w', 'knox', 'nitrox', 'narada', 'power tank', 'fast'].some((k) =>
-            item.fullName.toLowerCase().includes(k)
+            item._exactIdx.spaced.includes(k)
           )
         )
         .slice(0, 8);
     }
-    return allRateItemsPool
-      .filter((item) =>
-        matchesRateSearchQuery(
-          [
-            item.fullName,
-            item.brand,
-            item.model,
-            item.category,
-            item.categoryLabel,
-            item.unit,
-            item.badge,
-            item.type,
-            item.searchKeywords,
-          ],
-          q
-        )
-      )
-      .slice(0, 12);
-  }, [allRateItemsPool, globalSearch]);
+    const scored = [];
+    for (let i = 0; i < allRateItemsPool.length; i += 1) {
+      const item = allRateItemsPool[i];
+      if (!matchesCompiledRateSearch(item._searchIdx, prepared)) continue;
+      scored.push({
+        item,
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet'),
+      });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 12).map((entry) => entry.item);
+  }, [allRateItemsPool, deferredGlobalSearch]);
 
   // Calculator state removed — full calculator lives at /calculator
 
@@ -926,99 +922,108 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     return Array.from(new Set(items.map((i) => i.brand))).sort();
   }, [selectedCategory]);
 
-  // Filtered & Sorted items (synced with active daily sheet + live admin overrides)
+  // Synced & pre-indexed Equipment Catalog (rebuilt only when live rates update, never on keystrokes)
+  const syncedCatalog = useMemo(() => {
+    return getSyncedSolarCatalog(SOLAR_PRICES_DATA).map((item) => ({
+      ...item,
+      _exactIdx: compileRateSearchIndex([item.brand, item.model]),
+      _searchIdx: compileRateSearchIndex([
+        item.brand,
+        item.model,
+        item.type,
+        item.description,
+        item.capacity,
+        item.badge,
+        item.warranty,
+        getCategorySearchKeywords(item.category),
+      ]),
+    }));
+  }, [ratesVersion]);
+
+  // Filtered & Sorted items (sub-millisecond filtering over pre-indexed catalog)
   const filteredItems = useMemo(() => {
-    let result = [...getSyncedSolarCatalog(SOLAR_PRICES_DATA)];
-
-    if (selectedCategory !== 'all') {
-      result = result.filter((item) => item.category === selectedCategory);
-    }
-
-    if (selectedBrand) {
-      result = result.filter((item) => item.brand === selectedBrand);
-    }
-
-    if (searchQuery.trim()) {
-      result = result.filter((item) =>
-        matchesRateSearchQuery(
-          [
-            item.brand,
-            item.model,
-            item.type,
-            item.description,
-            item.capacity,
-            item.badge,
-            getCategorySearchKeywords(item.category),
-          ],
-          searchQuery
-        )
-      );
-    }
-
-    // Sorting
-    result.sort((a, b) => {
-      if (sortBy === 'popular') {
-        if (a.popular === b.popular) return 0;
-        return a.popular ? -1 : 1;
-      }
-      if (sortBy === 'price_asc') {
-        const pA = a.pricePerWatt || a.unitPriceMin;
-        const pB = b.pricePerWatt || b.unitPriceMin;
-        return pA - pB;
-      }
-      if (sortBy === 'price_desc') {
-        const pA = a.pricePerWatt || a.unitPriceMax;
-        const pB = b.pricePerWatt || b.unitPriceMax;
-        return pB - pA;
-      }
-      if (sortBy === 'name') {
-        return a.model.localeCompare(b.model);
-      }
-      return 0;
+    const prepared = prepareRateSearchQuery(deferredCatalogSearchQuery);
+    let result = syncedCatalog.filter((item) => {
+      if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+      if (selectedBrand && item.brand !== selectedBrand) return false;
+      if (!prepared.empty && !matchesCompiledRateSearch(item._searchIdx, prepared)) return false;
+      return true;
     });
 
-    return result;
-  }, [selectedCategory, selectedBrand, searchQuery, sortBy, ratesVersion]);
+    if (!prepared.empty && sortBy === 'popular') {
+      return result
+        .map((item) => ({
+          item,
+          score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, Boolean(item.popular)),
+        }))
+        .sort((a, b) => b.score - a.score)
+        .map((entry) => entry.item);
+    }
 
-  // Filtered Islamabad Daily Sheet Rates
-  const displayedSheetRates = useMemo(() => {
+    if (sortBy === 'popular') {
+      return [...result].sort((a, b) => (a.popular === b.popular ? 0 : a.popular ? -1 : 1));
+    }
+    if (sortBy === 'price_asc') {
+      return [...result].sort((a, b) => (a.pricePerWatt || a.unitPriceMin) - (b.pricePerWatt || b.unitPriceMin));
+    }
+    if (sortBy === 'price_desc') {
+      return [...result].sort((a, b) => (b.pricePerWatt || b.unitPriceMax) - (a.pricePerWatt || a.unitPriceMax));
+    }
+    if (sortBy === 'name') {
+      return [...result].sort((a, b) => a.model.localeCompare(b.model));
+    }
+    return result;
+  }, [syncedCatalog, selectedCategory, selectedBrand, deferredCatalogSearchQuery, sortBy]);
+
+  // Pre-indexed Daily Sheet items (rebuilt only when sheet date/category/ratesVersion change)
+  const baseSheetRates = useMemo(() => {
     const isYesterday = dailySheetDate === 'yesterday';
     const sheet = isYesterday
       ? (ISLAMABAD_DAILY_SHEETS['yesterday'] || ISLAMABAD_DAILY_SHEETS[yesterdayDateLabel] || ISLAMABAD_DAILY_SHEETS['15-Sep-2026'] || ISLAMABAD_DAILY_SHEETS['14-Sep-2026'])
       : getActiveDailyRates(todayDateLabel || '05-Oct-2026');
 
-    let activeData = [];
-    if (sheetCategory === 'inverter') {
-      activeData = (sheet?.inverterRates || []).map((i) => ({ ...i, itemCategory: 'inverter' }));
-    } else if (sheetCategory === 'battery') {
-      activeData = (sheet?.batteryRates || []).map((i) => ({ ...i, itemCategory: 'battery' }));
-    } else if (sheetCategory === 'ess') {
-      activeData = (sheet?.essRates || []).map((i) => ({ ...i, itemCategory: 'ess' }));
-    } else if (sheetCategory === 'complete_system') {
-      activeData = (sheet?.systemRates || []).map((i) => ({ ...i, itemCategory: 'complete_system' }));
-    } else if (sheetCategory === 'cables_wiring') {
-      activeData = (sheet?.cableRates || []).map((i) => ({ ...i, itemCategory: 'cables_wiring' }));
-    } else if (sheetCategory === 'solar_accessories') {
-      activeData = (sheet?.accessoriesRates || []).map((i) => ({ ...i, itemCategory: 'solar_accessories' }));
-    } else if (sheetCategory === 'structure_accessories') {
-      activeData = (sheet?.structureRates || []).map((i) => ({ ...i, itemCategory: 'structure_accessories' }));
-    } else if (sheetCategory === 'panel') {
-      activeData = (sheet?.rates || []).map((i) => ({ ...i, itemCategory: 'panel' }));
-    } else {
-      // 'all' category - combine verified benchmarks across all categories
-      activeData = [
-        ...(sheet?.rates || []).map((i) => ({ ...i, itemCategory: 'panel' })),
-        ...(sheet?.inverterRates || []).map((i) => ({ ...i, itemCategory: 'inverter' })),
-        ...(sheet?.batteryRates || []).map((i) => ({ ...i, itemCategory: 'battery' })),
-        ...(sheet?.essRates || []).map((i) => ({ ...i, itemCategory: 'ess' })),
-        ...(sheet?.cableRates || []).map((i) => ({ ...i, itemCategory: 'cables_wiring' })),
-        ...(sheet?.accessoriesRates || []).map((i) => ({ ...i, itemCategory: 'solar_accessories' })),
-        ...(sheet?.systemRates || []).map((i) => ({ ...i, itemCategory: 'complete_system' })),
-        ...(sheet?.structureRates || []).map((i) => ({ ...i, itemCategory: 'structure_accessories' })),
-      ];
-    }
+    const mapCategory = (arr, cat) =>
+      (arr || []).map((i) => ({
+        ...i,
+        itemCategory: cat,
+        _exactIdx: compileRateSearchIndex([i.brand, i.model]),
+        _searchIdx: compileRateSearchIndex([
+          i.brand,
+          i.model,
+          i.type,
+          i.capacity,
+          i.badge,
+          i.note,
+          i.warranty,
+          getCategorySearchKeywords(cat),
+        ]),
+      }));
 
-    return activeData.filter((item) => {
+    if (sheetCategory === 'inverter') return mapCategory(sheet?.inverterRates, 'inverter');
+    if (sheetCategory === 'battery') return mapCategory(sheet?.batteryRates, 'battery');
+    if (sheetCategory === 'ess') return mapCategory(sheet?.essRates, 'ess');
+    if (sheetCategory === 'complete_system') return mapCategory(sheet?.systemRates, 'complete_system');
+    if (sheetCategory === 'cables_wiring') return mapCategory(sheet?.cableRates, 'cables_wiring');
+    if (sheetCategory === 'solar_accessories') return mapCategory(sheet?.accessoriesRates, 'solar_accessories');
+    if (sheetCategory === 'structure_accessories') return mapCategory(sheet?.structureRates, 'structure_accessories');
+    if (sheetCategory === 'panel') return mapCategory(sheet?.rates, 'panel');
+
+    return [
+      ...mapCategory(sheet?.rates, 'panel'),
+      ...mapCategory(sheet?.inverterRates, 'inverter'),
+      ...mapCategory(sheet?.batteryRates, 'battery'),
+      ...mapCategory(sheet?.essRates, 'ess'),
+      ...mapCategory(sheet?.cableRates, 'cables_wiring'),
+      ...mapCategory(sheet?.accessoriesRates, 'solar_accessories'),
+      ...mapCategory(sheet?.systemRates, 'complete_system'),
+      ...mapCategory(sheet?.structureRates, 'structure_accessories'),
+    ];
+  }, [dailySheetDate, sheetCategory, todayDateLabel, yesterdayDateLabel, ratesVersion]);
+
+  // Filtered Islamabad Daily Sheet Rates (sub-millisecond filtering + relevance ranking on search)
+  const displayedSheetRates = useMemo(() => {
+    const prepared = prepareRateSearchQuery(deferredSheetSearchQuery);
+    const filtered = baseSheetRates.filter((item) => {
       // Status change filter
       if (sheetFilterStatus === 'changed' && item.change === 0) return false;
 
@@ -1129,22 +1134,20 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'structure_accessories' && item.itemCategory !== 'structure_accessories') return false;
       }
 
-      if (!sheetSearchQuery) return true;
-      const itemCat = item.itemCategory || sheetCategory;
-      return matchesRateSearchQuery(
-        [
-          item.brand,
-          item.model,
-          item.type,
-          item.capacity,
-          item.badge,
-          item.note,
-          getCategorySearchKeywords(itemCat),
-        ],
-        sheetSearchQuery
-      );
+      if (prepared.empty) return true;
+      return matchesCompiledRateSearch(item._searchIdx, prepared);
     });
-  }, [dailySheetDate, sheetCategory, sheetFilterStatus, sheetSearchQuery, ratesVersion]);
+
+    if (prepared.empty) return filtered;
+
+    return filtered
+      .map((item) => ({
+        item,
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, true),
+      }))
+      .sort((a, b) => b.score - a.score)
+      .map((entry) => entry.item);
+  }, [baseSheetRates, sheetCategory, sheetFilterStatus, deferredSheetSearchQuery]);
 
   // Pagination calculations for Daily Rate Sheet (Wholesale Trade Sheet)
   const effectiveSheetPageSize = sheetPageSize === 'all' ? Math.max(1, displayedSheetRates.length) : sheetPageSize;
@@ -2213,7 +2216,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <input
                     type="text"
                     value={sheetSearchQuery}
-                    onChange={(e) => setSheetSearchQuery(e.target.value)}
+                    onChange={(e) => {
+                      setSheetSearchQuery(e.target.value);
+                      setSheetCurrentPage(1);
+                    }}
                     placeholder={
                       sheetCategory === 'panel'
                         ? 'Filter panels (e.g. Canadian, Jinko, 645W, Astro...)'
@@ -2233,8 +2239,22 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                         ? 'Filter structures (e.g. L2 14G, C-Channel, Girder, Clamp, Rawlbolt, Earthing...)'
                         : 'Search across all solar rates (brand, model, spec...)'
                     }
-                    className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/80 pl-8 pr-3 py-1.5 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/80 pl-8 pr-8 py-1.5 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
                   />
+                  {sheetSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSheetSearchQuery('');
+                        setSelectedDirectRate(null);
+                        setSheetCurrentPage(1);
+                      }}
+                      aria-label="Clear sheet filter"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-0.5 cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
 
                 {/* Dynamic Filter Chips per Category */}
@@ -3668,14 +3688,21 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCatalogCurrentPage(1);
+                }}
                 placeholder="Search brand, model (e.g. Longi Hi-MO 7, 6kW Hybrid, Narada 100Ah, 585W)..."
-                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-10 pr-4 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors focus:border-primary-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-10 pr-14 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors focus:border-primary-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {searchQuery && (
                 <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setCatalogCurrentPage(1);
+                  }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -3730,7 +3757,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <Filter className="h-3 w-3" /> Brands:
             </span>
             <button
-              onClick={() => setSelectedBrand('')}
+              onClick={() => {
+                setSelectedBrand('');
+                setCatalogCurrentPage(1);
+              }}
               className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                 selectedBrand === ''
                   ? 'bg-primary-500 text-white shadow-xs'
@@ -3742,11 +3772,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
             {availableBrands.map((b) => (
               <button
                 key={b}
-                onClick={() => setSelectedBrand(b === selectedBrand ? '' : b)}
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                onClick={() => {
+                  setSelectedBrand(b === selectedBrand ? '' : b);
+                  setCatalogCurrentPage(1);
+                }}
+                className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                   selectedBrand === b
                     ? 'bg-primary-600 text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                 }`}
               >
                 {b}
@@ -3757,13 +3790,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
         {/* Results Counter & Reset */}
         <div className="mb-4 flex items-center justify-between">
-          <div className="text-sm font-semibold text-gray-600">
-            Showing <span className="font-bold text-gray-900">{filteredItems.length}</span>{' '}
+          <div className="text-sm font-semibold text-gray-600 dark:text-gray-300">
+            Showing <span className="font-bold text-gray-900 dark:text-white">{filteredItems.length}</span>{' '}
             verified market products
             {selectedBrand && (
               <span>
                 {' '}
-                for <span className="text-primary-600 font-bold">{selectedBrand}</span>
+                for <span className="text-primary-600 dark:text-primary-400 font-bold">{selectedBrand}</span>
               </span>
             )}
           </div>
@@ -3773,8 +3806,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 setSelectedBrand('');
                 setSearchQuery('');
                 setSelectedCategory('all');
+                setCatalogCurrentPage(1);
               }}
-              className="text-xs font-semibold text-primary-600 hover:text-primary-800 flex items-center gap-1"
+              className="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" /> Reset all filters
             </button>
@@ -3783,10 +3817,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
         {/* ================= PRODUCTS VIEW ================= */}
         {filteredItems.length === 0 ? (
-          <div className="rounded-2xl bg-white p-12 text-center ring-1 ring-gray-200">
-            <Search className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-gray-800">No matching items found</h3>
-            <p className="text-sm text-gray-500 mt-1 max-w-sm mx-auto">
+          <div className="rounded-2xl bg-white dark:bg-gray-900 p-12 text-center ring-1 ring-gray-200 dark:ring-gray-800">
+            <Search className="h-12 w-12 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-gray-800 dark:text-white">No matching items found</h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 max-w-sm mx-auto">
               We couldn't find solar equipment matching "{searchQuery || selectedBrand}". Try
               clearing your filters.
             </p>
@@ -3795,6 +3829,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 setSelectedBrand('');
                 setSearchQuery('');
                 setSelectedCategory('all');
+                setCatalogCurrentPage(1);
               }}
               className="btn-primary text-xs mt-4"
             >

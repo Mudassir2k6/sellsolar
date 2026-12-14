@@ -782,6 +782,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'korean' && !item.brand.toLowerCase().includes('korean')) return false;
         if (sheetFilterStatus === 'aiko' && !item.brand.toLowerCase().includes('aiko')) return false;
         if (sheetFilterStatus === 'osda' && !item.brand.toLowerCase().includes('osda')) return false;
+        if (sheetFilterStatus === 'trina' && !item.brand.toLowerCase().includes('trina')) return false;
         if (sheetFilterStatus === 'trox' && !item.brand.toLowerCase().includes('trox')) return false;
         if (sheetFilterStatus === 'yingli' && !item.brand.toLowerCase().includes('yingli')) return false;
         if (sheetFilterStatus === 'tcl' && !item.brand.toLowerCase().includes('tcl')) return false;
@@ -802,8 +803,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'itel' && !item.brand.toLowerCase().includes('itel')) return false;
         if (sheetFilterStatus === 'inverex' && !item.brand.toLowerCase().includes('inverex')) return false;
         if (sheetFilterStatus === 'hybrid' && !item.type?.toLowerCase().includes('hybrid')) return false;
+        if (sheetFilterStatus === 'ip54' && !`${item.type || ''} ${item.model || ''} ${item.badge || ''}`.toLowerCase().includes('ip-54') && !`${item.type || ''} ${item.model || ''} ${item.badge || ''}`.toLowerCase().includes('ip54')) return false;
+        if (sheetFilterStatus === 'ip66' && !`${item.type || ''} ${item.model || ''} ${item.badge || ''}`.toLowerCase().includes('ip-66') && !`${item.type || ''} ${item.model || ''} ${item.badge || ''}`.toLowerCase().includes('ip66')) return false;
         if (sheetFilterStatus === 'ongrid' && !item.type?.toLowerCase().includes('on-grid') && !item.type?.toLowerCase().includes('grid-tied') && !item.type?.toLowerCase().includes('string')) return false;
       } else if (sheetCategory === 'battery') {
+        if (sheetFilterStatus === 'dyness' && !item.brand.toLowerCase().includes('dyness')) return false;
         if (sheetFilterStatus === 'inverex' && !item.brand.toLowerCase().includes('inverex')) return false;
         if (sheetFilterStatus === 'daewoo' && !item.brand.toLowerCase().includes('daewoo')) return false;
         if (sheetFilterStatus === 'growatt' && !item.brand.toLowerCase().includes('growatt')) return false;
@@ -811,6 +815,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'hv_pack' && !item.model.toLowerCase().includes('hv') && !item.model.toLowerCase().includes('powerstack')) return false;
         if (sheetFilterStatus === 'zilo' && !item.brand.toLowerCase().includes('zilo')) return false;
         if (sheetFilterStatus === 'goodwe' && !item.brand.toLowerCase().includes('goodwe')) return false;
+        if (sheetFilterStatus === 'ip20' && !`${item.type || ''} ${item.model || ''} ${item.badge || ''} ${item.capacity || ''}`.toLowerCase().includes('ip20') && !`${item.type || ''} ${item.model || ''} ${item.badge || ''} ${item.capacity || ''}`.toLowerCase().includes('ip-20')) return false;
+        if (sheetFilterStatus === 'ip65' && !`${item.type || ''} ${item.model || ''} ${item.badge || ''} ${item.capacity || ''}`.toLowerCase().includes('ip65') && !`${item.type || ''} ${item.model || ''} ${item.badge || ''} ${item.capacity || ''}`.toLowerCase().includes('ip-65')) return false;
         if (sheetFilterStatus === 'lithium' && !item.type?.toLowerCase().includes('lithium') && !item.type?.toLowerCase().includes('lifepo4') && !item.type?.toLowerCase().includes('lfp') && !item.brand?.toLowerCase().includes('lithium') && !item.model?.toLowerCase().includes('powerwall') && !item.model?.toLowerCase().includes('powerbase') && !item.model?.toLowerCase().includes('powerstack')) return false;
         if (sheetFilterStatus === 'tubular' && !item.type?.toLowerCase().includes('tubular')) return false;
         if (sheetFilterStatus === 'itel' && !item.brand.toLowerCase().includes('itel')) return false;
@@ -834,6 +840,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'spd' && !accText.includes('surge') && !accText.includes('spd')) return false;
         if (sheetFilterStatus === 'db' && !accText.includes('db ') && !accText.includes('box') && !accText.includes('enclosure') && !accText.includes('way')) return false;
         if (sheetFilterStatus === 'opas' && !accText.includes('opas') && !accText.includes('changeover') && !accText.includes('mts') && !accText.includes('protector')) return false;
+        if (sheetFilterStatus === 'fuse_safety' && !accText.includes('fuse') && !accText.includes('fire')) return false;
         if (sheetFilterStatus === 'earthing' && !accText.includes('copper rod') && !accText.includes('earthing') && !accText.includes('arrester') && !accText.includes('mc4') && !accText.includes('cable tie')) return false;
       } else if (sheetCategory === 'ess') {
         if (sheetFilterStatus === 'goodwe' && !item.brand.toLowerCase().includes('goodwe')) return false;
@@ -860,6 +867,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'cables_wiring' && item.itemCategory !== 'cables_wiring') return false;
         if (sheetFilterStatus === 'solar_accessories' && item.itemCategory !== 'solar_accessories') return false;
         if (sheetFilterStatus === 'ess' && item.itemCategory !== 'ess') return false;
+        if (sheetFilterStatus === 'dyness' && !item.brand.toLowerCase().includes('dyness')) return false;
         if (sheetFilterStatus === 'daewoo' && !item.brand.toLowerCase().includes('daewoo')) return false;
         if (sheetFilterStatus === 'growatt' && !item.brand.toLowerCase().includes('growatt')) return false;
         if (sheetFilterStatus === 'knox' && !item.brand.toLowerCase().includes('knox') && !item.brand.toLowerCase().includes('zapher')) return false;
@@ -1458,18 +1466,18 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.00 – 43.85/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 640/650W (42.00) • 770W (43.85) • Canadian HJT (40.00)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 665W 3N (42.75) • 770W (43.85) • Canadian 585 (40.35) / 625 (40.10)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trox & Yingli Value</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trina, Yingli & LEFN</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.50 – 36.25/W</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.25 – 36.75/W</span>
                   <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                     Best Value
                   </span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.50) • Trox (34.50) • Yingli 630 (36.25) • LEFN (34.50)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.25) • Trina 590 (34.50) • LEFN (34.50) • Yingli 630 (36.75)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1571,6 +1579,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 </div>
                 <span className="text-[10px] text-gray-500 dark:text-gray-400">1.2k (69k) • 5.1k IP20 (240k) • 5.3k IP65 (315k) • 16kWh (690k)</span>
               </div>
+
+              <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/40 p-3.5">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Dyness & Itel Lithium (EX-Isld)</span>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-300">Rs. 54k – 585k</span>
+                </div>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Dyness DL 5.0C/F (213k–214k) • 16kWh IP65 (585k) • Itel IP-20 (54k–545k)</span>
+              </div>
             </div>
           ) : sheetCategory === 'ess' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4">
@@ -1612,9 +1628,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Itel Hybrid IP-54 & IP-66</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 42.5k – 310k</span>
+                  <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 43k – 308k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">IP-54 1.6kW–6kW (42.5k–127k) • IP-66 6.6k–12kW (172k–310k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">IP-54 1.6k–8kW Pro (43k–171k) • IP-66 6.6k–12kW S/P (168k–308k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1622,7 +1638,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 54k – 13.65M</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Itel IP-20 (54k–558k) • Inverex BESS 125kW+256kWh (13.655M)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Itel IP-20 (54k–545k) • Inverex BESS 125kW+256kWh (13.655M)</span>
               </div>
             </div>
           ) : sheetCategory === 'complete_system' ? (
@@ -1770,25 +1786,25 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solar Plates Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 43.85/W</span>
+                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.25 – 43.85/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.50) • Jinko 585 (38.00) • Longi 645 (41.25)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.25) • Trina 590 (34.50) • Canadian 585 (40.35) • Longi 645 (41.25)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">
                 <span className="text-[11px] text-blue-700 dark:text-blue-400 block font-medium">Solar Inverters Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 42.5k – 6.93M</span>
+                  <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 43k – 6.93M</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">Inverex Veyron/Nitrox (75k+) • Itel (42.5k+) • Growatt (157k+)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">Itel (43k+) • GoodWe IP66 (177k+) • Inverex (75k+) • Growatt (157k+)</span>
               </div>
 
               <div className="rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/40 p-3.5">
                 <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Batteries & Storage</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 31.5k – 564k</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 31.5k – 690k</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">Narada Lithium (238.5k) • Phoenix TX2500 (51.5k)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">Dyness (213k–585k) • Itel IP-20 (54k–545k) • Inverex / GoodWe</span>
               </div>
 
               <div className="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-800/40 p-3.5">
@@ -1850,6 +1866,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'korean', label: 'Korean' },
                       { id: 'aiko', label: 'Aiko' },
                       { id: 'osda', label: 'OSDA' },
+                      { id: 'trina', label: 'Trina' },
                       { id: 'trox', label: 'Trox' },
                       { id: 'yingli', label: 'Yingli' },
                       { id: 'lefn', label: 'LEFN' },
@@ -1885,6 +1902,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'solis', label: 'Solis Plus' },
                       { id: 'goodwe', label: 'GoodWe HV/LV' },
                       { id: 'itel', label: 'Itel Hybrid' },
+                      { id: 'ip54', label: 'IP-54 Single Source' },
+                      { id: 'ip66', label: 'IP-66 Outdoor' },
                       { id: 'inverex', label: 'Inverex' },
                       { id: 'hybrid', label: 'Hybrid' },
                     ].map((f) => (
@@ -1903,6 +1922,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   ) : sheetCategory === 'battery' ? (
                     [
                       { id: 'all', label: 'All Batteries' },
+                      { id: 'dyness', label: 'Dyness Lithium' },
+                      { id: 'itel', label: 'Itel Lithium' },
                       { id: 'inverex', label: 'Inverex Lithium' },
                       { id: 'daewoo', label: 'Daewoo Lithion' },
                       { id: 'growatt', label: 'Growatt Lithium' },
@@ -1910,9 +1931,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'hv_pack', label: 'HV Packs / PowerStack' },
                       { id: 'changed', label: 'Rate Changed' },
                       { id: 'zilo', label: 'Zilo Energy (PK 🇵🇰)' },
+                      { id: 'ip20', label: 'IP-20 Indoor' },
+                      { id: 'ip65', label: 'IP-65 Outdoor' },
                       { id: 'lithium', label: 'Lithium (IP20/IP65)' },
                       { id: 'goodwe', label: 'GoodWe HV/LV' },
-                      { id: 'itel', label: 'Itel Lithium' },
                       { id: 'narada', label: 'Narada' },
                       { id: 'tubular', label: 'Tall Tubular' },
                     ].map((f) => (
@@ -1960,6 +1982,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'spd', label: 'SPDs' },
                       { id: 'db', label: 'DB & MCCB Boxes' },
                       { id: 'opas', label: 'OPAS, C/O & MTS' },
+                      { id: 'fuse_safety', label: 'Fuses & Fire Safety' },
                       { id: 'earthing', label: 'Copper, MC4 & Ties' },
                       { id: 'knox', label: 'Knox HV Box' },
                       { id: 'smart_meter', label: 'Smart Meters' },
@@ -2051,6 +2074,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'panel', label: 'Panels' },
                       { id: 'inverter', label: 'Inverters' },
                       { id: 'battery', label: 'Batteries' },
+                      { id: 'dyness', label: 'Dyness' },
                       { id: 'daewoo', label: 'Daewoo Lithion' },
                       { id: 'growatt', label: 'Growatt' },
                       { id: 'knox', label: 'Knox' },

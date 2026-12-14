@@ -2164,7 +2164,182 @@ ISLAMABAD_DAILY_SHEETS["04-Dec-2026"] = {
   "structureRates": ISLAMABAD_DAILY_SHEETS["03-Dec-2026"].structureRates
 };
 
-export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["04-Dec-2026"];
+// 11-Dec-2026 rates (EX - Islamabad Updated Itel Inverters/Batteries/ESS + Dyness Lithium Batteries; all existing brands/models/combos preserved)
+ISLAMABAD_DAILY_SHEETS["11-Dec-2026"] = {
+  "sheetVersion": "11-Dec-2026-v1",
+  "publishedIso": "2026-12-14T10:50:00+05:00",
+  "date": "11-December-2026",
+  "label": "11-Dec-2026 (Ready Stock)",
+  "rates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].rates.map((item) => ({
+    ...item,
+    prevRate: item.rate,
+    change: 0,
+    status: "stable"
+  })),
+  "inverterRates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].inverterRates.map((inv) => {
+    if (inv.brand === "Itel" && inv.model === "1.6kw PV-3200") {
+      return { ...inv, rate: 43000, prevRate: 42500, change: 500, status: "up", badge: "IP-54 • 3-Yr Repl", warranty: "3-Year Replacement Warranty", note: "EX - Islamabad • Works on single source as well" };
+    }
+    if (inv.brand === "Itel" && inv.model === "3KW Pro PV-4500") {
+      return { ...inv, rate: 64000, prevRate: 68000, change: -4000, status: "down", badge: "IP-54 • 3-Yr Repl", warranty: "3-Year Replacement Warranty", note: "EX - Islamabad • Works on single source as well" };
+    }
+    if (inv.brand === "Itel" && inv.model === "4KW Pro PV-6000") {
+      return { ...inv, rate: 98000, prevRate: 102000, change: -4000, status: "down", badge: "IP-54 • 3-Yr Repl", warranty: "3-Year Replacement Warranty", note: "EX - Islamabad • Works on single source as well" };
+    }
+    if (inv.brand === "Itel" && inv.model === "6KW Pro PV-8000") {
+      return { ...inv, rate: 125000, prevRate: 127000, change: -2000, status: "down", badge: "IP-54 • 3-Yr Repl", warranty: "3-Year Replacement Warranty", note: "EX - Islamabad • Works on single source as well" };
+    }
+    if (inv.brand === "Itel" && inv.model === "8KW PV-16000") {
+      return {
+        "brand": "Itel",
+        "model": "8KW Pro PV-16000",
+        "capacity": "8.0 kW",
+        "type": "Hybrid IP-54 Pro (Single Source)",
+        "rate": 171000,
+        "prevRate": 172000,
+        "change": -1000,
+        "status": "down",
+        "badge": "IP-54 • 3-Yr Repl",
+        "warranty": "3-Year Replacement Warranty",
+        "note": "EX - Islamabad • Works on single source as well"
+      };
+    }
+    if (inv.brand === "Itel" && inv.model === "6.6KW PV-13000 SP") {
+      return { ...inv, rate: 168000, prevRate: 172000, change: -4000, status: "down", badge: "IP-66 • Single Phase", warranty: "Official Itel IP-66 Warranty", note: "EX - Islamabad" };
+    }
+    if (inv.brand === "Itel" && inv.model === "Itel 12KW Hybrid IP-66") {
+      return {
+        ...inv,
+        "model": "12KW PV-24000 S/P (IP-66)",
+        "capacity": "12.0 kW (Single Phase)",
+        "type": "Hybrid IP-66 Single Phase",
+        "rate": 308000,
+        "prevRate": 310000,
+        "change": -2000,
+        "status": "down",
+        "badge": "IP-66 • S/P PV-24000",
+        "warranty": "Official Itel IP-66 Warranty",
+        "note": "EX - Islamabad"
+      };
+    }
+    return {
+      ...inv,
+      prevRate: inv.rate != null ? inv.rate : inv.prevRate,
+      change: 0,
+      status: "stable"
+    };
+  }),
+  "batteryRates": [
+    {"brand": "Dyness", "model": "DL 5.0C Pro", "capacity": "5.12 kWh (51.2V 100Ah)", "type": "LiFePO4 Lithium Battery", "rate": 213000, "prevRate": 213000, "change": 0, "status": "new", "badge": "EX - Islamabad • New", "warranty": "10 Years Official Warranty", "note": "EX - Islamabad", "popular": true},
+    {"brand": "Dyness", "model": "DL 5.0F", "capacity": "5.12 kWh (51.2V 100Ah)", "type": "LiFePO4 Lithium Battery", "rate": 214000, "prevRate": 214000, "change": 0, "status": "new", "badge": "EX - Islamabad • New", "warranty": "10 Years Official Warranty", "note": "EX - Islamabad", "popular": true},
+    {"brand": "Dyness", "model": "16-KWh IP65", "capacity": "16.0 kWh (51.2V 314Ah IP65)", "type": "Outdoor IP65 LiFePO4 Battery", "rate": 585000, "prevRate": 585000, "change": 0, "status": "new", "badge": "IP65 • EX - Islamabad", "warranty": "10 Years Official Warranty", "note": "EX - Islamabad", "popular": true},
+    ...ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].batteryRates.map((bat) => {
+      if (bat.brand === "Itel" && bat.model === "12V 100Ah") {
+        return { ...bat, rate: 54000, prevRate: 54000, change: 0, status: "stable", badge: "IP-20 • 5-Yr Repl", warranty: "5-Year Replacement Warranty", note: "EX - Islamabad" };
+      }
+      if (bat.brand === "Itel" && bat.model === "25V 100Ah") {
+        return { ...bat, rate: 114000, prevRate: 116000, change: -2000, status: "down", badge: "IP-20 • 5-Yr Repl", warranty: "5-Year Replacement Warranty", note: "EX - Islamabad" };
+      }
+      if (bat.brand === "Itel" && bat.model === "51V 100Ah") {
+        return { ...bat, rate: 210000, prevRate: 210000, change: 0, status: "stable", badge: "IP-20 • 5-Yr Repl", warranty: "5-Year Replacement Warranty", note: "EX - Islamabad" };
+      }
+      if (bat.brand === "Itel" && bat.model === "51V 200Ah") {
+        return { ...bat, rate: 415000, prevRate: 421000, change: -6000, status: "down", badge: "IP-20 • 5-Yr Repl", warranty: "5-Year Replacement Warranty", note: "EX - Islamabad" };
+      }
+      if (bat.brand === "Itel" && bat.model === "51V 314Ah") {
+        return { ...bat, rate: 545000, prevRate: 558000, change: -13000, status: "down", badge: "IP-20 • 5-Yr Repl", warranty: "5-Year Replacement Warranty", note: "EX - Islamabad" };
+      }
+      return {
+        ...bat,
+        prevRate: bat.rate != null ? bat.rate : bat.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    })
+  ],
+  "essRates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].essRates.map((item) => ({
+    ...item,
+    prevRate: item.rate,
+    change: 0,
+    status: "stable"
+  })),
+  "cableRates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].cableRates,
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].accessoriesRates,
+  "systemRates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].systemRates,
+  "structureRates": ISLAMABAD_DAILY_SHEETS["04-Dec-2026"].structureRates
+};
+
+// 14-Dec-2026 rates (EX - Islamabad Ready Stock Panels + N-Tech Cables/Accessories + Structure/Girder verified)
+ISLAMABAD_DAILY_SHEETS["14-Dec-2026"] = {
+  "sheetVersion": "14-Dec-2026-v2",
+  "publishedIso": "2026-12-14T11:55:00+05:00",
+  "date": "14-December-2026",
+  "label": "14-Dec-2026 (Ready Stock)",
+  "rates": [
+    {"brand": "LONGi", "model": "Longi 645W BF", "rate": 41.25, "prevRate": 41.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 620W", "rate": 37.00, "prevRate": 37.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 625W", "rate": 37.00, "prevRate": 37.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Astronergy", "model": "Astro 720W", "rate": 38.50, "prevRate": 38.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Jinko Solar", "model": "Jinko 585W", "rate": 38.00, "prevRate": 38.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Jinko Solar", "model": "Jinko 645W", "rate": 39.25, "prevRate": 39.25, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 585W", "rate": 40.35, "prevRate": 40.25, "change": 0.10, "status": "up", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 625W", "rate": 40.10, "prevRate": 40.00, "change": 0.10, "status": "up", "badge": "Ready Stock"},
+    {"brand": "Canadian Solar", "model": "Canadian 630W HJT", "rate": 40.00, "prevRate": 40.00, "change": 0, "status": "stable", "badge": "HJT Series"},
+    {"brand": "OSDA", "model": "Osda 585W", "rate": 34.25, "prevRate": 34.50, "change": -0.25, "status": "down", "badge": "Ready Stock"},
+    {"brand": "OSDA", "model": "Osda 615W", "rate": 34.25, "prevRate": 34.50, "change": -0.25, "status": "down", "badge": "Ready Stock"},
+    {"brand": "Trina", "model": "Trina 590W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "new", "badge": "Ready Stock"},
+    {"brand": "Trox", "model": "Trox 590W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 585W", "rate": 35.00, "prevRate": 35.00, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 615W", "rate": 35.50, "prevRate": 35.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 670W", "rate": 40.50, "prevRate": 40.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Korean", "model": "Korean 715W", "rate": 38.50, "prevRate": 38.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "Inverex", "model": "Inverex Mustang 620W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Inverex", "model": "Inverex Jollywood 625W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Inverex", "model": "Inverex Mustang 720W", "rate": 42.50, "prevRate": 42.50, "change": 0, "status": "stable", "badge": "A-Grade w/ Docs"},
+    {"brand": "Yingli", "model": "Yingli 630W", "rate": 36.75, "prevRate": 36.25, "change": 0.50, "status": "up", "badge": "Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 640W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 650W", "rate": 42.00, "prevRate": 42.00, "change": 0, "status": "stable", "badge": "ABC Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 665W 3N", "rate": 42.75, "prevRate": 42.50, "change": 0.25, "status": "up", "badge": "ABC 3N Ready Stock"},
+    {"brand": "Aiko", "model": "Aiko 770W", "rate": 43.85, "prevRate": 43.85, "change": 0, "status": "stable", "badge": "ABC Commercial"},
+    {"brand": "LEFN", "model": "LEFN 640W", "rate": 34.50, "prevRate": 34.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "JA Solar", "model": "JA 590W", "rate": 36.50, "prevRate": 36.50, "change": 0, "status": "stable", "badge": "Ready Stock"},
+    {"brand": "JA Solar", "model": "JA 625W", "rate": 37.10, "prevRate": 37.10, "change": 0, "status": "stable", "badge": "Ready Stock"}
+  ],
+  "inverterRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].inverterRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "batteryRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].batteryRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "essRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].essRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "cableRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].cableRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].accessoriesRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "systemRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].systemRates,
+  "structureRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].structureRates
+};
+
+export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["14-Dec-2026"];
 
 export function makeRateItemKey(category, brand, model) {
   return [
@@ -2241,9 +2416,9 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   return nextSheet;
 }
 
-// Active sheet aliases (Latest sheet is 04-Dec-2026 + automated nightly Option B overlay)
+// Active sheet aliases (Latest sheet is 14-Dec-2026 + automated nightly Option B overlay)
 ISLAMABAD_DAILY_SHEETS["today"] = applyAutoFetchedRatesToSheet(RAW_BASE_DAILY_SHEET, AUTO_FETCHED_RATES);
-ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["03-Dec-2026"];
+ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["11-Dec-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["06-Oct-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["16-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
@@ -2251,13 +2426,13 @@ ISLAMABAD_DAILY_SHEETS["15-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["14-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sept-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 
-const todayKey = _currentPkt?.shortDate || "04-Dec-2026";
-const yesterdayKey = _currentPkt?.yesterdayShortDate || "03-Dec-2026";
+const todayKey = _currentPkt?.shortDate || "14-Dec-2026";
+const yesterdayKey = _currentPkt?.yesterdayShortDate || "11-Dec-2026";
 
 if (!ISLAMABAD_DAILY_SHEETS[todayKey]) {
   ISLAMABAD_DAILY_SHEETS[todayKey] = {
     ...ISLAMABAD_DAILY_SHEETS["today"],
-    date: _currentPkt?.todayStr || "04 December 2026",
+    date: _currentPkt?.todayStr || "14 December 2026",
     label: `${todayKey} (Ready Stock)`
   };
 }
@@ -2269,15 +2444,15 @@ if (_currentPkt?.yesterdayShortDate && !ISLAMABAD_DAILY_SHEETS[_currentPkt.yeste
 }
 
 export const MARKET_SUMMARY = {
-  "panelsPerWattAvg": "Rs 34.50 – 43.85 / W",
-  "panelsAvgRate": "Rs 38.72 / W",
-  "invertersAvg": "Rs 42,500 – 6,930,000",
-  "invertersAvgDetail": "Inverex Veyron/Yukon/Nitrox ~Rs 75k–6.93M • Itel IP-54/66 ~Rs 42.5k–310k • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k • Knox/Zapher",
+  "panelsPerWattAvg": "Rs 34.25 – 43.85 / W",
+  "panelsAvgRate": "Rs 38.74 / W",
+  "invertersAvg": "Rs 43,000 – 6,930,000",
+  "invertersAvgDetail": "Itel IP-54/IP-66 ~Rs 43k–308k • GoodWe IP66 ~Rs 177k–670k • Inverex Veyron/Nitrox ~Rs 75k–6.93M • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
-  "batteriesAvgDetail": "Inverex Lithium IP20/IP65 ~Rs 69k–690k • Itel IP-20 ~Rs 54k–558k • Daewoo Lithion ~Rs 56k–660k • Growatt 5kW/16kW ~Rs 207k–555k • Knox HV",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.25 (625W at Rs 40.00, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 640W/650W at Rs 42.00 (665W at Rs 42.50, 770W at Rs 43.85), Inverex 620W/625W at Rs 42.00 (720W at Rs 42.50), Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.50, Trox 590W at Rs 34.50, Yingli 630W at Rs 36.25, LEFN 640W at Rs 34.50.`,
-  "invertersTrend": "Inverex Veyron IP21 (Rs 75k–155k), Yukon 5.6kW (Rs 95k), Nitrox IP65 1P (Rs 195k–415k), Nitrox 3P (Rs 455k–905k), HV w/ Backup (Rs 2.93M–6.93M) + Itel, Daewoo & Growatt updated.",
-  "batteriesTrend": "Inverex Lithium IP20 (1.2kWh–16kWh Rs 69k–690k) & IP65 5.3kWh (Rs 315k), BESS 125kW/256kWh (Rs 13.655M), Itel IP-20, Daewoo Lithion CATL, and Growatt active.",
+  "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Itel IP-20 ~Rs 54k–545k • GoodWe 5/16kWh ~Rs 255k–675k • Inverex IP20/IP65 ~Rs 69k–690k • Daewoo Lithion ~Rs 56k–660k • Growatt ~Rs 207k–555k",
+  "panelsTrend": `Verified EX-Islamabad ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.35 (625W at Rs 40.10, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 665W 3N at Rs 42.75 (640W/650W at Rs 42.00, 770W at Rs 43.85), Trina 590W at Rs 34.50, Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.25, Yingli 630W at Rs 36.75, LEFN 640W at Rs 34.50.`,
+  "invertersTrend": "Itel IP-54 (1.6kW–8kW Pro Rs 43k–171k) & IP-66 (6.6kW Rs 168k, 12kW PV-24000 S/P Rs 308k) updated EX-Islamabad; GoodWe IP66, Inverex, Daewoo & Growatt active.",
+  "batteriesTrend": "Dyness Lithium (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP65 Rs 585k) & Itel IP-20 Lithium (12V–51V 314Ah Rs 54k–545k) updated EX-Islamabad.",
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
   "schedule": "Daily verified trade benchmark & ready stock feed",
   "cities": [
@@ -3649,16 +3824,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu6 (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 40.25,
-    "pricePerWattRange": "Rs 40.25 / W",
-    "unitPriceMin": 23546,
-    "unitPriceMax": 23546,
+    "pricePerWatt": 40.35,
+    "pricePerWattRange": "Rs 40.35 / W",
+    "unitPriceMin": 23605,
+    "unitPriceMax": 23605,
     "trend": "up",
-    "trendPercent": "+Rs 0.15/W",
+    "trendPercent": "+Rs 0.10/W",
     "efficiency": "22.8%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Islamabad Ready Stock",
-    "description": "Canadian Solar 585W TopBiHiKu6 N-Type TOPCon bifacial module with superior high-temp performance.",
+    "description": "Canadian Solar 585W TopBiHiKu6 N-Type TOPCon bifacial module EX - Islamabad ready stock at Rs 40.35/W.",
     "popular": true
   },
   {
@@ -3668,12 +3843,12 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu6 (590W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "590W",
-    "pricePerWatt": 40.25,
-    "pricePerWattRange": "Rs 40.25 / W",
-    "unitPriceMin": 23748,
-    "unitPriceMax": 23748,
+    "pricePerWatt": 40.35,
+    "pricePerWattRange": "Rs 40.35 / W",
+    "unitPriceMin": 23807,
+    "unitPriceMax": 23807,
     "trend": "up",
-    "trendPercent": "+Rs 0.15/W",
+    "trendPercent": "+Rs 0.10/W",
     "efficiency": "23.0%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
@@ -3687,16 +3862,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu7 (625W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "625W",
-    "pricePerWatt": 40.00,
-    "pricePerWattRange": "Rs 40.00 / W",
-    "unitPriceMin": 25000,
-    "unitPriceMax": 25000,
-    "trend": "stable",
-    "trendPercent": "Rs 40.00/W",
+    "pricePerWatt": 40.10,
+    "pricePerWattRange": "Rs 40.10 / W",
+    "unitPriceMin": 25063,
+    "unitPriceMax": 25063,
+    "trend": "up",
+    "trendPercent": "+Rs 0.10/W",
     "efficiency": "23.1%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "High output 625W Canadian Solar dual-glass module with reinforced heavy snow/wind load frame. Ready Stock rate Rs 40.00/W.",
+    "description": "High output 625W Canadian Solar dual-glass module with reinforced heavy snow/wind load frame. EX - Islamabad ready stock rate Rs 40.10/W.",
     "popular": true
   },
   {
@@ -3762,20 +3937,20 @@ export const SOLAR_PRICES_DATA = [
     "id": "panel-aiko-665",
     "category": "panel",
     "brand": "Aiko",
-    "model": "Aiko Neostar ABC High Power (665W)",
+    "model": "Aiko Neostar ABC 3N High Power (665W)",
     "type": "ABC All-Back-Contact N-Type Bifacial",
     "capacity": "665W",
-    "pricePerWatt": 42.50,
-    "pricePerWattRange": "Rs 42.50 / W",
-    "unitPriceMin": 28263,
-    "unitPriceMax": 28263,
-    "trend": "stable",
-    "trendPercent": "Rs 42.50/W",
+    "pricePerWatt": 42.75,
+    "pricePerWattRange": "Rs 42.75 / W",
+    "unitPriceMin": 28429,
+    "unitPriceMax": 28429,
+    "trend": "up",
+    "trendPercent": "+Rs 0.25/W",
     "efficiency": "24.0%",
     "warranty": "15 Yrs Product / 30 Yrs Performance",
-    "badge": "ABC Ready Stock",
-    "description": "Premium 665W Aiko ABC module delivering industry record conversion efficiency at Rs 42.50/W.",
-    "popular": false
+    "badge": "3N Ready Stock",
+    "description": "Premium 665W 3N Aiko ABC module delivering industry record conversion efficiency EX - Islamabad at Rs 42.75/W.",
+    "popular": true
   },
   {
     "id": "panel-aiko-770",
@@ -4161,16 +4336,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 34.50,
-    "pricePerWattRange": "Rs 34.50 / W",
-    "unitPriceMin": 20183,
-    "unitPriceMax": 20183,
-    "trend": "up",
-    "trendPercent": "+Rs 0.50/W",
+    "pricePerWatt": 34.25,
+    "pricePerWattRange": "Rs 34.25 / W",
+    "unitPriceMin": 20036,
+    "unitPriceMax": 20036,
+    "trend": "drop",
+    "trendPercent": "-Rs 0.25/W",
     "efficiency": "22.5%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Cost-effective Tier-1 module with Rs 34.50/W rate, perfect for high ROI residential and commercial installs. Ready Stock.",
+    "description": "Cost-effective Tier-1 module EX - Islamabad at Rs 34.25/W, perfect for high ROI residential and commercial installs.",
     "popular": true
   },
   {
@@ -4180,16 +4355,35 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (615W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "615W",
-    "pricePerWatt": 34.50,
-    "pricePerWattRange": "Rs 34.50 / W",
-    "unitPriceMin": 21218,
-    "unitPriceMax": 21218,
-    "trend": "up",
-    "trendPercent": "+Rs 0.50/W",
+    "pricePerWatt": 34.25,
+    "pricePerWattRange": "Rs 34.25 / W",
+    "unitPriceMin": 21064,
+    "unitPriceMax": 21064,
+    "trend": "drop",
+    "trendPercent": "-Rs 0.25/W",
     "efficiency": "22.7%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "OSDA 615W N-Type bifacial panel in ready stock at Rs 34.50/W.",
+    "description": "OSDA 615W N-Type bifacial panel EX - Islamabad ready stock at Rs 34.25/W.",
+    "popular": true
+  },
+  {
+    "id": "panel-trina-590",
+    "category": "panel",
+    "brand": "Trina",
+    "model": "Trina Solar Vertex N-Type (590W)",
+    "type": "N-Type i-TOPCon Dual-Glass Bifacial",
+    "capacity": "590W",
+    "pricePerWatt": 34.50,
+    "pricePerWattRange": "Rs 34.50 / W",
+    "unitPriceMin": 20355,
+    "unitPriceMax": 20355,
+    "trend": "new",
+    "trendPercent": "Rs 34.50/W",
+    "efficiency": "22.6%",
+    "warranty": "12 Yrs Product / 30 Yrs Linear",
+    "badge": "EX - Islamabad • Ready Stock",
+    "description": "Trina Solar 590W Vertex N-Type i-TOPCon bifacial module EX - Islamabad ready stock at Rs 34.50/W.",
     "popular": true
   },
   {
@@ -4218,16 +4412,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Yingli Panda N-Type (630W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "630W",
-    "pricePerWatt": 36.25,
-    "pricePerWattRange": "Rs 36.25 / W",
-    "unitPriceMin": 22838,
-    "unitPriceMax": 22838,
+    "pricePerWatt": 36.75,
+    "pricePerWattRange": "Rs 36.75 / W",
+    "unitPriceMin": 23153,
+    "unitPriceMax": 23153,
     "trend": "up",
-    "trendPercent": "+Rs 0.25/W",
+    "trendPercent": "+Rs 0.50/W",
     "efficiency": "22.9%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Yingli 630W N-Type bifacial panel available in ready stock at Rs 36.25/W.",
+    "description": "Yingli 630W N-Type bifacial panel EX - Islamabad ready stock at Rs 36.75/W.",
     "popular": true
   },
 
@@ -4320,14 +4514,14 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel 1.6kw PV-3200 Hybrid IP-54",
     "type": "Hybrid IP-54 (Works on single source as well)",
     "capacity": "1.6 kW (PV 3200)",
-    "unitPriceMin": 42500,
-    "unitPriceMax": 42500,
-    "trend": "stable",
-    "trendPercent": "Rs 42,500",
+    "unitPriceMin": 43000,
+    "unitPriceMax": 43000,
+    "trend": "up",
+    "trendPercent": "+1.2%",
     "efficiency": "97.0%",
     "warranty": "3-Year Replacement Warranty",
     "badge": "Single Source Ready",
-    "description": "Itel Hybrid IP-54 with PV-3200 input. Works on single source as well with 3-Year official replacement warranty.",
+    "description": "Itel Hybrid IP-54 with PV-3200 input. EX - Islamabad ready stock. Works on single source as well with 3-Year official replacement warranty.",
     "popular": true
   },
   {
@@ -4337,14 +4531,14 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel 3KW Pro PV-4500 Hybrid IP-54",
     "type": "Hybrid IP-54 Pro",
     "capacity": "3.0 kW (PV 4500)",
-    "unitPriceMin": 68000,
-    "unitPriceMax": 68000,
+    "unitPriceMin": 64000,
+    "unitPriceMax": 64000,
     "trend": "drop",
-    "trendPercent": "-4.2%",
+    "trendPercent": "-5.9%",
     "efficiency": "97.5%",
     "warranty": "3-Year Replacement Warranty",
     "badge": "Best Value 3kW",
-    "description": "Itel 3KW Pro Hybrid IP-54 with PV-4500 input. Works on single source as well with 3-Year replacement warranty.",
+    "description": "Itel 3KW Pro Hybrid IP-54 with PV-4500 input. EX - Islamabad ready stock. Works on single source as well with 3-Year replacement warranty.",
     "popular": true
   },
   {
@@ -4354,14 +4548,14 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel 4KW Pro PV-6000 Hybrid IP-54",
     "type": "Hybrid IP-54 Pro",
     "capacity": "4.0 kW (PV 6000)",
-    "unitPriceMin": 102000,
-    "unitPriceMax": 102000,
+    "unitPriceMin": 98000,
+    "unitPriceMax": 98000,
     "trend": "drop",
-    "trendPercent": "-8.1%",
+    "trendPercent": "-3.9%",
     "efficiency": "97.6%",
     "warranty": "3-Year Replacement Warranty",
     "badge": "4KW PV-6000",
-    "description": "Itel 4KW Pro Hybrid IP-54 with PV-6000 support. High PV capacity with 3-Year replacement warranty, works on single source.",
+    "description": "Itel 4KW Pro Hybrid IP-54 with PV-6000 support. EX - Islamabad ready stock. Works on single source as well with 3-Year replacement warranty.",
     "popular": true
   },
   {
@@ -4371,31 +4565,31 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel 6KW Pro PV-8000 Hybrid IP-54",
     "type": "Hybrid IP-54 Pro",
     "capacity": "6.0 kW (PV 8000)",
-    "unitPriceMin": 127000,
-    "unitPriceMax": 127000,
+    "unitPriceMin": 125000,
+    "unitPriceMax": 125000,
     "trend": "drop",
-    "trendPercent": "-5.9%",
+    "trendPercent": "-1.6%",
     "efficiency": "97.8%",
     "warranty": "3-Year Replacement Warranty",
     "badge": "6KW Best Seller",
-    "description": "Itel 6KW Pro Hybrid IP-54 with massive PV-8000 input. Works on single source with 3-Year replacement warranty.",
+    "description": "Itel 6KW Pro Hybrid IP-54 with massive PV-8000 input. EX - Islamabad ready stock. Works on single source as well with 3-Year replacement warranty.",
     "popular": true
   },
   {
     "id": "inv-itel-8kw-ip54",
     "category": "inverter",
     "brand": "Itel",
-    "model": "Itel 8KW PV-16000 Hybrid IP-54",
-    "type": "Hybrid IP-54 High PV",
+    "model": "Itel 8KW Pro PV-16000 Hybrid IP-54",
+    "type": "Hybrid IP-54 Pro (Single Source)",
     "capacity": "8.0 kW (PV 16000)",
-    "unitPriceMin": null,
-    "unitPriceMax": null,
-    "trend": "stable",
-    "trendPercent": "Rs. N/A",
+    "unitPriceMin": 171000,
+    "unitPriceMax": 171000,
+    "trend": "drop",
+    "trendPercent": "Rs 171,000",
     "efficiency": "98.0%",
     "warranty": "3-Year Replacement Warranty",
-    "badge": "Rs. N/A",
-    "description": "Itel 8KW Hybrid IP-54 with high PV-16000 capacity. Latest trade sheet status: Rs. N/A. Works on single source as well, 3-Year replacement warranty.",
+    "badge": "8KW Pro IP-54",
+    "description": "Itel 8KW Pro Hybrid IP-54 with high PV-16000 capacity. EX - Islamabad ready stock. Works on single source as well, 3-Year replacement warranty.",
     "popular": true
   },
   {
@@ -4422,31 +4616,31 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel 6.6KW PV-13000 Single Phase IP-66",
     "type": "Hybrid IP-66 Single Phase",
     "capacity": "6.6 kW (PV 13000)",
-    "unitPriceMin": 172000,
-    "unitPriceMax": 172000,
+    "unitPriceMin": 168000,
+    "unitPriceMax": 168000,
     "trend": "drop",
-    "trendPercent": "-9.5%",
+    "trendPercent": "-2.3%",
     "efficiency": "98.0%",
     "warranty": "06-Year Replacement + 06-Year Service = 12 Years",
     "badge": "12-Year Total Warranty",
-    "description": "Itel Hybrid IP-66 waterproof design with PV-13000 single phase input. Unmatched warranty: 6-Year replacement + 6-Year service.",
+    "description": "Itel Hybrid IP-66 waterproof design with PV-13000 single phase input. EX - Islamabad ready stock. 6-Year replacement + 6-Year service warranty.",
     "popular": true
   },
   {
     "id": "inv-itel-12kw-ip66",
     "category": "inverter",
     "brand": "Itel",
-    "model": "Itel 12KW Hybrid IP-66",
-    "type": "Hybrid IP-66 Heavy Duty",
-    "capacity": "12.0 kW (IP-66)",
-    "unitPriceMin": 310000,
-    "unitPriceMax": 310000,
-    "trend": "new",
-    "trendPercent": "Rs 310,000",
+    "model": "Itel 12KW PV-24000 S/P Hybrid IP-66",
+    "type": "Hybrid IP-66 Single Phase",
+    "capacity": "12.0 kW S/P (PV 24000)",
+    "unitPriceMin": 308000,
+    "unitPriceMax": 308000,
+    "trend": "drop",
+    "trendPercent": "-0.6%",
     "efficiency": "98.4%",
     "warranty": "Official Itel IP-66 Warranty",
-    "badge": "IP-66 12KW",
-    "description": "Itel 12KW IP-66 waterproof hybrid solar inverter built for heavy residential and commercial loads.",
+    "badge": "IP-66 S/P PV-24000",
+    "description": "Itel 12KW PV-24000 Single Phase (S/P) IP-66 waterproof hybrid solar inverter EX - Islamabad ready stock for heavy residential and commercial loads.",
     "popular": true
   },
   {
@@ -5399,14 +5593,14 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel IP-20 Lithium Battery 25V 100Ah",
     "type": "Lithium Iron Phosphate (LiFePO4) IP-20",
     "capacity": "25V 100Ah (2.56 kWh)",
-    "unitPriceMin": 116000,
-    "unitPriceMax": 116000,
-    "trend": "stable",
-    "trendPercent": "Rs 116,000",
+    "unitPriceMin": 114000,
+    "unitPriceMax": 114000,
+    "trend": "drop",
+    "trendPercent": "-1.7%",
     "efficiency": "6000+ Cycles",
     "warranty": "5-Year Replacement Warranty",
     "badge": "25V / 24V Ready",
-    "description": "Itel IP-20 25.6V 100Ah lithium battery bank for 24V inverters. 5-Year official replacement warranty.",
+    "description": "Itel IP-20 25.6V 100Ah lithium battery bank for 24V inverters. EX - Islamabad ready stock with 5-Year official replacement warranty.",
     "popular": true
   },
   {
@@ -5450,14 +5644,14 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel IP-20 Lithium Battery 51V 200Ah",
     "type": "Lithium Iron Phosphate (LiFePO4) IP-20",
     "capacity": "51V 200Ah (10.24 kWh)",
-    "unitPriceMin": 421000,
-    "unitPriceMax": 421000,
+    "unitPriceMin": 415000,
+    "unitPriceMax": 415000,
     "trend": "drop",
-    "trendPercent": "-0.2%",
+    "trendPercent": "-1.4%",
     "efficiency": "6000+ Cycles",
     "warranty": "5-Year Replacement Warranty",
     "badge": "10.24kWh High Bank",
-    "description": "Itel IP-20 51.2V 200Ah 10.24kWh large capacity battery for full home/villa backup, 5-Year replacement warranty.",
+    "description": "Itel IP-20 51.2V 200Ah 10.24kWh large capacity battery EX - Islamabad ready stock for full home/villa backup, 5-Year replacement warranty.",
     "popular": true
   },
   {
@@ -5467,14 +5661,14 @@ export const SOLAR_PRICES_DATA = [
     "model": "Itel IP-20 Lithium Battery 51V 314Ah",
     "type": "Lithium Iron Phosphate (LiFePO4) IP-20",
     "capacity": "51V 314Ah (16.08 kWh)",
-    "unitPriceMin": 558000,
-    "unitPriceMax": 558000,
+    "unitPriceMin": 545000,
+    "unitPriceMax": 545000,
     "trend": "drop",
-    "trendPercent": "-0.2%",
+    "trendPercent": "-2.3%",
     "efficiency": "6000+ Cycles",
     "warranty": "5-Year Replacement Warranty",
     "badge": "16kWh Commercial Bank",
-    "description": "Itel IP-20 51.2V 314Ah ultra-high capacity lithium bank (16.08 kWh) with 5-Year official replacement warranty.",
+    "description": "Itel IP-20 51.2V 314Ah ultra-high capacity lithium bank (16.08 kWh) EX - Islamabad ready stock with 5-Year official replacement warranty.",
     "popular": true
   },
   {
@@ -5789,6 +5983,57 @@ export const SOLAR_PRICES_DATA = [
     "warranty": "Official Inverex Warranty",
     "badge": "16kWh Heavy Bank",
     "description": "Ultra-high capacity Inverex 16kWh (48V 320Ah) IP20 Lithium-Ion energy storage unit for 1–2 Kanal villas and commercial backup.",
+    "popular": true
+  },
+  {
+    "id": "bat-dyness-dl-5-0c-pro",
+    "category": "battery",
+    "brand": "Dyness",
+    "model": "Dyness DL 5.0C Pro (51.2V 100Ah)",
+    "type": "LiFePO4 Lithium Battery",
+    "capacity": "51.2V 100Ah (5.12 kWh)",
+    "unitPriceMin": 213000,
+    "unitPriceMax": 213000,
+    "trend": "new",
+    "trendPercent": "Rs 213,000",
+    "efficiency": "6000+ Cycles @ 90% DoD",
+    "warranty": "10 Years Official Warranty",
+    "badge": "EX - Islamabad • New",
+    "description": "Dyness DL 5.0C Pro 5.12kWh LiFePO4 Lithium Battery EX - Islamabad ready stock with smart BMS and wide hybrid inverter compatibility.",
+    "popular": true
+  },
+  {
+    "id": "bat-dyness-dl-5-0f",
+    "category": "battery",
+    "brand": "Dyness",
+    "model": "Dyness DL 5.0F (51.2V 100Ah)",
+    "type": "LiFePO4 Lithium Battery",
+    "capacity": "51.2V 100Ah (5.12 kWh)",
+    "unitPriceMin": 214000,
+    "unitPriceMax": 214000,
+    "trend": "new",
+    "trendPercent": "Rs 214,000",
+    "efficiency": "6000+ Cycles @ 90% DoD",
+    "warranty": "10 Years Official Warranty",
+    "badge": "EX - Islamabad • New",
+    "description": "Dyness DL 5.0F 5.12kWh LiFePO4 Lithium Battery EX - Islamabad ready stock engineered for residential and commercial hybrid inverters.",
+    "popular": true
+  },
+  {
+    "id": "bat-dyness-16kwh-ip65",
+    "category": "battery",
+    "brand": "Dyness",
+    "model": "Dyness 16-KWh IP65 Lithium Battery",
+    "type": "Outdoor IP65 LiFePO4 Battery",
+    "capacity": "16.0 kWh (51.2V 314Ah IP65)",
+    "unitPriceMin": 585000,
+    "unitPriceMax": 585000,
+    "trend": "new",
+    "trendPercent": "Rs 585,000",
+    "efficiency": "6000+ Cycles @ 90% DoD",
+    "warranty": "10 Years Official Warranty",
+    "badge": "IP65 • EX - Islamabad",
+    "description": "Dyness 16-KWh IP65 waterproof heavy-duty LiFePO4 lithium battery bank EX - Islamabad ready stock for all-night villa and commercial backup.",
     "popular": true
   },
   {
@@ -6760,6 +7005,9 @@ export const CUSTOM_DAILY_RATES_STORAGE_KEY = 'sellsolar_custom_daily_rates';
 export function getActiveDailyRates(sheetDateKey = 'today') {
   const baseSheet = ISLAMABAD_DAILY_SHEETS[sheetDateKey]
     || ISLAMABAD_DAILY_SHEETS['today']
+    || ISLAMABAD_DAILY_SHEETS['14-Dec-2026']
+    || ISLAMABAD_DAILY_SHEETS['11-Dec-2026']
+    || ISLAMABAD_DAILY_SHEETS['04-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['23-Nov-2026']
     || ISLAMABAD_DAILY_SHEETS['17-Nov-2026']
     || ISLAMABAD_DAILY_SHEETS['10-Nov-2026']

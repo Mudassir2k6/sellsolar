@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-14T13:52:41+05:00",
-  "lastUpdatedLabel": "14 Dec 2026, 1:52 pm PKT",
+  "lastUpdated": "2026-12-15T19:53:58+05:00",
+  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarinvestments, solardeployment, solarpanel, solarsupply",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solaroutput, solarpush, solardeployment, solarpanel, solarinvestments",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,6 +21,17 @@
     },
     {
       "id": "tn-2",
+      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
+      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
+      "source": "The Straits Times",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSingapore"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Cheaper, better solar panels are here. But maximising adoption in Singapore will take creativity",
       "summary": "Trending solar coverage from CNA — use this Singapore topic for your own posts and SEO content.",
       "source": "CNA",
@@ -29,17 +40,6 @@
         "#solarpanels",
         "#solarSingapore",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "In sunny Indonesia, a power struggle over solar energy exports risks hurting investors",
-      "summary": "Trending solar coverage from The Straits Times — use this Singapore topic for your own posts and SEO content.",
-      "source": "The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMTlrb1NqYm80QUtHMjRPYWNFUDFFVTdRR1RkSUxqWG11V3NrOHFWWGRMa1E0blRJTlpDVkdxZDVaQVd2M01veHI4ZXcteVNHV2ZRelhUQmxvOWhQRTBmU1dlUlF0OGZtS3FzcXFjVFRHR0E5dkZQZjl4M2FabkxmbmUzSTJOZURpQ250Z3RqeC1ObmxXRHZCMklQcVpQbWcza1JFT3hhSjRYVVVTMmk2bUtNM0RBMy1RNmVRazN3SVh6VUxzTHc?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSingapore"
       ]
     },
     {
@@ -182,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "510K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
@@ -228,14 +228,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solaroutput/"
     },
     {
-      "tag": "#solarinvestments",
+      "tag": "#solarpush",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "15K+"
+          "posts": "27K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarinvestments/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpush/"
     },
     {
       "tag": "#solardeployment",
@@ -258,14 +258,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solarsupply",
+      "tag": "#solarinvestments",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "18K+"
+          "posts": "15K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsupply/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinvestments/"
     }
   ],
   "contentIdeas": [

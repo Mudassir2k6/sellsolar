@@ -2,35 +2,25 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2026-12-14T13:52:41+05:00",
-  "lastUpdatedLabel": "14 Dec 2026, 1:52 pm PKT",
+  "lastUpdated": "2026-12-15T19:53:58+05:00",
+  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, renewablecapacity, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Egypt seeks Japanese investment to localise solar energy component manufacturing",
-      "summary": "Trending solar coverage from Daily News Egypt — use this Egypt topic for your own posts and SEO content.",
-      "source": "Daily News Egypt",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYUlzY2k4TXBtWkxPTXlZWjJpQkxoS1ZtQ1c0bndoQ09uLUlMQ2lkMl9Ybm1kMkZOcWozYXJyVFBtaFMxbXBkZEJfUW9oWTBKSnVQalAyOTVEeXlIYlc5VTFsQU1IWFZsNkpXX0wxNzJEOXhGNTVZSTNVSW01S01yM04zVzJuekc3MGlkTDFMWnVXYTdpdnNmR2NCOWpYX2MzNFRlN3FNUmY5V1d6R09MY0NSM1l5bFlpdjVZ?oc=5",
+      "title": "Egypt crosses a renewable capacity threshold as the private sector dominates solar and wind",
+      "summary": "Trending solar coverage from energynews.pro — use this Egypt topic for your own posts and SEO content.",
+      "source": "energynews.pro",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbnJDLThGQXlfbnk1WThQNFFkZ2wyT2hReC1qMmRyRTVoQUVid1E1R3FwbkU2LUVxN1BlT2YtQVhkT2VEQTFoUDRjaTZTbmo1MnhhVDk0MjROdlBkME9iWHp1dVlRWlF6aFJJSFBxMHJocEZhYjNkRExHbEZOSXlUc0VMdE1IdGwzcS1weTBPc19tblBNTDdzTm00UnZGM2RLVzJoc2JBSWNsT2xCR1daMi1GM05wdUJR?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarEgypt"
+        "#renewablecapacity",
+        "#solarEgypt",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-2",
-      "title": "Egypt Moves to Power 7,000 Factories with Solar Energy",
-      "summary": "Trending solar coverage from Egyptian Streets — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egyptian Streets",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaVBaSjRqTnJONE1ybTZ0N2hPOFAxUDFDSE02eGRET0c4dy01N2NhUV8zRzlPdjd5WXZ3cmVFX3hzS1VwTF9kc2ZXbkVqTDlFVjNoMnBmSG1CUHNjTHQtcG1CYzB0NjZ4TEdxRXJZRjFab0xRcXpnekZhZzlBMkFhVXJ2VGNhVnBIdE1GQnR5YnNjWFFybUhxUw?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "Egypt targets 7,000 factories under solar energy expansion plan",
       "summary": "Trending solar coverage from Fast Company Middle East — use this Egypt topic for your own posts and SEO content.",
       "source": "Fast Company Middle East",
@@ -41,7 +31,29 @@
       ]
     },
     {
+      "id": "tn-3",
+      "title": "Egypt Moves to Power 7,000 Factories with Solar Energy",
+      "summary": "Trending solar coverage from Egyptian Streets — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egyptian Streets",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaVBaSjRqTnJONE1ybTZ0N2hPOFAxUDFDSE02eGRET0c4dy01N2NhUV8zRzlPdjd5WXZ3cmVFX3hzS1VwTF9kc2ZXbkVqTDlFVjNoMnBmSG1CUHNjTHQtcG1CYzB0NjZ4TEdxRXJZRjFab0xRcXpnekZhZzlBMkFhVXJ2VGNhVnBIdE1GQnR5YnNjWFFybUhxUw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
       "id": "tn-4",
+      "title": "Rooftop Revolution: Solar Energy Is Reshaping Egypt’s Oil and Gas Future",
+      "summary": "Trending solar coverage from Egypt Oil & Gas — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egypt Oil & Gas",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMTREN1dRM3l6NG5DUzNJa2VDeXE5eUFzX2M4bjd0RWhTcXdhZl94YmVsSEcyWVd6NVlTR2FnY1dSSEVoeUJWZHlYck5NOEhpYmJXZlVLOTltX0NJU2J4WjlMSmhWTmMzNEJxakl5bWRkNTZXQ1JUaUZsUUF0dEEtNFN1QWNnODNid3NCWG1hUkVBZ3dta2ZKUTdJMzEtQUtqOXNRNE9mXzI?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "IDSC's report: Egypt ranks among top 3 African markets for new solar energy additions",
       "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
       "source": "Egypt Today",
@@ -52,22 +64,11 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Africa’s Unseen Solar Energy Revolution",
       "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
       "source": "CleanTechnica",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Rooftop Revolution: Solar Energy Is Reshaping Egypt’s Oil and Gas Future",
-      "summary": "Trending solar coverage from Egypt Oil & Gas — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egypt Oil & Gas",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMTREN1dRM3l6NG5DUzNJa2VDeXE5eUFzX2M4bjd0RWhTcXdhZl94YmVsSEcyWVd6NVlTR2FnY1dSSEVoeUJWZHlYck5NOEhpYmJXZlVLOTltX0NJU2J4WjlMSmhWTmMzNEJxakl5bWRkNTZXQ1JUaUZsUUF0dEEtNFN1QWNnODNid3NCWG1hUkVBZ3dta2ZKUTdJMzEtQUtqOXNRNE9mXzI?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -180,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -190,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -200,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "510K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -210,17 +211,27 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaregypt/"
+    },
+    {
+      "tag": "#renewablecapacity",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "15K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/renewablecapacity/"
     },
     {
       "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

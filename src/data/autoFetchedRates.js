@@ -66,7 +66,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 41.25,
       "externalMarketRate": 44.5,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://pakistansolarprices.com/",
       "tier": "primary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -162,7 +162,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 40.35,
       "externalMarketRate": 43,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://pakistansolarprices.com/",
       "tier": "primary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -178,7 +178,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 40.1,
       "externalMarketRate": 43.75,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -210,7 +210,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 34.25,
       "externalMarketRate": 38.75,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -226,7 +226,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 34.25,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -242,7 +242,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 34.5,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -386,7 +386,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 36.75,
       "externalMarketRate": 40.75,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -434,7 +434,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 42.75,
       "externalMarketRate": 43.9,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://solarpricepakistan.com.pk/",
       "tier": "primary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -786,7 +786,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 171000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -818,7 +818,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 43000,
       "externalMarketRate": 45000,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://alladin.pk/products/itel-1-6kw-ip54-hybrid-solar-inverter",
       "tier": "secondary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -834,7 +834,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 64000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -850,7 +850,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 98000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -866,7 +866,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 125000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -882,7 +882,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 168000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -898,7 +898,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 308000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -2114,7 +2114,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 114000,
       "externalMarketRate": 125000,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://sunsolar.pk/product/itel-25-6v-100ah-lithium-battery/",
       "tier": "secondary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -2162,7 +2162,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 415000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -2178,7 +2178,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 545000,
       "externalMarketRate": 550000,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": "https://alladin.pk/products/itel-16kwh-51-2v-314ah-lifepo4-lithium-battery-ip20",
       "tier": "secondary",
       "updatedAt": "2026-12-13T07:48:58.990Z"
@@ -3554,7 +3554,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 2000,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-14T11:55:00+05:00"
@@ -3570,7 +3570,7 @@ export const AUTO_FETCHED_RATES = {
       "baseRateAtFetch": 2200,
       "externalMarketRate": null,
       "isCarriedForward": false,
-      "rateSource": "ex_islamabad",
+      "rateSource": "ready_stock",
       "matchedUrl": null,
       "tier": null,
       "updatedAt": "2026-12-14T11:55:00+05:00"

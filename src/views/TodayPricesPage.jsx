@@ -1970,7 +1970,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
 
               <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/40 p-3.5">
-                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Dyness & Itel Lithium (EX-Isld)</span>
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Dyness & Itel Lithium (Ready Stock)</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-300">Rs. 54k – 585k</span>
                 </div>

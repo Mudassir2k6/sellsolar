@@ -333,6 +333,7 @@ export default function EditSolarAdModal({
                 <option value="structure_accessories">Structures & Mounting</option>
                 <option value="accessories">Accessories & Wiring</option>
                 <option value="electric_equipment">Electric Equipment</option>
+                <option value="earthing">Earthing</option>
                 <option value="others">Others</option>
               </select>
             </div>

@@ -2339,7 +2339,64 @@ ISLAMABAD_DAILY_SHEETS["14-Dec-2026"] = {
   "structureRates": ISLAMABAD_DAILY_SHEETS["11-Dec-2026"].structureRates
 };
 
-export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["14-Dec-2026"];
+// 15-Dec-2026 rates (Updated OSDA 585W/615W Rs 34.00/W, Aiko 770W Rs 44.00/W; all other panel/inverter/battery/ESS rates verified)
+ISLAMABAD_DAILY_SHEETS["15-Dec-2026"] = {
+  "sheetVersion": "15-Dec-2026-v1",
+  "publishedIso": "2026-12-15T12:35:00+05:00",
+  "date": "15-December-2026",
+  "label": "15-Dec-2026 (Ready Stock)",
+  "rates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].rates.map((item) => {
+    if (item.brand === "OSDA" && item.model === "Osda 585W") {
+      return { ...item, rate: 34.00, prevRate: 34.25, change: -0.25, status: "down", badge: "Ready Stock" };
+    }
+    if (item.brand === "OSDA" && item.model === "Osda 615W") {
+      return { ...item, rate: 34.00, prevRate: 34.25, change: -0.25, status: "down", badge: "Ready Stock" };
+    }
+    if (item.brand === "Aiko" && item.model === "Aiko 770W") {
+      return { ...item, rate: 44.00, prevRate: 43.85, change: 0.15, status: "up", badge: "ABC Commercial" };
+    }
+    return {
+      ...item,
+      prevRate: item.rate != null ? item.rate : item.prevRate,
+      change: 0,
+      status: "stable"
+    };
+  }),
+  "inverterRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].inverterRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "batteryRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].batteryRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "essRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].essRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "cableRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].cableRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].accessoriesRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "systemRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].systemRates,
+  "structureRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].structureRates
+};
+
+export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"];
 
 export function makeRateItemKey(category, brand, model) {
   return [
@@ -2371,6 +2428,10 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
     ['systemRates', 'complete_system'],
     ['structureRates', 'structure_accessories'],
   ];
+  const basePublishedMs = Date.parse(baseSheet.publishedIso || '') || 0;
+  const autoRunMs = Date.parse(autoSnapshot.lastRunIso || '') || 0;
+  const basePanelRatesNewerThanAuto = Boolean(basePublishedMs && autoRunMs && basePublishedMs > autoRunMs);
+
   const nextSheet = {
     ...baseSheet,
     sheetVersion: `${baseSheet.sheetVersion || 'base'}-${autoSnapshot.version || 'auto'}`,
@@ -2380,6 +2441,10 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
 
   for (const [arrayProp, categoryName] of categoryArrayMap) {
     const list = Array.isArray(baseSheet[arrayProp]) ? baseSheet[arrayProp] : [];
+    if (categoryName === 'panel' && basePanelRatesNewerThanAuto) {
+      nextSheet[arrayProp] = list;
+      continue;
+    }
     nextSheet[arrayProp] = list.map((item) => {
       const key = makeRateItemKey(categoryName, item.brand, item.model);
       const autoItem = autoSnapshot.items[key];
@@ -2416,9 +2481,9 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   return nextSheet;
 }
 
-// Active sheet aliases (Latest sheet is 14-Dec-2026 + automated nightly Option B overlay)
+// Active sheet aliases (Latest sheet is 15-Dec-2026 + automated nightly Option B overlay)
 ISLAMABAD_DAILY_SHEETS["today"] = applyAutoFetchedRatesToSheet(RAW_BASE_DAILY_SHEET, AUTO_FETCHED_RATES);
-ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["11-Dec-2026"];
+ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["14-Dec-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["06-Oct-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["16-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
@@ -2426,13 +2491,13 @@ ISLAMABAD_DAILY_SHEETS["15-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["14-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sept-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 
-const todayKey = _currentPkt?.shortDate || "14-Dec-2026";
-const yesterdayKey = _currentPkt?.yesterdayShortDate || "11-Dec-2026";
+const todayKey = _currentPkt?.shortDate || "15-Dec-2026";
+const yesterdayKey = _currentPkt?.yesterdayShortDate || "14-Dec-2026";
 
 if (!ISLAMABAD_DAILY_SHEETS[todayKey]) {
   ISLAMABAD_DAILY_SHEETS[todayKey] = {
     ...ISLAMABAD_DAILY_SHEETS["today"],
-    date: _currentPkt?.todayStr || "14 December 2026",
+    date: _currentPkt?.todayStr || "15 December 2026",
     label: `${todayKey} (Ready Stock)`
   };
 }
@@ -2444,13 +2509,13 @@ if (_currentPkt?.yesterdayShortDate && !ISLAMABAD_DAILY_SHEETS[_currentPkt.yeste
 }
 
 export const MARKET_SUMMARY = {
-  "panelsPerWattAvg": "Rs 34.25 – 43.85 / W",
-  "panelsAvgRate": "Rs 38.74 / W",
+  "panelsPerWattAvg": "Rs 34.00 – 44.00 / W",
+  "panelsAvgRate": "Rs 38.73 / W",
   "invertersAvg": "Rs 43,000 – 6,930,000",
   "invertersAvgDetail": "Itel IP-54/IP-66 ~Rs 43k–308k • GoodWe IP66 ~Rs 177k–670k • Inverex Veyron/Nitrox ~Rs 75k–6.93M • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
   "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Itel IP-20 ~Rs 54k–545k • GoodWe 5/16kWh ~Rs 255k–675k • Inverex IP20/IP65 ~Rs 69k–690k • Daewoo Lithion ~Rs 56k–660k • Growatt ~Rs 207k–555k",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.35 (625W at Rs 40.10, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 665W 3N at Rs 42.75 (640W/650W at Rs 42.00, 770W at Rs 43.85), Trina 590W at Rs 34.50, Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.25, Yingli 630W at Rs 36.75, LEFN 640W at Rs 34.50.`,
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.35 (625W at Rs 40.10, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 665W 3N at Rs 42.75 (640W/650W at Rs 42.00, 770W at Rs 44.00), Trina 590W at Rs 34.50, Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.00, Yingli 630W at Rs 36.75, LEFN 640W at Rs 34.50, Inverex Mustang 620W at Rs 42.00.`,
   "invertersTrend": "Itel IP-54 (1.6kW–8kW Pro Rs 43k–171k) & IP-66 (6.6kW Rs 168k, 12kW PV-24000 S/P Rs 308k) updated ready stock; GoodWe IP66, Inverex, Daewoo & Growatt active.",
   "batteriesTrend": "Dyness Lithium (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP65 Rs 585k) & Itel IP-20 Lithium (12V–51V 314Ah Rs 54k–545k) updated ready stock.",
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
@@ -3959,16 +4024,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Aiko Infinite ABC Commercial (770W)",
     "type": "ABC High-Power Commercial Bifacial",
     "capacity": "770W",
-    "pricePerWatt": 43.85,
-    "pricePerWattRange": "Rs 43.85 / W",
-    "unitPriceMin": 33765,
-    "unitPriceMax": 33765,
+    "pricePerWatt": 44.00,
+    "pricePerWattRange": "Rs 44.00 / W",
+    "unitPriceMin": 33880,
+    "unitPriceMax": 33880,
     "trend": "up",
-    "trendPercent": "+Rs 0.35/W",
+    "trendPercent": "+Rs 0.15/W",
     "efficiency": "24.2%",
     "warranty": "15 Yrs Product / 30 Yrs Performance",
     "badge": "770W Flagship",
-    "description": "Massive 770W capacity Aiko ABC module engineered for industrial rooftop and large commercial setups at Rs 43.85/W.",
+    "description": "Massive 770W capacity Aiko ABC module engineered for industrial rooftop and large commercial setups at Rs 44.00/W.",
     "popular": true
   },
 
@@ -4336,16 +4401,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 34.25,
-    "pricePerWattRange": "Rs 34.25 / W",
-    "unitPriceMin": 20036,
-    "unitPriceMax": 20036,
+    "pricePerWatt": 34.00,
+    "pricePerWattRange": "Rs 34.00 / W",
+    "unitPriceMin": 19890,
+    "unitPriceMax": 19890,
     "trend": "drop",
     "trendPercent": "-Rs 0.25/W",
     "efficiency": "22.5%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Cost-effective Tier-1 module in ready stock at Rs 34.25/W, perfect for high ROI residential and commercial installs.",
+    "description": "Cost-effective Tier-1 module in ready stock at Rs 34.00/W, perfect for high ROI residential and commercial installs.",
     "popular": true
   },
   {
@@ -4355,16 +4420,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (615W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "615W",
-    "pricePerWatt": 34.25,
-    "pricePerWattRange": "Rs 34.25 / W",
-    "unitPriceMin": 21064,
-    "unitPriceMax": 21064,
+    "pricePerWatt": 34.00,
+    "pricePerWattRange": "Rs 34.00 / W",
+    "unitPriceMin": 20910,
+    "unitPriceMax": 20910,
     "trend": "drop",
     "trendPercent": "-Rs 0.25/W",
     "efficiency": "22.7%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "OSDA 615W N-Type bifacial panel ready stock at Rs 34.25/W.",
+    "description": "OSDA 615W N-Type bifacial panel ready stock at Rs 34.00/W.",
     "popular": true
   },
   {
@@ -7005,6 +7070,7 @@ export const CUSTOM_DAILY_RATES_STORAGE_KEY = 'sellsolar_custom_daily_rates';
 export function getActiveDailyRates(sheetDateKey = 'today') {
   const baseSheet = ISLAMABAD_DAILY_SHEETS[sheetDateKey]
     || ISLAMABAD_DAILY_SHEETS['today']
+    || ISLAMABAD_DAILY_SHEETS['15-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['14-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['11-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['04-Dec-2026']

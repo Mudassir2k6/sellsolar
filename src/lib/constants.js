@@ -9,6 +9,7 @@ export const CATEGORIES = {
   cables_wiring: 'Solar Cables & Wiring',
   solar_accessories: 'Protection & Accessories',
   electric_equipment: 'Electric Equipment',
+  earthing: 'Earthing',
   others: 'Others',
 };
 
@@ -20,6 +21,7 @@ export const POSTABLE_CATEGORIES = [
   'complete_system',
   'services',
   'electric_equipment',
+  'earthing',
   'others',
 ];
 

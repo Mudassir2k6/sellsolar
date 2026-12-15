@@ -56,6 +56,7 @@ const RATE_ENABLED_CATEGORIES = new Set([
   'solar_accessories',
   'structure_accessories',
   'electric_equipment',
+  'earthing',
 ]);
 
 function buildDailyRateSearchPool(todayLabel) {
@@ -236,6 +237,7 @@ const CATEGORY_TABS = [
   { id: 'complete_system', label: 'Systems', icon: Boxes },
   { id: 'services', label: 'Services', icon: Wrench },
   { id: 'electric_equipment', label: 'Electric Equipment', icon: Zap },
+  { id: 'earthing', label: 'Earthing', icon: ShieldCheck },
   { id: 'others', label: 'Others', icon: Boxes },
 ];
 
@@ -399,6 +401,7 @@ export default function GlobalNavbarSearch({
       complete_system: 0,
       services: 0,
       electric_equipment: 0,
+      earthing: 0,
       others: 0,
     };
 
@@ -448,8 +451,14 @@ export default function GlobalNavbarSearch({
       structure_accessories: 0,
       complete_system: 0,
       electric_equipment: 0,
+      earthing: 0,
     };
     const allMatched = [];
+
+    const isEarthingRateItem = (it) => {
+      const txt = `${it.brand || ''} ${it.model || ''} ${it.type || ''}`.toLowerCase();
+      return txt.includes('earthing') || txt.includes('copper rod') || txt.includes('lightning') || txt.includes('lightening');
+    };
 
     for (let i = 0; i < dailyRatePool.length; i += 1) {
       const item = dailyRatePool[i];
@@ -459,6 +468,9 @@ export default function GlobalNavbarSearch({
       if (rateCounts[item.category] !== undefined) rateCounts[item.category] += 1;
       if (item.category === 'cables_wiring' || item.category === 'solar_accessories') {
         rateCounts.electric_equipment += 1;
+      }
+      if (isEarthingRateItem(item)) {
+        rateCounts.earthing += 1;
       }
       allMatched.push(item);
     }
@@ -476,6 +488,11 @@ export default function GlobalNavbarSearch({
         ? allMatched
         : activeCategory === 'electric_equipment'
         ? allMatched.filter((item) => item.category === 'cables_wiring' || item.category === 'solar_accessories')
+        : activeCategory === 'earthing'
+        ? allMatched.filter((item) => {
+            const txt = `${item.brand || ''} ${item.model || ''} ${item.type || ''}`.toLowerCase();
+            return txt.includes('earthing') || txt.includes('copper rod') || txt.includes('lightning') || txt.includes('lightening');
+          })
         : allMatched.filter((item) => item.category === activeCategory);
 
     if (prepared.empty) return catFiltered;
@@ -513,12 +530,14 @@ export default function GlobalNavbarSearch({
       const mappedCat =
         categoryId === 'electric_equipment'
           ? 'solar_accessories'
+          : categoryId === 'earthing'
+          ? 'solar_accessories'
           : categoryId === 'services' || categoryId === 'others' || !categoryId
           ? 'all'
           : categoryId;
       onNavigateToRates({
         category: mappedCat,
-        search: (searchStr || '').trim(),
+        search: (searchStr || (categoryId === 'earthing' ? 'Earthing' : '')).trim(),
         directRate: null,
       });
     }

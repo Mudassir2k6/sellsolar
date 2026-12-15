@@ -1732,6 +1732,8 @@ function Xy({
 },{
   value:"electric_equipment",label:"Electric Equipment",icon:Zap
 },{
+  value:"earthing",label:"Earthing",icon:ShieldCheck
+},{
   value:"others",label:"Others",icon:Package
 }],ex=["","Lahore","Karachi","Islamabad","Rawalpindi","Faisalabad","Multan","Gujranwala","Peshawar","Sialkot","Quetta"],tx=["",...Array.from(new Set(["Longi","Canadian Solar","Jinko","Trina","Inverex","Tesla","Homage","Phoenix","Osaka","AGS","Crown",...BRANDS]))],rx=[{
   value:"",label:"Any Condition"
@@ -2109,6 +2111,8 @@ const sx=[{
   value:"services",icon:Wrench,desc:"Solar installation, cleaning, repair & net-metering services",gradient:"from-emerald-500 to-emerald-600",count:"Services"
 },{
   value:"electric_equipment",icon:Zap,desc:"Breakers, cables, UPS & other electric gear",gradient:"from-sky-500 to-sky-600",count:"New"
+},{
+  value:"earthing",icon:ShieldCheck,desc:"Copper earthing rods, grounding kits & lightning arrestors",gradient:"from-teal-500 to-teal-600",count:"New"
 },{
   value:"others",icon:Package,desc:"Anything else related to solar",gradient:"from-gray-500 to-gray-600",count:"New"
 }];
@@ -2601,6 +2605,7 @@ function lx({
             { id:"battery", label:"Batteries", icon:BatteryCharging },
             { id:"complete_system", label:"Complete Systems", icon:Boxes },
             { id:"electric_equipment", label:"Electric Equipment", icon:Zap },
+            { id:"earthing", label:"Earthing", icon:ShieldCheck },
             { id:"others", label:"Others", icon:Package }
           ].map(cat => {
             const isSelected = (!currentCategory && cat.id === "") || currentCategory === cat.id;
@@ -3740,7 +3745,7 @@ function yx({
                     d(_.target.value);
                     if(fieldErrors.title) setFieldErrors(prev=>({...prev, title:false}));
                   },
-                  placeholder: y === "services" ? "e.g. Solar System Installation, Cleaning & Inverter Repair Services" : "e.g. Longi 550W Monocrystalline Solar Panel",
+                  placeholder: y === "services" ? "e.g. Solar System Installation, Cleaning & Inverter Repair Services" : y === "earthing" ? "e.g. 10ft Pure Copper Earthing Rod + Bentonite Chemical Kit" : "e.g. Longi 550W Monocrystalline Solar Panel",
                   className:`input-field font-medium ${fieldErrors.title ? "border-2 border-red-500 ring-2 ring-red-200 dark:ring-red-950/60 dark:border-red-500 focus:border-red-500 focus:ring-red-400" : ""}`
                 }),
                 fieldErrors.title && jsx("p",{className:"mt-1 text-xs font-semibold text-red-600 dark:text-red-400",children:fieldErrors.title})
@@ -6165,6 +6170,8 @@ function yx({
                     value:"complete_system",children:"Complete Systems"
                   }),jsx("option",{
                     value:"electric_equipment",children:"Electric Equipment"
+                  }),jsx("option",{
+                    value:"earthing",children:"Earthing"
                   }),jsx("option",{
                     value:"others",children:"Others"
                   })]

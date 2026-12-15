@@ -647,6 +647,7 @@ export function getEquipmentFallbackImage(category: string, title?: string): str
 
   if (
     cat === 'solar_accessories' ||
+    cat === 'earthing' ||
     cat.includes('accessori') ||
     t.includes('breaker') ||
     t.includes('spd') ||

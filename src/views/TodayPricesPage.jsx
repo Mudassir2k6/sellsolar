@@ -1172,7 +1172,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20 pt-28 sm:pt-32 lg:pt-36 text-gray-900 dark:text-gray-100 transition-colors">
       {/* Compact Top Hero Banner */}
-      <section className="relative overflow-visible bg-gradient-to-r from-primary-900 via-gray-900 to-gray-900 py-6 sm:py-8 text-white border-b border-gray-800 z-20">
+      <section className="relative overflow-visible bg-gradient-to-r from-primary-900 via-gray-900 to-gray-900 py-6 sm:py-8 text-white border-b border-gray-800 z-40">
         <div className="absolute inset-0 bg-grid opacity-10 pointer-events-none overflow-hidden" />
         <div className="container-page relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1245,23 +1245,23 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
                     {/* Live Hints Dropdown anchored directly below search bar */}
                     {searchHintsOpen && (
-                      <div className="absolute left-0 right-0 top-full mt-2 z-[999] rounded-2xl border-2 border-amber-400/70 bg-gray-950/98 shadow-2xl backdrop-blur-2xl p-2.5 text-white max-h-[380px] overflow-y-auto ring-1 ring-white/20">
-                        <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-gray-800 text-[11px] font-bold text-gray-400">
-                          <span className="flex items-center gap-1.5 text-amber-300">
-                            <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                      <div className="absolute left-0 right-0 top-full mt-2 z-[90] rounded-2xl border border-slate-200 dark:border-amber-500/40 bg-white dark:bg-slate-900 shadow-2xl p-2 text-slate-900 dark:text-slate-100 max-h-[380px] overflow-y-auto ring-1 ring-black/5 dark:ring-white/10">
+                        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-[11px] font-bold">
+                          <span className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
+                            <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                             {globalSearch.trim()
                               ? `Matching Rates for "${globalSearch.trim()}" (${searchHints.length} items)`
                               : 'Live Daily Rates Today (Click to select & view rate)'}
                           </span>
-                          <span className="text-[10px] text-amber-400 font-semibold">Wholesale Pakistan</span>
+                          <span className="text-[10px] text-slate-600 dark:text-amber-400 font-semibold">Wholesale Pakistan</span>
                         </div>
 
                         {searchHints.length === 0 ? (
-                          <div className="p-4 text-center text-xs text-gray-400">
+                          <div className="p-4 text-center text-xs text-slate-600 dark:text-slate-300">
                             No exact match for "{globalSearch}". Try typing "ESS", "Energy Storage", "Power Tank", "Longi", "Dyness", or "6kW".
                           </div>
                         ) : (
-                          <div className="divide-y divide-gray-800/60 mt-1">
+                          <div className="divide-y divide-slate-100 dark:divide-slate-800 mt-1.5">
                             {searchHints.map((item, idx) => (
                               <button
                                 key={item.id || idx}
@@ -1270,43 +1270,45 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                                   e.preventDefault();
                                   handleSelectHint(item);
                                 }}
-                                className={`w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-white/10 active:bg-white/15 transition-all text-left cursor-pointer group ${
-                                  activeHintIndex === idx ? 'bg-white/15 ring-1 ring-amber-400' : ''
+                                className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-all text-left cursor-pointer group ${
+                                  activeHintIndex === idx
+                                    ? 'bg-amber-50 dark:bg-amber-950/50 ring-1 ring-amber-400'
+                                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/80 active:bg-amber-50 dark:active:bg-slate-800'
                                 }`}
                               >
                                 <div className="flex items-center gap-2.5 min-w-0 pr-2">
                                   <span
-                                    className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                                    className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider border ${
                                       item.category === 'panel'
-                                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                        ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30'
                                         : item.category === 'inverter'
-                                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                                        ? 'bg-blue-100 text-blue-900 border-blue-300 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30'
                                         : item.category === 'battery'
-                                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                        ? 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30'
                                         : item.category === 'cables_wiring'
-                                        ? 'bg-amber-700/30 text-amber-300 border border-amber-600/30'
-                                        : 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
+                                        ? 'bg-orange-100 text-orange-900 border-orange-300 dark:bg-orange-500/20 dark:text-orange-300 dark:border-orange-500/30'
+                                        : 'bg-violet-100 text-violet-900 border-violet-300 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-500/30'
                                     }`}
                                   >
                                     {item.categoryLabel}
                                   </span>
                                   <div className="min-w-0">
-                                    <div className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 truncate">
+                                    <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 truncate">
                                       {item.fullName}
                                     </div>
-                                    <div className="text-[10px] text-gray-400 truncate flex items-center gap-1.5 mt-0.5">
-                                      <span>{item.brand}</span>
-                                      {item.badge && <span className="text-emerald-400">&bull; {item.badge}</span>}
-                                      {item.unit && <span className="hidden sm:inline">&bull; {item.unit}</span>}
+                                    <div className="text-[11px] text-slate-600 dark:text-slate-300 truncate flex items-center gap-1.5 mt-0.5">
+                                      <span className="font-medium text-slate-700 dark:text-slate-200">{item.brand}</span>
+                                      {item.badge && <span className="font-semibold text-emerald-700 dark:text-emerald-400">&bull; {item.badge}</span>}
+                                      {item.unit && <span className="hidden sm:inline text-slate-500 dark:text-slate-400">&bull; {item.unit}</span>}
                                     </div>
                                   </div>
                                 </div>
 
                                 <div className="shrink-0 text-right pl-2">
-                                  <div className="text-xs sm:text-sm font-extrabold text-amber-400 font-mono group-hover:scale-105 transition-transform">
+                                  <div className="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-300 font-mono group-hover:scale-105 transition-transform">
                                     {item.formattedRate}
                                   </div>
-                                  <div className="text-[10px] font-semibold text-emerald-400 group-hover:text-emerald-300">
+                                  <div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
                                     Select Rate &rarr;
                                   </div>
                                 </div>

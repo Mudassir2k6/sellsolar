@@ -1323,7 +1323,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
                 {/* Direct Selected Rate Spotlight Card */}
                 {selectedDirectRate && (
-                  <div className="mt-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-gray-900 to-gray-900 border-2 border-amber-400/50 shadow-xl backdrop-blur-md">
+                  <div className="mt-3 p-3.5 sm:p-4 rounded-2xl bg-slate-900 border-2 border-amber-400/60 shadow-2xl">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5 mb-1">
@@ -3874,10 +3874,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
             </div>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+          <div className="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 shadow-sm ring-1 ring-gray-200 dark:ring-gray-800">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm text-gray-600">
-                <thead className="bg-gray-50 text-xs font-bold uppercase text-gray-700 border-b border-gray-200">
+              <table className="w-full text-left text-sm text-gray-600 dark:text-gray-300">
+                <thead className="bg-gray-50 dark:bg-gray-800/80 text-xs font-bold uppercase text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">
                   <tr>
                     <th className="px-5 py-4">Brand & Model</th>
                     <th className="px-4 py-4">Category / Type</th>
@@ -3890,60 +3890,60 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                     <th className="px-4 py-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                   {paginatedCatalogItems.map((item) => (
-                    <tr key={item.id} className="hover:bg-gray-50/80 transition-colors">
+                    <tr key={item.id} className="hover:bg-gray-50/80 dark:hover:bg-gray-800/60 transition-colors">
                       <td className="px-5 py-4">
-                        <div className="font-bold text-gray-900">{item.model}</div>
-                        <div className="text-xs text-gray-500">{item.badge}</div>
+                        <div className="font-bold text-gray-900 dark:text-white">{item.model}</div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400">{item.badge}</div>
                       </td>
                       <td className="px-4 py-4">
-                        <span className="inline-block rounded-md bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-700">
+                        <span className="inline-block rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-1 text-xs font-semibold text-gray-700 dark:text-gray-200">
                           {item.brand}
                         </span>
-                        <div className="text-xs text-gray-400 mt-0.5">{item.type}</div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{item.type}</div>
                       </td>
-                      <td className="px-4 py-4 font-medium text-gray-800">
+                      <td className="px-4 py-4 font-medium text-gray-800 dark:text-gray-200">
                         {item.capacity}
                         {item.efficiency && (
-                          <div className="text-xs text-secondary-600">
+                          <div className="text-xs text-secondary-600 dark:text-secondary-400">
                             Eff: {item.efficiency}
                           </div>
                         )}
                       </td>
                       <td className="px-4 py-4">
                         {item.pricePerWattRange && item.pricePerWatt ? (
-                          <span className="font-extrabold text-amber-600">
+                          <span className="font-extrabold text-amber-600 dark:text-amber-400">
                             {item.pricePerWattRange}
                           </span>
                         ) : !item.unitPriceMin ? (
-                          <span className="font-bold text-gray-500">
+                          <span className="font-bold text-gray-500 dark:text-gray-400">
                             {item.trendPercent === 'Rs. N/A' ? 'Rs. N/A' : 'Call for Rate'}
                           </span>
                         ) : (
-                          <span className="font-bold text-primary-600">
+                          <span className="font-bold text-primary-600 dark:text-primary-400">
                             {formatPrice(item.unitPriceMin)}
                           </span>
                         )}
                       </td>
                       <td className="px-4 py-4">
-                        <div className="font-extrabold text-gray-900">
+                        <div className="font-extrabold text-gray-900 dark:text-white">
                           {!item.unitPriceMin
                             ? (item.trendPercent === 'Rs. N/A' ? 'Rs. N/A' : 'Call for Rate')
                             : item.unitPriceMin === item.unitPriceMax
                             ? formatPrice(item.unitPriceMin)
                             : `${formatPrice(item.unitPriceMin)} – ${formatPrice(item.unitPriceMax)}`}
                         </div>
-                        <div className="text-[11px] text-gray-400">{item.warranty}</div>
+                        <div className="text-[11px] text-gray-500 dark:text-gray-400">{item.warranty}</div>
                       </td>
                       <td className="px-4 py-4">
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${
                             item.trend === 'drop'
-                              ? 'bg-emerald-100 text-emerald-700'
+                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
                               : item.trend === 'hot'
-                              ? 'bg-amber-100 text-amber-700'
-                              : 'bg-blue-100 text-blue-700'
+                              ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
+                              : 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
                           }`}
                         >
                           {item.trend === 'drop' && <TrendingDown className="h-3 w-3" />}
@@ -3960,7 +3960,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                               onNavigate('home');
                             }
                           }}
-                          className="rounded-lg bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-600 hover:bg-primary-100 transition-colors"
+                          className="rounded-lg bg-primary-50 dark:bg-primary-950/60 px-3 py-1.5 text-xs font-semibold text-primary-600 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/60 transition-colors cursor-pointer"
                         >
                           View Listings
                         </button>

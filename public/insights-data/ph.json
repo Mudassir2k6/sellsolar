@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "PH",
   "location": "Philippines",
-  "lastUpdated": "2026-12-15T19:53:58+05:00",
-  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
+  "lastUpdated": "2026-12-16T14:05:21+05:00",
+  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, solarboom, solarinstallation, solarsurge",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, solarsurge, levistesolar",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "988K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "179K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarphilippines/"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -233,40 +233,30 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "34K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraffordable/"
-    },
-    {
-      "tag": "#solarboom",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "44K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
-    },
-    {
-      "tag": "#solarinstallation",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "26K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarinstallation/"
     },
     {
       "tag": "#solarsurge",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "47K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
+    },
+    {
+      "tag": "#levistesolar",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "40K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/levistesolar/"
     }
   ],
   "contentIdeas": [

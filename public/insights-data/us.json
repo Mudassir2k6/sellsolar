@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-15T19:53:58+05:00",
-  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
+  "lastUpdated": "2026-12-16T14:05:21+05:00",
+  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarcapacity, solararrays, solarpanel, solarcentury",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarstorage, solarcapacity, solararrays",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "SPR opens new solar panel recycling facility in California",
+      "summary": "Trending solar coverage from pv magazine USA — use this United States topic for your own posts and SEO content.",
+      "source": "pv magazine USA",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdm84TEhtaW1UQ1FvZXJkaWctaURTV2xKWmE0TUx0bV9lVDVfRkt2a2dkNS16S25sNzZPLTU2amNCWF9SbWhwc2JKVTFoSnFHbVJiTnVFdmdrUFZxNTBjZU9sdTBEVGVkeFFDUnRqMm9GM2JYaWJuNWFMTGUyYnNkeTQ1UXFpazA3Yl9CUVR3ZGgyWmVENGhqLWpkM0pEZ0U?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
       "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
       "source": "Department of Energy (.gov)",
@@ -19,25 +31,13 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "The United States Surpasses 300 GW of Installed Solar Capacity in Q3",
-      "summary": "Trending solar coverage from energynews.pro — use this United States topic for your own posts and SEO content.",
-      "source": "energynews.pro",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS2c4azJ3TXF0eUp5czllVkU1TFF1eFZzMm5KMkxMT2hrLUI4eHdsaDhOdUh6dVlubmdGdG0zWlZYb3M0c28tSVhBdDFDeS1KUndSbFZZUHdlaEtGX0MwNTNKRWc4YlhoeWp1T2huN0c2QU1jd0k2QmJHTnEwSDI4aGxHWkZCNUVDcFluYkJCbEtpRE5hbHBab19R?oc=5",
-      "tags": [
-        "#solarcapacity",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-3",
-      "title": "Cyberpunk Vibes Intensify as Sketchy Solar Arrays Sweep the Nation",
-      "summary": "Trending solar coverage from Futurism — use this United States topic for your own posts and SEO content.",
-      "source": "Futurism",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSHlhU3REZ29PQlBfTXhWV2FfMERfOU9UMWRuTEI5SUVUNUlDZ3YxQks4azlpa0pocEt1dzlnWlJ1X1VNN2NuYS1nWmlacDFJWFR2ODdHS0ZDRlNoYVZoTjZjMS1iRThyeDRzUElWejFJMDBlTW1jQzA2dkRvcUZTc2lSWGx3U2NQbkln?oc=5",
+      "title": "X-ELIO locks in 15-year Waters solar and storage deal in Texas, targeting 2027 operations",
+      "summary": "Trending solar coverage from Energies Media — use this United States topic for your own posts and SEO content.",
+      "source": "Energies Media",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYW5weW5rN1piYVExRW15VmR4S1c4TWdack14dnl2d3MtRlVPOUxMMUpNRGw0WnJpZWdzSE1WNWhqVG1UOUV6dW1YenhYekF0R0p1TTJCZWE5aTQ0dVJPQlQyM1pjLUZNOGZpV0JhaHpCb29SU09BbXd2TjFERzhKdw?oc=5",
       "tags": [
-        "#solararrays",
+        "#solarstorage",
         "#solarUSA",
         "#solarenergy"
       ]
@@ -56,23 +56,24 @@
     },
     {
       "id": "tn-5",
-      "title": "NREL Releases Databases of Local Ordinances for Siting Wind and Solar Energy Projects",
-      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
-      "source": "Department of Energy (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOclhiMERWRXFTTWF3cDZZU0QxNXIxMS1jay1Wa2lONFY2SG1ITFdLdVlKMWducmJ0MHY0WlBsdjg2RDU1X09HOGVtczVQd3hGM3FJdGRLRkVHX2ptMFNNMHBwZ29FamFXWlNGdFJaMjhZRjFEUng3ekZzS2x5YnZfOWdnS3dZYk9BZWNEVEs2VV96akJ4ei03X3JLenVFMXNWeVJJYWVabHYzemxTbU14em5FSzI?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarUSA"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "A New Crop of Solar Panels Is the U.S.’s Best Hope of Catching China",
       "summary": "Trending solar coverage from The New York Times — use this United States topic for your own posts and SEO content.",
       "source": "The New York Times",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWXg5WXJhQ29jY2xtUGRWdndidTNUdFlCRi16c201RGpyM0VwdHZvNGN4Y2l0el9ubmxnc0x5dWtmd2JRR01GRHRjSFNuMk9aeXYtYzNvTDR6MW1HWUtNT3E4ZEpZT1lXMW4zT00xRG9UbGI4OHNNbkdUMjFzdHdBWmNKUWhzUWpabDhSMXg5ckZkWVFTRWE5SkVBclA?oc=5",
       "tags": [
         "#solarpanels",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "The United States Surpasses 300 GW of Installed Solar Capacity in Q3",
+      "summary": "Trending solar coverage from energynews.pro — use this United States topic for your own posts and SEO content.",
+      "source": "energynews.pro",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS2c4azJ3TXF0eUp5czllVkU1TFF1eFZzMm5KMkxMT2hrLUI4eHdsaDhOdUh6dVlubmdGdG0zWlZYb3M0c28tSVhBdDFDeS1KUndSbFZZUHdlaEtGX0MwNTNKRWc4YlhoeWp1T2huN0c2QU1jd0k2QmJHTnEwSDI4aGxHWkZCNUVDcFluYkJCbEtpRE5hbHBab19R?oc=5",
+      "tags": [
+        "#solarcapacity",
         "#solarUSA",
         "#solarenergy"
       ]
@@ -144,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "988K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "179K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,17 +215,37 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarusa/"
+    },
+    {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "37K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarstorage",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "33K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarstorage/"
     },
     {
       "tag": "#solarcapacity",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "42K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcapacity/"
@@ -234,30 +255,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "16K+"
+          "posts": "15K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "35K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarcentury",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "35K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcentury/"
     }
   ],
   "contentIdeas": [

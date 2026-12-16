@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-12-15T19:53:58+05:00",
-  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
+  "lastUpdated": "2026-12-16T14:05:21+05:00",
+  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarmarks, solarpanel, solarprojects, solardevelops",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarmarks, solarpanel, solarprojects",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -67,13 +67,14 @@
     },
     {
       "id": "tn-6",
-      "title": "Riyadh Cement Signs 25-Year Solar Energy Purchase Agreement with Samana Energy",
-      "summary": "Trending solar coverage from SaudiGulf Projects — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "SaudiGulf Projects",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNclk2VGpkMWFJUU1EaXF3bFF4al9nZkVQM003QlBCLW9MRE9MbkJEOXVpeFFjU0NiTW8wMnVkeU9CNExkRWpYZmNieEJwcWFmbWZOTjNqZGNza0o2VmJ3MjlKZDRaU3hsU0tKRHYyTmFLZHp6bERjTUhMRmZkOUU5MkhoeEtKQXFTeG9GU2tmMzloMTIxMmJFUnA3X2tnV0ZFTmJJaEJhcGlvUTJOdkFWVUMxb1JLSnJhdWRDWDd3?oc=5",
+      "title": "Oil Giant Saudi Arabia Is Emerging as a Solar Power",
+      "summary": "Trending solar coverage from WSJ — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNXy0xakx5RlVXYWV3MDFuTU9fdkdEeW43QXJGei00WHdZZ1hNY3FfNnVOMXcyY0hkU05COFktM2k4Njd2X04wOFV4MUxNa0NIR3lhNmtCdjZpR0J5WHVpOFYweHZRUFlITUVFVnlFUkNDM2IxWDQ1aE5fdDhJZ0RrdG5TazJZcWt1M3F4bGNiWlg2MkR3LWhheUZ6LUNjQWUzQWc?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarSaudiArabia"
+        "#solarpower",
+        "#solarSaudiArabia",
+        "#solarenergy"
       ]
     }
   ],
@@ -143,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "988K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "179K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsaudiarabia/"
@@ -223,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "29K+"
+          "posts": "30K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmarks/"
@@ -243,20 +244,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "10K+"
+          "posts": "11K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarprojects/"
-    },
-    {
-      "tag": "#solardevelops",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "37K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solardevelops/"
     }
   ],
   "contentIdeas": [

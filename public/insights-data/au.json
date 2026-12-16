@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-12-15T19:53:58+05:00",
-  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
+  "lastUpdated": "2026-12-16T14:05:21+05:00",
+  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarboom, solarhome, solarpanel, solarinstallation",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarboom, solarpanel, solarhome, solarinstallation",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -33,18 +33,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Fresh fraud claims hit Albanese government's solar home battery scheme",
-      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbEk4SHltbnp0NUtWTkszMF80enppUFk1Nkh6T0ZDaUNwQ0o5cXBUNVFTcXU5MzZDTF9SNEUtaUttbzFQMTBWaS1Xb2xWNjFzMWNObG1qdHNENWdobG1UaWhaQW1xbjV2cEgzM1JYUjJIckFSYnJQaFBpaUZ5dl90V0kzanNsY3VwY1lnX21MNmY?oc=5",
-      "tags": [
-        "#solarhome",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "Solar panel waste in perspective",
       "summary": "Trending solar coverage from Australian Geographic — use this Australia topic for your own posts and SEO content.",
       "source": "Australian Geographic",
@@ -56,13 +44,25 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Queensland boosts solar panel and battery recycling capacity",
       "summary": "Trending solar coverage from pv magazine Australia — use this Australia topic for your own posts and SEO content.",
       "source": "pv magazine Australia",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRWFQTGZUUXdDQk95RFY1WV9rcGl2Ulk0Wjg2U1ZqVDZ5ampESHBWUzhxOFdldnRialRld050R1dhQ1JGQ2hMeF9Pd2JHR2JMeV9wMVNiZUFtZk44TFpTNkI4VE9Cd18wc0VDX3JFWHkzSUh5TDBab1pyQXdhLTRxYTE0Yng1VF82YU5Sdjlidk9YTFYyRGJDcGVtVzNzZ0dYRnVQZUp5SVJCYVY2cE9F?oc=5",
       "tags": [
         "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Fresh fraud claims hit Albanese government's solar home battery scheme",
+      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
+      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbEk4SHltbnp0NUtWTkszMF80enppUFk1Nkh6T0ZDaUNwQ0o5cXBUNVFTcXU5MzZDTF9SNEUtaUttbzFQMTBWaS1Xb2xWNjFzMWNObG1qdHNENWdobG1UaWhaQW1xbjV2cEgzM1JYUjJIckFSYnJQaFBpaUZ5dl90V0kzanNsY3VwY1lnX21MNmY?oc=5",
+      "tags": [
+        "#solarhome",
         "#solarAustralia",
         "#solarenergy"
       ]
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "988K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "179K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
@@ -226,10 +226,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
+    },
+    {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "36K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
       "tag": "#solarhome",
@@ -242,21 +252,11 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarhome/"
     },
     {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "35K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
       "tag": "#solarinstallation",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "26K+"
+          "posts": "25K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarinstallation/"

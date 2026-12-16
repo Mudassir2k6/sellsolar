@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2026-12-15T19:53:58+05:00",
-  "lastUpdatedLabel": "15 Dec 2026, 7:53 pm PKT",
+  "lastUpdated": "2026-12-16T14:05:21+05:00",
+  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarusers, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarusers",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Important information for people waiting for solar panel and battery price cuts in South Africa",
+      "summary": "Trending solar coverage from MyBroadband — use this South Africa topic for your own posts and SEO content.",
+      "source": "MyBroadband",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQamFVTlJlX2ZNSG5GcHI3MGtELUZHUFB5UVJqQW4xNy12U0N2LXllcWM3RjRvbGpWNlo5SDNhbURPbEdmUlg3ZGZBZDdLbF9RWmpVaF9kZURlekZRXzlod1BiaGU2SXBnWnRERk9rcGEyN0s5aW95Y256LUJJbXZLY0pPTy14TndaZXBEZ2Q1dXhIdGFVcW40el9qNU1jdmZBOXFhdDZIcDNaU2FBRENiTjBUVV84YTJ6amNYN3Exb2kySV95UkZBQmNQVnZYYXlwbEF6aDdKczZWWENHZFE?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarSouthAfrica",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "South Africa- and India-focused solar energy firm receives new funding",
       "summary": "Trending solar coverage from Engineering News — use this South Africa topic for your own posts and SEO content.",
       "source": "Engineering News",
@@ -19,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "SOUTH AFRICA: Students gain employment in solar energy through innovative program",
       "summary": "Trending solar coverage from MissionNewswire — use this South Africa topic for your own posts and SEO content.",
       "source": "MissionNewswire",
@@ -27,18 +39,6 @@
       "tags": [
         "#solarenergy",
         "#solarSouthAfrica"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "Eskom chair doesn’t understand why solar users won’t register with Nersa",
-      "summary": "Trending solar coverage from The Citizen — use this South Africa topic for your own posts and SEO content.",
-      "source": "The Citizen",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcnB3M3pLeGtHdDdQbEJyTkVzTWdFVGpWN1pQV3hmTVo0S3V0Wm9yZHlHQ1NrQXB6ckhSRjJxODR2bzdBeGlQcU9ybEVxYUJJNlRaOEplcnZYUTU1akJSRGF5aFNJSTJtRHJTNjNkenJ5MnNuR2p2Q29FSUR2NlBMWDlxUS10SG5aMFlPb0hBdy1HZzRoYmh3dzVEeGtHSV9HV0VZQQ?oc=5",
-      "tags": [
-        "#solarusers",
-        "#solarSouthAfrica",
-        "#solarenergy"
       ]
     },
     {
@@ -67,12 +67,12 @@
     },
     {
       "id": "tn-6",
-      "title": "The 339-year-old town known for wine and the longest main street in South Africa now hosts one of the country’s only solar panel manufacturers",
-      "summary": "Trending solar coverage from MyBroadband — use this South Africa topic for your own posts and SEO content.",
-      "source": "MyBroadband",
-      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNSlg2MGdCUUttQUJoNndxd1pVMkVJS2RnZVJTZGliVThxLUlVS3k5NDd3TmJFOGNyVFRNV2xqWFAxV2tJMmJhamhOYzBVbndYWS15d3BMZTVqNXd6UnkzeFJpeDBKd2Uyenl1WXRNbDRSTFFVdnNsV3d4TXBpN21qTUVXYVZvaTNYclZscFl5ZDVRY1V2NDljeUZXTF9Wd2hqa3pwQkl2S3l6TU01ZzRBSUFwYWVwZEtJVGNXV1NTY2VEZktfZE5XN2tic3FTLTk3cmpPMVduZVNnWEdEYnhPb1hJVEd2T1pVSVk2dkQ5MTIxTmdVd2ZQZ1hJWk9COVpDVUJuYzc2Vmh2YmQwX20xWWFOVnhMWkRmMDlN?oc=5",
+      "title": "Eskom chair doesn’t understand why solar users won’t register with Nersa",
+      "summary": "Trending solar coverage from The Citizen — use this South Africa topic for your own posts and SEO content.",
+      "source": "The Citizen",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcnB3M3pLeGtHdDdQbEJyTkVzTWdFVGpWN1pQV3hmTVo0S3V0Wm9yZHlHQ1NrQXB6ckhSRjJxODR2bzdBeGlQcU9ybEVxYUJJNlRaOEplcnZYUTU1akJSRGF5aFNJSTJtRHJTNjNkenJ5MnNuR2p2Q29FSUR2NlBMWDlxUS10SG5aMFlPb0hBdy1HZzRoYmh3dzVEeGtHSV9HV0VZQQ?oc=5",
       "tags": [
-        "#solarpanel",
+        "#solarusers",
         "#solarSouthAfrica",
         "#solarenergy"
       ]
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "988K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "179K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,30 +214,30 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsouthafrica/"
-    },
-    {
-      "tag": "#solarusers",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "21K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarusers/"
     },
     {
       "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarusers",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "22K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarusers/"
     }
   ],
   "contentIdeas": [

@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-16T14:05:21+05:00",
-  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
+  "lastUpdated": "2026-12-17T06:16:27+05:00",
+  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solargrowth",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solargrowth, solarmanufacturing",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,18 +20,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Beyond automation: How AI-powered quality intelligence is redefining solar panel manufacturing in India",
-      "summary": "Trending solar coverage from Express Computer — use this India topic for your own posts and SEO content.",
-      "source": "Express Computer",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObi1UeGtqMlQ4UmhxWlVHREF0b0JpWWtYSFpSRXF4ZlhQSTdlSUVpc3dOYnQ1VjM4WFBLUGZoVW9QZWY0cl9xc2lGVWFzMHdpa0NXek5NRGtWNUgxMTJ3bHJNRWRfZXoyY2FVM0RoRTk4b3Zoa3I2M2U0eXNyQVotTHEtRlJsRVlHT1FlVmtnV1NRMHlqVTd5eS1jQUVVMl96elJNaWdfekRaTjc2VUc2ZE5IOWRWa05ienVzNnFyMGlYQUNTQVZzdlJ6QW94Uk9JZTVnY1B5ZTBoNkNDMGdIQktRZ3k2UGlS?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "Solar panel makers seek one-year extension for importing Chinese cells",
       "summary": "Trending solar coverage from Business Standard — use this India topic for your own posts and SEO content.",
       "source": "Business Standard",
@@ -43,11 +31,23 @@
       ]
     },
     {
+      "id": "tn-3",
+      "title": "Beyond automation: How AI-powered quality intelligence is redefining solar panel manufacturing in India",
+      "summary": "Trending solar coverage from Express Computer — use this India topic for your own posts and SEO content.",
+      "source": "Express Computer",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObi1UeGtqMlQ4UmhxWlVHREF0b0JpWWtYSFpSRXF4ZlhQSTdlSUVpc3dOYnQ1VjM4WFBLUGZoVW9QZWY0cl9xc2lGVWFzMHdpa0NXek5NRGtWNUgxMTJ3bHJNRWRfZXoyY2FVM0RoRTk4b3Zoa3I2M2U0eXNyQVotTHEtRlJsRVlHT1FlVmtnV1NRMHlqVTd5eS1jQUVVMl96elJNaWdfekRaTjc2VUc2ZE5IOWRWa05ienVzNnFyMGlYQUNTQVZzdlJ6QW94Uk9JZTVnY1B5ZTBoNkNDMGdIQktRZ3k2UGlS?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
       "id": "tn-4",
-      "title": "IIT Kharagpur advances research in solar energy, battery storage and alternative fuels",
-      "summary": "Trending solar coverage from Manufacturing Today India — use this India topic for your own posts and SEO content.",
-      "source": "Manufacturing Today India",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE42ZUZuVmY2Z0swalR2NmM1Y2JYV3NfTjM1anlrZWdJdmRJZlZKNHF1cHVZOU56eTl1WXBuUkV3b0JIR2pzRkdFemFTQWlpUHRiSmxxbnQ2bmphSDFJYW5rQ2dwMS1LUVBvdWxOT1c3WGVuTDZTYzVfQThUOA?oc=5",
+      "title": "Luminous looks to expand solar energy push through Sunrisers Hyderabad association",
+      "summary": "Trending solar coverage from SportsMint Media — use this India topic for your own posts and SEO content.",
+      "source": "SportsMint Media",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOGhxMngzZkx2blN6T1Q1NGl5WG1wRGNBZ2x1LTlrSVI2ZF9ocElfR3dBdy11bm8zcVQwU1Z6MkIwZlZxbkl5Q3gtQzl2LS0zallmOWwzSWkwTUxaVzg5V1MtTTB5cW1GbUFScDc3Ti1qUHhENm9QS2FKeFVNTTM1b3JwU2J1Y0tyRTloR2tvN3M1RnFDVzFLcW4ybFp1MGw4bFU5a2ZRWGlrMXVSdnBJMQ?oc=5",
       "tags": [
         "#solarenergy",
         "#solarIndia"
@@ -55,14 +55,13 @@
     },
     {
       "id": "tn-5",
-      "title": "Tamil Nadu may generate 13.8 lakh tonnes of solar panel waste by 2050, with up to 6.29 lakh tonnes enteri",
-      "summary": "Trending solar coverage from The Times of India — use this India topic for your own posts and SEO content.",
-      "source": "The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMihgNBVV95cUxQOXpwRnBYMmhSX3BZdkVQMmRDeWNPcHNhS2xfV2ZVWWJITmlveUZ3TEliVmtNTk5wTlphVTM1WUozWVViYXJ1VjFmUDNjeWlkYTZYTHpLOGlmTmJzYktqMGY0dWphUmdOTlJuLW1nV0ZKMnVfV18yOXZhTUt0c2dCbWJkQnNXSUN6OFVvR1JuZkNsU2labEVhWHllMnVVS0Y2THJycGJZNTJ0U1BSVTYxRmFwVWxxZ2ZyRTlSVjBwcDJtX0ZTSUlQVExDczF6QVpCd2FjSFBqZUM5c1ZuYnVsXy13OVJobWJNSWpiNDVXX3YxdWpvWldENm9vdkpvNTdKVlNOd1d0RFVDOTl6YVJRRHJUckN5V2haODFybl8zSzN3akFvbUFaeVRUdGxXWF9iSG1kb2NWSlF2eTVNQTlWUjVEd0laOURRTlJ1QW9uR2EzQzZOU1VYMG04Y2hGaFIwUTJBRFphOEs3aGh2SlU0SFNvd29lYVQzUW45Z0ZHUVNUekNPMGfSAYsDQVVfeXFMUFg4WGotVHVRbWxtd0FOdVkyTE9IcFZtdktWWkt6OHdWWGVnU0pNdlhXUDZSc1ZxTWR4eHRLdnBkNnE3UTBSa0FHZXVZUlpWaTlrVDlGY2tHTl9INXZKbUFyQ19JQjRCejltb0xYOW9HX1l1bFhkSUF3MEM4MXYwYmE3cENRZEpKUF9rUDhtNS01ZlZEUFNCX2ZPTmM2ZjNvVDVBU2xTbm80TWV0MENxaVZmTmJtZXJwbHBmcGZFTjVWY2Q1dTc4NGJrWDFzX05pVDdsUE82VjBKRXM3Ym93eG1WRnB1Y1NTeDNJQy1CRzR3UXdJMlRoOVcwZW5sRVBuejZvNVdsbXVTTmV0QmoxN2Z4UndMZ3ZqTldoS2RiNTVPaG9iM3hMSnJmcy1ETWlBTEFmUWFOSzJVcHMtR1ZVZ0ppVTR0d2tCVEZsdzFGbWdEaGhzNTFiSml0YzBBVFRJZFBVLXNXeUJwWmFjenU2Y2tMSGZhSFNFMDJnU2MxVVkxWHBvM2VrcjBWYjA?oc=5",
+      "title": "IIT Kharagpur advances research in solar energy, battery storage and alternative fuels",
+      "summary": "Trending solar coverage from Manufacturing Today India — use this India topic for your own posts and SEO content.",
+      "source": "Manufacturing Today India",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE42ZUZuVmY2Z0swalR2NmM1Y2JYV3NfTjM1anlrZWdJdmRJZlZKNHF1cHVZOU56eTl1WXBuUkV3b0JIR2pzRkdFemFTQWlpUHRiSmxxbnQ2bmphSDFJYW5rQ2dwMS1LUVBvdWxOT1c3WGVuTDZTYzVfQThUOA?oc=5",
       "tags": [
-        "#solarpanel",
-        "#solarIndia",
-        "#solarenergy"
+        "#solarenergy",
+        "#solarIndia"
       ]
     },
     {
@@ -144,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "178K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -194,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarindia/"
@@ -224,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -238,6 +237,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
+    },
+    {
+      "tag": "#solarmanufacturing",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "11K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarmanufacturing/"
     }
   ],
   "contentIdeas": [

@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2026-12-16T14:05:21+05:00",
-  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
+  "lastUpdated": "2026-12-17T06:16:27+05:00",
+  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, renewablecapacity, solarpanel",
   "trendingNews": [
@@ -43,10 +43,10 @@
     },
     {
       "id": "tn-4",
-      "title": "Solar Energy in Egypt: Dr. Iman Mustafa Reveals Opportunities for a Green Transition, Storage Challenges, and Technology Localization",
-      "summary": "Trending solar coverage from صوت الإمارات — use this Egypt topic for your own posts and SEO content.",
-      "source": "صوت الإمارات",
-      "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNanpNVkdZb3lBU3d6eWVGZ2ZJWUxpVDZoRFN5RHNWcGtXRHlja25hQm0xLTUtb290Y1RhcTFCbEYzZ25RVDdvQld6Y3QwdVJ6NDNxenA3YzQyZERSbVpjbERXbHpZS3M0SVozS2EtdkgxZll0WXMyOWJoazc5VVFSU0RzM1NoQTdaS2l5Rkhybnl6ZkNBcTRqclhQQVd3Rkt6M0trTno3R2Y1WkU3MXRldWVOQkY2WFJBckFqR0ZMRVJDV0ZSYVd1anlyclhrRFVEdkY3RUVRRzFUekFZazZHUTlCbGRWRE1kTkxPN0pyMmVFWUM4QmVHYWJGM0RxVzFwUDQ1dEZXV2J0TDZFQV9MUlVHZHFONGpIUVpOR3Z0Yk9vZw?oc=5",
+      "title": "Africa’s Unseen Solar Energy Revolution",
+      "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
+      "source": "CleanTechnica",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -65,13 +65,14 @@
     },
     {
       "id": "tn-6",
-      "title": "Africa’s Unseen Solar Energy Revolution",
-      "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
-      "source": "CleanTechnica",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
+      "title": "Egypt pilots solar-panel shade for crops as heat, water shortages squeeze farmers",
+      "summary": "Trending solar coverage from Yahoo — use this Egypt topic for your own posts and SEO content.",
+      "source": "Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRlBWdld3TmVlSndhcmp1cUM0eV9kRE9QTzZXYWx1VE4yR0d2LTRuSHRpMzdYdk9kekFmSG40eXA5LUJpZ2czNGlMVFAwUVlSMWt5aUlYbERqVFZ5dE1uTkx3amQ2RGZ5V0JCVDBpcTVzRXF1NFNSd2JMMGtRbmtSNU1aODdxX1lESlpUOVZ0YzFhZ2s?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarEgypt"
+        "#solarpanel",
+        "#solarEgypt",
+        "#solarenergy"
       ]
     }
   ],
@@ -141,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -171,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "178K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -191,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -201,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -211,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaregypt/"
@@ -221,7 +222,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "16K+"
+          "posts": "15K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/renewablecapacity/"

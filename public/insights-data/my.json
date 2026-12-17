@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "MY",
   "location": "Malaysia",
-  "lastUpdated": "2026-12-16T14:05:21+05:00",
-  "lastUpdatedLabel": "16 Dec 2026, 2:05 pm PKT",
+  "lastUpdated": "2026-12-17T06:16:27+05:00",
+  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solargrid, solarsavings, solarpanel",
   "trendingNews": [
@@ -20,6 +20,17 @@
     },
     {
       "id": "tn-2",
+      "title": "Johor eyes additional 5GW of solar energy by 2031 to meet data centre demand",
+      "summary": "Trending solar coverage from The Edge Malaysia — use this Malaysia topic for your own posts and SEO content.",
+      "source": "The Edge Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rVFBGUjNVZnhoaUxXUzIwWHFxSGpZUnR6MFU3Y1B6UlUxRmp6YVprMm5LMTA0Uk1CYkhmS0hkN1FGV3U2UEZDbll4bXAwY0VS?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarMalaysia"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "TM Advances Malaysia’s Renewable Energy Goals Through 4.3 MWp Solar Project",
       "summary": "Trending solar coverage from Telecom Review Asia — use this Malaysia topic for your own posts and SEO content.",
       "source": "Telecom Review Asia",
@@ -31,26 +42,14 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Johor eyes additional 5GW of solar energy by 2031 to meet data centre demand",
-      "summary": "Trending solar coverage from The Edge Malaysia — use this Malaysia topic for your own posts and SEO content.",
-      "source": "The Edge Malaysia",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rVFBGUjNVZnhoaUxXUzIwWHFxSGpZUnR6MFU3Y1B6UlUxRmp6YVprMm5LMTA0Uk1CYkhmS0hkN1FGV3U2UEZDbll4bXAwY0VS?oc=5",
+      "id": "tn-4",
+      "title": "Singapore Grants Two Companies To Import Solar Energy From Malaysia",
+      "summary": "Trending solar coverage from BusinessToday Malaysia — use this Malaysia topic for your own posts and SEO content.",
+      "source": "BusinessToday Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSTdzRXZGVXNYVUpqbXphU1lmOUF1ZmY2ZWVpSVBQUVJzRUZiNElFeVlVczFVZlJ6NDB5WmpfdlE1N1B6RV9nWjJJUm5Yb245bUFPZ0dHcTlxVDZWR3p0ME9LSWxodUxlRWNycXNSZXpJMWwxT2pFQkZ0eVdTZEI3YmFKM2N2YnI3S0thajFoZFd3MlVGN0RVYkQ1bXdNRGZFYnBaNlhid0lnUUN2UkFyOURn?oc=5",
       "tags": [
         "#solarenergy",
         "#solarMalaysia"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "Solar, grid and energy storage must be integrated to ensure electricity supply security",
-      "summary": "Trending solar coverage from The Malaysian Reserve — use this Malaysia topic for your own posts and SEO content.",
-      "source": "The Malaysian Reserve",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWUFCM0dwd1luM0tDRFRDMDRHSVpfblZhd3VIcExKVE4zQkVmT0FUV0tEVXFNSGs2cmc4M2owRG5vQXFJekczUlRYVlpsQnR0aFFXUVJUV204Tk1NOUJiSzlTb2NrSzlkSWhRLUtCeXhxaVhKXzBsVm91a3p3MWFUcDJnS2R5Y3BaNkRXeU5DdWVvYmFRWm04VWROd1R6bjZvNGg4RzRwcHpENWZzVlJHNW9lbE42Zi11aXl6S0N5QW11ZF9IUWVNMlJn?oc=5",
-      "tags": [
-        "#solargrid",
-        "#solarMalaysia",
-        "#solarenergy"
       ]
     },
     {
@@ -66,13 +65,14 @@
     },
     {
       "id": "tn-6",
-      "title": "Singapore Grants Two Companies To Import Solar Energy From Malaysia",
-      "summary": "Trending solar coverage from BusinessToday Malaysia — use this Malaysia topic for your own posts and SEO content.",
-      "source": "BusinessToday Malaysia",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSTdzRXZGVXNYVUpqbXphU1lmOUF1ZmY2ZWVpSVBQUVJzRUZiNElFeVlVczFVZlJ6NDB5WmpfdlE1N1B6RV9nWjJJUm5Yb245bUFPZ0dHcTlxVDZWR3p0ME9LSWxodUxlRWNycXNSZXpJMWwxT2pFQkZ0eVdTZEI3YmFKM2N2YnI3S0thajFoZFd3MlVGN0RVYkQ1bXdNRGZFYnBaNlhid0lnUUN2UkFyOURn?oc=5",
+      "title": "Solar, grid and energy storage must be integrated to ensure electricity supply security",
+      "summary": "Trending solar coverage from The Malaysian Reserve — use this Malaysia topic for your own posts and SEO content.",
+      "source": "The Malaysian Reserve",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWUFCM0dwd1luM0tDRFRDMDRHSVpfblZhd3VIcExKVE4zQkVmT0FUV0tEVXFNSGs2cmc4M2owRG5vQXFJekczUlRYVlpsQnR0aFFXUVJUV204Tk1NOUJiSzlTb2NrSzlkSWhRLUtCeXhxaVhKXzBsVm91a3p3MWFUcDJnS2R5Y3BaNkRXeU5DdWVvYmFRWm04VWROd1R6bjZvNGg4RzRwcHpENWZzVlJHNW9lbE42Zi11aXl6S0N5QW11ZF9IUWVNMlJn?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarMalaysia"
+        "#solargrid",
+        "#solarMalaysia",
+        "#solarenergy"
       ]
     }
   ],
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "988K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "178K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmalaysia/"
@@ -222,7 +222,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrid/"

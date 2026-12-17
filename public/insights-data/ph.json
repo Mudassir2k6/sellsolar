@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "PH",
   "location": "Philippines",
-  "lastUpdated": "2026-12-17T06:16:27+05:00",
-  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
+  "lastUpdated": "2026-12-18T04:19:10+05:00",
+  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, levistesolar, solarsurge, solarboom",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, levistesolar, solarboom",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -43,24 +43,24 @@
     },
     {
       "id": "tn-4",
-      "title": "Marcos pushes affordable solar panel loans to lower household electricity bills",
-      "summary": "Trending solar coverage from thechronicle.com.ph — use this Philippines topic for your own posts and SEO content.",
-      "source": "thechronicle.com.ph",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdnpSVVVtSVgyS3RNR3VkRTktLVR3b2NEel9ZX1J4NkJUQUNBUGx5VHpEQk5XQUVlbS15X0JUUG5RUHZqNG5GbjU0R0RYbGRrTzdOMmJCTlJkUVIyaU90QXhfcjBpQWcyZjhMRjRXOEZFVDBCal9EOHhrUGlvXzNoWU5IVXlUWldJaXltME9ycHMtUk1VOEtxeWlqOWk3YjFMWTJZc0l3Rm11UGtm?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarPhilippines",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Marcos taps state lenders to make rooftop solar affordable",
       "summary": "Trending solar coverage from Inquirer.net — use this Philippines topic for your own posts and SEO content.",
       "source": "Inquirer.net",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUlJ4dnMyV19VYUFyLVo2QjlncTlQNDhGREU4MTFzQXlheDFCczJFbmp3X2N4ZERnVGJWUVJxY2x3UDNQbEtwRjl1SWlFd3NFbm9sYjdXUjFwQU5wZW9RZTltTU9UVjh0TXZZRktaMUdkQUR0aFJBbG5ZbkJZNWRuS3RFWXNKdDZiYzVpYlpsdkxWUk92dENQNjhDS1PSAaIBQVVfeXFMTy10TGQyZUxfSnRZUmdFVERYdU9oQUw4bWJjLXc1WHV4UFhFMGNiTnRCVW9oVlV5SjJGamQwZEE4bHppY1NTSm1xNmpXdEg5WlJLdWx5ZkNQMjZBOEoyalRkS29pNVR2MUVaMjc5NzhEazczTFZ4UFhaNFRSRFhJdUk2Yk40eFRQVEF2UVNrLVpVYklucVJMS0lkVFQzMXpyR1BR?oc=5",
       "tags": [
         "#solaraffordable",
+        "#solarPhilippines",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Marcos pushes affordable solar panel loans to lower household electricity bills",
+      "summary": "Trending solar coverage from thechronicle.com.ph — use this Philippines topic for your own posts and SEO content.",
+      "source": "thechronicle.com.ph",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdnpSVVVtSVgyS3RNR3VkRTktLVR3b2NEel9ZX1J4NkJUQUNBUGx5VHpEQk5XQUVlbS15X0JUUG5RUHZqNG5GbjU0R0RYbGRrTzdOMmJCTlJkUVIyaU90QXhfcjBpQWcyZjhMRjRXOEZFVDBCal9EOHhrUGlvXzNoWU5IVXlUWldJaXltME9ycHMtUk1VOEtxeWlqOWk3YjFMWTJZc0l3Rm11UGtm?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarPhilippines",
         "#solarenergy"
       ]
@@ -249,21 +249,11 @@
       "searchUrl": "https://www.instagram.com/explore/tags/levistesolar/"
     },
     {
-      "tag": "#solarsurge",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "46K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
-    },
-    {
       "tag": "#solarboom",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"

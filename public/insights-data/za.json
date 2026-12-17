@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2026-12-17T06:16:27+05:00",
-  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
+  "lastUpdated": "2026-12-18T04:19:10+05:00",
+  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarusers, solartechnology",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarusers, solartechnology, solarinputs",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,6 +21,18 @@
     },
     {
       "id": "tn-2",
+      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
+      "summary": "Trending solar coverage from TaiyangNews — use this South Africa topic for your own posts and SEO content.",
+      "source": "TaiyangNews",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSUozS1k4ZzdTYjhFZmJxN1NnWHhsbVFxN3hhQk5GZnVKaGE2Y2xoZVBXRHNMOWxyaDRFVUo2SzVleGxGNUEzVGJ3Z1JSWUxtY01qR2hMVmFaNTU1enU4TTFyaWJrOVZMb0NqZVk1SHEwOEU0TEVrel9SaDhDZ01tc2prNzM5c2EyckZhd2hrVVVkTFpCdjQ3TTFYNkxtY0lpZXhkYURieWRBTGRlUmtwUHZxQ2lRMVY1OTY3RE9Tb1BLaUQ2U2dLYk5fcWJIc1c0OXc?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarSouthAfrica",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "South Africa- and India-focused solar energy firm receives new funding",
       "summary": "Trending solar coverage from Engineering News — use this South Africa topic for your own posts and SEO content.",
       "source": "Engineering News",
@@ -31,7 +43,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "SOUTH AFRICA: Students gain employment in solar energy through innovative program",
       "summary": "Trending solar coverage from MissionNewswire — use this South Africa topic for your own posts and SEO content.",
       "source": "MissionNewswire",
@@ -42,7 +54,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "Eskom chair doesn’t understand why solar users won’t register with Nersa",
       "summary": "Trending solar coverage from The Citizen — use this South Africa topic for your own posts and SEO content.",
       "source": "The Citizen",
@@ -54,23 +66,11 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "Ecoprogetti breathes new life into solar panel factory in South Africa",
-      "summary": "Trending solar coverage from Green Building Africa — use this South Africa topic for your own posts and SEO content.",
-      "source": "Green Building Africa",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRzhrZUIwa2d0V25SR19jQXFoU1NLR0RXdWZUX216OFhEdW94N3hzZmdvNkdVeTVLZEZqZmpPUTluQV82TkpVWWxPSTdmeXVMeUc5eFQtenJwS3I3VzAyRkE1WlFNMGh1aEJkRnFUWjdfWUVFQW9EQWw2VnBQZlM0aE9JVTZicTZyQzdjbmlPYWV3dVlaQ05UNURITzJqNWFkRVYxaFNidHd5UEk2Mnc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarSouthAfrica",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-6",
-      "title": "A visit to a solar panel graveyard reveals new uses rising from waste",
-      "summary": "Trending solar coverage from Daily Maverick — use this South Africa topic for your own posts and SEO content.",
-      "source": "Daily Maverick",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUU9PWW9jMVFCNE5Uc3NtM2RwejRqS3EtNEMwQzF1SjdZeFdLWmJyWGRyZ3dTaEJSeldvbElxSW1ydTJBYXFMUGRWcU9mcEJPZktEUWRiT0JpUmxtcTJJZ1lIdU02eDV1UnU1R29NM3ZzSjBTRnR0Q3lFNTFiaGJQQ3NRcGtaQk1PNGltLV9KU3BaZTVCVGxTV2pud1BGSWNaQWdJSmlyLWZ2NC05TnBPY0ZLNGVHdw?oc=5",
+      "title": "Warning to solar panel users in South Africa, and Facebook under siege",
+      "summary": "Trending solar coverage from BusinessTech — use this South Africa topic for your own posts and SEO content.",
+      "source": "BusinessTech",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU1k3R29XU3Q3ZU9fUUhYVjhVMGk5X01ENUhIUm00N00yV1FCZkNucm50Q3Uta1N4Z3ZmYkY0OTlyQjRENWp1ZmpmUTlYOVBjbERUNHZ4QlYwUk1hZWZKTEZPQXlIR3NnMjk2dkU5SUZ6V1Etc1UxU1ZQUlU4VTU1dURrVlVsQ1FHWnhpT2YyM2o2NjFJYmljcElIVTgtbHlaejIwS1p5eGlWMktCQ2c0cGZfUnJsSDJVbGc?oc=5",
       "tags": [
         "#solarpanel",
         "#solarSouthAfrica",
@@ -248,6 +248,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solartechnology/"
+    },
+    {
+      "tag": "#solarinputs",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "27K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinputs/"
     }
   ],
   "contentIdeas": [

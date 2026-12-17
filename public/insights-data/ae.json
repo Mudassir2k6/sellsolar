@@ -2,24 +2,13 @@
   "version": 2,
   "countryCode": "AE",
   "location": "United Arab Emirates",
-  "lastUpdated": "2026-12-17T06:16:27+05:00",
-  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
+  "lastUpdated": "2026-12-18T04:19:10+05:00",
+  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarpanel, solarexpands, solarstocks, solarplans, solarapproves",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "UAE expresses interest in investing in Nepal’s hydropower and solar energy sectors",
-      "summary": "Trending solar coverage from myRepublica — use this United Arab Emirates topic for your own posts and SEO content.",
-      "source": "myRepublica",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYld2b1RCYjd2Y0RuczRmaEc0RXpwVW9uRUpWazBQcXZLd3F6NUN2RWZXbmoxN2VMUFBuZnVOY1pRS1RKTnk5M2Vpd05oa3h6ZUNYUnB0X0daRXdDTjFwM1VScGFqNUllRVR1Y0d5Rm1FRmhyaGJvSlpDMTVKd3BMd2hnY3IwanpPeWdiQmpwaUV4LV83NlNUdkVFb2N3a2VZS0htdV9Ha2xLV1R2VkMwWkhwdWpRZzlHbHRpZ2FPSEFmcjlWWnp1UWl3?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarUAE"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "ZAKH launches full-cycle solar panel, BIPV manufacturing facility in UAE",
       "summary": "Trending solar coverage from Renewables Now — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "Renewables Now",
@@ -28,6 +17,17 @@
         "#solarpanel",
         "#solarUAE",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "UAE expresses interest in investing in Nepal’s hydropower and solar energy sectors",
+      "summary": "Trending solar coverage from myRepublica — use this United Arab Emirates topic for your own posts and SEO content.",
+      "source": "myRepublica",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYld2b1RCYjd2Y0RuczRmaEc0RXpwVW9uRUpWazBQcXZLd3F6NUN2RWZXbmoxN2VMUFBuZnVOY1pRS1RKTnk5M2Vpd05oa3h6ZUNYUnB0X0daRXdDTjFwM1VScGFqNUllRVR1Y0d5Rm1FRmhyaGJvSlpDMTVKd3BMd2hnY3IwanpPeWdiQmpwaUV4LV83NlNUdkVFb2N3a2VZS0htdV9Ha2xLV1R2VkMwWkhwdWpRZzlHbHRpZ2FPSEFmcjlWWnp1UWl3?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUAE"
       ]
     },
     {

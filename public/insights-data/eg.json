@@ -2,13 +2,24 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2026-12-17T06:16:27+05:00",
-  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
+  "lastUpdated": "2026-12-18T04:19:10+05:00",
+  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, renewablecapacity, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, renewablecapacity, solarpanel, solartriumph",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Egypt launches LE 12.5B financing initiative to expand industrial solar energy",
+      "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egypt Today",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUjRkZlRpYnV0LWNaQldjMUQ2QWZCNGdBMndNQTNFWTlFQ1VCblhCVnVHcDdGWDZvdjFLSHRmMGFDMjdIaDhXY0dJSkRDVW94N2M2TDFuTkEtaVB0ZEpSZ2MwcWxDQkFhMXlJMzhScXlfZFcxQTJVcEhCVFRLaE52M2hkeHZiVFF2dXRlcWpuQk1PcEFFZllLUkt5TG1JcnVGWTJ6TVUwMnVlcHBxdlE?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Egypt crosses a renewable capacity threshold as the private sector dominates solar and wind",
       "summary": "Trending solar coverage from energynews.pro — use this Egypt topic for your own posts and SEO content.",
       "source": "energynews.pro",
@@ -20,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "Egypt targets 7,000 factories under solar energy expansion plan",
       "summary": "Trending solar coverage from Fast Company Middle East — use this Egypt topic for your own posts and SEO content.",
       "source": "Fast Company Middle East",
@@ -31,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "Egypt Moves to Power 7,000 Factories with Solar Energy",
       "summary": "Trending solar coverage from Egyptian Streets — use this Egypt topic for your own posts and SEO content.",
       "source": "Egyptian Streets",
@@ -42,22 +53,11 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "Africa’s Unseen Solar Energy Revolution",
       "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
       "source": "CleanTechnica",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "IDSC's report: Egypt ranks among top 3 African markets for new solar energy additions",
-      "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egypt Today",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQek5QcS1RUEpNaFFUbFNESk1JbVB2TGZRSEg5WjNoNDhRVWxwOUpJNFVRWWl1REZYbHY2MmJaYXN6NnE4SHcyeERfZnoxdlVWTmJobS1NYWNRVzNkaG1aQldpMlJKemRldjdMck1xMXVtNWNiZkVmdGoyRDJ5dUNsNUQ4LWhhUlhfUk9hMWxkZ21tdGZ3MVFNaHhRUlRTdw?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -236,6 +236,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solartriumph",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "39K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solartriumph/"
     }
   ],
   "contentIdeas": [

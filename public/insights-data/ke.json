@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-12-17T06:16:27+05:00",
-  "lastUpdatedLabel": "17 Dec 2026, 6:16 am PKT",
+  "lastUpdated": "2026-12-18T04:19:10+05:00",
+  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -214,16 +214,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarkenya/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     }
   ],
   "contentIdeas": [

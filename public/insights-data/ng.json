@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-12-18T04:19:10+05:00",
-  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
+  "lastUpdated": "2026-12-19T04:18:54+05:00",
+  "lastUpdatedLabel": "19 Dec 2026, 4:18 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarboom",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarboom, solarproduction",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,29 +21,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Nigeria Spends N247.67bn on Solar Panel Imports in 3 months as China Supplies 93 Per Cent",
-      "summary": "Trending solar coverage from Legit.ng — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Legit.ng",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTFVmS0J5SUw2MllBM0c4ZmRpVDNBVTZMMk02cFRhbjlDdDU5N0MydjZQamdBSUNkOFFZZHNnMWZVaGk1R3BTdmQ1ellGaDlxcnpnT241Y1FUX0tWb2FIaXNQdlJoVGZVQWRrWml4RlEzakZHZTZQMHBsRUJsdHZpOWZoWjFuRTItNTFRdTFfakx1T3NyZjR3MjBpT2o3RmttQ0t5SzRkcnNnQUxNeXJfZmhBN2dncGd2YjV5Z2xKVEozUWloS1hJWA?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarNigeria",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "SLOT boss urges greater investment in solar energy",
-      "summary": "Trending solar coverage from Punch Newspapers — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Punch Newspapers",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBBOG11ZVd4WjJQa3FFVjl4MVQ0Z2l3SC1na0tCTXI5SlZXUzhraS1idzJJa0VoNF80dTFvYnlVX19xLVZ1RnE0c19NdHJja0R1QXZTTjhOa0tHRWk2bWl6eUpCWWhvNDJMb0dBQUNHYlZBaXBTTExIUGFGaw?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarNigeria"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "Nigeria shelved solar panel import ban but households still can’t afford to leave the grid",
       "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
       "source": "TheCable",
@@ -55,24 +32,49 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "Fire Guts Lagos Warehouse Of Solar Energy Company",
-      "summary": "Trending solar coverage from The Whistler Newspaper — use this Nigeria topic for your own posts and SEO content.",
-      "source": "The Whistler Newspaper",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBsUnVCb0Exdkd1a2MzN0d0cHNrbDJ3UU1DWEhSVS1LcUtiQlpkTFYtZjVfOVJkZnVHWEhwa21URlJ4NGZyU2h0S0Rtcjg4aDVJQ1BPSFpTQkx0dHl2b0V5bVpaV0NNNG9Bci1KTzU5UlhmV0JGYlhtQjFJWlBYdw?oc=5",
+      "id": "tn-3",
+      "title": "In Nigeria, Solar Panels Are the New Wedding Gift",
+      "summary": "Trending solar coverage from Bloomberg — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNMHh2dHRfZGlxRDFZMzc1SDBxMnIxRGlkMlRtZnhnZG9QZjNfeVFxR1VHbnNlS3F5WTZRRkE2N2dhUlRaNFR3eXJOOWNqMEhFZ0RYNG9WbGtrQ1lGN1pHbjhYUW80TTNzRW1ScXR2OUUyaUwwRXFHTGQ3SWxrSzM0TWJwTnN0TFFVVTFoZHUya1E0UU51bTB4dXV6VEwyZUtTMF95Z3hXSmgxV1NUMmRBZnoyN2dfcnBIdzUxS0F5OWxZNk9TZWc?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarNigeria"
+        "#solarpanels",
+        "#solarNigeria",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
+      "title": "Nigeria Spends N247.67bn on Solar Panel Imports in 3 months as China Supplies 93 Per Cent",
+      "summary": "Trending solar coverage from Legit.ng — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Legit.ng",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTFVmS0J5SUw2MllBM0c4ZmRpVDNBVTZMMk02cFRhbjlDdDU5N0MydjZQamdBSUNkOFFZZHNnMWZVaGk1R3BTdmQ1ellGaDlxcnpnT241Y1FUX0tWb2FIaXNQdlJoVGZVQWRrWml4RlEzakZHZTZQMHBsRUJsdHZpOWZoWjFuRTItNTFRdTFfakx1T3NyZjR3MjBpT2o3RmttQ0t5SzRkcnNnQUxNeXJfZmhBN2dncGd2YjV5Z2xKVEozUWloS1hJWA?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarNigeria",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Solar Panel Imports Jump 169% As Nigerians Seek Alternatives To Grid",
+      "summary": "Trending solar coverage from LEADERSHIP Newspapers — use this Nigeria topic for your own posts and SEO content.",
+      "source": "LEADERSHIP Newspapers",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZjhkWnQ5SjhORzg1dmh1UlZMT1FrQmJ6ZzRmd2VLLWlteVhzbWFZSzhYU3NkMkIwOHI5NHB1UzhwR3JMU2RTN01jeE9rby1hdS1zUXRhUWx3aVIwUDRWM2RXa1E5WEU0bURQM0tNRzVCb0xhbUw3RmFVNHg3TXFqRUJfNVZJaTRrWGlZVHpGS3dlOU5v?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarNigeria",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-6",
-      "title": "In Nigeria, Solar Panels Are the New Wedding Gift",
-      "summary": "Trending solar coverage from Bloomberg.com — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNMHh2dHRfZGlxRDFZMzc1SDBxMnIxRGlkMlRtZnhnZG9QZjNfeVFxR1VHbnNlS3F5WTZRRkE2N2dhUlRaNFR3eXJOOWNqMEhFZ0RYNG9WbGtrQ1lGN1pHbjhYUW80TTNzRW1ScXR2OUUyaUwwRXFHTGQ3SWxrSzM0TWJwTnN0TFFVVTFoZHUya1E0UU51bTB4dXV6VEwyZUtTMF95Z3hXSmgxV1NUMmRBZnoyN2dfcnBIdzUxS0F5OWxZNk9TZWc?oc=5",
+      "title": "Nigeria's solar boom faces cost and policy barriers",
+      "summary": "Trending solar coverage from DW.com — use this Nigeria topic for your own posts and SEO content.",
+      "source": "DW.com",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDQtN0RRNGFEcUNmX2hlR1k4UVFqLTVTOXpMYndJSE5kbUJpT1BGTHN2aVA3WmJLVVl4bEl1aml0M2syU1RuLW8wOXNuRUJjRlgxQVRuTnJHQWpfM1pkcUVMczItaGtxcmVRNFM3UUl1aUFMWkgzck5BcXNOYndOU0tNdks0dlpFTG1V0gGLAUFVX3lxTE9TeHBpcklCSGtxczlybjlJREdmdDV1SEVyN0o0ZGJSY0ZTWlhkZ0hmUER2cHY2aGdGSmphNVVYQ3c0cWs2WXo5UzhFQmlWQTB1cHhnUWJQLW43Vm1ZSGE0SzdwMFRhekNlWWFqZjAxamExTjdUOWszS0ZtbDVNNDBuM0RISVJoMm84X2s?oc=5",
       "tags": [
-        "#solarpanels",
+        "#solarboom",
         "#solarNigeria",
         "#solarenergy"
       ]
@@ -144,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "990K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -214,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarnigeria/"
@@ -224,7 +226,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -238,6 +240,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
+    },
+    {
+      "tag": "#solarproduction",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "37K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarproduction/"
     }
   ],
   "contentIdeas": [

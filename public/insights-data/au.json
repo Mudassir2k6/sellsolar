@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-12-18T04:19:10+05:00",
-  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
+  "lastUpdated": "2026-12-19T04:18:54+05:00",
+  "lastUpdatedLabel": "19 Dec 2026, 4:18 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarboom, solarhome, solarwaste",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarboom, solarwaste",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -69,12 +69,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Fresh fraud claims hit Albanese government's solar home battery scheme",
-      "summary": "Trending solar coverage from ABC News & Headlines – Australian Broadcasting Corporation — use this Australia topic for your own posts and SEO content.",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbEk4SHltbnp0NUtWTkszMF80enppUFk1Nkh6T0ZDaUNwQ0o5cXBUNVFTcXU5MzZDTF9SNEUtaUttbzFQMTBWaS1Xb2xWNjFzMWNObG1qdHNENWdobG1UaWhaQW1xbjV2cEgzM1JYUjJIckFSYnJQaFBpaUZ5dl90V0kzanNsY3VwY1lnX21MNmY?oc=5",
+      "title": "Global Warming and Solar Panel Performance in Australia",
+      "summary": "Trending solar coverage from Energy Matters — use this Australia topic for your own posts and SEO content.",
+      "source": "Energy Matters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcjRReXM1VnlrWWZZTXgxUXBzdTJONTBVRVF3YTl6OEJ0NHI5dHRKTERYWG83ekpiS0lZWjRrbG1xRTU5bGRkY29PYUNpMjhoVjZOdGtrLUhhbUUwU3cxaXF5NGpJWDgwZHJsZ1JFX1FvNW1RTlVrS3RlS0FuNDM5MmpjbUxXRlp6ZExZbEhOam1KSG1BWl9xRTM0WlZMUQ?oc=5",
       "tags": [
-        "#solarhome",
+        "#solarpanel",
         "#solarAustralia",
         "#solarenergy"
       ]
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "990K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
@@ -226,7 +226,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -240,16 +240,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
-    },
-    {
-      "tag": "#solarhome",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "23K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarhome/"
     },
     {
       "tag": "#solarwaste",

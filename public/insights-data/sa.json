@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-12-18T04:19:10+05:00",
-  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
+  "lastUpdated": "2026-12-19T04:18:54+05:00",
+  "lastUpdatedLabel": "19 Dec 2026, 4:18 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarmarks, solarpanel, solarprojects",
   "trendingNews": [
@@ -43,17 +43,6 @@
     },
     {
       "id": "tn-4",
-      "title": "Solar Energy: Myths, facts, and challenges",
-      "summary": "Trending solar coverage from IQAir — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "IQAir",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1zejdYWTRvMDkyaGM0aDBBTjlZVUZ3WGV6NDhsZDZYdGNUSXd5NElOOTlOU2I3WGFfc2ZQaGJqLWxBeDlwNzdRZUk4SXQ1WUU5V09XNWdaVTU3SmV6RDk2Tjk4MElHYU5uU2FvbjlPQjVSRWxzRGNXMg?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSaudiArabia"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "War disruption erodes Gulf solar panel imports",
       "summary": "Trending solar coverage from Arabian Gulf Business Insight | AGBI — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "Arabian Gulf Business Insight | AGBI",
@@ -62,6 +51,17 @@
         "#solarpanel",
         "#solarSaudiArabia",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Solar Energy: Myths, facts, and challenges",
+      "summary": "Trending solar coverage from IQAir — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "IQAir",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1zejdYWTRvMDkyaGM0aDBBTjlZVUZ3WGV6NDhsZDZYdGNUSXd5NElOOTlOU2I3WGFfc2ZQaGJqLWxBeDlwNzdRZUk4SXQ1WUU5V09XNWdaVTU3SmV6RDk2Tjk4MElHYU5uU2FvbjlPQjVSRWxzRGNXMg?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSaudiArabia"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "990K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsaudiarabia/"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "29K+"
+          "posts": "30K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmarks/"
@@ -233,7 +233,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

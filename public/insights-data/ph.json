@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "PH",
   "location": "Philippines",
-  "lastUpdated": "2026-12-18T04:19:10+05:00",
-  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
+  "lastUpdated": "2026-12-19T04:18:54+05:00",
+  "lastUpdatedLabel": "19 Dec 2026, 4:18 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, levistesolar, solarboom",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solaraffordable, levistesolar, solarboom, solarsurge",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -55,14 +55,13 @@
     },
     {
       "id": "tn-5",
-      "title": "Marcos pushes affordable solar panel loans to lower household electricity bills",
-      "summary": "Trending solar coverage from thechronicle.com.ph — use this Philippines topic for your own posts and SEO content.",
-      "source": "thechronicle.com.ph",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdnpSVVVtSVgyS3RNR3VkRTktLVR3b2NEel9ZX1J4NkJUQUNBUGx5VHpEQk5XQUVlbS15X0JUUG5RUHZqNG5GbjU0R0RYbGRrTzdOMmJCTlJkUVIyaU90QXhfcjBpQWcyZjhMRjRXOEZFVDBCal9EOHhrUGlvXzNoWU5IVXlUWldJaXltME9ycHMtUk1VOEtxeWlqOWk3YjFMWTJZc0l3Rm11UGtm?oc=5",
+      "title": "Anker SOLIX brings solar energy storage products to Philippines",
+      "summary": "Trending solar coverage from BusinessWorld — use this Philippines topic for your own posts and SEO content.",
+      "source": "BusinessWorld",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNejd3bktFYlZYM2pBVTh3UklhMm85YjRsdWxrNmJ6RVNUTlR6NTYwcnBqR01QWENQTXp0N0NTWnJrcWdhb1oySENpb2pRa2ZjOHg2QkpoRHVQWTB1dEFYSXAxR3dMVXBMWUFld29fQ0ZJdEUwQjZqaGFBRVhCWWxXMURZa2RabmZFdVlXajhlS3RVWE9wSkY3ZU96SmdJZGVlRkR3WWZRM2ZFSFB6MFZienl4QjJ1aTRScnc?oc=5",
       "tags": [
-        "#solarpanel",
-        "#solarPhilippines",
-        "#solarenergy"
+        "#solarenergy",
+        "#solarPhilippines"
       ]
     },
     {
@@ -143,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "990K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -213,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarphilippines/"
@@ -223,7 +222,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -233,7 +232,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "34K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraffordable/"
@@ -253,10 +252,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "43K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
+    },
+    {
+      "tag": "#solarsurge",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "47K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarsurge/"
     }
   ],
   "contentIdeas": [

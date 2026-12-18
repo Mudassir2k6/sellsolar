@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-18T04:19:10+05:00",
-  "lastUpdatedLabel": "18 Dec 2026, 4:19 am PKT",
+  "lastUpdated": "2026-12-19T04:18:54+05:00",
+  "lastUpdatedLabel": "19 Dec 2026, 4:18 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarpanel, solarmovement",
   "trendingNews": [
@@ -67,12 +67,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Yukon Conservation Society wants to bring 'guerilla solar' movement north",
-      "summary": "Trending solar coverage from CBC — use this Canada topic for your own posts and SEO content.",
-      "source": "CBC",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPODVJQXZsS0UtNTFVQU9NY05ObkphWDhfUEtKN291aHdzTlZpUFczMXdoZm91N3pnT1JZUjJ3S2J4dXJ4NXk3bE9FVjBzUzRMSEh5dkhQemtWTFZBMklSbjdJSGczWDNXOThKbTJOZHhzb25uczloT010b05ETG5KbWFoeTdkVk42WEVsY1ExYk9WZHZBbWFHZVlhTml5dnBrUWRGTXVEQ1d1bVBtUVFKaUFicUp3NmdWd2c?oc=5",
+      "title": "Alberta government touts Oct. 1 launch of $14 solar panel recycling fee, landfill ban",
+      "summary": "Trending solar coverage from Toronto Star — use this Canada topic for your own posts and SEO content.",
+      "source": "Toronto Star",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOZHM0TThVbGdYQnM3QkJlZzA1b1o0cG5lZGgyUTF6OWhtOEtlczRlX3c0SFNKUW5tcVdyU3VLaWphUHBZSk9uejBIX3VkbExKcVQ5eS1Zc3pVemdJRWlHN0Fzb3UwbU9NM3ZtX2t4N3lHeWVMRUNEdUEyeEQ4TXdSZDlxWG5tVVZXNzRrS0YzOWRJV3Q5ZWpWcEk1SENlUnhvQ1dWZ2tKcU1QbG0teXZVazFHUmJqQWlTNlNqMlNWNWhqSkxtTU9SUm9sWGVuYTZzYThVSnlNV3BHYTZuMUpIWGpBZ2J0X2VINjF4ZWtLRVhlblhVczRnU2E1S0hWNjhiWEUwQndaWQ?oc=5",
       "tags": [
-        "#solarmovement",
+        "#solarpanel",
         "#solarCanada",
         "#solarenergy"
       ]
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "990K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcanada/"
@@ -224,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

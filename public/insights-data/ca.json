@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-19T04:18:54+05:00",
-  "lastUpdatedLabel": "19 Dec 2026, 4:18 am PKT",
+  "lastUpdated": "2026-12-20T03:44:17+05:00",
+  "lastUpdatedLabel": "20 Dec 2026, 3:44 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarpanel, solarmovement",
   "trendingNews": [
@@ -31,6 +31,18 @@
     },
     {
       "id": "tn-3",
+      "title": "Manitoba solar panel project could create 8,000 jobs, First Nations group says",
+      "summary": "Trending solar coverage from Global News — use this Canada topic for your own posts and SEO content.",
+      "source": "Global News",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcnVJNURXRWhvQ1hpb3VuWWdnZTJieVFrM0pHcHk0OERzOEVHendWNXpFUDVXSkdVbFdzUGxmLUZWWkF3eUQ5ZUhRM0JLT2NOWkQyZHJ1V3d2Q1E1cFBMaW9QYjhLdUVzVEJhZFdhaFBjLWFjVFVNbHN6RFhscnJ0TnhyNm51dw?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarCanada",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
       "title": "Opinion: Solar panel recycling fee just more UCP obstruction",
       "summary": "Trending solar coverage from Yahoo News Canada — use this Canada topic for your own posts and SEO content.",
       "source": "Yahoo News Canada",
@@ -42,23 +54,11 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Alberta introduces $14 solar panel recycling fee, landfill ban",
-      "summary": "Trending solar coverage from Global News — use this Canada topic for your own posts and SEO content.",
-      "source": "Global News",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92MHlLY0ZnM2dNQVhBczJKdU1LYUtWUVNJS2NSLVRZRUpRN3ZCdkRGWmFSWWg1MElIS1NrVEZteHBDY3k5QjRVclhOVG9QOUZPcmNoTUpvSnRKWU9nX3Q3cGMtUlpqN1VNcmYwTHJNbjdobG1MOUhKbThn?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarCanada",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-5",
-      "title": "Alberta launches solar panel recycling program",
-      "summary": "Trending solar coverage from RealAgriculture — use this Canada topic for your own posts and SEO content.",
-      "source": "RealAgriculture",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZG5ZSnVmSlRwOWNvWHpQT3BTczdlTzVIWXE1VFd4ODdiME1JNUpISzFheTFzRzhDX2g3ZE9kSUZrc3J1a19HcUF4dEVyN1AyUURsb2tpbEp6R2VCblg3Q0lPUlltdXA4aTZ6SEZhV2dUZkVMREo1Mmg4emoyVWJ4dnJsMG1UWlNDQlM0bWN6dDY?oc=5",
+      "title": "New Alberta solar panel fee has opaque costing",
+      "summary": "Trending solar coverage from REMI Network - Real Estate Management Industry Network — use this Canada topic for your own posts and SEO content.",
+      "source": "REMI Network - Real Estate Management Industry Network",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTlBsUm82YzhvaEdhci1MTlQzcVVCTkRqTG5tRlZFTEJhdlFyUWIxS0Z2cWhWT1kwdWtLaTJTLXVKMEp1eHQtVzhvNzFqOGdJSUVqR092R2ZoNXdmcFJTLXdqdWhBcndJUG84VVlXbmlMWC1FRm9sLVIzMnFSbmFTTncxb1BjU3RLbGtlOA?oc=5",
       "tags": [
         "#solarpanel",
         "#solarCanada",
@@ -67,10 +67,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Alberta government touts Oct. 1 launch of $14 solar panel recycling fee, landfill ban",
-      "summary": "Trending solar coverage from Toronto Star — use this Canada topic for your own posts and SEO content.",
-      "source": "Toronto Star",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOZHM0TThVbGdYQnM3QkJlZzA1b1o0cG5lZGgyUTF6OWhtOEtlczRlX3c0SFNKUW5tcVdyU3VLaWphUHBZSk9uejBIX3VkbExKcVQ5eS1Zc3pVemdJRWlHN0Fzb3UwbU9NM3ZtX2t4N3lHeWVMRUNEdUEyeEQ4TXdSZDlxWG5tVVZXNzRrS0YzOWRJV3Q5ZWpWcEk1SENlUnhvQ1dWZ2tKcU1QbG0teXZVazFHUmJqQWlTNlNqMlNWNWhqSkxtTU9SUm9sWGVuYTZzYThVSnlNV3BHYTZuMUpIWGpBZ2J0X2VINjF4ZWtLRVhlblhVczRnU2E1S0hWNjhiWEUwQndaWQ?oc=5",
+      "title": "Alberta launches solar panel recycling program",
+      "summary": "Trending solar coverage from RealAgriculture — use this Canada topic for your own posts and SEO content.",
+      "source": "RealAgriculture",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZG5ZSnVmSlRwOWNvWHpQT3BTczdlTzVIWXE1VFd4ODdiME1JNUpISzFheTFzRzhDX2g3ZE9kSUZrc3J1a19HcUF4dEVyN1AyUURsb2tpbEp6R2VCblg3Q0lPUlltdXA4aTZ6SEZhV2dUZkVMREo1Mmg4emoyVWJ4dnJsMG1UWlNDQlM0bWN6dDY?oc=5",
       "tags": [
         "#solarpanel",
         "#solarCanada",
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "990K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "184K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "494K+"
+          "posts": "492K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcanada/"
@@ -224,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -234,7 +234,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "30K+"
+          "posts": "29K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmovement/"

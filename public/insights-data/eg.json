@@ -2,68 +2,47 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2026-12-20T03:44:17+05:00",
-  "lastUpdatedLabel": "20 Dec 2026, 3:44 am PKT",
+  "lastUpdated": "2026-12-21T04:01:47+05:00",
+  "lastUpdatedLabel": "21 Dec 2026, 4:01 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, rooftopsolar, solarbess, solarafrica, solarbreakthrough, solarwind",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Egypt launches LE 12.5B financing initiative to expand industrial solar energy",
-      "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egypt Today",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUjRkZlRpYnV0LWNaQldjMUQ2QWZCNGdBMndNQTNFWTlFQ1VCblhCVnVHcDdGWDZvdjFLSHRmMGFDMjdIaDhXY0dJSkRDVW94N2M2TDFuTkEtaVB0ZEpSZ2MwcWxDQkFhMXlJMzhScXlfZFcxQTJVcEhCVFRLaE52M2hkeHZiVFF2dXRlcWpuQk1PcEFFZllLUkt5TG1JcnVGWTJ6TVUwMnVlcHBxdlE?oc=5",
+      "title": "Egypt installs 800 MW of solar in 2025",
+      "summary": "Trending solar coverage from pv magazine Global — use this Egypt topic for your own posts and SEO content.",
+      "source": "pv magazine Global",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQVE5WjR5Sy1KalV0WGZKbjZMT0pHZjJEWVU3VGk3cHdmaWZqSGlxdENwUm5hVTE5bHNRXzB3ZVNQemtXcnZheXZpT25MbEh4Nk0yRkhaZ3VneDg3VURaNmgwYndRcm1TbkxGOFhrV1pOdENORm5aUUw5VmVjd3NBenAtZWs?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarEgypt"
+        "#solarEgypt",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-2",
-      "title": "Egypt targets 7,000 factories under solar energy expansion plan",
-      "summary": "Trending solar coverage from Fast Company Middle East — use this Egypt topic for your own posts and SEO content.",
-      "source": "Fast Company Middle East",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcG5TMnpLb2QwVERMU0hzLWM5QlVVaXdUQ1pCbTVscHJseFd3QnRVbUtYUW9JU2JtbVVGOWU0cnlRU0lEbHhxaU5jWk1Fc2ZXaDBuYWw5bm82TWcyblVIbThkVGJJVHR1MjlXcWtDRy1hLW11RVhUdzRrWE0zb3JhNWVQVk4yN3E1VDlOZ3NDQkNvTjN2bGRtbXd3?oc=5",
+      "title": "Industry Ministry launches 14% financing for factory rooftop solar",
+      "summary": "Trending solar coverage from EnterpriseAM — use this Egypt topic for your own posts and SEO content.",
+      "source": "EnterpriseAM",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcUp0am5HMUgyLXUxNU9Cc3h1M2RqcXktTkRxdUJNX2ZnUFQwM29kOWRzbzBjbTBvNWxwMHI5eFRyOEpjdFgtaFJqRnpvWDZXWWM5S3Z5RTBoVV9sVHo1dzdDbVNuOG13d2ZhelZ4WE1Na1pZSkxBelhCUFhsSGRRa01UR05zRTlaS0ZIaE83Z3R5YmhoeU1PNkluSlBzaVZYUnhGTzJ4MmNaUQ?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarEgypt"
+        "#rooftopsolar",
+        "#solarEgypt",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-3",
-      "title": "Egypt Moves to Power 7,000 Factories with Solar Energy",
-      "summary": "Trending solar coverage from Egyptian Streets — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egyptian Streets",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaVBaSjRqTnJONE1ybTZ0N2hPOFAxUDFDSE02eGRET0c4dy01N2NhUV8zRzlPdjd5WXZ3cmVFX3hzS1VwTF9kc2ZXbkVqTDlFVjNoMnBmSG1CUHNjTHQtcG1CYzB0NjZ4TEdxRXJZRjFab0xRcXpnekZhZzlBMkFhVXJ2VGNhVnBIdE1GQnR5YnNjWFFybUhxUw?oc=5",
+      "title": "Egypt Approves 1 GW Solar With 600 MWh BESS Project",
+      "summary": "Trending solar coverage from megaproject.com — use this Egypt topic for your own posts and SEO content.",
+      "source": "megaproject.com",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbjhnWnhIQ3BydHQ0RWRRZFFEaGY1TnFzaFptUW1XM0JlQkpMeUhxMm5RcHFwakk0YlB4VVNQNzZpQkI0OTlyeUluc1VmZDZfRk1EYU56R2ZqUnVhbng4TURfZWRUZDJOcDBVNWRQYjlSMGRmdmxPNE9VOG92RElaRmxhQ0xYRUhvbVF1QTlLN01YNENfRXc?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarEgypt"
+        "#solarEgypt",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-4",
-      "title": "Africa’s Unseen Solar Energy Revolution",
-      "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
-      "source": "CleanTechnica",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "Egypt Green Energy: Chinese solar energy projects help improve lives in rural areas with unstable power supplies",
-      "summary": "Trending solar coverage from CGTN — use this Egypt topic for your own posts and SEO content.",
-      "source": "CGTN",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE53NU8tbUVkM3hXS3dSbF92b0RlRzU5bm8teERLZERVaXkzdWtXZmIxMkZ0dHJWY3JDSG8wRmtIOFRzenFEbm43YkhuU3E5bEU1Z010MVZqUmVDX2pGWGhBVkZjZ1lRaTVwVDBDMnV5d2FjSWVQN2dscQ?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "Rooftop Revolution: Solar Energy Is Reshaping Egypt’s Oil and Gas Future",
       "summary": "Trending solar coverage from Egypt Oil & Gas — use this Egypt topic for your own posts and SEO content.",
       "source": "Egypt Oil & Gas",
@@ -71,6 +50,30 @@
       "tags": [
         "#solarenergy",
         "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-5",
+      "title": "Egypt removes requirements for citizens installing rooftop solar panels",
+      "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egypt Today",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbnlvT3NLQVROalVsUlNGNVZ0YTBIbWt5cmpSTk5wT0s2dUNYX3lyeUs0cTdUNnFUY2s2cGRua3lOVXcyZGNBMm9tY2xWT0ZYNmNncDdvN2VBaHV6YUFYMEFaN1R1eWtqWW4tZDBKWGhrWDlMVjdsaFRZdmJKcjZqR1BTQ3JEb3RHQ3hYVlh1RmFsLVFMUVRQN3lvcWh3ZWpsbHZtc2xuamVHRGk5UHRzOW1YOVEyQQ?oc=5",
+      "tags": [
+        "#solarpanels",
+        "#solarEgypt",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "SWREL, Hassan Allam JV bags $560 million Egypt solar, BESS EPC project",
+      "summary": "Trending solar coverage from ET EnergyWorld — use this Egypt topic for your own posts and SEO content.",
+      "source": "ET EnergyWorld",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTG0wZVhmdlVWbFc4UF9YNm1jb2tlbk9fOXc2dzBLLVdhRWhRRjM0V2lLZDgtVjdfeFQtbGJCdElWQUgyZ0JCVlc0VmxWOWxaYll3SzMyaG9sR25rS2NsM2NKamIwVEVEaW9EcXVVY1lGTDE5YzBaMXpqMldoVXlNQ0c1cXpQU3lfVWdRMFV5R0l3VW1LMVNuMEFSLWdBbUlaQXh6NEVVTHFEaC1YRVpuSThiYlhnV2p6LWhRNXFLOFZvbEVZcFJ4LUdNa1bSAdIBQVVfeXFMT1pCZDU0UnNQY0dYd0JsRWtMQ0ZjNGZ0eTBUQkU1Yzk0dGJLem9HV3lxTEF1UHJWNzZIVGJzcnN6T2g4QkdUak5neUstcG9rbjE4VDZTeTE5Zk95V2pSRzFjMGVTMkRSZTZ4dV90RUt1RjlPWVVxUWRZSkF6RUotSWFQTTVUX3IxQ1AzZFRKQzFJYlUwbGhhRE10Ui14dHpzd3NjNGRtTmlOdEFzakNfME51UktuczNDMG52OUZkNGQxVmdtZkNLQmlnUmtjSkdBa3ZB?oc=5",
+      "tags": [
+        "#solarbess",
+        "#solarEgypt",
+        "#solarenergy"
       ]
     }
   ],
@@ -170,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "184K+"
+          "posts": "178K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -190,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -200,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "492K+"
+          "posts": "488K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -210,20 +213,60 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaregypt/"
     },
     {
-      "tag": "#solarpanel",
+      "tag": "#rooftopsolar",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "16K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+      "searchUrl": "https://www.instagram.com/explore/tags/rooftopsolar/"
+    },
+    {
+      "tag": "#solarbess",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "35K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarbess/"
+    },
+    {
+      "tag": "#solarafrica",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "21K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarafrica/"
+    },
+    {
+      "tag": "#solarbreakthrough",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "35K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarbreakthrough/"
+    },
+    {
+      "tag": "#solarwind",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "23K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarwind/"
     }
   ],
   "contentIdeas": [

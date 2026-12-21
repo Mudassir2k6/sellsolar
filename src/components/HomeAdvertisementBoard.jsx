@@ -241,9 +241,13 @@ export default function HomeAdvertisementBoard({ onNavigate, configOverride }) {
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <Megaphone className="h-3.5 w-3.5 text-amber-500" />
             <span>Partner advertisements</span>
-            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] normal-case text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <button
+              type="button"
+              onClick={() => setFormOpen(true)}
+              className="rounded-full bg-emerald-100 hover:bg-emerald-200 px-2 py-0.5 text-[10px] normal-case text-emerald-700 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 dark:text-emerald-300 transition-colors cursor-pointer"
+            >
               Advertise here — free launch slots
-            </span>
+            </button>
           </div>
           <div className="flex items-center gap-3">
             <button

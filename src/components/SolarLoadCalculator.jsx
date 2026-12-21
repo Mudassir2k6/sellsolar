@@ -115,6 +115,7 @@ export default function SolarLoadCalculator({
   // Apply Preset
   const handleApplyPreset = (presetId) => {
     setActivePreset(presetId);
+    setCustomAppliances([]);
     const preset = LOAD_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
 
@@ -398,10 +399,23 @@ Active Appliances: ${activeItems.length} items (${activeItems.map((a) => `${a.qu
 --------------------------------------------------
 Calculated at SellSolar.pk`;
 
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(summary);
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText(summary);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* ignore clipboard error */
     }
   };
 
@@ -480,7 +494,7 @@ Calculated at SellSolar.pk`;
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-extrabold uppercase text-primary-400">
-                        {preset.targetSystem.split(' ')[0]} kW
+                        {preset.targetSystem}
                       </span>
                       {isSelected && <Check className="h-3 w-3 text-primary-400" />}
                     </div>

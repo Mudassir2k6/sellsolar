@@ -435,7 +435,7 @@ export const LOAD_PRESETS = [
     name: '3 - 5 Marla Small Home (3 - 4 kW)',
     subtitle: 'Fans, Lights, Fridge, TV & 0.5 HP Pump',
     description: 'Typical setup with basic household appliances and no heavy daytime AC load.',
-    targetSystem: '3.2 kW - 4.2 kW Hybrid',
+    targetSystem: '3.2 - 4.2 kW',
     appliances: {
       fan_ac: { quantity: 4, watts: 75, dayHours: 7, nightHours: 5 },
       light_led_12w: { quantity: 8, watts: 12, dayHours: 2, nightHours: 5 },
@@ -453,7 +453,7 @@ export const LOAD_PRESETS = [
     name: '5 - 10 Marla Medium Home (5 - 6 kW)',
     subtitle: '1x 1.5-Ton Inverter AC, Fridge, 5 Fans, Pump & TV',
     description: 'Balanced middle-class family home with one inverter AC running in summer afternoons and nights.',
-    targetSystem: '6 kW Hybrid / On-Grid',
+    targetSystem: '5 - 6 kW',
     appliances: {
       fan_ac: { quantity: 5, watts: 75, dayHours: 7, nightHours: 6 },
       light_led_12w: { quantity: 10, watts: 12, dayHours: 2, nightHours: 5 },
@@ -469,11 +469,29 @@ export const LOAD_PRESETS = [
     }
   },
   {
+    id: 'commercial_office',
+    name: 'Commercial Shop / Office (8 - 10 kW)',
+    subtitle: 'Daytime ACs, Computers, Lighting & Cameras',
+    description: 'Daytime business load optimized for maximum direct solar utilization with minimal battery backup.',
+    targetSystem: '8 - 10 kW',
+    appliances: {
+      light_led_12w: { quantity: 14, watts: 12, dayHours: 9, nightHours: 0 },
+      light_led_tube: { quantity: 6, watts: 24, dayHours: 9, nightHours: 0 },
+      fan_ac: { quantity: 4, watts: 80, dayHours: 9, nightHours: 0 },
+      ac_inverter_1_5ton: { quantity: 2, watts: 900, dayHours: 8, nightHours: 0 },
+      computer_pc: { quantity: 4, watts: 200, dayHours: 8, nightHours: 0 },
+      laptop_charger: { quantity: 3, watts: 65, dayHours: 8, nightHours: 0 },
+      fridge_inverter: { quantity: 1, watts: 100, dayHours: 10, nightHours: 0 },
+      wifi_router: { quantity: 1, watts: 15, dayHours: 12, nightHours: 12 },
+      cctv_system: { quantity: 1, watts: 50, dayHours: 12, nightHours: 12 }
+    }
+  },
+  {
     id: 'large_home',
     name: '10 Marla - 1 Kanal Villa (10 - 12 kW)',
     subtitle: '2-3x Inverter ACs, 2 Fridges, Pump, 8 Fans',
     description: 'Spacious home or joint family villa with multiple ACs, freezer, heavy pumps, and full load support.',
-    targetSystem: '10 kW - 12 kW 3-Phase Net-Metered',
+    targetSystem: '10 - 12 kW 3-Phase',
     appliances: {
       fan_ac: { quantity: 8, watts: 75, dayHours: 7, nightHours: 5 },
       light_led_12w: { quantity: 18, watts: 12, dayHours: 2, nightHours: 6 },
@@ -492,24 +510,6 @@ export const LOAD_PRESETS = [
       computer_pc: { quantity: 1, watts: 200, dayHours: 4, nightHours: 1 },
       laptop_charger: { quantity: 2, watts: 65, dayHours: 4, nightHours: 3 }
     }
-  },
-  {
-    id: 'commercial_office',
-    name: 'Commercial Shop / Office (8 - 10 kW)',
-    subtitle: 'Daytime ACs, Computers, Lighting & Cameras',
-    description: 'Daytime business load optimized for maximum direct solar utilization with minimal battery backup.',
-    targetSystem: '8 kW - 10 kW On-Grid / Hybrid',
-    appliances: {
-      light_led_12w: { quantity: 14, watts: 12, dayHours: 9, nightHours: 0 },
-      light_led_tube: { quantity: 6, watts: 24, dayHours: 9, nightHours: 0 },
-      fan_ac: { quantity: 4, watts: 80, dayHours: 9, nightHours: 0 },
-      ac_inverter_1_5ton: { quantity: 2, watts: 900, dayHours: 8, nightHours: 0 },
-      computer_pc: { quantity: 4, watts: 200, dayHours: 8, nightHours: 0 },
-      laptop_charger: { quantity: 3, watts: 65, dayHours: 8, nightHours: 0 },
-      fridge_inverter: { quantity: 1, watts: 100, dayHours: 10, nightHours: 0 },
-      wifi_router: { quantity: 1, watts: 15, dayHours: 12, nightHours: 12 },
-      cctv_system: { quantity: 1, watts: 50, dayHours: 12, nightHours: 12 }
-    }
   }
 ];
 
@@ -524,6 +524,8 @@ export const PAKISTAN_SOLAR_PARAMS = {
     ongrid: 115000,   // Rs 115k - 125k per kW turnkey with net-metering
     hybrid_lithium: 165000, // Rs 165k - 185k per kW turnkey with LiFePO4
     hybrid_tubular: 135000, // Rs 135k - 145k per kW with tubular batteries
-    offgrid: 140000    // Rs 140k per kW
+    offgrid: 140000,   // Rs 140k per kW baseline
+    offgrid_lithium: 155000, // Off-grid with LiFePO4 (no green meter)
+    offgrid_tubular: 127000  // Off-grid with tubular lead-acid
   }
 };

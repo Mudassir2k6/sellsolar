@@ -331,45 +331,44 @@ export default function AdvertiseHereForm({ isOpen, onClose }) {
             </label>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
-              Your name
-              <input
-                value={contactName}
-                readOnly={Boolean(accountName)}
-                aria-readonly={Boolean(accountName)}
-                title={accountName ? 'Taken from your account' : undefined}
-                onChange={(e) => setContactName(e.target.value)}
-                className={`input-field mt-1 text-sm font-normal ${accountName ? lockedField : ''}`}
-              />
-            </label>
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
-              Mobile / WhatsApp *
-              <input
-                required
-                type="tel"
-                value={contactPhone}
-                readOnly={Boolean(accountPhone)}
-                aria-readonly={Boolean(accountPhone)}
-                title={accountPhone ? 'Taken from your account' : undefined}
-                onChange={(e) => setContactPhone(e.target.value)}
-                placeholder="03001234567"
-                className={`input-field mt-1 text-sm font-normal ${accountPhone ? lockedField : ''}`}
-              />
-            </label>
-            {/* Full width so long addresses are fully readable on tablet / desktop */}
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 sm:col-span-2">
-              Email
-              <input
-                type="email"
-                value={contactEmail}
-                readOnly={Boolean(accountEmail)}
-                aria-readonly={Boolean(accountEmail)}
-                title={accountEmail ? 'Taken from your account' : undefined}
-                onChange={(e) => setContactEmail(e.target.value)}
-                className={`input-field mt-1 text-sm font-normal ${accountEmail ? lockedField : ''}`}              />
-            </label>
-          </div>
+          {(!accountName || !isValidPhone(normalizePhone(accountPhone)) || !accountEmail) && (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {!accountName && (
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                  Your name
+                  <input
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    className="input-field mt-1 text-sm font-normal"
+                  />
+                </label>
+              )}
+              {!isValidPhone(normalizePhone(accountPhone)) && (
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                  Mobile / WhatsApp *
+                  <input
+                    required
+                    type="tel"
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value)}
+                    placeholder="03001234567"
+                    className="input-field mt-1 text-sm font-normal"
+                  />
+                </label>
+              )}
+              {!accountEmail && (
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 sm:col-span-2">
+                  Email
+                  <input
+                    type="email"
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    className="input-field mt-1 text-sm font-normal"
+                  />
+                </label>
+              )}
+            </div>
+          )}
 
           {error ? <p className="text-xs font-semibold text-rose-600">{error}</p> : null}
 

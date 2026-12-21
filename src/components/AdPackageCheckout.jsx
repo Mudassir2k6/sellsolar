@@ -107,6 +107,29 @@ export default function AdPackageCheckout({ pkg, onBack, onNavigate }) {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(null);
 
+  const isSignedIn = Boolean(user);
+  const readSavedAccountPhone = () => {
+    try {
+      const map = JSON.parse(localStorage.getItem('sellsolar_user_phones') || '{}');
+      const email = String(user?.email || profile?.email || '').toLowerCase().trim();
+      return (
+        profile?.phone ||
+        user?.user_metadata?.phone ||
+        (user?.id && map[user.id]) ||
+        (email && map[email]) ||
+        ''
+      );
+    } catch {
+      return profile?.phone || user?.user_metadata?.phone || '';
+    }
+  };
+  const accountName = String(
+    profile?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name || ''
+  ).trim();
+  const accountPhone = String(readSavedAccountPhone() || '').trim();
+  const hasAccountName = isSignedIn && Boolean(accountName);
+  const hasAccountPhone = isSignedIn && isValidPhone(normalizePhone(accountPhone));
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -114,13 +137,11 @@ export default function AdPackageCheckout({ pkg, onBack, onNavigate }) {
   // Prefill from the signed-in account (never overwrite what the visitor already typed).
   useEffect(() => {
     if (!user) return;
-    const name = String(profile?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name || '').trim();
-    const phone = String(profile?.phone || user?.user_metadata?.phone || '').trim();
     const email = String(user?.email || profile?.email || '').trim();
-    setContactName((cur) => cur || name);
-    setContactPhone((cur) => cur || phone);
+    setContactName((cur) => cur || accountName);
+    setContactPhone((cur) => cur || accountPhone);
     setContactEmail((cur) => cur || (/@sellsolar\.local$/i.test(email) ? '' : email));
-  }, [user, profile]);
+  }, [user, profile, accountName, accountPhone]);
 
   const onPickScreenshot = async (file) => {
     setError('');
@@ -139,11 +160,13 @@ export default function AdPackageCheckout({ pkg, onBack, onNavigate }) {
   const onSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (!contactName.trim()) {
+    const effectiveName = (contactName || accountName).trim();
+    const effectivePhone = normalizePhone(contactPhone || accountPhone);
+    if (!effectiveName) {
       setError('Please enter your name.');
       return;
     }
-    if (!isValidPhone(normalizePhone(contactPhone))) {
+    if (!isValidPhone(effectivePhone)) {
       setError('Mobile / WhatsApp number is required: 11 digits (e.g. 03001234567).');
       return;
     }
@@ -159,8 +182,8 @@ export default function AdPackageCheckout({ pkg, onBack, onNavigate }) {
         priceLabel: priceText,
         period: pkg.period,
         amount,
-        contactName,
-        contactPhone: normalizePhone(contactPhone),
+        contactName: effectiveName,
+        contactPhone: effectivePhone,
         contactEmail,
         businessName,
         transactionId,
@@ -350,27 +373,31 @@ export default function AdPackageCheckout({ pkg, onBack, onNavigate }) {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
-              Your name *
-              <input
-                required
-                value={contactName}
-                onChange={(e) => setContactName(e.target.value)}
-                maxLength={120}
-                className="input-field mt-1 text-sm font-normal"
-              />
-            </label>
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
-              Mobile / WhatsApp *
-              <input
-                required
-                type="tel"
-                value={contactPhone}
-                onChange={(e) => setContactPhone(e.target.value)}
-                placeholder="03001234567"
-                className="input-field mt-1 text-sm font-normal"
-              />
-            </label>
+            {!hasAccountName && (
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                Your name *
+                <input
+                  required
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  maxLength={120}
+                  className="input-field mt-1 text-sm font-normal"
+                />
+              </label>
+            )}
+            {!hasAccountPhone && (
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                Mobile / WhatsApp *
+                <input
+                  required
+                  type="tel"
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value)}
+                  placeholder="03001234567"
+                  className="input-field mt-1 text-sm font-normal"
+                />
+              </label>
+            )}
             <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
               Business / brand
               <input

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Sun,
   Zap,
@@ -156,10 +156,59 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   const [newCustomCategory, setNewCustomCategory] = useState('motors');
 
   const { profile, user } = useAuth();
+  const isSignedIn = Boolean(user);
+
+  const readSavedAccountPhone = () => {
+    try {
+      const rawMap = JSON.parse(localStorage.getItem('sellsolar_user_phones') || '{}');
+      const email = String(user?.email || profile?.email || '').toLowerCase().trim();
+      return (
+        profile?.phone ||
+        user?.user_metadata?.phone ||
+        (user?.id && rawMap[user.id]) ||
+        (email && rawMap[email]) ||
+        ''
+      );
+    } catch {
+      return profile?.phone || user?.user_metadata?.phone || '';
+    }
+  };
+
+  const resolvedAccountName = String(
+    profile?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name || ''
+  ).trim();
+  const resolvedAccountPhone = String(readSavedAccountPhone() || '').trim();
+
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
-  const [quoteName, setQuoteName] = useState(() => profile?.full_name || user?.user_metadata?.full_name || '');
-  const [quotePhone, setQuotePhone] = useState(() => profile?.phone || user?.user_metadata?.phone || '');
+  const [quoteName, setQuoteName] = useState(() => resolvedAccountName);
+  const [quotePhone, setQuotePhone] = useState(() => resolvedAccountPhone);
   const [quoteError, setQuoteError] = useState('');
+  const [quoteHighlight, setQuoteHighlight] = useState(false);
+
+  useEffect(() => {
+    if (resolvedAccountName && !quoteName) setQuoteName(resolvedAccountName);
+    if (resolvedAccountPhone && !quotePhone) setQuotePhone(resolvedAccountPhone);
+  }, [resolvedAccountName, resolvedAccountPhone]);
+
+  useEffect(() => {
+    try {
+      if (typeof window !== 'undefined' && sessionStorage.getItem('sellsolar_quote_focus') === 'pdf') {
+        sessionStorage.removeItem('sellsolar_quote_focus');
+        setQuoteHighlight(true);
+        const scrollTimer = setTimeout(() => {
+          const btnEl = document.getElementById('download-quotation-pdf-btn') || document.getElementById('sizing-result-card');
+          if (btnEl) btnEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 180);
+        const clearTimer = setTimeout(() => setQuoteHighlight(false), 4500);
+        return () => {
+          clearTimeout(scrollTimer);
+          clearTimeout(clearTimer);
+        };
+      }
+    } catch {
+      /* ignore sessionStorage errors */
+    }
+  }, []);
 
   // ================= SYSTEM CONFIGURATION OPTIONS =================
   const [systemType, setSystemType] = useState('hybrid'); // 'hybrid', 'ongrid', 'offgrid'
@@ -513,20 +562,22 @@ https://sellsolar.pk/calculator`;
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // Open customer name/phone modal before generating PDF
+  // Signed-in users download directly using their account details (without Name/Mobile prompts)
   const handleDownloadPdf = () => {
     if (pdfBusy) return;
-    if (!quoteName && (profile?.full_name || user?.user_metadata?.full_name)) {
-      setQuoteName(profile?.full_name || user?.user_metadata?.full_name || '');
-    }
-    if (!quotePhone && (profile?.phone || user?.user_metadata?.phone)) {
-      setQuotePhone(profile?.phone || user?.user_metadata?.phone || '');
+    if (isSignedIn) {
+      const autoName =
+        resolvedAccountName ||
+        String(quoteName || '').trim() ||
+        (user?.email && !/@sellsolar\.local$/i.test(user.email) ? user.email.split('@')[0] : 'Customer');
+      const autoPhone = resolvedAccountPhone || String(quotePhone || '').trim();
+      executePdfDownload(autoName, autoPhone);
+      return;
     }
     setQuoteError('');
     setQuoteModalOpen(true);
   };
 
-  // Build itemized BOM using live site rates, download PDF, and track in Admin
   const handleConfirmDownloadPdf = async (e) => {
     if (e?.preventDefault) e.preventDefault();
     if (pdfBusy) return;
@@ -542,7 +593,12 @@ https://sellsolar.pk/calculator`;
       setQuoteError('Please enter a valid mobile / WhatsApp number (e.g. 0300-1234567).');
       return;
     }
+    await executePdfDownload(cleanName, cleanPhone);
+  };
 
+  // Build itemized BOM using live site rates, download PDF, and track in Admin
+  const executePdfDownload = async (cleanName, cleanPhone) => {
+    if (pdfBusy) return;
     setQuoteError('');
     setPdfBusy(true);
     try {
@@ -1728,10 +1784,15 @@ https://sellsolar.pk/calculator`;
 
                 {/* PDF Download Button */}
                 <button
+                  id="download-quotation-pdf-btn"
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={pdfBusy}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                  className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
+                    quoteHighlight
+                      ? 'bg-amber-500 hover:bg-amber-600 ring-4 ring-amber-300/60 shadow-lg animate-pulse'
+                      : 'bg-white/10 hover:bg-white/20 border border-white/20'
+                  }`}
                 >
                   <Download className="h-4 w-4" />
                   <span>{pdfBusy ? 'Preparing PDF…' : 'Download Quotation PDF'}</span>

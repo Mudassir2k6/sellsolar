@@ -54,11 +54,36 @@ const PROPERTY_TYPES = ['Residential', 'Commercial', 'Industrial', 'Agricultural
 
 export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNavbar = false }) {
   const { user, profile } = useAuth();
-  const [fullName, setFullName] = useState(profile?.full_name || '');
+  const isSignedIn = Boolean(user);
+
+  const getSavedAccountPhone = () => {
+    try {
+      const map = JSON.parse(localStorage.getItem('sellsolar_user_phones') || '{}');
+      const email = String(user?.email || profile?.email || '').toLowerCase().trim();
+      return (
+        profile?.phone ||
+        user?.user_metadata?.phone ||
+        (user?.id && map[user.id]) ||
+        (email && map[email]) ||
+        ''
+      );
+    } catch {
+      return profile?.phone || user?.user_metadata?.phone || '';
+    }
+  };
+
+  const resolvedAccountName = String(
+    profile?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name || ''
+  ).trim();
+  const resolvedAccountPhone = digitsOnlyPhone(getSavedAccountPhone());
+  const hideNameField = isSignedIn && Boolean(resolvedAccountName || fullName?.trim());
+  const hidePhoneField = isSignedIn && isValidPhone(resolvedAccountPhone || phone);
+
+  const [fullName, setFullName] = useState(resolvedAccountName);
   const [city, setCity] = useState(profile?.city || '');
   const [customCity, setCustomCity] = useState('');
   const [address, setAddress] = useState(profile?.business_address || '');
-  const [phone, setPhone] = useState(digitsOnlyPhone(profile?.phone || ''));
+  const [phone, setPhone] = useState(resolvedAccountPhone);
   const [systemSize, setSystemSize] = useState('5 kW (Standard 5-10 Marla Home)');
   const [propertyType, setPropertyType] = useState('Residential');
   const [notes, setNotes] = useState('');
@@ -66,13 +91,11 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
   const [formMountTime] = useState(() => Date.now());
 
   useEffect(() => {
-    if (profile) {
-      if (!fullName && profile.full_name) setFullName(profile.full_name);
-      if (!city && profile.city) setCity(profile.city);
-      if (!address && profile.business_address) setAddress(profile.business_address);
-      if (!phone && profile.phone) setPhone(digitsOnlyPhone(profile.phone));
-    }
-  }, [profile]);
+    if (resolvedAccountName && !fullName) setFullName(resolvedAccountName);
+    if (profile?.city && !city) setCity(profile.city);
+    if (profile?.business_address && !address) setAddress(profile.business_address);
+    if (resolvedAccountPhone && !phone) setPhone(resolvedAccountPhone);
+  }, [profile, resolvedAccountName, resolvedAccountPhone]);
   
   const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -404,40 +427,42 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
                   />
                 </div>
 
-                {/* 1. Full Name (MANDATORY) */}
-                <div id="field-fullName">
-                  <label className="mb-1.5 flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-200">
-                    <span>
-                      Full Name <span className="text-error-500">*</span>
-                    </span>
-                    <span className="text-[11px] font-normal text-gray-400">Mandatory</span>
-                  </label>
-                  <div className="relative">
-                    <User
-                      className={`absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${
-                        fieldErrors.fullName ? 'text-error-500' : 'text-gray-400'
-                      }`}
-                    />
-                    <input
-                      type="text"
-                      value={fullName}
-                      onChange={(ev) => {
-                        setFullName(ev.target.value);
-                        clearFieldError('fullName');
-                      }}
-                      placeholder="e.g. Muhammad Ali"
-                      className={fieldClass('fullName', 'pl-11 pr-11')}
-                    />
+                {/* 1. Full Name (MANDATORY when logged out) */}
+                {!hideNameField && (
+                  <div id="field-fullName">
+                    <label className="mb-1.5 flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-200">
+                      <span>
+                        Full Name <span className="text-error-500">*</span>
+                      </span>
+                      <span className="text-[11px] font-normal text-gray-400">Mandatory</span>
+                    </label>
+                    <div className="relative">
+                      <User
+                        className={`absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${
+                          fieldErrors.fullName ? 'text-error-500' : 'text-gray-400'
+                        }`}
+                      />
+                      <input
+                        type="text"
+                        value={fullName}
+                        onChange={(ev) => {
+                          setFullName(ev.target.value);
+                          clearFieldError('fullName');
+                        }}
+                        placeholder="e.g. Muhammad Ali"
+                        className={fieldClass('fullName', 'pl-11 pr-11')}
+                      />
+                      {fieldErrors.fullName && (
+                        <CircleAlert className="absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-error-500" />
+                      )}
+                    </div>
                     {fieldErrors.fullName && (
-                      <CircleAlert className="absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-error-500" />
+                      <p className="mt-1.5 text-xs font-semibold text-error-600 dark:text-error-400">
+                        Full Name is a mandatory field.
+                      </p>
                     )}
                   </div>
-                  {fieldErrors.fullName && (
-                    <p className="mt-1.5 text-xs font-semibold text-error-600 dark:text-error-400">
-                      Full Name is a mandatory field.
-                    </p>
-                  )}
-                </div>
+                )}
 
                 {/* 2. City (MANDATORY) */}
                 <div id="field-city">
@@ -532,48 +557,50 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
                   )}
                 </div>
 
-                {/* 4. Contact No (MANDATORY) */}
-                <div id="field-phone">
-                  <label className="mb-1.5 flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-200">
-                    <span>
-                      Contact No (Mobile) <span className="text-error-500">*</span>
-                    </span>
-                    <span className="text-[11px] font-normal text-gray-400">Mandatory (11 Digits)</span>
-                  </label>
-                  <div className="relative">
-                    <Phone
-                      className={`absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${
-                        fieldErrors.phone ? 'text-error-500' : 'text-gray-400'
-                      }`}
-                    />
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      maxLength={11}
-                      value={phone}
-                      onChange={(ev) => {
-                        setPhone(digitsOnlyPhone(ev.target.value));
-                        clearFieldError('phone');
-                      }}
-                      placeholder="e.g. 03001234567"
-                      className={fieldClass('phone', 'pl-11 pr-11 font-mono font-medium')}
-                    />
-                    {fieldErrors.phone && (
-                      <CircleAlert className="absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-error-500" />
+                {/* 4. Contact No (MANDATORY when logged out or missing on account) */}
+                {!hidePhoneField && (
+                  <div id="field-phone">
+                    <label className="mb-1.5 flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-200">
+                      <span>
+                        Contact No (Mobile) <span className="text-error-500">*</span>
+                      </span>
+                      <span className="text-[11px] font-normal text-gray-400">Mandatory (11 Digits)</span>
+                    </label>
+                    <div className="relative">
+                      <Phone
+                        className={`absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${
+                          fieldErrors.phone ? 'text-error-500' : 'text-gray-400'
+                        }`}
+                      />
+                      <input
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={11}
+                        value={phone}
+                        onChange={(ev) => {
+                          setPhone(digitsOnlyPhone(ev.target.value));
+                          clearFieldError('phone');
+                        }}
+                        placeholder="e.g. 03001234567"
+                        className={fieldClass('phone', 'pl-11 pr-11 font-mono font-medium')}
+                      />
+                      {fieldErrors.phone && (
+                        <CircleAlert className="absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-error-500" />
+                      )}
+                    </div>
+                    {fieldErrors.phone ? (
+                      <p className="mt-1.5 text-xs font-semibold text-error-600 dark:text-error-400">
+                        {phone
+                          ? 'Contact number must be exactly 11 digits (e.g. 03001234567).'
+                          : 'Contact No is a mandatory field.'}
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-[11px] text-gray-400">
+                        Format: 11 digits starting with 03 (e.g., 03001234567). Engineers will call on this number.
+                      </p>
                     )}
                   </div>
-                  {fieldErrors.phone ? (
-                    <p className="mt-1.5 text-xs font-semibold text-error-600 dark:text-error-400">
-                      {phone
-                        ? 'Contact number must be exactly 11 digits (e.g. 03001234567).'
-                        : 'Contact No is a mandatory field.'}
-                    </p>
-                  ) : (
-                    <p className="mt-1 text-[11px] text-gray-400">
-                      Format: 11 digits starting with 03 (e.g., 03001234567). Engineers will call on this number.
-                    </p>
-                  )}
-                </div>
+                )}
 
                 {/* SYSTEM CAPACITY & PROPERTY PREFERENCES */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100 dark:border-gray-800">

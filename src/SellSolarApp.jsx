@@ -62,6 +62,7 @@ import {
   Copy,
   CreditCard,
   DollarSign,
+  Download,
   Eye,
   Facebook,
   FilePen,
@@ -1852,6 +1853,18 @@ function nx({
                       jsx(ArrowRight,{ className:"h-2.5 w-2.5" })
                     ]
                   }):null,
+                  nc?jsxs("button",{
+                    type:"button",
+                    onClick:()=>{
+                      try{ sessionStorage.setItem("sellsolar_quote_focus","pdf"); }catch{}
+                      nc();
+                    },
+                    className:"inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-600 px-2.5 py-1 text-[11px] font-extrabold text-white transition-all shadow-xs cursor-pointer",children:[
+                      jsx(Download,{ className:"h-3 w-3" }),
+                      "Get Quotation (PDF)",
+                      jsx(ArrowRight,{ className:"h-2.5 w-2.5" })
+                    ]
+                  }):null,
                   nd?jsxs("button",{
                     onClick:nd,className:"inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all shadow-2xs cursor-pointer",children:[
                       jsx(Store,{ className:"h-3 w-3 text-emerald-600 dark:text-emerald-400" }),
@@ -2034,6 +2047,13 @@ function nx({
     ]
   });
 }function PakWheelsSellCards({ onPostAd, onInstall, onNavigate }) {
+  const openQuotationPdfFlow = () => {
+    try {
+      sessionStorage.setItem("sellsolar_quote_focus", "pdf");
+    } catch {}
+    onNavigate && onNavigate("calculator");
+  };
+
   const items = [
     {
       id: 'sell',
@@ -2043,6 +2063,15 @@ function nx({
       icon: CirclePlus,
       color: 'from-amber-500 to-amber-600',
       action: () => onPostAd && onPostAd()
+    },
+    {
+      id: 'quote',
+      title: 'Get Solar Quotation (PDF)',
+      desc: 'Calculate load & download itemized A4 PDF quote',
+      cta: 'Get PDF Quote',
+      icon: Download,
+      color: 'from-blue-500 to-indigo-600',
+      action: openQuotationPdfFlow
     },
     {
       id: 'calc',
@@ -2057,7 +2086,7 @@ function nx({
       id: 'install',
       title: 'Request Installation',
       desc: 'Net-Metering & PEC certified solar installers',
-      cta: 'Get Quote',
+      cta: 'Hire Installer',
       icon: Wrench,
       color: 'from-emerald-500 to-emerald-600',
       action: () => (onInstall ? onInstall() : (onNavigate && onNavigate('install')))
@@ -2066,35 +2095,93 @@ function nx({
 
   return jsx("section", {
     className: "bg-gray-50/70 dark:bg-gray-900/50 border-b border-gray-200/60 dark:border-gray-800 transition-colors",
-    children: jsx("div", {
-      className: "container-page py-3",
-      children: jsx("div", {
-        className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
-        children: items.map((item) => (
-          jsxs("button", {
-            type: "button",
-            onClick: item.action,
-            className: "group flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-primary-400 dark:hover:border-primary-600 hover:shadow-xs transition-all text-left w-full cursor-pointer",
-            children: [
-              jsx("div", {
-                className: `flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} text-white shadow-xs`,
-                children: jsx(item.icon, { className: "h-4 w-4" })
-              }),
-              jsxs("div", {
-                className: "flex-1 min-w-0",
-                children: [
-                  jsx("div", { className: "text-xs font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-tight truncate", children: item.title }),
-                  jsx("div", { className: "text-[10px] text-gray-500 dark:text-gray-400 mt-0.5 leading-tight truncate", children: item.desc })
-                ]
-              }),
-              jsxs("span", {
-                className: "shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/60 px-2 py-0.5 rounded-lg border border-primary-200/60 dark:border-primary-800/60",
-                children: [item.cta, jsx(ArrowRight, { className: "h-2.5 w-2.5" })]
-              })
-            ]
-          }, item.id)
-        ))
-      })
+    children: jsxs("div", {
+      className: "container-page py-3 space-y-2.5",
+      children: [
+        jsx("div", {
+          className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5",
+          children: items.map((item) => (
+            jsxs("button", {
+              type: "button",
+              onClick: item.action,
+              className: "group flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-primary-400 dark:hover:border-primary-600 hover:shadow-xs transition-all text-left w-full cursor-pointer",
+              children: [
+                jsx("div", {
+                  className: `flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} text-white shadow-xs`,
+                  children: jsx(item.icon, { className: "h-4 w-4" })
+                }),
+                jsxs("div", {
+                  className: "flex-1 min-w-0",
+                  children: [
+                    jsx("div", { className: "text-xs font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-tight truncate", children: item.title }),
+                    jsx("div", { className: "text-[10px] text-gray-500 dark:text-gray-400 mt-0.5 leading-tight truncate", children: item.desc })
+                  ]
+                }),
+                jsxs("span", {
+                  className: "shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/60 px-2 py-0.5 rounded-lg border border-primary-200/60 dark:border-primary-800/60",
+                  children: [item.cta, jsx(ArrowRight, { className: "h-2.5 w-2.5" })]
+                })
+              ]
+            }, item.id)
+          ))
+        }),
+        jsxs("div", {
+          className: "flex flex-col md:flex-row items-start md:items-center justify-between gap-3 rounded-2xl border border-amber-200/90 dark:border-amber-900/60 bg-gradient-to-r from-amber-50/90 via-white to-blue-50/70 dark:from-amber-950/30 dark:via-gray-900 dark:to-blue-950/20 px-4 py-3 shadow-2xs",
+          children: [
+            jsxs("div", {
+              className: "flex items-start sm:items-center gap-3",
+              children: [
+                jsx("div", {
+                  className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs",
+                  children: jsx(FileText, { className: "h-4.5 w-4.5" })
+                }),
+                jsxs("div", {
+                  children: [
+                    jsxs("div", {
+                      className: "flex flex-wrap items-center gap-2",
+                      children: [
+                        jsx("span", {
+                          className: "text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white",
+                          children: "Need a Solar System Quotation (PDF)?"
+                        }),
+                        jsx("span", {
+                          className: "rounded-md bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300",
+                          children: "Free Instant Download"
+                        })
+                      ]
+                    }),
+                    jsxs("div", {
+                      className: "mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-600 dark:text-gray-300",
+                      children: [
+                        jsx("span", { children: "1. Enter monthly bill or home appliances" }),
+                        jsx("span", { className: "text-gray-300 dark:text-gray-600", children: "→" }),
+                        jsx("span", { children: "2. Review kW size & live daily rates" }),
+                        jsx("span", { className: "text-gray-300 dark:text-gray-600", children: "→" }),
+                        jsxs("span", {
+                          children: [
+                            "3. Click ",
+                            jsx("strong", { className: "text-gray-900 dark:text-white", children: "\"Download Quotation PDF\"" })
+                          ]
+                        })
+                      ]
+                    })
+                  ]
+                })
+              ]
+            }),
+            jsxs("button", {
+              type: "button",
+              onClick: openQuotationPdfFlow,
+              className: "shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-all cursor-pointer w-full md:w-auto justify-center",
+              children: [
+                jsx(Download, { className: "h-3.5 w-3.5" }),
+                "Get Quotation PDF",
+                jsx(ArrowRight, { className: "h-3.5 w-3.5" })
+              ]
+            })
+          ]
+        })
+      ]
     })
   });
 }
@@ -3301,10 +3388,13 @@ function yx({
     }
   }, [isSignedIn, resolvedName, resolvedPhone, resolvedEmail, r?.city]);
 
-  // When signed in, Name & Email are locked. Mobile Number is editable.
+  // When signed in, Name & Email are linked to account. Hide Name & valid Mobile inputs from view.
   const isNameLocked = Boolean(isSignedIn);
   const isEmailLocked = Boolean(resolvedEmail);
   const isPhoneLocked = false;
+  const normalizedResolvedPhone = String(resolvedPhone || "").replace(/\D/g, "").replace(/^92(3\d{9})$/, "0$1");
+  const hideSellerNameField = Boolean(isSignedIn && resolvedName);
+  const hideSellerPhoneField = Boolean(isSignedIn && /^03[0-9]{9}$/.test(normalizedResolvedPhone));
 
   const [fieldErrors, setFieldErrors] = useState({});
   const titleInputRef = useRef(null);
@@ -3717,7 +3807,7 @@ function yx({
                           "All fields marked with ",
                           jsx("span",{className:"text-red-600 dark:text-red-400 font-bold",children:"*"}),
                           " are required to publish your equipment listing.",
-                          isSignedIn ? " To prevent fraud and maintain buyer trust, your Seller Name and Mobile Number are locked to your signed-in account and cannot be modified." : ""
+                          isSignedIn ? (hideSellerNameField && hideSellerPhoneField ? " Your Seller Name and Mobile Number are linked automatically from your signed-in account." : " Your signed-in account details are linked automatically.") : ""
                         ]
                       })
                     ]
@@ -3941,7 +4031,7 @@ function yx({
                 })]
               })]
             }),jsxs("div",{
-              className:"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",children:[jsxs("div",{
+              className:`grid grid-cols-1 gap-4 ${hideSellerNameField && hideSellerPhoneField ? "" : "sm:grid-cols-2 lg:grid-cols-3"}`,children:[!hideSellerNameField && jsxs("div",{
                 children:[jsx("div",{
                   className:"flex items-center justify-between mb-1.5",
                   children:jsxs("label",{
@@ -3990,7 +4080,7 @@ function yx({
                     "Account Name is locked after sign-in for security & buyer trust."
                   ]
                 })]
-              }),jsxs("div",{
+              }),!hideSellerPhoneField && jsxs("div",{
                 children:[jsx("div",{
                   className:"flex items-center justify-between mb-1.5",
                   children:jsxs("label",{
@@ -4038,7 +4128,7 @@ function yx({
                   ]
                 })]
               }),jsxs("div",{
-                className:"sm:col-span-2 lg:col-span-1",
+                className:hideSellerNameField && hideSellerPhoneField ? "" : "sm:col-span-2 lg:col-span-1",
                 children:[jsx("div",{
                   className:"flex items-center justify-between mb-1.5",
                   children:jsxs("label",{

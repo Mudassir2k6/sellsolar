@@ -1558,14 +1558,14 @@ function PricingContent({ onNavigate, onPostAd }) {
       </div>
 
       {adPackages.length > 0 && (
-        <div className="space-y-4">
+        <section className="rounded-3xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-900/40 p-5 sm:p-7 space-y-5">
           <div className="text-center">
             <h2 className="text-xl font-black text-gray-900 dark:text-white">Homepage advertisement packages</h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Scroll banner + static spotlight • Free launch slots available now
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch pt-1">
             {adPackages.map((pkg) => {
               const isSelected = selectedPkgId === pkg.id;
               return (
@@ -1574,29 +1574,33 @@ function PricingContent({ onNavigate, onPostAd }) {
                 role="button"
                 tabIndex={0}
                 aria-pressed={isSelected}
-                onClick={() => setSelectedPkgId(pkg.id)}
+                onClick={() => {
+                  setSelectedPlanId(null);
+                  setSelectedPkgId(pkg.id);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
+                    setSelectedPlanId(null);
                     setSelectedPkgId(pkg.id);
                   }
                 }}
                 className={`rounded-3xl border p-6 flex flex-col justify-between shadow-sm relative cursor-pointer transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30 ${
                   isSelected
-                    ? 'border-2 border-blue-500 bg-blue-50 dark:bg-blue-950/40 shadow-lg ring-4 ring-blue-500/15'
+                    ? 'border-2 border-blue-500 bg-blue-50/80 dark:bg-blue-950/40 shadow-md ring-2 ring-blue-500/15'
                     : pkg.highlighted
                       ? 'border-2 border-violet-500 bg-white dark:bg-gray-900 shadow-lg hover:border-blue-400'
                       : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-blue-300'
                 }`}
               >
+                {pkg.highlighted && (
+                  <span className="absolute -top-3 left-4 rounded-full bg-violet-600 text-white text-[10px] font-extrabold uppercase px-3 py-0.5 shadow-xs">
+                    Best value
+                  </span>
+                )}
                 {isSelected && (
                   <span className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white shadow">
                     <Check className="h-3 w-3" /> Selected
-                  </span>
-                )}
-                {pkg.highlighted && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-violet-600 text-white text-[10px] font-extrabold uppercase px-3 py-0.5">
-                    Best value
                   </span>
                 )}
                 <div>
@@ -1640,140 +1644,176 @@ function PricingContent({ onNavigate, onPostAd }) {
           </div>
 
           {selectedPkg && (
-            <div className="sticky bottom-3 z-10 mx-auto flex max-w-2xl flex-col items-center justify-between gap-2 rounded-2xl border border-blue-300 bg-white/95 px-4 py-3 shadow-xl backdrop-blur dark:border-blue-800 dark:bg-gray-900/95 sm:flex-row">
-              <p className="text-xs text-gray-600 dark:text-gray-300">
-                Selected: <span className="font-black text-blue-700 dark:text-blue-300">{selectedPkg.name}</span> ·{' '}
-                <span className="font-bold">{selectedPkg.priceLabel || `Rs. ${selectedPkg.price}`}</span> / {selectedPkg.period}
+            <div className="mx-auto flex max-w-3xl flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border-2 border-blue-400/80 dark:border-blue-700 bg-white dark:bg-gray-900 px-5 py-3.5 shadow-sm">
+              <div className="text-center sm:text-left">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  Selected Advertisement Package
+                </span>
+                <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-200 mt-0.5">
+                  <span className="font-black text-gray-900 dark:text-white">{selectedPkg.name}</span> ·{' '}
+                  <span className="font-bold text-blue-700 dark:text-blue-300">
+                    {selectedPkg.priceLabel || `Rs. ${selectedPkg.price}`}
+                  </span>{' '}
+                  / {selectedPkg.period}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPkgId(null)}
+                  className="rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2 text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                >
+                  Clear
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCheckoutPkgId(selectedPkg.id)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-700 shadow-xs cursor-pointer"
+                >
+                  Continue <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      <section className="rounded-3xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/40 dark:bg-gray-900/30 p-5 sm:p-7 space-y-6">
+        <div className="text-center">
+          <h2 className="text-xl font-black text-gray-900 dark:text-white">Marketplace listing plans</h2>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">For sellers posting solar equipment ads</p>
+        </div>
+
+        {/* Listing plans (admin editable: Admin > Site Settings > Advertisements) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-1">
+          {listingPlans.map((plan) => {
+            const isPlanSelected = selectedPlanId === plan.id;
+            return (
+            <div
+              key={plan.id}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isPlanSelected}
+              onClick={() => {
+                setSelectedPkgId(null);
+                setSelectedPlanId(plan.id);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedPkgId(null);
+                  setSelectedPlanId(plan.id);
+                }
+              }}
+              className={`rounded-3xl bg-white dark:bg-gray-900 p-6 sm:p-8 flex flex-col justify-between relative cursor-pointer transition-all ${
+                isPlanSelected
+                  ? 'border-2 border-blue-500 ring-2 ring-blue-500/20 shadow-md'
+                  : plan.highlighted
+                    ? 'border-2 border-primary-500 shadow-lg hover:border-primary-600'
+                    : 'border border-gray-200 dark:border-gray-800 shadow-sm hover:border-blue-300'
+              }`}
+            >
+              {plan.badge ? (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-600 text-white font-extrabold text-[10px] uppercase tracking-wider px-3 py-0.5 shadow-sm">
+                  {plan.badge}
+                </div>
+              ) : null}
+              <div>
+                <span
+                  className={`text-xs font-extrabold uppercase tracking-wider ${
+                    isPlanSelected
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : plan.highlighted
+                        ? 'text-primary-600 dark:text-primary-400'
+                        : 'text-gray-400'
+                  }`}
+                >
+                  {plan.eyebrow}
+                </span>
+                <h3 className="text-2xl font-black text-gray-900 dark:text-white mt-1">{plan.name}</h3>
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{plan.description}</p>
+                <div
+                  className={`mt-5 text-3xl font-black ${
+                    isPlanSelected
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : plan.highlighted
+                        ? 'text-primary-600 dark:text-primary-400'
+                        : 'text-gray-900 dark:text-white'
+                  }`}
+                >
+                  {plan.priceLabel} <span className="text-xs font-medium text-gray-400">/ {plan.period}</span>
+                </div>
+
+                <ul className="mt-6 space-y-3 text-xs text-gray-600 dark:text-gray-300">
+                  {(plan.features || []).map((f) => (
+                    <li key={f} className="flex items-center gap-2">
+                      <Check
+                        className={`h-4 w-4 shrink-0 ${plan.highlighted ? 'text-primary-500' : 'text-emerald-500'}`}
+                      />
+                      <span>
+                        <FeatureText text={f} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    continuePlan(plan);
+                  }}
+                  className={`w-full text-xs py-2.5 rounded-xl font-bold cursor-pointer ${
+                    isPlanSelected
+                      ? 'bg-blue-600 text-white hover:bg-blue-700'
+                      : plan.highlighted
+                        ? 'btn-primary shadow-sm'
+                        : 'btn-secondary'
+                  }`}
+                >
+                  {plan.ctaText || 'Get started'}
+                </button>
+              </div>
+            </div>
+            );
+          })}
+        </div>
+
+        {selectedPlan && (
+          <div className="mx-auto flex max-w-3xl flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border-2 border-blue-400/80 dark:border-blue-700 bg-white dark:bg-gray-900 px-5 py-3.5 shadow-sm">
+            <div className="text-center sm:text-left">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                Selected Listing Plan
+              </span>
+              <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-200 mt-0.5">
+                <span className="font-black text-gray-900 dark:text-white">{selectedPlan.name}</span> ·{' '}
+                <span className="font-bold text-blue-700 dark:text-blue-300">
+                  {selectedPlan.priceLabel || `Rs. ${selectedPlan.price}`}
+                </span>{' '}
+                / {selectedPlan.period}
               </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => setCheckoutPkgId(selectedPkg.id)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-700 cursor-pointer"
+                onClick={() => setSelectedPlanId(null)}
+                className="rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2 text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onClick={() => continuePlan(selectedPlan)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-700 shadow-xs cursor-pointer"
               >
                 Continue <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
-          )}
-        </div>
-      )}
-
-      <div className="text-center pt-2">
-        <h2 className="text-xl font-black text-gray-900 dark:text-white">Marketplace listing plans</h2>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">For sellers posting solar equipment ads</p>
-      </div>
-
-      {/* Listing plans (admin editable: Admin > Site Settings > Advertisements) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        {listingPlans.map((plan) => {
-          const isPlanSelected = selectedPlanId === plan.id;
-          return (
-          <div
-            key={plan.id}
-            role="button"
-            tabIndex={0}
-            aria-pressed={isPlanSelected}
-            onClick={() => {
-              setSelectedPkgId(null);
-              setSelectedPlanId(plan.id);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setSelectedPkgId(null);
-                setSelectedPlanId(plan.id);
-              }
-            }}
-            className={`rounded-3xl bg-white dark:bg-gray-900 p-6 sm:p-8 flex flex-col justify-between relative cursor-pointer transition-all ${
-              isPlanSelected
-                ? 'border-2 border-blue-500 ring-2 ring-blue-500/20 shadow-md'
-                : plan.highlighted
-                  ? 'border-2 border-primary-500 shadow-lg hover:border-primary-600'
-                  : 'border border-gray-200 dark:border-gray-800 shadow-sm hover:border-blue-300'
-            }`}
-          >
-            {plan.badge ? (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-600 text-white font-extrabold text-[10px] uppercase tracking-wider px-3 py-0.5 shadow-sm">
-                {plan.badge}
-              </div>
-            ) : null}
-            <div>
-              <span
-                className={`text-xs font-extrabold uppercase tracking-wider ${
-                  isPlanSelected
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : plan.highlighted
-                      ? 'text-primary-600 dark:text-primary-400'
-                      : 'text-gray-400'
-                }`}
-              >
-                {plan.eyebrow}
-              </span>
-              <h3 className="text-2xl font-black text-gray-900 dark:text-white mt-1">{plan.name}</h3>
-              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{plan.description}</p>
-              <div
-                className={`mt-5 text-3xl font-black ${
-                  isPlanSelected
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : plan.highlighted
-                      ? 'text-primary-600 dark:text-primary-400'
-                      : 'text-gray-900 dark:text-white'
-                }`}
-              >
-                {plan.priceLabel} <span className="text-xs font-medium text-gray-400">/ {plan.period}</span>
-              </div>
-
-              <ul className="mt-6 space-y-3 text-xs text-gray-600 dark:text-gray-300">
-                {(plan.features || []).map((f) => (
-                  <li key={f} className="flex items-center gap-2">
-                    <Check
-                      className={`h-4 w-4 shrink-0 ${plan.highlighted ? 'text-primary-500' : 'text-emerald-500'}`}
-                    />
-                    <span>
-                      <FeatureText text={f} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  continuePlan(plan);
-                }}
-                className={`w-full text-xs py-2.5 rounded-xl font-bold cursor-pointer ${
-                  isPlanSelected
-                    ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : plan.highlighted
-                      ? 'btn-primary shadow-sm'
-                      : 'btn-secondary'
-                }`}
-              >
-                {plan.ctaText || 'Get started'}
-              </button>
-            </div>
           </div>
-          );
-        })}
-      </div>
-
-      {selectedPlan && (
-        <div className="sticky bottom-3 z-10 mx-auto flex max-w-2xl flex-col items-center justify-between gap-2 rounded-2xl border border-blue-300 bg-white/95 px-4 py-3 shadow-xl backdrop-blur dark:border-blue-800 dark:bg-gray-900/95 sm:flex-row">
-          <p className="text-xs text-gray-600 dark:text-gray-300">
-            Selected: <span className="font-black text-blue-700 dark:text-blue-300">{selectedPlan.name}</span> ·{' '}
-            <span className="font-bold">{selectedPlan.priceLabel || `Rs. ${selectedPlan.price}`}</span> / {selectedPlan.period}
-          </p>
-          <button
-            type="button"
-            onClick={() => continuePlan(selectedPlan)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-700 cursor-pointer"
-          >
-            Continue <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
+        )}
+      </section>
     </div>
   );
 }
@@ -2329,82 +2369,95 @@ function ContactUsContent() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label htmlFor="contact-name-input" className="font-bold text-gray-700 dark:text-gray-300 block">
-                    Your Name *
-                  </label>
-                  {form.name && (
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                      <Check className="h-3 w-3" /> Auto-filled
-                    </span>
-                  )}
-                </div>
-                <input
-                  id="contact-name-input"
-                  name="name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  placeholder="e.g. Tariq Mehmood"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-              <div>
-                <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">Email Address *</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="tariq@example.com"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-            </div>
+            {(() => {
+              const isSignedIn = Boolean(user);
+              const hideNameField = isSignedIn && Boolean(form.name?.trim());
+              const hidePhoneField = isSignedIn && isValidPhone(normalizePhone(form.phone));
+              return (
+                <>
+                  <div className={`grid grid-cols-1 ${hideNameField ? '' : 'sm:grid-cols-2'} gap-4`}>
+                    {!hideNameField && (
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label htmlFor="contact-name-input" className="font-bold text-gray-700 dark:text-gray-300 block">
+                            Your Name *
+                          </label>
+                          {form.name && (
+                            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                              <Check className="h-3 w-3" /> Auto-filled
+                            </span>
+                          )}
+                        </div>
+                        <input
+                          id="contact-name-input"
+                          name="name"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          placeholder="e.g. Tariq Mehmood"
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          className="input-field"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">Email Address *</label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="tariq@example.com"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                  </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">
-                  WhatsApp / Phone *{(isGoogleUser || profilePhoneMissing) ? ' (Mandatory)' : ''}
-                </label>
-                <input
-                  type="tel"
-                  required
-                  inputMode="numeric"
-                  maxLength={15}
-                  placeholder="03001234567"
-                  value={form.phone}
-                  onChange={(e) => {
-                    setFormError('');
-                    setForm({ ...form, phone: e.target.value });
-                  }}
-                  className={`input-field ${(isGoogleUser || profilePhoneMissing) && !normalizePhone(form.phone) ? 'border-amber-400 ring-1 ring-amber-300' : ''}`}
-                />
-                {(isGoogleUser || profilePhoneMissing) && (
-                  <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                    Google login accounts must add an 11-digit mobile number. It is saved to your profile and attached to your ads.
-                  </p>
-                )}
-              </div>
-              <div>
-                <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">Subject</label>
-                <select
-                  value={form.subject}
-                  onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                  className="select-field"
-                >
-                  <option value="General Inquiry">General Inquiry</option>
-                  <option value="Ad Assistance">Help with my Ad</option>
-                  <option value="Dealer Verification">Become Verified Dealer</option>
-                  <option value="Partnership">Commercial Partnership</option>
-                  <option value="Feedback">Feedback / Suggestion</option>
-                </select>
-              </div>
-            </div>
+                  <div className={`grid grid-cols-1 ${hidePhoneField ? '' : 'sm:grid-cols-2'} gap-4`}>
+                    {!hidePhoneField && (
+                      <div>
+                        <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">
+                          WhatsApp / Phone *{(isGoogleUser || profilePhoneMissing) ? ' (Mandatory)' : ''}
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          inputMode="numeric"
+                          maxLength={15}
+                          placeholder="03001234567"
+                          value={form.phone}
+                          onChange={(e) => {
+                            setFormError('');
+                            setForm({ ...form, phone: e.target.value });
+                          }}
+                          className={`input-field ${(isGoogleUser || profilePhoneMissing) && !normalizePhone(form.phone) ? 'border-amber-400 ring-1 ring-amber-300' : ''}`}
+                        />
+                        {(isGoogleUser || profilePhoneMissing) && (
+                          <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                            Google login accounts must add an 11-digit mobile number. It is saved to your profile and attached to your ads.
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    <div>
+                      <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">Subject</label>
+                      <select
+                        value={form.subject}
+                        onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                        className="select-field"
+                      >
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Ad Assistance">Help with my Ad</option>
+                        <option value="Dealer Verification">Become Verified Dealer</option>
+                        <option value="Partnership">Commercial Partnership</option>
+                        <option value="Feedback">Feedback / Suggestion</option>
+                      </select>
+                    </div>
+                  </div>
+                </>
+              );
+            })()}
 
             <div>
               <label className="font-bold text-gray-700 dark:text-gray-300 block mb-1">Message *</label>

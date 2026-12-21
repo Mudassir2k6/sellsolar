@@ -70,18 +70,20 @@ export default function SolarLoadCalculator({
 }) {
   // Appliances state map: id -> { quantity, watts, dayHours, nightHours, ... }
   const [applianceState, setApplianceState] = useState(() => {
+    const initialPreset = LOAD_PRESETS.find((p) => p.id === 'medium_home');
     const initial = {};
     DEFAULT_APPLIANCES.forEach((app) => {
+      const presetVal = initialPreset?.appliances?.[app.id];
       initial[app.id] = {
         id: app.id,
         name: app.name,
         category: app.category,
         categoryLabel: app.categoryLabel,
-        quantity: app.defaultQuantity,
-        watts: app.defaultWatts,
+        quantity: presetVal ? presetVal.quantity : 0,
+        watts: presetVal ? (presetVal.watts ?? app.defaultWatts) : app.defaultWatts,
         wattOptions: app.wattOptions || [app.defaultWatts],
-        dayHours: app.dayHours,
-        nightHours: app.nightHours,
+        dayHours: presetVal ? (presetVal.dayHours ?? app.dayHours) : app.dayHours,
+        nightHours: presetVal ? (presetVal.nightHours ?? app.nightHours) : app.nightHours,
         surgeMultiplier: app.surgeMultiplier || 1.2,
         icon: app.icon,
         hint: app.hint
@@ -246,7 +248,9 @@ export default function SolarLoadCalculator({
 
   // Sizing Calculations
   const sizing = useMemo(() => {
-    let totalRunningWatts = 0;
+    let continuousWatts = 0;
+    let intermittentWatts = 0;
+    let maxIntermittentWatts = 0;
     let totalSurgeWatts = 0;
     let totalDayWh = 0;
     let totalNightWh = 0;
@@ -263,10 +267,16 @@ export default function SolarLoadCalculator({
     activeItems.forEach((item) => {
       const running = item.quantity * item.watts;
       const surge = item.quantity * item.watts * (item.surgeMultiplier || 1.2);
+      const itemTotalHours = (Number(item.dayHours) || 0) + (Number(item.nightHours) || 0);
       const dayWh = item.quantity * item.watts * (item.dayHours || 0);
       const nightWh = item.quantity * item.watts * (item.nightHours || 0);
 
-      totalRunningWatts += running;
+      if (itemTotalHours <= 2.5 && running >= 300) {
+        intermittentWatts += running;
+        if (running > maxIntermittentWatts) maxIntermittentWatts = running;
+      } else {
+        continuousWatts += running;
+      }
       totalSurgeWatts += surge;
       totalDayWh += dayWh;
       totalNightWh += nightWh;
@@ -275,6 +285,9 @@ export default function SolarLoadCalculator({
       breakdownByCat[catKey] += running;
     });
 
+    const totalRunningWatts = Math.round(
+      continuousWatts + Math.max(maxIntermittentWatts, intermittentWatts * 0.55)
+    );
     const totalDailyKwh = (totalDayWh + totalNightWh) / 1000;
     const dayKwh = totalDayWh / 1000;
     const nightKwh = totalNightWh / 1000;
@@ -287,7 +300,7 @@ export default function SolarLoadCalculator({
     const effectiveSunHours = citySunHours * derateFactor;
     const calculatedKw = totalDailyKwh > 0 ? totalDailyKwh / effectiveSunHours : 0;
 
-    // Minimum Inverter rating based on running load + 25% continuous headroom
+    // Minimum Inverter rating based on concurrent load + 25% headroom
     const inverterHeadroom = 1.25;
     const loadBasedInverterKw = (totalRunningWatts * inverterHeadroom) / 1000;
 

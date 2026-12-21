@@ -2396,7 +2396,132 @@ ISLAMABAD_DAILY_SHEETS["15-Dec-2026"] = {
   "structureRates": ISLAMABAD_DAILY_SHEETS["14-Dec-2026"].structureRates
 };
 
-export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"];
+export const RAW_BASE_DAILY_SHEET_15_DEC = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"];
+
+// 21-Dec-2026 rates (LONGi 645BF Rs 42.75, Aiko 770W Rs 43.90 / 650W Rs 42.25, Jinko 645W Rs 40.50, Canadian 590W Rs 42.50 / 625W Rs 41.00 / 630W HJT Rs 41.50 / 710W Rs 41.50, OSDA 585W/615W Rs 34.50, LEFN 630W Rs 35.00; all other rates verified)
+ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
+  "sheetVersion": "21-Dec-2026-v1",
+  "publishedIso": "2026-12-21T12:00:00+05:00",
+  "date": "21-December-2026",
+  "label": "21-Dec-2026 (Ready Stock)",
+  "rates": (() => {
+    const updated = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].rates.map((item) => {
+      if (item.brand === "LONGi" && item.model === "Longi 645W BF") {
+        return { ...item, rate: 42.75, prevRate: 41.25, change: 1.50, status: "up", badge: "Ready Stock" };
+      }
+      if (item.brand === "Aiko" && item.model === "Aiko 770W") {
+        return { ...item, rate: 43.90, prevRate: 44.00, change: -0.10, status: "down", badge: "ABC Commercial" };
+      }
+      if (item.brand === "Aiko" && item.model === "Aiko 650W") {
+        return { ...item, rate: 42.25, prevRate: 42.00, change: 0.25, status: "up", badge: "ABC Ready Stock" };
+      }
+      if (item.brand === "Jinko Solar" && item.model === "Jinko 645W") {
+        return { ...item, rate: 40.50, prevRate: 39.25, change: 1.25, status: "up", badge: "Ready Stock" };
+      }
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 625W") {
+        return { ...item, rate: 41.00, prevRate: 40.10, change: 0.90, status: "up", badge: "Ready Stock" };
+      }
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 630W HJT") {
+        return { ...item, rate: 41.50, prevRate: 40.00, change: 1.50, status: "up", badge: "HJT Series" };
+      }
+      if (item.brand === "OSDA" && item.model === "Osda 585W") {
+        return {
+          ...item,
+          rate: 34.50,
+          prevRate: 34.00,
+          change: 0.50,
+          status: "up",
+          badge: "Expected delivery: Tuesday",
+          delivery: "Expected delivery: Tuesday",
+          note: "Expected delivery: Tuesday"
+        };
+      }
+      if (item.brand === "OSDA" && item.model === "Osda 615W") {
+        return { ...item, rate: 34.50, prevRate: 34.00, change: 0.50, status: "up", badge: "Ready Stock" };
+      }
+      return {
+        ...item,
+        prevRate: item.rate != null ? item.rate : item.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    });
+
+    // Insert new 21-Dec-2026 panel models cleanly alongside their respective brands
+    const withNewModels = [];
+    for (const item of updated) {
+      withNewModels.push(item);
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 585W") {
+        withNewModels.push({
+          brand: "Canadian Solar",
+          model: "Canadian 590W",
+          rate: 42.50,
+          prevRate: 40.35,
+          change: 2.15,
+          status: "new",
+          badge: "Ready Stock"
+        });
+      }
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 630W HJT") {
+        withNewModels.push({
+          brand: "Canadian Solar",
+          model: "Canadian 710W",
+          rate: 41.50,
+          prevRate: 41.50,
+          change: 0,
+          status: "new",
+          badge: "Ready Stock"
+        });
+      }
+      if (item.brand === "LEFN" && item.model === "LEFN 640W") {
+        withNewModels.push({
+          brand: "LEFN",
+          model: "LEFN 630W",
+          rate: 35.00,
+          prevRate: 34.50,
+          change: 0.50,
+          status: "new",
+          badge: "Ready Stock"
+        });
+      }
+    }
+    return withNewModels;
+  })(),
+  "inverterRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].inverterRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "batteryRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].batteryRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "essRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].essRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "cableRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].cableRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].accessoriesRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "systemRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].systemRates,
+  "structureRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].structureRates
+};
+
+export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["21-Dec-2026"];
 
 export function makeRateItemKey(category, brand, model) {
   return [
@@ -2481,9 +2606,9 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   return nextSheet;
 }
 
-// Active sheet aliases (Latest sheet is 15-Dec-2026 + automated nightly Option B overlay)
+// Active sheet aliases (Latest sheet is 21-Dec-2026 + automated nightly Option B overlay)
 ISLAMABAD_DAILY_SHEETS["today"] = applyAutoFetchedRatesToSheet(RAW_BASE_DAILY_SHEET, AUTO_FETCHED_RATES);
-ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["14-Dec-2026"];
+ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["06-Oct-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["16-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
@@ -2491,13 +2616,13 @@ ISLAMABAD_DAILY_SHEETS["15-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["14-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sept-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 
-const todayKey = _currentPkt?.shortDate || "15-Dec-2026";
-const yesterdayKey = _currentPkt?.yesterdayShortDate || "14-Dec-2026";
+const todayKey = _currentPkt?.shortDate || "21-Dec-2026";
+const yesterdayKey = _currentPkt?.yesterdayShortDate || "15-Dec-2026";
 
 if (!ISLAMABAD_DAILY_SHEETS[todayKey]) {
   ISLAMABAD_DAILY_SHEETS[todayKey] = {
     ...ISLAMABAD_DAILY_SHEETS["today"],
-    date: _currentPkt?.todayStr || "15 December 2026",
+    date: _currentPkt?.todayStr || "21 December 2026",
     label: `${todayKey} (Ready Stock)`
   };
 }
@@ -2509,13 +2634,13 @@ if (_currentPkt?.yesterdayShortDate && !ISLAMABAD_DAILY_SHEETS[_currentPkt.yeste
 }
 
 export const MARKET_SUMMARY = {
-  "panelsPerWattAvg": "Rs 34.00 – 44.00 / W",
-  "panelsAvgRate": "Rs 38.73 / W",
+  "panelsPerWattAvg": "Rs 34.50 – 43.90 / W",
+  "panelsAvgRate": "Rs 38.88 / W",
   "invertersAvg": "Rs 43,000 – 6,930,000",
   "invertersAvgDetail": "Itel IP-54/IP-66 ~Rs 43k–308k • GoodWe IP66 ~Rs 177k–670k • Inverex Veyron/Nitrox ~Rs 75k–6.93M • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
   "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Itel IP-20 ~Rs 54k–545k • GoodWe 5/16kWh ~Rs 255k–675k • Inverex IP20/IP65 ~Rs 69k–690k • Daewoo Lithion ~Rs 56k–660k • Growatt ~Rs 207k–555k",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645W BF at Rs 41.25, Canadian 585W at Rs 40.35 (625W at Rs 40.10, 630W HJT at Rs 40.00), Jinko 585W at Rs 38.00 & 645W at Rs 39.25, Astronergy 620W/625W at Rs 37.00 & 720W at Rs 38.50, Aiko 665W 3N at Rs 42.75 (640W/650W at Rs 42.00, 770W at Rs 44.00), Trina 590W at Rs 34.50, Korean 585W–715W (Rs 35.00–40.50), OSDA 585W/615W at Rs 34.00, Yingli 630W at Rs 36.75, LEFN 640W at Rs 34.50, Inverex Mustang 620W at Rs 42.00.`,
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 43.90 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.50, Jinko 645W at Rs 40.50, Canadian 590W at Rs 42.50 / 625W at Rs 41.00 / 630W HJT at Rs 41.50 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W (Tue delivery) & 615W at Rs 34.50, Trox 590W at Rs 34.50, LEFN 630W at Rs 35.00, Korean 615W–715W (Rs 35.50–40.50).`,
   "invertersTrend": "Itel IP-54 (1.6kW–8kW Pro Rs 43k–171k) & IP-66 (6.6kW Rs 168k, 12kW PV-24000 S/P Rs 308k) updated ready stock; GoodWe IP66, Inverex, Daewoo & Growatt active.",
   "batteriesTrend": "Dyness Lithium (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP65 Rs 585k) & Itel IP-20 Lithium (12V–51V 314Ah Rs 54k–545k) updated ready stock.",
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
@@ -3958,6 +4083,25 @@ export const SOLAR_PRICES_DATA = [
     "description": "Canadian Solar 630W HJT high-efficiency bifacial module with ultra-low temperature coefficient at Rs 40.00/W.",
     "popular": true
   },
+  {
+    "id": "panel-canadian-710",
+    "category": "panel",
+    "brand": "Canadian Solar",
+    "model": "Canadian Solar BiHiKu7 Bifacial (710W)",
+    "type": "N-Type TOPCon High-Power Commercial Bifacial",
+    "capacity": "710W",
+    "pricePerWatt": 41.50,
+    "pricePerWattRange": "Rs 41.50 / W",
+    "unitPriceMin": 29465,
+    "unitPriceMax": 29465,
+    "trend": "stable",
+    "trendPercent": "Rs 41.50/W",
+    "efficiency": "23.2%",
+    "warranty": "12 Yrs Product / 30 Yrs Linear",
+    "badge": "Ready Stock",
+    "description": "Canadian Solar 710W high-capacity commercial bifacial module for large residential and industrial roofs at Rs 41.50/W.",
+    "popular": true
+  },
 
   // ---------------- AIKO SOLAR ----------------
   {
@@ -4508,6 +4652,25 @@ export const SOLAR_PRICES_DATA = [
     "warranty": "12 Yrs Product / 25 Yrs Linear",
     "badge": "Ready Stock",
     "description": "Heavy-duty 640W module offering premium wattage output at an economical Rs 34.50/W trade rate. Ready stock container arrival.",
+    "popular": true
+  },
+  {
+    "id": "panel-lefn-630",
+    "category": "panel",
+    "brand": "LEFN",
+    "model": "LEFN Solar N-Type (630W)",
+    "type": "N-Type TOPCon Dual-Glass Bifacial",
+    "capacity": "630W",
+    "pricePerWatt": 35.00,
+    "pricePerWattRange": "Rs 35.00 / W",
+    "unitPriceMin": 22050,
+    "unitPriceMax": 22050,
+    "trend": "up",
+    "trendPercent": "+Rs 0.50/W",
+    "efficiency": "22.6%",
+    "warranty": "12 Yrs Product / 25 Yrs Linear",
+    "badge": "Ready Stock",
+    "description": "High-efficiency 630W LEFN N-Type dual-glass solar module ready stock at Rs 35.00/W trade rate.",
     "popular": true
   },
 
@@ -7070,6 +7233,7 @@ export const CUSTOM_DAILY_RATES_STORAGE_KEY = 'sellsolar_custom_daily_rates';
 export function getActiveDailyRates(sheetDateKey = 'today') {
   const baseSheet = ISLAMABAD_DAILY_SHEETS[sheetDateKey]
     || ISLAMABAD_DAILY_SHEETS['today']
+    || ISLAMABAD_DAILY_SHEETS['21-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['15-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['14-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['11-Dec-2026']

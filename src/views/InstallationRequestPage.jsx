@@ -76,13 +76,15 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
     profile?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name || ''
   ).trim();
   const resolvedAccountPhone = digitsOnlyPhone(getSavedAccountPhone());
+  const resolvedAccountAddress = String(profile?.business_address || profile?.address || '').trim();
   const hideNameField = isSignedIn && Boolean(resolvedAccountName || fullName?.trim());
   const hidePhoneField = isSignedIn && isValidPhone(resolvedAccountPhone || phone);
+  const hideAddressField = isSignedIn && resolvedAccountAddress.length >= 5;
 
   const [fullName, setFullName] = useState(resolvedAccountName);
   const [city, setCity] = useState(profile?.city || '');
   const [customCity, setCustomCity] = useState('');
-  const [address, setAddress] = useState(profile?.business_address || '');
+  const [address, setAddress] = useState(resolvedAccountAddress);
   const [phone, setPhone] = useState(resolvedAccountPhone);
   const [systemSize, setSystemSize] = useState('5 kW (Standard 5-10 Marla Home)');
   const [propertyType, setPropertyType] = useState('Residential');
@@ -93,9 +95,9 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
   useEffect(() => {
     if (resolvedAccountName && !fullName) setFullName(resolvedAccountName);
     if (profile?.city && !city) setCity(profile.city);
-    if (profile?.business_address && !address) setAddress(profile.business_address);
+    if (resolvedAccountAddress && !address) setAddress(resolvedAccountAddress);
     if (resolvedAccountPhone && !phone) setPhone(resolvedAccountPhone);
-  }, [profile, resolvedAccountName, resolvedAccountPhone]);
+  }, [profile, resolvedAccountName, resolvedAccountPhone, resolvedAccountAddress]);
   
   const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -518,44 +520,46 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
                   )}
                 </div>
 
-                {/* 3. Address (MANDATORY) */}
-                <div id="field-address">
-                  <label className="mb-1.5 flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-200">
-                    <span>
-                      Installation Address <span className="text-error-500">*</span>
-                    </span>
-                    <span className="text-[11px] font-normal text-gray-400">Mandatory</span>
-                  </label>
-                  <div className="relative">
-                    <MapPin
-                      className={`absolute left-3.5 top-3.5 h-5 w-5 ${
-                        fieldErrors.address ? 'text-error-500' : 'text-gray-400'
-                      }`}
-                    />
-                    <textarea
-                      value={address}
-                      onChange={(ev) => {
-                        setAddress(ev.target.value);
-                        clearFieldError('address');
-                      }}
-                      placeholder="House / Plot / Building No, Street, Sector, Phase, Area Landmark"
-                      rows={3}
-                      className={fieldClass('address', 'pl-11 pr-11 min-h-[90px] resize-y')}
-                    />
-                    {fieldErrors.address && (
-                      <CircleAlert className="absolute right-3.5 top-3.5 h-5 w-5 text-error-500" />
+                {/* 3. Address (hidden if picked from signed-in profile) */}
+                {!hideAddressField && (
+                  <div id="field-address">
+                    <label className="mb-1.5 flex items-center justify-between text-sm font-bold text-gray-800 dark:text-gray-200">
+                      <span>
+                        Installation Address <span className="text-error-500">*</span>
+                      </span>
+                      <span className="text-[11px] font-normal text-gray-400">Mandatory</span>
+                    </label>
+                    <div className="relative">
+                      <MapPin
+                        className={`absolute left-3.5 top-3.5 h-5 w-5 ${
+                          fieldErrors.address ? 'text-error-500' : 'text-gray-400'
+                        }`}
+                      />
+                      <textarea
+                        value={address}
+                        onChange={(ev) => {
+                          setAddress(ev.target.value);
+                          clearFieldError('address');
+                        }}
+                        placeholder="House / Plot / Building No, Street, Sector, Phase, Area Landmark"
+                        rows={3}
+                        className={fieldClass('address', 'pl-11 pr-11 min-h-[90px] resize-y')}
+                      />
+                      {fieldErrors.address && (
+                        <CircleAlert className="absolute right-3.5 top-3.5 h-5 w-5 text-error-500" />
+                      )}
+                    </div>
+                    {fieldErrors.address ? (
+                      <p className="mt-1.5 text-xs font-semibold text-error-600 dark:text-error-400">
+                        Address is mandatory (minimum 5 characters).
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-[11px] text-gray-400">
+                        Provide exact location details for rooftop inspection and cable routing estimates.
+                      </p>
                     )}
                   </div>
-                  {fieldErrors.address ? (
-                    <p className="mt-1.5 text-xs font-semibold text-error-600 dark:text-error-400">
-                      Address is mandatory (minimum 5 characters).
-                    </p>
-                  ) : (
-                    <p className="mt-1 text-[11px] text-gray-400">
-                      Provide exact location details for rooftop inspection and cable routing estimates.
-                    </p>
-                  )}
-                </div>
+                )}
 
                 {/* 4. Contact No (MANDATORY when logged out or missing on account) */}
                 {!hidePhoneField && (

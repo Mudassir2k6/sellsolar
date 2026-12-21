@@ -53,7 +53,7 @@ export async function downloadQuotationPdf(quote) {
 
   const companyRows = [
     ['Company Name:', 'SellSolar.pk'],
-    ['Address:', quote.location ? `${safeText(quote.location)}, Pakistan` : 'Islamabad, Pakistan'],
+    ['Address:', 'Islamabad, Pakistan'],
     ['Phone No.:', '0308-3888043'],
     ['Email ID:', 'info@sellsolar.pk'],
     ['Website:', 'https://sellsolar.pk'],
@@ -120,7 +120,7 @@ export async function downloadQuotationPdf(quote) {
   }
 
   y += 28;
-  if (quote.customerName || quote.customerPhone || quote.location) {
+  if (quote.customerName || quote.customerPhone || quote.customerAddress) {
     doc.setDrawColor(229, 231, 235);
     doc.setFillColor(249, 250, 251);
     doc.rect(margin, y, innerW, 24, 'FD');
@@ -130,8 +130,9 @@ export async function downloadQuotationPdf(quote) {
     const custParts = [];
     if (quote.customerName) custParts.push(`Customer: ${safeText(quote.customerName)}`);
     if (quote.customerPhone) custParts.push(`Phone: ${safeText(quote.customerPhone)}`);
-    if (quote.location) custParts.push(`City: ${safeText(quote.location)}`);
-    doc.text(custParts.join('   |   '), margin + 8, y + 15);
+    if (quote.customerAddress) custParts.push(`Address: ${safeText(quote.customerAddress)}`);
+    const custLine = doc.splitTextToSize(custParts.join('   |   '), innerW - 16)[0] || '';
+    doc.text(custLine, margin + 8, y + 15);
     y += 32;
   } else {
     y += 4;
@@ -254,20 +255,11 @@ export async function downloadQuotationPdf(quote) {
   const discount = Number(quote.discount) || 0;
   const finalPrice = Math.max(0, subtotal - discount);
 
-  // Left: SN# fields + Declaration
-  doc.setFont('helvetica', 'bold');
+  // Left: Signature & Date
+  doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(55, 65, 81);
-  doc.text('Panel SN#: ____________________________', margin, y + 12);
-  doc.text('Battery SN#: ___________________________', margin, y + 26);
-  doc.text('Inverter SN#: __________________________', margin, y + 40);
-
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(7.5);
-  doc.setTextColor(75, 85, 99);
-  doc.text('I declare that the above information is true and correct to the best of my knowledge.', margin, y + 60);
-  doc.setFont('helvetica', 'normal');
-  doc.text('Signature: ______________________     Date: ____________', margin, y + 78);
+  doc.text('Signature: ______________________     Date: ____________', margin, y + 52);
 
   // Right: Totals box
   const totBoxW = 190;

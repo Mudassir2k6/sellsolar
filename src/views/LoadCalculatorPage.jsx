@@ -34,6 +34,9 @@ import {
   LocateFixed
 } from 'lucide-react';
 import { downloadQuotationPdf } from '../lib/quotationPdf';
+import { recordQuotationDownload } from '../lib/quotationTracking';
+import { getActiveDailyRates } from '../data/todayPricesData';
+import { useAuth } from '../context/AuthContext';
 import {
   APPLIANCE_CATEGORIES,
   DEFAULT_APPLIANCES,
@@ -151,6 +154,12 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   const [newCustomDayHours, setNewCustomDayHours] = useState(2);
   const [newCustomNightHours, setNewCustomNightHours] = useState(1);
   const [newCustomCategory, setNewCustomCategory] = useState('motors');
+
+  const { profile, user } = useAuth();
+  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [quoteName, setQuoteName] = useState(() => profile?.full_name || user?.user_metadata?.full_name || '');
+  const [quotePhone, setQuotePhone] = useState(() => profile?.phone || user?.user_metadata?.phone || '');
+  const [quoteError, setQuoteError] = useState('');
 
   // ================= SYSTEM CONFIGURATION OPTIONS =================
   const [systemType, setSystemType] = useState('hybrid'); // 'hybrid', 'ongrid', 'offgrid'
@@ -504,36 +513,214 @@ https://sellsolar.pk/calculator`;
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // Download the quotation as a PDF file
-  const handleDownloadPdf = async () => {
+  // Open customer name/phone modal before generating PDF
+  const handleDownloadPdf = () => {
     if (pdfBusy) return;
+    if (!quoteName && (profile?.full_name || user?.user_metadata?.full_name)) {
+      setQuoteName(profile?.full_name || user?.user_metadata?.full_name || '');
+    }
+    if (!quotePhone && (profile?.phone || user?.user_metadata?.phone)) {
+      setQuotePhone(profile?.phone || user?.user_metadata?.phone || '');
+    }
+    setQuoteError('');
+    setQuoteModalOpen(true);
+  };
+
+  // Build itemized BOM using live site rates, download PDF, and track in Admin
+  const handleConfirmDownloadPdf = async (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    if (pdfBusy) return;
+
+    const cleanName = String(quoteName || '').trim();
+    const cleanPhone = String(quotePhone || '').trim();
+    const phoneDigits = cleanPhone.replace(/\D/g, '');
+    if (cleanName.length < 2) {
+      setQuoteError('Please enter your full name.');
+      return;
+    }
+    if (phoneDigits.length < 10) {
+      setQuoteError('Please enter a valid mobile / WhatsApp number (e.g. 0300-1234567).');
+      return;
+    }
+
+    setQuoteError('');
     setPdfBusy(true);
     try {
-      const batteryLabel =
-        systemType === 'ongrid'
-          ? 'None (Net-Metered)'
-          : batteryType === 'lithium'
-            ? `${calculations.lithiumKwhRequired} kWh LiFePO4 (48V)`
-            : `${calculations.tubularKwhRequired} kWh Tubular`;
-      await downloadQuotationPdf({
-        rows: [
-          ['Recommended System', `${calculations.recommendedKw} kW (${systemType.toUpperCase()})`],
-          ['Solar Panels', `${calculations.numberOfPanels}x Plates (${panelWattage}W TOPCon = ${calculations.totalPanelCapacityActualKw} kW)`],
-          ['Inverter', `${calculations.recommendedKw} kW ${systemType.toUpperCase()}`],
-          ['Battery Storage', batteryLabel],
-          ['Rooftop Space Required', `~${calculations.rooftopAreaSqFt} Sq. Ft.`],
-          ['Monthly Units', `~${calculations.monthlyUnits} Units / Month`],
-          ['Estimated Monthly Bill Saved', `${formatPrice(calculations.estimatedMonthlyBillPk)}`],
-          ['Estimated Turnkey Budget', `${formatPrice(calculations.estimatedSystemCostMin)} - ${formatPrice(calculations.estimatedSystemCostMax)}`],
-          ['Estimated Payback Period', `~${calculations.paybackYears} Years`],
-        ],
-        notes: [
-          'This is an estimate for planning only. Final system size and price depend on a site survey and current market rates.',
-          'Check live plate, inverter and battery prices at https://sellsolar.pk/prices before you buy.',
-        ],
+      const liveRates = getActiveDailyRates('today') || {};
+      const panelsList = Array.isArray(liveRates.panels) ? liveRates.panels : [];
+      const invertersList = Array.isArray(liveRates.inverters) ? liveRates.inverters : [];
+      const batteriesList = Array.isArray(liveRates.batteries) ? liveRates.batteries : [];
+
+      // Pick live per-watt rate from site's daily sheet (fallback Rs. 36/W)
+      const matchedPanel =
+        panelsList.find((p) => Number(p.watt || p.power_w) >= panelWattage) || panelsList[0];
+      const perWattRate = Number(matchedPanel?.rate_per_watt || matchedPanel?.price_per_watt || 36);
+      const panelUnitPrice = Math.round(panelWattage * perWattRate);
+      const panelQty = Math.max(1, Number(calculations.numberOfPanels) || 1);
+      const panelTotal = panelUnitPrice * panelQty;
+      const panelBrandLabel = matchedPanel?.brand ? `${matchedPanel.brand} ${matchedPanel.model || ''}`.trim() : 'Tier-1 N-Type TOPCon';
+
+      // Pick live inverter rate
+      const targetKw = Math.max(1, Number(calculations.recommendedKw) || 5);
+      const matchedInverter =
+        invertersList.find((inv) => {
+          const invKw = parseFloat(String(inv.capacity || inv.model || '').replace(/[^\d.]/g, ''));
+          return Number.isFinite(invKw) && invKw >= targetKw;
+        }) || invertersList[0];
+      const inverterUnitPrice = Math.round(
+        Number(matchedInverter?.price || matchedInverter?.rate || targetKw * 42000)
+      );
+      const inverterDesc = matchedInverter
+        ? `${matchedInverter.brand || ''} ${matchedInverter.model || ''} ${targetKw}kW ${systemType.toUpperCase()} Inverter`.trim()
+        : `${targetKw}kW ${systemType.toUpperCase()} Solar Inverter (5 Years Warranty)`;
+
+      // Pick live battery rate if Hybrid/Off-grid
+      const needsBattery = systemType !== 'ongrid';
+      const matchedBattery = batteriesList[0];
+      const batteryUnitPrice = needsBattery
+        ? Math.round(
+            Number(
+              matchedBattery?.price ||
+                matchedBattery?.rate ||
+                (batteryType === 'lithium' ? 255000 : 48000)
+            )
+          )
+        : 0;
+      const batteryQty = needsBattery
+        ? Math.max(1, Math.ceil(Number(batteryType === 'lithium' ? calculations.lithiumKwhRequired : calculations.tubularKwhRequired) / 5) || 1)
+        : 0;
+      const batteryTotal = batteryUnitPrice * batteryQty;
+      const batteryDesc =
+        batteryType === 'lithium'
+          ? `${matchedBattery?.brand || 'LiFePO4'} 48V Lithium Battery (${calculations.lithiumKwhRequired} kWh)`
+          : `Deep-Cycle Tall Tubular Battery (${calculations.tubularKwhRequired} kWh)`;
+
+      // Standard turnkey balance-of-system items
+      const structureCost = Math.round(targetKw * 18000);
+      const dbCost = Math.round(targetKw * 4200);
+      const consumablesCost = Math.round(targetKw * 2000);
+      const earthingCost = 45000;
+      const acWireQty = Math.round(targetKw * 14);
+      const acWireUnit = 120;
+      const acWireTotal = acWireQty * acWireUnit;
+      const dcWireQty = Math.round(targetKw * 10);
+      const dcWireUnit = 320;
+      const dcWireTotal = dcWireQty * dcWireUnit;
+      const transportCost = 3000;
+      const installCost = Math.round(targetKw * 3000);
+
+      const lineItems = [
+        {
+          product: 'Panel',
+          description: `High efficiency ${panelWattage}W ${panelBrandLabel} Grade-A`,
+          qty: `${panelQty} PV`,
+          unitPrice: panelUnitPrice,
+          total: panelTotal,
+        },
+        {
+          product: 'Inverter',
+          description: inverterDesc,
+          qty: '1',
+          unitPrice: inverterUnitPrice,
+          total: inverterUnitPrice,
+        },
+        ...(needsBattery
+          ? [
+              {
+                product: 'Battery',
+                description: batteryDesc,
+                qty: String(batteryQty),
+                unitPrice: batteryUnitPrice,
+                total: batteryTotal,
+              },
+            ]
+          : []),
+        {
+          product: 'CUSTOM STRUCTURE',
+          description: 'Base Plates, C-Channel, SS Nut, Mid & End Clamps, Rawl Bolts & Civil Work',
+          qty: '1',
+          unitPrice: structureCost,
+          total: structureCost,
+        },
+        {
+          product: 'DB',
+          description: 'Metal DB, DC Breaker 2P, AC Breaker, Changeover, VA Protector & Surge Arrestor',
+          qty: '1',
+          unitPrice: dbCost,
+          total: dbCost,
+        },
+        {
+          product: 'Consumables',
+          description: 'Cable Tray, Flexible Pipe, MC4 Connectors, PVC Conduit, Bends & Hardware',
+          qty: '1',
+          unitPrice: consumablesCost,
+          total: consumablesCost,
+        },
+        {
+          product: 'EARTHING',
+          description: 'Copper Rod, Copper Wire, Earth Chemical Bag, Clamp & Earth Bore',
+          qty: '1',
+          unitPrice: earthingCost,
+          total: earthingCost,
+        },
+        {
+          product: 'AC Wire',
+          description: 'AC Wire 6mm Standard Copper',
+          qty: `${acWireQty} Ft`,
+          unitPrice: acWireUnit,
+          total: acWireTotal,
+        },
+        {
+          product: 'DC Wire',
+          description: 'DC Cable 6mm CU/XLPE Tin Coated Rated 1000-1500V',
+          qty: `${dcWireQty} Yd`,
+          unitPrice: dcWireUnit,
+          total: dcWireTotal,
+        },
+        {
+          product: 'Transportation',
+          description: 'Equipment Delivery & Handling',
+          qty: '1',
+          unitPrice: transportCost,
+          total: transportCost,
+        },
+        {
+          product: 'INSTALLATION',
+          description: 'Complete Turnkey Installation & Commissioning',
+          qty: '1',
+          unitPrice: installCost,
+          total: installCost,
+        },
+      ];
+
+      const subtotal = lineItems.reduce((sum, it) => sum + (Number(it.total) || 0), 0);
+      const discount = Math.round(subtotal * 0.01);
+      const finalTotal = Math.max(0, subtotal - discount);
+
+      const ref = await downloadQuotationPdf({
+        location: activeCityObj?.name || selectedCity,
+        customerName: cleanName,
+        customerPhone: cleanPhone,
+        systemSummary: `${targetKw} kW ${systemType.toUpperCase()} System`,
+        lineItems,
+        subtotal,
+        discount,
       });
+
+      await recordQuotationDownload({
+        customerName: cleanName,
+        customerPhone: cleanPhone,
+        city: activeCityObj?.name || selectedCity,
+        systemKw: targetKw,
+        systemType,
+        totalAmount: finalTotal,
+        quotationRef: ref,
+      });
+
+      setQuoteModalOpen(false);
     } catch (err) {
       console.error('[LoadCalculator] PDF download failed, falling back to print:', err);
+      setQuoteModalOpen(false);
       if (typeof window !== 'undefined' && typeof window.print === 'function') {
         window.print();
       }
@@ -1658,6 +1845,78 @@ https://sellsolar.pk/calculator`;
           </div>
         </div>
       </div>
+
+      {quoteModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enter details for quotation PDF"
+          onClick={() => !pdfBusy && setQuoteModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+        >
+          <form
+            onSubmit={handleConfirmDownloadPdf}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-2xl space-y-4"
+          >
+            <div>
+              <h3 className="text-lg font-black text-gray-900 dark:text-white">Download Solar Quotation PDF</h3>
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Enter your name and mobile number to print on your itemized quotation.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                  Your Name *
+                </label>
+                <input
+                  type="text"
+                  value={quoteName}
+                  onChange={(e) => setQuoteName(e.target.value)}
+                  placeholder="e.g. Muhammad Ali"
+                  required
+                  className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                  Mobile / WhatsApp Number *
+                </label>
+                <input
+                  type="tel"
+                  value={quotePhone}
+                  onChange={(e) => setQuotePhone(e.target.value)}
+                  placeholder="e.g. 0300-1234567"
+                  required
+                  className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
+                />
+              </div>
+              {quoteError ? (
+                <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{quoteError}</p>
+              ) : null}
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                disabled={pdfBusy}
+                onClick={() => setQuoteModalOpen(false)}
+                className="rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-2 text-xs font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={pdfBusy}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2 text-xs font-extrabold text-white shadow-xs cursor-pointer disabled:opacity-60"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {pdfBusy ? 'Generating...' : 'Download PDF'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
     </div>
   );

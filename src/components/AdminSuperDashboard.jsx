@@ -105,6 +105,7 @@ import {
   isInboxMessageUnread,
 } from '../services/inboxService';
 import { getAnalyticsSummary, resetAllAnalyticsToZero } from '../services/analyticsService';
+import { fetchAdminQuotationDownloads, QUOTATION_DOWNLOAD_EVENT } from '../lib/quotationTracking';
 import { formatPrice, CATEGORIES } from '../lib/constants';
 import AdminDailyRatesModule from './AdminDailyRatesModule';
 import AdminDealersModule from './AdminDealersModule';
@@ -1004,6 +1005,17 @@ export default function AdminSuperDashboard({
 
   // Analytics summary with live event listener
   const [analyticsTick, setAnalyticsTick] = useState(0);
+  const [quotationDownloads, setQuotationDownloads] = useState([]);
+  useEffect(() => {
+    const loadQuotes = () => {
+      fetchAdminQuotationDownloads().then((res) => {
+        if (Array.isArray(res?.items)) setQuotationDownloads(res.items);
+      }).catch(() => {});
+    };
+    loadQuotes();
+    window.addEventListener(QUOTATION_DOWNLOAD_EVENT, loadQuotes);
+    return () => window.removeEventListener(QUOTATION_DOWNLOAD_EVENT, loadQuotes);
+  }, []);
   useEffect(() => {
     const handleAnalyticsUpdate = () => {
       setAnalyticsTick((prev) => prev + 1);
@@ -5274,6 +5286,68 @@ export default function AdminSuperDashboard({
                   </table>
                 </div>
               </div>
+
+              {/* Quotation PDF Downloads Tracker */}
+              <div className="rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+                <div className="p-5 border-b border-gray-100 dark:border-gray-800 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-black text-gray-900 dark:text-white">
+                      Quotation PDF Downloads ({quotationDownloads.length})
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                      Users who generated and downloaded itemized solar quotations from Load Calculator.
+                    </p>
+                  </div>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-gray-50 dark:bg-gray-800/50 text-[11px] font-black uppercase text-gray-500 tracking-wider">
+                      <tr>
+                        <th className="p-3.5">Customer Name</th>
+                        <th className="p-3.5">Phone No.</th>
+                        <th className="p-3.5">City</th>
+                        <th className="p-3.5">System</th>
+                        <th className="p-3.5">Total Amount</th>
+                        <th className="p-3.5">Ref</th>
+                        <th className="p-3.5">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                      {quotationDownloads.length === 0 ? (
+                        <tr>
+                          <td colSpan={7} className="p-6 text-center text-gray-400">
+                            No quotation downloads recorded yet.
+                          </td>
+                        </tr>
+                      ) : (
+                        quotationDownloads.slice(0, 50).map((q) => (
+                          <tr key={q.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
+                            <td className="p-3.5 font-bold text-gray-900 dark:text-white">
+                              {q.customer_name || '—'}
+                            </td>
+                            <td className="p-3.5 font-mono text-gray-700 dark:text-gray-300">
+                              {q.customer_phone || '—'}
+                            </td>
+                            <td className="p-3.5 text-gray-500">{q.city || '—'}</td>
+                            <td className="p-3.5 font-semibold text-amber-600 dark:text-amber-400">
+                              {q.system_kw ? `${q.system_kw} kW` : '—'} {q.system_type ? `(${String(q.system_type).toUpperCase()})` : ''}
+                            </td>
+                            <td className="p-3.5 font-bold text-emerald-600 dark:text-emerald-400">
+                              {q.total_amount ? formatPrice(q.total_amount) : '—'}
+                            </td>
+                            <td className="p-3.5 font-mono text-[11px] text-gray-500">
+                              {q.quotation_ref || '—'}
+                            </td>
+                            <td className="p-3.5 text-gray-500">
+                              {q.created_at ? new Date(q.created_at).toLocaleString('en-PK') : '—'}
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           )}
 
@@ -5450,6 +5524,68 @@ export default function AdminSuperDashboard({
                           </td>
                         </tr>
                       ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Quotation PDF Downloads Tracker */}
+              <div className="rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+                <div className="p-5 border-b border-gray-100 dark:border-gray-800 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-black text-gray-900 dark:text-white">
+                      Quotation PDF Downloads ({quotationDownloads.length})
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                      Users who generated and downloaded itemized solar quotations from Load Calculator.
+                    </p>
+                  </div>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-gray-50 dark:bg-gray-800/50 text-[11px] font-black uppercase text-gray-500 tracking-wider">
+                      <tr>
+                        <th className="p-3.5">Customer Name</th>
+                        <th className="p-3.5">Phone No.</th>
+                        <th className="p-3.5">City</th>
+                        <th className="p-3.5">System</th>
+                        <th className="p-3.5">Total Amount</th>
+                        <th className="p-3.5">Ref</th>
+                        <th className="p-3.5">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                      {quotationDownloads.length === 0 ? (
+                        <tr>
+                          <td colSpan={7} className="p-6 text-center text-gray-400">
+                            No quotation downloads recorded yet.
+                          </td>
+                        </tr>
+                      ) : (
+                        quotationDownloads.slice(0, 50).map((q) => (
+                          <tr key={q.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
+                            <td className="p-3.5 font-bold text-gray-900 dark:text-white">
+                              {q.customer_name || '—'}
+                            </td>
+                            <td className="p-3.5 font-mono text-gray-700 dark:text-gray-300">
+                              {q.customer_phone || '—'}
+                            </td>
+                            <td className="p-3.5 text-gray-500">{q.city || '—'}</td>
+                            <td className="p-3.5 font-semibold text-amber-600 dark:text-amber-400">
+                              {q.system_kw ? `${q.system_kw} kW` : '—'} {q.system_type ? `(${String(q.system_type).toUpperCase()})` : ''}
+                            </td>
+                            <td className="p-3.5 font-bold text-emerald-600 dark:text-emerald-400">
+                              {q.total_amount ? formatPrice(q.total_amount) : '—'}
+                            </td>
+                            <td className="p-3.5 font-mono text-[11px] text-gray-500">
+                              {q.quotation_ref || '—'}
+                            </td>
+                            <td className="p-3.5 text-gray-500">
+                              {q.created_at ? new Date(q.created_at).toLocaleString('en-PK') : '—'}
+                            </td>
+                          </tr>
+                        ))
+                      )}
                     </tbody>
                   </table>
                 </div>

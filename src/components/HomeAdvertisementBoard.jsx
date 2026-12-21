@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Megaphone, ArrowRight, ExternalLink, Plus } from 'lucide-react';
+import { Megaphone, ArrowRight, ExternalLink, Plus, X, ZoomIn } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { normalizeAdvertisementSettings } from '../lib/advertisementDefaults';
 import {
@@ -54,7 +54,67 @@ export function AdLink({ ad, onNavigate, className, children, onAdvertiseClick }
   );
 }
 
-function MarqueeRow({ ads, onNavigate, onAdvertiseClick }) {
+export function AdImageLightbox({ ad, onClose }) {
+  useEffect(() => {
+    if (!ad) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [ad, onClose]);
+
+  if (!ad?.imageUrl) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={ad.title || 'Advertisement banner preview'}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex max-h-[90vh] w-full max-w-3xl flex-col items-center rounded-2xl bg-white dark:bg-gray-900 p-3 sm:p-4 shadow-2xl"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close banner preview"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-gray-900/80 text-white hover:bg-gray-900 shadow-md transition-colors cursor-pointer"
+        >
+          <X className="h-5 w-5" />
+        </button>
+        <img
+          src={ad.imageUrl}
+          alt={ad.title || 'Advertisement banner'}
+          className="max-h-[75vh] w-full rounded-xl object-contain bg-gray-50 dark:bg-gray-950"
+        />
+        <div className="mt-3 flex w-full flex-wrap items-center justify-between gap-2 px-1">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-extrabold text-gray-900 dark:text-white">{ad.title}</p>
+            {ad.subtitle || ad.advertiser ? (
+              <p className="truncate text-xs text-gray-500 dark:text-gray-400">{ad.subtitle || ad.advertiser}</p>
+            ) : null}
+          </div>
+          {ad.linkUrl ? (
+            <a
+              href={ad.linkUrl}
+              target={/^https?:\/\//i.test(ad.linkUrl) ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+            >
+              Visit Link <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MarqueeRow({ ads, onNavigate, onAdvertiseClick, onPreview }) {
   if (!ads.length) return null;
   const track = [...ads, ...ads];
   const baseCard =
@@ -79,13 +139,35 @@ function MarqueeRow({ ads, onNavigate, onAdvertiseClick }) {
               className={cardClass}
             >
               {isAdvertise ? (
-                <div className="flex h-10 w-14 items-center justify-center rounded-lg bg-amber-200/80 dark:bg-amber-900/60 shrink-0">
+                <div className="flex h-12 w-16 items-center justify-center rounded-lg bg-amber-200/80 dark:bg-amber-900/60 shrink-0">
                   <Plus className="h-5 w-5 text-amber-700 dark:text-amber-300" />
                 </div>
               ) : ad.imageUrl ? (
-                <img src={ad.imageUrl} alt="" className="h-10 w-14 rounded-lg object-cover shrink-0" />
+                <span
+                  role="button"
+                  tabIndex={0}
+                  title="Click to view full banner"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onPreview?.(ad);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onPreview?.(ad);
+                    }
+                  }}
+                  className="group/thumb relative flex h-12 w-16 items-center justify-center overflow-hidden rounded-lg bg-white dark:bg-gray-950 shrink-0 cursor-zoom-in border border-gray-200/70 dark:border-gray-700/60"
+                >
+                  <img src={ad.imageUrl} alt={ad.title || ''} className="h-full w-full object-contain p-0.5" />
+                  <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition-opacity group-hover/thumb:opacity-100">
+                    <ZoomIn className="h-3.5 w-3.5 text-white" />
+                  </span>
+                </span>
               ) : (
-                <div className="flex h-10 w-14 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-950/50 shrink-0">
+                <div className="flex h-12 w-16 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-950/50 shrink-0">
                   <Megaphone className="h-4 w-4 text-amber-600" />
                 </div>
               )}
@@ -107,6 +189,7 @@ export default function HomeAdvertisementBoard({ onNavigate, configOverride }) {
   const { settings } = useSiteSettings();
   const adCfg = normalizeAdvertisementSettings(configOverride || settings?.advertisementSettings);
   const [formOpen, setFormOpen] = useState(false);
+  const [previewAd, setPreviewAd] = useState(null);
   const [approvedAds, setApprovedAds] = useState([]);
   const { user, loading: authLoading } = useAuth();
 
@@ -196,10 +279,12 @@ export default function HomeAdvertisementBoard({ onNavigate, configOverride }) {
           ads={movingAds}
           onNavigate={onNavigate}
           onAdvertiseClick={() => setFormOpen(true)}
+          onPreview={setPreviewAd}
         />
       </div>
 
       <AdvertiseHereForm isOpen={formOpen} onClose={() => setFormOpen(false)} />
+      <AdImageLightbox ad={previewAd} onClose={() => setPreviewAd(null)} />
     </section>
   );
 }

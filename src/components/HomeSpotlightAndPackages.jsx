@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
-import { Megaphone, Plus, ArrowRight, Star } from 'lucide-react';
+import React, { useState } from 'react';
+import { Megaphone, Plus, ArrowRight, Star, ZoomIn } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { normalizeAdvertisementSettings, collectSpotlightAds } from '../lib/advertisementDefaults';
-import { AdLink } from './HomeAdvertisementBoard';
+import { AdLink, AdImageLightbox } from './HomeAdvertisementBoard';
 
 const SPOTLIGHT_SLOTS = 2;
 
@@ -32,6 +32,7 @@ function FeatureText({ text }) {
  */
 export function HomeStaticSpotlight({ onNavigate }) {
   const { settings } = useSiteSettings();
+  const [previewAd, setPreviewAd] = useState(null);
   const adCfg = normalizeAdvertisementSettings(settings?.advertisementSettings);
   if (adCfg.enabled === false || adCfg.staticEnabled === false || adCfg.spotlightEnabled === false) return null;
 
@@ -77,12 +78,34 @@ export function HomeStaticSpotlight({ onNavigate }) {
                 className="group flex items-stretch gap-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 shadow-xs hover:border-amber-300 dark:hover:border-amber-700/60 hover:shadow-sm transition-all"
               >
                 {slot.ad.imageUrl ? (
-                  <img
-                    src={slot.ad.imageUrl}
-                    alt={slot.ad.title || 'Sponsored'}
-                    loading="lazy"
-                    className="h-20 w-28 sm:h-24 sm:w-36 rounded-xl object-cover shrink-0"
-                  />
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    title="Click to view full banner"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setPreviewAd(slot.ad);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setPreviewAd(slot.ad);
+                      }
+                    }}
+                    className="group/thumb relative flex h-20 w-28 sm:h-24 sm:w-36 items-center justify-center overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-950 shrink-0 cursor-zoom-in border border-gray-200/70 dark:border-gray-800"
+                  >
+                    <img
+                      src={slot.ad.imageUrl}
+                      alt={slot.ad.title || 'Sponsored'}
+                      loading="lazy"
+                      className="h-full w-full object-contain p-0.5"
+                    />
+                    <span className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex items-center gap-0.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[9px] font-semibold text-white opacity-0 transition-opacity group-hover/thumb:opacity-100">
+                      <ZoomIn className="h-2.5 w-2.5" /> Zoom
+                    </span>
+                  </span>
                 ) : (
                   <div className="flex h-20 w-28 sm:h-24 sm:w-36 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-amber-50 dark:from-amber-950/60 dark:to-amber-950/20 shrink-0">
                     <Megaphone className="h-6 w-6 text-amber-600" />
@@ -123,6 +146,7 @@ export function HomeStaticSpotlight({ onNavigate }) {
           )}
         </div>
       </div>
+      <AdImageLightbox ad={previewAd} onClose={() => setPreviewAd(null)} />
     </section>
   );
 }

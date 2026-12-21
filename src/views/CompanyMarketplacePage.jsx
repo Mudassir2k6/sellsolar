@@ -1503,21 +1503,39 @@ function PricingContent({ onNavigate, onPostAd }) {
   // Click a package card: it turns blue (selected). "Continue" opens the order page (summary + payment).
   const [selectedPkgId, setSelectedPkgId] = useState(null);
   const [checkoutPkgId, setCheckoutPkgId] = useState(null);
+  const [selectedPlanId, setSelectedPlanId] = useState(null);
+  const [checkoutPlanId, setCheckoutPlanId] = useState(null);
   const selectedPkg = adPackages.find((p) => p.id === selectedPkgId) || null;
   const checkoutPkg = adPackages.find((p) => p.id === checkoutPkgId) || null;
+  const selectedPlan = listingPlans.find((p) => p.id === selectedPlanId) || null;
+  const checkoutPlan = listingPlans.find((p) => p.id === checkoutPlanId) || null;
 
   const runCta = (pkg) => {
+    setSelectedPlanId(null);
     setSelectedPkgId(pkg.id);
     setCheckoutPkgId(pkg.id);
   };
 
-  if (checkoutPkg) {
+  const continuePlan = (plan) => {
+    if (!plan) return;
+    const isFree = Number(plan.price) === 0 || String(plan.priceLabel || '').trim() === 'Rs. 0';
+    if (isFree) {
+      runPlanCta(plan);
+      return;
+    }
+    setSelectedPlanId(plan.id);
+    setCheckoutPlanId(plan.id);
+  };
+
+  const activeCheckout = checkoutPkg || checkoutPlan;
+  if (activeCheckout) {
     return (
       <AdPackageCheckout
-        pkg={checkoutPkg}
+        pkg={activeCheckout}
         onNavigate={onNavigate}
         onBack={() => {
           setCheckoutPkgId(null);
+          setCheckoutPlanId(null);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
@@ -1646,13 +1664,31 @@ function PricingContent({ onNavigate, onPostAd }) {
 
       {/* Listing plans (admin editable: Admin > Site Settings > Advertisements) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        {listingPlans.map((plan) => (
+        {listingPlans.map((plan) => {
+          const isPlanSelected = selectedPlanId === plan.id;
+          return (
           <div
             key={plan.id}
-            className={`rounded-3xl bg-white dark:bg-gray-900 p-6 sm:p-8 flex flex-col justify-between relative ${
-              plan.highlighted
-                ? 'border-2 border-primary-500 shadow-lg'
-                : 'border border-gray-200 dark:border-gray-800 shadow-sm'
+            role="button"
+            tabIndex={0}
+            aria-pressed={isPlanSelected}
+            onClick={() => {
+              setSelectedPkgId(null);
+              setSelectedPlanId(plan.id);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelectedPkgId(null);
+                setSelectedPlanId(plan.id);
+              }
+            }}
+            className={`rounded-3xl bg-white dark:bg-gray-900 p-6 sm:p-8 flex flex-col justify-between relative cursor-pointer transition-all ${
+              isPlanSelected
+                ? 'border-2 border-blue-500 ring-2 ring-blue-500/20 shadow-md'
+                : plan.highlighted
+                  ? 'border-2 border-primary-500 shadow-lg hover:border-primary-600'
+                  : 'border border-gray-200 dark:border-gray-800 shadow-sm hover:border-blue-300'
             }`}
           >
             {plan.badge ? (
@@ -1663,7 +1699,11 @@ function PricingContent({ onNavigate, onPostAd }) {
             <div>
               <span
                 className={`text-xs font-extrabold uppercase tracking-wider ${
-                  plan.highlighted ? 'text-primary-600 dark:text-primary-400' : 'text-gray-400'
+                  isPlanSelected
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : plan.highlighted
+                      ? 'text-primary-600 dark:text-primary-400'
+                      : 'text-gray-400'
                 }`}
               >
                 {plan.eyebrow}
@@ -1672,7 +1712,11 @@ function PricingContent({ onNavigate, onPostAd }) {
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{plan.description}</p>
               <div
                 className={`mt-5 text-3xl font-black ${
-                  plan.highlighted ? 'text-primary-600 dark:text-primary-400' : 'text-gray-900 dark:text-white'
+                  isPlanSelected
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : plan.highlighted
+                      ? 'text-primary-600 dark:text-primary-400'
+                      : 'text-gray-900 dark:text-white'
                 }`}
               >
                 {plan.priceLabel} <span className="text-xs font-medium text-gray-400">/ {plan.period}</span>
@@ -1695,15 +1739,41 @@ function PricingContent({ onNavigate, onPostAd }) {
             <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
               <button
                 type="button"
-                onClick={() => runPlanCta(plan)}
-                className={`w-full text-xs py-2.5 ${plan.highlighted ? 'btn-primary shadow-sm' : 'btn-secondary'}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  continuePlan(plan);
+                }}
+                className={`w-full text-xs py-2.5 rounded-xl font-bold cursor-pointer ${
+                  isPlanSelected
+                    ? 'bg-blue-600 text-white hover:bg-blue-700'
+                    : plan.highlighted
+                      ? 'btn-primary shadow-sm'
+                      : 'btn-secondary'
+                }`}
               >
                 {plan.ctaText || 'Get started'}
               </button>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
+
+      {selectedPlan && (
+        <div className="sticky bottom-3 z-10 mx-auto flex max-w-2xl flex-col items-center justify-between gap-2 rounded-2xl border border-blue-300 bg-white/95 px-4 py-3 shadow-xl backdrop-blur dark:border-blue-800 dark:bg-gray-900/95 sm:flex-row">
+          <p className="text-xs text-gray-600 dark:text-gray-300">
+            Selected: <span className="font-black text-blue-700 dark:text-blue-300">{selectedPlan.name}</span> ·{' '}
+            <span className="font-bold">{selectedPlan.priceLabel || `Rs. ${selectedPlan.price}`}</span> / {selectedPlan.period}
+          </p>
+          <button
+            type="button"
+            onClick={() => continuePlan(selectedPlan)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-700 cursor-pointer"
+          >
+            Continue <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

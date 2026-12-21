@@ -533,8 +533,10 @@ https://sellsolar.pk/calculator`;
         ],
       });
     } catch (err) {
-      console.error('[LoadCalculator] PDF download failed', err);
-      if (typeof window !== 'undefined') window.alert('Could not create the PDF. Please try again.');
+      console.error('[LoadCalculator] PDF download failed, falling back to print:', err);
+      if (typeof window !== 'undefined' && typeof window.print === 'function') {
+        window.print();
+      }
     } finally {
       setPdfBusy(false);
     }

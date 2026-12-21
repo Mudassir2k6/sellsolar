@@ -12,9 +12,20 @@
  *   notes?: string[],
  * }} quote
  */
+function safeText(v) {
+  return String(v ?? '').replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 export async function downloadQuotationPdf(quote) {
-  const { jsPDF } = await import('jspdf');
-  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const mod = await import('jspdf');
+  const JsPDFCtor =
+    mod?.jsPDF ||
+    mod?.default?.jsPDF ||
+    (typeof mod?.default === 'function' ? mod.default : null);
+  if (typeof JsPDFCtor !== 'function') {
+    throw new Error('jsPDF constructor unavailable');
+  }
+  const doc = new JsPDFCtor({ unit: 'pt', format: 'a4' });
 
   const pageW = doc.internal.pageSize.getWidth();
   const margin = 44;
@@ -62,8 +73,8 @@ export async function downloadQuotationPdf(quote) {
 
   // ---- Rows ----
   const labelW = 190;
-  quote.rows.forEach(([label, value], i) => {
-    const valueLines = doc.splitTextToSize(String(value), innerW - labelW - 16);
+  (quote.rows || []).forEach(([label, value], i) => {
+    const valueLines = doc.splitTextToSize(safeText(value), innerW - labelW - 16);
     const rowH = Math.max(26, valueLines.length * 14 + 12);
     if (y + rowH > 760) {
       doc.addPage();
@@ -76,7 +87,7 @@ export async function downloadQuotationPdf(quote) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10.5);
     doc.setTextColor(55, 65, 81);
-    doc.text(label, margin + 8, y);
+    doc.text(safeText(label), margin + 8, y);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(17, 24, 39);
     doc.text(valueLines, margin + labelW, y);
@@ -116,5 +127,18 @@ export async function downloadQuotationPdf(quote) {
   doc.setTextColor(217, 119, 6);
   doc.textWithLink('https://sellsolar.pk/calculator', margin, pageH - 23, { url: 'https://sellsolar.pk/calculator' });
 
-  doc.save(`SellSolar-Quotation-${ref}.pdf`);
+  const filename = `SellSolar-Quotation-${ref}.pdf`;
+  try {
+    doc.save(filename);
+  } catch {
+    const blob = doc.output('blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
 }

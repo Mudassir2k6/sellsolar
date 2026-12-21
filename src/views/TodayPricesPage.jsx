@@ -1064,6 +1064,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'ongrid' && !item.type?.toLowerCase().includes('on-grid') && !item.type?.toLowerCase().includes('grid-tied') && !item.type?.toLowerCase().includes('string')) return false;
       } else if (sheetCategory === 'battery') {
         if (sheetFilterStatus === 'dyness' && !item.brand.toLowerCase().includes('dyness')) return false;
+        if (sheetFilterStatus === 'zetara' && !item.brand.toLowerCase().includes('zetara')) return false;
         if (sheetFilterStatus === 'inverex' && !item.brand.toLowerCase().includes('inverex')) return false;
         if (sheetFilterStatus === 'daewoo' && !item.brand.toLowerCase().includes('daewoo')) return false;
         if (sheetFilterStatus === 'growatt' && !item.brand.toLowerCase().includes('growatt')) return false;
@@ -1081,6 +1082,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'fast' && !item.brand.toLowerCase().includes('fast')) return false;
         if (sheetFilterStatus === 'pakistan' && !item.brand.toLowerCase().includes('pakistan')) return false;
         if (sheetFilterStatus === 'mci' && !item.brand.toLowerCase().includes('mci')) return false;
+        if (sheetFilterStatus === 'ntech' && !item.brand.toLowerCase().includes('ntech')) return false;
         if (sheetFilterStatus === 'jukai' && !item.brand.toLowerCase().includes('jukai')) return false;
         if (sheetFilterStatus === 'newage' && !item.brand.toLowerCase().includes('newage')) return false;
       } else if (sheetCategory === 'solar_accessories') {
@@ -1097,7 +1099,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'db' && !accText.includes('db ') && !accText.includes('box') && !accText.includes('enclosure') && !accText.includes('way')) return false;
         if (sheetFilterStatus === 'opas' && !accText.includes('opas') && !accText.includes('changeover') && !accText.includes('mts') && !accText.includes('protector')) return false;
         if (sheetFilterStatus === 'fuse_safety' && !accText.includes('fuse') && !accText.includes('fire')) return false;
-        if (sheetFilterStatus === 'earthing' && !accText.includes('copper rod') && !accText.includes('earthing') && !accText.includes('arrester') && !accText.includes('mc4') && !accText.includes('cable tie')) return false;
+        if (sheetFilterStatus === 'earthing' && !accText.includes('copper rod') && !accText.includes('earthing') && !accText.includes('arrester') && !accText.includes('mc4') && !accText.includes('cable tie') && !accText.includes('pvc pipe') && !accText.includes('accufit')) return false;
       } else if (sheetCategory === 'ess') {
         if (sheetFilterStatus === 'goodwe' && !item.brand.toLowerCase().includes('goodwe')) return false;
         if (sheetFilterStatus === 'solis' && !item.brand.toLowerCase().includes('solis')) return false;
@@ -1882,9 +1884,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Growatt Hybrid (1P & 3P)</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 185k – 730k</span>
+                  <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 128k – 730k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">6kW IP65 (185k) • 10kW 3P (400k) • 15kW (495k) • 25kW (730k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">SPE 6kW (128k) • SPM 6kW (188k) • WIT 10–20kW (400k–650k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1896,19 +1898,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Growatt On-Grid (3-Phase)</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Solis Plus & 3P Hybrid LV</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 157k – 450k</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 190k – 715k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">10kW (157k) • 15kW (191k) • 33kW (355k) • 40kW (450k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">6–10kW Plus (190k–340k) • 15kW LV (580k) • 18kW LV (715k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">GoodWe IP66 & Zapher</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">GoodWe IP66 & SAJ Hybrid</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 164k – 1.33M</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 168k – 1.33M</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">GoodWe 6–12kW 1P (177k–378k) • 12–20kW 3P (455k–670k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">GoodWe 1P (175k–375k) • 3P (455k–680k) • SAJ (168k–650k)</span>
               </div>
             </div>
           ) : sheetCategory === 'battery' ? (
@@ -1922,11 +1924,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Lithium IP-20 & IP-65</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">GoodWe & Zetara Lithium</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 257k – 720k</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 230k – 705k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">5kW Lithium IP-20 (257k) • 16kW IP-65 (720k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Zetara 5kW (230k) • GoodWe 5k (255k) • 14.3k (590k) • 16k (705k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1940,9 +1942,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Growatt Lithium Batteries</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 207k – 555k</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 205k – 543k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Growatt 5kW (207k) • Growatt 16kW (555k) • Smart BMS</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Growatt 05kWh IP20 (205k) • Growatt 16kW IP21 (543k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1970,11 +1972,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
 
               <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/40 p-3.5">
-                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Dyness & Itel Lithium (Ready Stock)</span>
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Dyness & 314Ah Lithium Stock</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-300">Rs. 54k – 585k</span>
+                  <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-300">Rs. 213k – 585k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Dyness DL 5.0C/F (213k–214k) • 16kWh IP65 (585k) • Itel IP-20 (54k–545k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Dyness DL 5.0C/F (213k–214k) • Brick SC (574k) • IP65 (585k)</span>
               </div>
             </div>
           ) : sheetCategory === 'ess' ? (
@@ -2070,45 +2072,45 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           ) : sheetCategory === 'cables_wiring' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
               <div className="rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
-                <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Fast & Pakistan Cables</span>
+                <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Fast, Newage & Pakistan Cables</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-700 dark:text-amber-300">Rs. 270 – 390/m</span>
+                  <span className="text-base font-extrabold text-amber-700 dark:text-amber-300">Rs. 270 – 370/m</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Fast 4mm² Rs 270/m (Coil 22.5k) • 6mm² Rs 390/m (Coil 31.5k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Fast 4mm² Rs 270/m (Coil 24.3k) • Newage 6mm² Rs 370/m (Coil 33.3k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">MCI TIN XLPE/PVC</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 220/m • 19.8k–28.8k</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 220/m • 19.8k–29.8k</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² 90m Coil Rs 19,800 • 6mm² 90m Coil Rs 28,800</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² 90m Coil Rs 19,800 • 6mm² 90m Coil Rs 29,800</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Jukai XLPO/XLPO</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">NTECH DC & Jukai XLPO</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 255 – 360/m</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 19k – 26k Roll</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jukai 4mm² Rs 255/m • Jukai 6mm² Rs 360/m</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">NTECH 4mm² Rs 19k • 6mm² Rs 26k • Jukai Rs 255–360/m</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Newage AC Coils</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 17,500 – 27,500</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 19,500 – 29,500</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² AC Rs 17,500 • 6mm² AC Rs 27,500 (Market Rate)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² AC Rs 19,500 • 6mm² AC Rs 29,500 (Market Rate)</span>
               </div>
             </div>
           ) : sheetCategory === 'solar_accessories' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
               <div className="rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/80 dark:border-sky-800/40 p-3.5">
-                <span className="text-[11px] text-sky-700 dark:text-sky-400 block font-medium">Chint Switchgear & MCCB</span>
+                <span className="text-[11px] text-sky-700 dark:text-sky-400 block font-medium">Chint Switchgear & Earthing</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-sky-700 dark:text-sky-300">Rs. 550 – 10,500</span>
+                  <span className="text-base font-extrabold text-sky-700 dark:text-sky-300">Rs. 550 – 17,000</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 1P–4P (550–2.5k) • DC 2P/4P (2.7k–5.5k) • MCCB 100A (7k–9.5k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 2P/4P (1.3k–2.6k) • SPD (12.5k) • Earthing 2.5/4mm (10.5k–17k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -2116,15 +2118,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 900 – 5,500</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">DC 2P Rs 1,200 • Fuse Rs 900 • V/A 2P/4P Rs 2k–5.5k • MTS 1.9k–2.4k</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 2P Rs 1,000 • SPD 4P Rs 3,200 • TOMZN 4P C/O Rs 2,500 • MTS 1.9k–2.4k</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">CNC, OPAS & DB Boxes</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">CNC, Accufit PVC & DB Boxes</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 1,200 – 5,000</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 260 – 5,000</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">DB 8–18 Way (1.2k–2.8k) • OPAS C/O (2.4k–2.5k) • CNC SPD (5k)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">DB 8–18 Way (1.2k–2.8k) • Accufit 1"/3/4" (350/260) • CNC SPD (5k)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -2175,9 +2177,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solar Plates Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.00 – 44.00/W</span>
+                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 43.90/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.00) • Trina 590 (34.50) • Canadian 585 (40.35) • Longi 645 (41.25)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.50) • Trox 590 (34.50) • Canadian 625 (41.00) • Longi 645 (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">
@@ -2185,15 +2187,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">Rs. 43k – 6.93M</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">Itel (43k+) • GoodWe IP66 (177k+) • Inverex (75k+) • Growatt (157k+)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">Growatt (128k+) • Solis (190k–715k) • SAJ (168k+) • GoodWe IP66 (175k+)</span>
               </div>
 
               <div className="rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/40 p-3.5">
                 <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-medium">Batteries & Storage</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 31.5k – 690k</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 31.5k – 705k</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">Dyness (213k–585k) • Itel IP-20 (54k–545k) • Inverex / GoodWe</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">Dyness (213k–585k) • Growatt (205k–543k) • Zetara (230k) • GoodWe (255k–705k)</span>
               </div>
 
               <div className="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-800/40 p-3.5">
@@ -2331,10 +2333,12 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                     [
                       { id: 'all', label: 'All Batteries' },
                       { id: 'dyness', label: 'Dyness Lithium' },
+                      { id: 'growatt', label: 'Growatt Lithium' },
+                      { id: 'zetara', label: 'Zetara IP65' },
+                      { id: 'goodwe', label: 'GoodWe HV/LV' },
                       { id: 'itel', label: 'Itel Lithium' },
                       { id: 'inverex', label: 'Inverex Lithium' },
                       { id: 'daewoo', label: 'Daewoo Lithion' },
-                      { id: 'growatt', label: 'Growatt Lithium' },
                       { id: 'knox', label: 'Knox LFP / HV' },
                       { id: 'hv_pack', label: 'HV Packs / PowerStack' },
                       { id: 'changed', label: 'Rate Changed' },
@@ -2342,7 +2346,6 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'ip20', label: 'IP-20 Indoor' },
                       { id: 'ip65', label: 'IP-65 Outdoor' },
                       { id: 'lithium', label: 'Lithium (IP20/IP65)' },
-                      { id: 'goodwe', label: 'GoodWe HV/LV' },
                       { id: 'narada', label: 'Narada' },
                       { id: 'tubular', label: 'Tall Tubular' },
                     ].map((f) => (
@@ -2363,10 +2366,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'all', label: 'All Cables' },
                       { id: 'changed', label: 'Rate Changed' },
                       { id: 'fast', label: 'Fast Cables' },
+                      { id: 'newage', label: 'Newage DC & AC' },
                       { id: 'pakistan', label: 'Pakistan Cables' },
                       { id: 'mci', label: 'MCI Cables' },
+                      { id: 'ntech', label: 'NTECH DC Cables' },
                       { id: 'jukai', label: 'JUKAI' },
-                      { id: 'newage', label: 'Newage AC' },
                     ].map((f) => (
                       <button
                         key={f.id}

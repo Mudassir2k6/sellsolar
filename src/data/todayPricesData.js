@@ -2398,10 +2398,10 @@ ISLAMABAD_DAILY_SHEETS["15-Dec-2026"] = {
 
 export const RAW_BASE_DAILY_SHEET_15_DEC = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"];
 
-// 21-Dec-2026 rates (LONGi 645BF Rs 42.75, Aiko 770W Rs 43.90 / 650W Rs 42.25, Jinko 645W Rs 40.50, Canadian 590W Rs 42.50 / 625W Rs 41.00 / 630W HJT Rs 41.50 / 710W Rs 41.50, OSDA 585W/615W Rs 34.50, LEFN 630W Rs 35.00; all other rates verified)
+// 21-Dec-2026 rates (Panels + Dyness, Growatt, Zetara, Solis, SAJ, GoodWe inverters & batteries + N-Tech Accessories, Cables & Structure Rates)
 ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
-  "sheetVersion": "21-Dec-2026-v1",
-  "publishedIso": "2026-12-21T12:00:00+05:00",
+  "sheetVersion": "21-Dec-2026-v2",
+  "publishedIso": "2026-12-21T14:00:00+05:00",
   "date": "21-December-2026",
   "label": "21-Dec-2026 (Ready Stock)",
   "rates": (() => {
@@ -2487,36 +2487,495 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
     }
     return withNewModels;
   })(),
-  "inverterRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].inverterRates.map((item) => ({
-    ...item,
-    prevRate: item.rate != null ? item.rate : item.prevRate,
-    change: 0,
-    status: "stable"
-  })),
-  "batteryRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].batteryRates.map((item) => ({
-    ...item,
-    prevRate: item.rate != null ? item.rate : item.prevRate,
-    change: 0,
-    status: "stable"
-  })),
+  "inverterRates": (() => {
+    const updated = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].inverterRates.map((item) => {
+      if (item.brand === "Growatt" && item.model === "Growatt 6kW IP65 Hybrid (Single Phase)") {
+        return {
+          ...item,
+          model: "Growatt SPM 6KW IP66 (Single Phase)",
+          capacity: "6.0 kW (Single Phase IP66)",
+          type: "Hybrid Single Phase IP66",
+          rate: 188000,
+          prevRate: 185000,
+          change: 3000,
+          status: "up",
+          badge: "SPM 6KW IP66"
+        };
+      }
+      if (item.brand === "Growatt" && item.model === "Growatt 10kW Hybrid (3-Phase)") {
+        return {
+          ...item,
+          model: "Growatt WIT 10KW (3-Phase Hybrid)",
+          capacity: "10.0 kW (3-Phase)",
+          type: "Hybrid 3-Phase Inverter",
+          rate: 400000,
+          prevRate: 400000,
+          change: 0,
+          status: "stable",
+          badge: "WIT 10KW 3P Hybrid"
+        };
+      }
+      if (item.brand === "Growatt" && item.model === "Growatt 15kW Hybrid (3-Phase)") {
+        return {
+          ...item,
+          model: "Growatt WIT 15KW (3-Phase Hybrid)",
+          capacity: "15.0 kW (3-Phase)",
+          type: "Hybrid 3-Phase Inverter",
+          rate: 485000,
+          prevRate: 495000,
+          change: -10000,
+          status: "down",
+          badge: "WIT 15KW 3P Hybrid"
+        };
+      }
+      if (item.brand === "Growatt" && item.model === "Growatt 20kW Hybrid (3-Phase)") {
+        return {
+          ...item,
+          model: "Growatt WIT 20KW (3-Phase Hybrid)",
+          capacity: "20.0 kW (3-Phase)",
+          type: "Commercial Hybrid 3-Phase",
+          rate: 650000,
+          prevRate: 655000,
+          change: -5000,
+          status: "down",
+          badge: "WIT 20KW 3P Commercial"
+        };
+      }
+      if (item.brand === "Solis" && item.model === "SOLIS 06KW PLUS Hybrid Inverter") {
+        return { ...item, rate: 190000, prevRate: 207000, change: -17000, status: "down" };
+      }
+      if (item.brand === "Solis" && item.model === "SOLIS 08KW PLUS Hybrid Inverter") {
+        return { ...item, rate: 295000, prevRate: 308000, change: -13000, status: "down" };
+      }
+      if (item.brand === "Solis" && item.model === "SOLIS 10KW PLUS Hybrid Inverter") {
+        return { ...item, rate: 340000, prevRate: 364000, change: -24000, status: "down" };
+      }
+      if (item.brand === "SAJ") {
+        return {
+          ...item,
+          type: item.type || (item.model.includes("Single Phase") ? "Single Phase Hybrid Inverter" : "Three Phase Hybrid Inverter"),
+          prevRate: item.rate != null ? item.rate : item.prevRate,
+          change: 0,
+          status: "stable"
+        };
+      }
+      if (item.brand === "GoodWe" && item.model === "GOODWE 6KW 1-Phase Hybrid (IP66)") {
+        return { ...item, rate: 175000, prevRate: 177000, change: -2000, status: "down" };
+      }
+      if (item.brand === "GoodWe" && item.model === "GOODWE 8KW 1-Phase Hybrid (IP66)") {
+        return { ...item, rate: 275000, prevRate: 288000, change: -13000, status: "down" };
+      }
+      if (item.brand === "GoodWe" && item.model === "GOODWE 10KW 1-Phase Hybrid (IP66)") {
+        return { ...item, rate: 345000, prevRate: 350000, change: -5000, status: "down" };
+      }
+      if (item.brand === "GoodWe" && item.model === "GOODWE 12KW 1-Phase Hybrid (IP66)") {
+        return { ...item, rate: 375000, prevRate: 378000, change: -3000, status: "down" };
+      }
+      if (item.brand === "GoodWe" && item.model === "GOODWE 20KW 3-Phase Hybrid (IP66)") {
+        return { ...item, rate: 680000, prevRate: 670000, change: 10000, status: "up" };
+      }
+      return {
+        ...item,
+        prevRate: item.rate != null ? item.rate : item.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    });
+
+    const withNewInverters = [];
+    for (const item of updated) {
+      withNewInverters.push(item);
+      if (item.brand === "Growatt" && item.model === "Growatt SPM 6KW IP66 (Single Phase)") {
+        withNewInverters.push(
+          {
+            brand: "Growatt",
+            model: "Growatt SPE 6KW IP21 (5Y)",
+            capacity: "6.0 kW (Single Phase IP21)",
+            type: "Hybrid Single Phase IP21 (5Y Warranty)",
+            rate: 128000,
+            prevRate: 128000,
+            change: 0,
+            status: "new",
+            badge: "SPE 6KW IP21 • 5Y",
+            warranty: "5 Years Official Warranty"
+          },
+          {
+            brand: "Growatt",
+            model: "Growatt SPM 6KW-HU2 IP66",
+            capacity: "6.0 kW (Single Phase IP66)",
+            type: "Hybrid Single Phase HU2 IP66",
+            rate: 180000,
+            prevRate: 180000,
+            change: 0,
+            status: "new",
+            badge: "SPM 6KW-HU2 IP66",
+            warranty: "5 Years Official Warranty"
+          },
+          {
+            brand: "Growatt",
+            model: "Growatt SPH 10KW IP66",
+            capacity: "10.0 kW (Single Phase IP66)",
+            type: "Hybrid Single Phase IP66",
+            rate: 353000,
+            prevRate: 353000,
+            change: 0,
+            status: "new",
+            badge: "SPH 10KW IP66",
+            warranty: "5 Years Official Warranty"
+          },
+          {
+            brand: "Growatt",
+            model: "Growatt SPE 12KW IP21 (5Y)",
+            capacity: "12.0 kW (Single Phase IP21)",
+            type: "Hybrid Single Phase IP21 (5Y Warranty)",
+            rate: 276000,
+            prevRate: 276000,
+            change: 0,
+            status: "new",
+            badge: "SPE 12KW IP21 • 5Y",
+            warranty: "5 Years Official Warranty"
+          }
+        );
+      }
+      if (item.brand === "Growatt" && item.model === "Growatt WIT 15KW (3-Phase Hybrid)") {
+        withNewInverters.push({
+          brand: "Growatt",
+          model: "Growatt SPE 15KW (5Y) (3-Phase)",
+          capacity: "15.0 kW (3-Phase)",
+          type: "Hybrid 3-Phase Inverter (5Y Warranty)",
+          rate: 395000,
+          prevRate: 395000,
+          change: 0,
+          status: "new",
+          badge: "SPE 15KW 3P • 5Y",
+          warranty: "5 Years Official Warranty"
+        });
+      }
+      if (item.brand === "Solis" && item.model === "SOLIS 10KW PLUS Hybrid Inverter") {
+        withNewInverters.push(
+          {
+            brand: "Solis",
+            model: "SOLIS 15-KW (3-Phase Hybrid L/V)",
+            capacity: "15.0 kW (3-Phase LV)",
+            type: "3-Phase Hybrid L/V Inverter",
+            rate: 580000,
+            prevRate: 580000,
+            change: 0,
+            status: "new",
+            badge: "3-Phase Hybrid L/V",
+            warranty: "5 Years Official Warranty",
+            popular: true
+          },
+          {
+            brand: "Solis",
+            model: "SOLIS 18KW (3-Phase Hybrid L/V)",
+            capacity: "18.0 kW (3-Phase LV)",
+            type: "3-Phase Hybrid L/V Inverter",
+            rate: 715000,
+            prevRate: 715000,
+            change: 0,
+            status: "new",
+            badge: "3-Phase Hybrid L/V",
+            warranty: "5 Years Official Warranty",
+            popular: true
+          }
+        );
+      }
+    }
+    return withNewInverters;
+  })(),
+  "batteryRates": (() => {
+    const updated = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].batteryRates.map((item) => {
+      if (item.brand === "Growatt" && item.model === "Growatt 5kW Lithium Battery (5.12kWh)") {
+        return {
+          ...item,
+          model: "Growatt 05KWh IP20 Lithium Battery (5.12kWh)",
+          type: "Indoor IP20 LiFePO4 Lithium Battery",
+          rate: 205000,
+          prevRate: 207000,
+          change: -2000,
+          status: "down",
+          badge: "05KWh IP20"
+        };
+      }
+      if (item.brand === "Growatt" && item.model === "Growatt 16kW Lithium Battery (16kWh)") {
+        return {
+          ...item,
+          model: "Growatt 16KW IP21 Lithium Battery (16kWh)",
+          type: "IP21 High Capacity LiFePO4 Battery",
+          rate: 543000,
+          prevRate: 555000,
+          change: -12000,
+          status: "down",
+          badge: "16KW IP21"
+        };
+      }
+      if (item.brand === "GoodWe" && item.model === "GoodWe 16KWh IP65 Battery (Low Voltage)") {
+        return { ...item, rate: 705000, prevRate: 675000, change: 30000, status: "up" };
+      }
+      if (item.brand === "Lithium" && item.model === "51V 314Ah IP-65") {
+        return {
+          ...item,
+          type: "Outdoor IP-65 LiFePO4 Battery",
+          rate: 565000,
+          prevRate: 565000,
+          change: 0,
+          status: "stable",
+          badge: "IP-65 • SAJ Stock"
+        };
+      }
+      return {
+        ...item,
+        prevRate: item.rate != null ? item.rate : item.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    });
+
+    const withNewBatteries = [];
+    for (const item of updated) {
+      withNewBatteries.push(item);
+      if (item.brand === "Dyness" && item.model === "DL 5.0F") {
+        withNewBatteries.push({
+          brand: "Dyness",
+          model: "16-Kwh IP20 Power brick SC",
+          capacity: "16.0 kWh (IP20 Power Brick SC)",
+          type: "Indoor IP20 Power Brick SC LiFePO4 Battery",
+          rate: 574000,
+          prevRate: 574000,
+          change: 0,
+          status: "new",
+          badge: "IP20 Power Brick SC",
+          warranty: "10 Years Official Warranty",
+          note: "Ready Stock",
+          popular: true
+        });
+      }
+      if (item.brand === "Growatt" && item.model === "Growatt 16KW IP21 Lithium Battery (16kWh)") {
+        withNewBatteries.push({
+          brand: "Zetara",
+          model: "Zetara 5KW IP65",
+          capacity: "5.12 kWh (51.2V 100Ah IP65)",
+          type: "Outdoor IP65 LiFePO4 Lithium Battery",
+          rate: 230000,
+          prevRate: 230000,
+          change: 0,
+          status: "new",
+          badge: "5KW IP65 Outdoor",
+          warranty: "Official Replacement Warranty",
+          popular: true
+        });
+      }
+      if (item.brand === "GoodWe" && item.model === "GoodWe 16KWh IP65 Battery (Low Voltage)") {
+        withNewBatteries.push({
+          brand: "GoodWe",
+          model: "GoodWe 14.3KWh LiFePO4 Battery (IP20)",
+          capacity: "14.3 kWh (IP20)",
+          type: "Indoor IP20 LiFePO4 Battery",
+          rate: 590000,
+          prevRate: 590000,
+          change: 0,
+          status: "new",
+          badge: "14.3kWh IP20",
+          warranty: "Official Replacement Warranty",
+          popular: true
+        });
+      }
+    }
+    return withNewBatteries;
+  })(),
   "essRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].essRates.map((item) => ({
     ...item,
     prevRate: item.rate != null ? item.rate : item.prevRate,
     change: 0,
     status: "stable"
   })),
-  "cableRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].cableRates.map((item) => ({
-    ...item,
-    prevRate: item.rate != null ? item.rate : item.prevRate,
-    change: 0,
-    status: "stable"
-  })),
-  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].accessoriesRates.map((item) => ({
-    ...item,
-    prevRate: item.rate != null ? item.rate : item.prevRate,
-    change: 0,
-    status: "stable"
-  })),
+  "cableRates": (() => {
+    const updated = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].cableRates.map((item) => {
+      if (item.brand === "Fast Cables" && item.model === "4 mm2 DC PVC-PVC") {
+        return {
+          ...item,
+          capacity: "90m Coil: Rs. 24,300",
+          type: "DC PVC-PVC Solar Cable (Rs. 270/m)",
+          rate: 270,
+          prevRate: 270,
+          change: 0,
+          status: "up",
+          badge: "90m Coil Rs 24,300",
+          warranty: "90m Coil Rs 24,300 • Market Rate"
+        };
+      }
+      if (item.brand === "Fast Cables" && item.model === "6 mm2 DC PVC-PVC") {
+        return {
+          ...item,
+          brand: "Newage / Fast Cables",
+          model: "6 mm2 DC PVC-PVC NEWAGE",
+          capacity: "90m Coil: Rs. 33,300",
+          type: "DC PVC-PVC Solar Cable (Rs. 370/m)",
+          rate: 370,
+          prevRate: 390,
+          change: -20,
+          status: "down",
+          badge: "90m Coil Rs 33,300",
+          warranty: "90m Coil Rs 33,300 • Market Rate"
+        };
+      }
+      if (item.brand === "MCI Cables" && item.model === "6 mm2 XLPE/PVC") {
+        return {
+          ...item,
+          capacity: "90m Coil (~Rs. 331/m eq.)",
+          rate: 29800,
+          prevRate: 28800,
+          change: 1000,
+          status: "up"
+        };
+      }
+      if (item.brand === "Newage Cables" && item.model === "4 mm2 AC") {
+        return { ...item, rate: 19500, prevRate: 17500, change: 2000, status: "up" };
+      }
+      if (item.brand === "Newage Cables" && item.model === "6mm AC") {
+        return { ...item, rate: 29500, prevRate: 27500, change: 2000, status: "up" };
+      }
+      return {
+        ...item,
+        prevRate: item.rate != null ? item.rate : item.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    });
+
+    const withNewCables = [];
+    for (const item of updated) {
+      withNewCables.push(item);
+      if (item.brand === "MCI Cables" && item.model === "6 mm2 XLPE/PVC") {
+        withNewCables.push(
+          {
+            brand: "NTECH Cables",
+            model: "NTECH DC 4mm2 XLPE/PVC",
+            capacity: "90m Roll (~Rs. 211/m eq.)",
+            type: "NTECH DC XLPE/PVC Solar Cable (90m Roll)",
+            rate: 19000,
+            prevRate: 19000,
+            change: 0,
+            status: "new",
+            badge: "NTECH 4mm² Roll",
+            unitLabel: "/ Roll",
+            warranty: "90m Full Roll Rate"
+          },
+          {
+            brand: "NTECH Cables",
+            model: "NTECH 6mm2 XLPE/PVC",
+            capacity: "90m Roll (~Rs. 289/m eq.)",
+            type: "NTECH 6mm² XLPE/PVC Solar Cable (90m Roll)",
+            rate: 26000,
+            prevRate: 26000,
+            change: 0,
+            status: "new",
+            badge: "NTECH 6mm² Roll",
+            unitLabel: "/ Roll",
+            warranty: "90m Full Roll Rate"
+          }
+        );
+      }
+    }
+    return withNewCables;
+  })(),
+  "accessoriesRates": (() => {
+    const updated = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].accessoriesRates.map((item) => {
+      if (item.brand === "Chint" && item.model === "AC Breaker 4P 63A") {
+        return { ...item, rate: 2600, prevRate: 2500, change: 100, status: "up" };
+      }
+      if (item.brand === "Chint" && item.model === "AC Breaker 2P 63A") {
+        return { ...item, rate: 1300, prevRate: 1150, change: 150, status: "up" };
+      }
+      if (item.brand === "Chint" && item.model === "AC SPD 4P 40KA") {
+        return { ...item, rate: 12500, prevRate: 10500, change: 2000, status: "up" };
+      }
+      if (item.brand === "Tomzen" && item.model === "AC 2P 63A") {
+        return { ...item, rate: 1000, prevRate: 1100, change: -100, status: "down" };
+      }
+      if (item.brand === "Tomzen" && item.model === "AC SPD 4P") {
+        return { ...item, rate: 3200, prevRate: 3000, change: 200, status: "up" };
+      }
+      if (item.brand === "OPAS" && item.model === "OPAS BREAKER C/O 4P") {
+        return {
+          ...item,
+          brand: "Tomzen",
+          model: "TOMZN BREAKER C/O 4P",
+          type: "Tomzen / OPAS 4P Breaker Changeover Switch",
+          badge: "TOMZN 4P C/O",
+          rate: 2500,
+          prevRate: 2500,
+          change: 0,
+          status: "stable"
+        };
+      }
+      return {
+        ...item,
+        prevRate: item.rate != null ? item.rate : item.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    });
+
+    const withNewAccessories = [];
+    for (const item of updated) {
+      withNewAccessories.push(item);
+      if (item.brand === "Chint" && item.model === "MCCB 100A 4P") {
+        withNewAccessories.push(
+          {
+            brand: "Chint",
+            model: "EARTHING 2.5MM DC ROLL",
+            capacity: "2.5mm² Full DC Roll",
+            type: "DC Solar Earthing Wire Roll",
+            rate: 10500,
+            prevRate: 10500,
+            change: 0,
+            status: "new",
+            badge: "2.5mm² DC Earth Roll",
+            warranty: "Pure Copper Roll"
+          },
+          {
+            brand: "Chint",
+            model: "EARTHING 4MM DC ROLL",
+            capacity: "4.0mm² Full DC Roll",
+            type: "DC Solar Earthing Wire Roll",
+            rate: 17000,
+            prevRate: 17000,
+            change: 0,
+            status: "new",
+            badge: "4mm² DC Earth Roll",
+            warranty: "Pure Copper Roll"
+          },
+          {
+            brand: "Accufit",
+            model: "PVC Pipes Accufit 1 inch",
+            capacity: "1-Inch Heavy Duty Conduit",
+            type: "Accufit Solar uPVC Conduit Pipe",
+            rate: 350,
+            prevRate: 350,
+            change: 0,
+            status: "new",
+            badge: "Accufit 1\" PVC Pipe",
+            warranty: "Per Length Rate"
+          },
+          {
+            brand: "Accufit",
+            model: "PVC Pipes Accufit 3/4 inch",
+            capacity: "3/4-Inch Heavy Duty Conduit",
+            type: "Accufit Solar uPVC Conduit Pipe",
+            rate: 260,
+            prevRate: 260,
+            change: 0,
+            status: "new",
+            badge: "Accufit 3/4\" PVC Pipe",
+            warranty: "Per Length Rate"
+          }
+        );
+      }
+    }
+    return withNewAccessories;
+  })(),
   "systemRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].systemRates,
   "structureRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].structureRates
 };
@@ -2555,7 +3014,7 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   ];
   const basePublishedMs = Date.parse(baseSheet.publishedIso || '') || 0;
   const autoRunMs = Date.parse(autoSnapshot.lastRunIso || '') || 0;
-  const basePanelRatesNewerThanAuto = Boolean(basePublishedMs && autoRunMs && basePublishedMs > autoRunMs);
+  const baseRatesNewerThanAuto = Boolean(basePublishedMs && autoRunMs && basePublishedMs > autoRunMs);
 
   const nextSheet = {
     ...baseSheet,
@@ -2566,7 +3025,7 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
 
   for (const [arrayProp, categoryName] of categoryArrayMap) {
     const list = Array.isArray(baseSheet[arrayProp]) ? baseSheet[arrayProp] : [];
-    if (categoryName === 'panel' && basePanelRatesNewerThanAuto) {
+    if (baseRatesNewerThanAuto) {
       nextSheet[arrayProp] = list;
       continue;
     }
@@ -2637,12 +3096,12 @@ export const MARKET_SUMMARY = {
   "panelsPerWattAvg": "Rs 34.50 – 43.90 / W",
   "panelsAvgRate": "Rs 38.88 / W",
   "invertersAvg": "Rs 43,000 – 6,930,000",
-  "invertersAvgDetail": "Itel IP-54/IP-66 ~Rs 43k–308k • GoodWe IP66 ~Rs 177k–670k • Inverex Veyron/Nitrox ~Rs 75k–6.93M • Daewoo 10kW IP65 (Rs 350k) • Growatt ~Rs 157k–730k",
+  "invertersAvgDetail": "Growatt SPE/SPM/SPH/WIT ~Rs 128k–650k • Solis Plus/LV ~Rs 190k–715k • SAJ ~Rs 168k–650k • GoodWe IP66 ~Rs 175k–680k • Itel/Inverex active",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
-  "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Itel IP-20 ~Rs 54k–545k • GoodWe 5/16kWh ~Rs 255k–675k • Inverex IP20/IP65 ~Rs 69k–690k • Daewoo Lithion ~Rs 56k–660k • Growatt ~Rs 207k–555k",
+  "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Growatt ~Rs 205k–543k • Zetara 5kW IP65 (Rs 230k) • GoodWe 5–16kWh ~Rs 255k–705k • SAJ/Lithium 314Ah IP65 (Rs 565k)",
   "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 43.90 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.50, Jinko 645W at Rs 40.50, Canadian 590W at Rs 42.50 / 625W at Rs 41.00 / 630W HJT at Rs 41.50 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W (Tue delivery) & 615W at Rs 34.50, Trox 590W at Rs 34.50, LEFN 630W at Rs 35.00, Korean 615W–715W (Rs 35.50–40.50).`,
-  "invertersTrend": "Itel IP-54 (1.6kW–8kW Pro Rs 43k–171k) & IP-66 (6.6kW Rs 168k, 12kW PV-24000 S/P Rs 308k) updated ready stock; GoodWe IP66, Inverex, Daewoo & Growatt active.",
-  "batteriesTrend": "Dyness Lithium (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP65 Rs 585k) & Itel IP-20 Lithium (12V–51V 314Ah Rs 54k–545k) updated ready stock.",
+  "invertersTrend": `Updated 21 Dec trade rates: Growatt 1P/3P (SPE 6kW Rs 128k, SPM 6kW HU2 Rs 180k, SPM 6kW IP66 Rs 188k, SPE 12kW Rs 276k, SPH 10kW Rs 353k, SPE 15kW Rs 395k, WIT 10–20kW Rs 400k–650k), Solis Plus (6–10kW Rs 190k–340k, 15/18kW LV Rs 580k–715k), GoodWe (6–12kW 1P Rs 175k–375k, 12–20kW 3P Rs 455k–680k), SAJ (Rs 168k–650k).`,
+  "batteriesTrend": `Updated 21 Dec storage rates: Dyness (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP20 Power Brick SC Rs 574k, 16-KWh IP65 Rs 585k), Growatt (05kWh IP20 Rs 205k, 16kW IP21 Rs 543k), Zetara 5kW IP65 (Rs 230k), GoodWe (5kWh IP20 Rs 255k, 14.3kWh IP20 Rs 590k, 16kWh IP65 Rs 705k), 51V 314Ah IP65 (Rs 565k).`,
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
   "schedule": "Daily verified trade benchmark & ready stock feed",
   "cities": [
@@ -2777,12 +3236,12 @@ export const SOLAR_PRICES_DATA = [
   "model": "GOODWE 6KW 1-Phase Hybrid (IP66)",
   "type": "Single Phase IP66 Hybrid Inverter",
   "capacity": "6.0 kW",
-  "pricePerWatt": 29.5,
+  "pricePerWatt": 29.17,
   "pricePerWattRange": "IP66 • 5-Yr Replacement",
-  "unitPriceMin": 177000,
-  "unitPriceMax": 177000,
-  "trend": "new",
-  "trendPercent": "Rs 177,000",
+  "unitPriceMin": 175000,
+  "unitPriceMax": 175000,
+  "trend": "down",
+  "trendPercent": "-Rs 2,000",
   "efficiency": "98.0%",
   "warranty": "05-Year Replacement Warranty",
   "badge": "IP66 • 5-Yr Replacement",
@@ -2796,12 +3255,12 @@ export const SOLAR_PRICES_DATA = [
   "model": "GOODWE 8KW 1-Phase Hybrid (IP66)",
   "type": "Single Phase IP66 Hybrid Inverter",
   "capacity": "8.0 kW",
-  "pricePerWatt": 36.0,
+  "pricePerWatt": 34.38,
   "pricePerWattRange": "IP66 • 5-Yr Replacement",
-  "unitPriceMin": 288000,
-  "unitPriceMax": 288000,
-  "trend": "new",
-  "trendPercent": "Rs 288,000",
+  "unitPriceMin": 275000,
+  "unitPriceMax": 275000,
+  "trend": "down",
+  "trendPercent": "-Rs 13,000",
   "efficiency": "98.1%",
   "warranty": "05-Year Replacement Warranty",
   "badge": "IP66 • 5-Yr Replacement",
@@ -2815,12 +3274,12 @@ export const SOLAR_PRICES_DATA = [
   "model": "GOODWE 10KW 1-Phase Hybrid (IP66)",
   "type": "Single Phase IP66 Hybrid Inverter",
   "capacity": "10.0 kW",
-  "pricePerWatt": 35.0,
+  "pricePerWatt": 34.5,
   "pricePerWattRange": "IP66 • 5-Yr Replacement",
-  "unitPriceMin": 350000,
-  "unitPriceMax": 350000,
-  "trend": "new",
-  "trendPercent": "Rs 350,000",
+  "unitPriceMin": 345000,
+  "unitPriceMax": 345000,
+  "trend": "down",
+  "trendPercent": "-Rs 5,000",
   "efficiency": "98.2%",
   "warranty": "05-Year Replacement Warranty",
   "badge": "IP66 • 5-Yr Replacement",
@@ -2834,12 +3293,12 @@ export const SOLAR_PRICES_DATA = [
   "model": "GOODWE 12KW 1-Phase Hybrid (IP66)",
   "type": "Single Phase IP66 Hybrid Inverter",
   "capacity": "12.0 kW",
-  "pricePerWatt": 31.5,
+  "pricePerWatt": 31.25,
   "pricePerWattRange": "IP66 • 5-Yr Replacement",
-  "unitPriceMin": 378000,
-  "unitPriceMax": 378000,
-  "trend": "new",
-  "trendPercent": "Rs 378,000",
+  "unitPriceMin": 375000,
+  "unitPriceMax": 375000,
+  "trend": "down",
+  "trendPercent": "-Rs 3,000",
   "efficiency": "98.2%",
   "warranty": "05-Year Replacement Warranty",
   "badge": "IP66 • 5-Yr Replacement",
@@ -2857,7 +3316,7 @@ export const SOLAR_PRICES_DATA = [
   "pricePerWattRange": "3P IP66 • 5-Yr Replacement",
   "unitPriceMin": 455000,
   "unitPriceMax": 455000,
-  "trend": "new",
+  "trend": "stable",
   "trendPercent": "Rs 455,000",
   "efficiency": "98.3%",
   "warranty": "05-Year Replacement Warranty",
@@ -2876,7 +3335,7 @@ export const SOLAR_PRICES_DATA = [
   "pricePerWattRange": "3P IP66 • 5-Yr Replacement",
   "unitPriceMin": 550000,
   "unitPriceMax": 550000,
-  "trend": "new",
+  "trend": "stable",
   "trendPercent": "Rs 550,000",
   "efficiency": "98.4%",
   "warranty": "05-Year Replacement Warranty",
@@ -2891,12 +3350,12 @@ export const SOLAR_PRICES_DATA = [
   "model": "GOODWE 20KW 3-Phase Hybrid (IP66)",
   "type": "3-Phase IP66 Hybrid Inverter",
   "capacity": "20.0 kW",
-  "pricePerWatt": 33.5,
+  "pricePerWatt": 34.0,
   "pricePerWattRange": "3P IP66 • 5-Yr Replacement",
-  "unitPriceMin": 670000,
-  "unitPriceMax": 670000,
-  "trend": "new",
-  "trendPercent": "Rs 670,000",
+  "unitPriceMin": 680000,
+  "unitPriceMax": 680000,
+  "trend": "up",
+  "trendPercent": "+Rs 10,000",
   "efficiency": "98.5%",
   "warranty": "05-Year Replacement Warranty",
   "badge": "3P IP66 • 5-Yr Replacement",
@@ -2914,12 +3373,31 @@ export const SOLAR_PRICES_DATA = [
   "pricePerWattRange": "IP20 LiFePO4",
   "unitPriceMin": 255000,
   "unitPriceMax": 255000,
-  "trend": "new",
+  "trend": "stable",
   "trendPercent": "Rs 255,000",
   "efficiency": "96.5%",
   "warranty": "Official Replacement Warranty",
   "badge": "5kWh IP20",
   "description": "GoodWe 5kWh IP20 indoor lithium battery module for hybrid solar backup setups.",
+  "popular": true
+},
+  {
+  "id": "bat-goodwe-14-3kwh-ip20",
+  "category": "battery",
+  "brand": "GoodWe",
+  "model": "GoodWe 14.3KWh LiFePO4 Battery (IP20)",
+  "type": "Indoor IP20 LiFePO4 Battery",
+  "capacity": "14.3 kWh",
+  "pricePerWatt": null,
+  "pricePerWattRange": "IP20 LiFePO4",
+  "unitPriceMin": 590000,
+  "unitPriceMax": 590000,
+  "trend": "new",
+  "trendPercent": "Rs 590,000",
+  "efficiency": "96.5%",
+  "warranty": "Official Replacement Warranty",
+  "badge": "14.3kWh IP20",
+  "description": "GoodWe 14.3kWh IP20 LiFePO4 lithium battery bank for residential hybrid whole-home backup.",
   "popular": true
 },
   {
@@ -2931,10 +3409,10 @@ export const SOLAR_PRICES_DATA = [
   "capacity": "16.0 kWh",
   "pricePerWatt": null,
   "pricePerWattRange": "IP65 Outdoor 48V",
-  "unitPriceMin": 675000,
-  "unitPriceMax": 675000,
+  "unitPriceMin": 705000,
+  "unitPriceMax": 705000,
   "trend": "up",
-  "trendPercent": "+Rs 95,000",
+  "trendPercent": "+Rs 30,000",
   "efficiency": "96.0%",
   "warranty": "10 Years Official Warranty",
   "badge": "16kWh IP65",
@@ -3648,38 +4126,38 @@ export const SOLAR_PRICES_DATA = [
   "id": "cable-fast-4mm",
   "category": "cables_wiring",
   "brand": "Fast Cables",
-  "model": "Fast Cables 4mm² DC PVC-PVC (90m Coil Rs 22,500)",
+  "model": "Fast Cables 4mm² DC PVC-PVC (90m Coil Rs 24,300)",
   "type": "DC PVC-PVC Pure Copper Solar Wire",
-  "capacity": "4mm² (Rs 270/m • Coil Rs 22,500)",
+  "capacity": "4mm² (Rs 270/m • Coil Rs 24,300)",
   "pricePerWatt": null,
   "pricePerWattRange": "Per Meter / 90m Coil",
   "unitPriceMin": 270,
-  "unitPriceMax": 22500,
+  "unitPriceMax": 24300,
   "trend": "up",
-  "trendPercent": "+Rs 45/m",
+  "trendPercent": "Coil Rs 24.3k",
   "efficiency": "99.9% Copper",
   "warranty": "25 Years UV & Outdoor Rating",
-  "badge": "Rs 270/m • Coil Rs 22.5k",
-  "description": "Fast Cables 4mm² DC PVC-PVC solar cable at Rs 270/meter or Rs 22,500 for full 90-meter coil.",
+  "badge": "Rs 270/m • Coil Rs 24.3k",
+  "description": "Fast Cables 4mm² DC PVC-PVC solar cable at Rs 270/meter or Rs 24,300 for full 90-meter coil.",
   "popular": true
 },
   {
   "id": "cable-fast-6mm",
   "category": "cables_wiring",
-  "brand": "Fast Cables",
-  "model": "Fast Cables 6mm² DC PVC-PVC (90m Coil Rs 31,500)",
+  "brand": "Newage / Fast Cables",
+  "model": "Newage / Fast 6mm² DC PVC-PVC (90m Coil Rs 33,300)",
   "type": "DC PVC-PVC Pure Copper Solar Wire",
-  "capacity": "6mm² (Rs 390/m • Coil Rs 31,500)",
+  "capacity": "6mm² (Rs 370/m • Coil Rs 33,300)",
   "pricePerWatt": null,
   "pricePerWattRange": "Per Meter / 90m Coil",
-  "unitPriceMin": 390,
-  "unitPriceMax": 31500,
-  "trend": "up",
-  "trendPercent": "+Rs 80/m",
+  "unitPriceMin": 370,
+  "unitPriceMax": 33300,
+  "trend": "down",
+  "trendPercent": "-Rs 20/m",
   "efficiency": "99.9% Copper",
   "warranty": "25 Years UV & Outdoor Rating",
-  "badge": "Rs 390/m • Coil Rs 31.5k",
-  "description": "Fast Cables 6mm² DC PVC-PVC solar cable at Rs 390/meter or Rs 31,500 for full 90-meter coil.",
+  "badge": "Rs 370/m • Coil Rs 33.3k",
+  "description": "Newage / Fast 6mm² DC PVC-PVC solar cable at Rs 370/meter or Rs 33,300 for full 90-meter coil.",
   "popular": true
 },
   {
@@ -3724,19 +4202,38 @@ export const SOLAR_PRICES_DATA = [
   "id": "cable-mci-4mm-6mm",
   "category": "cables_wiring",
   "brand": "MCI Cables",
-  "model": "MCI TIN XLPE/PVC 4mm² (Rs 220/m • Rs 19.8k) & 6mm² (Rs 28.8k Coil)",
+  "model": "MCI TIN XLPE/PVC 4mm² (Rs 19.8k) & 6mm² (Rs 29.8k Coil)",
   "type": "Tinned Copper XLPE/PVC 90m Solar Coils",
   "capacity": "4mm² & 6mm² (90m Coils)",
   "pricePerWatt": null,
   "pricePerWattRange": "90m Coil / Meter",
   "unitPriceMin": 220,
-  "unitPriceMax": 28800,
+  "unitPriceMax": 29800,
   "trend": "up",
-  "trendPercent": "Coil Ready",
+  "trendPercent": "+Rs 1,000 (6mm²)",
   "efficiency": "Tinned XLPE/PVC",
   "warranty": "90m Coil Pack",
   "badge": "4mm² & 6mm² Coils",
-  "description": "MCI Cables 4mm² TIN XLPE/PVC at Rs 220/m (90m coil Rs 19,800) and 6mm² XLPE/PVC 90m coil at Rs 28,800.",
+  "description": "MCI Cables 4mm² TIN XLPE/PVC at Rs 220/m (90m coil Rs 19,800) and 6mm² XLPE/PVC 90m coil at Rs 29,800.",
+  "popular": true
+},
+  {
+  "id": "cable-ntech-4mm-6mm",
+  "category": "cables_wiring",
+  "brand": "NTECH Cables",
+  "model": "NTECH DC XLPE/PVC 4mm² (Rs 19,000 Roll) & 6mm² (Rs 26,000 Roll)",
+  "type": "NTECH DC XLPE/PVC Solar PV Wire Rolls",
+  "capacity": "4mm² & 6mm² (90m Rolls)",
+  "pricePerWatt": null,
+  "pricePerWattRange": "Full Roll Rate",
+  "unitPriceMin": 19000,
+  "unitPriceMax": 26000,
+  "trend": "new",
+  "trendPercent": "NTECH DC Rolls",
+  "efficiency": "1500V DC XLPE/PVC",
+  "warranty": "90m Full Roll",
+  "badge": "NTECH DC Cables",
+  "description": "NTECH DC 4mm² XLPE/PVC full roll at Rs 19,000 and 6mm² XLPE/PVC full roll at Rs 26,000.",
   "popular": true
 },
   {
@@ -3762,38 +4259,38 @@ export const SOLAR_PRICES_DATA = [
   "id": "cable-newage-ac",
   "category": "cables_wiring",
   "brand": "Newage Cables",
-  "model": "Newage AC Pure Copper 4mm² (Rs 17,500) & 6mm² (Rs 27,500)",
+  "model": "Newage AC Pure Copper 4mm² (Rs 19,500) & 6mm² (Rs 29,500)",
   "type": "AC Inverter Output & Grid Power Coils",
   "capacity": "4mm² & 6mm² AC Coils",
   "pricePerWatt": null,
   "pricePerWattRange": "Full Coil Rate",
-  "unitPriceMin": 17500,
-  "unitPriceMax": 27500,
-  "trend": "new",
-  "trendPercent": "Newage AC",
+  "unitPriceMin": 19500,
+  "unitPriceMax": 29500,
+  "trend": "up",
+  "trendPercent": "+Rs 2,000",
   "efficiency": "99.9% Pure Copper",
   "warranty": "Official Newage Coil",
   "badge": "AC Solar Wiring",
-  "description": "Newage Cables pure copper AC wiring coils: 4mm² AC at Rs 17,500 and 6mm² AC at Rs 27,500.",
+  "description": "Newage Cables pure copper AC wiring coils: 4mm² AC at Rs 19,500 and 6mm² AC at Rs 29,500.",
   "popular": true
 },
   {
   "id": "acc-chint-dc-breaker-2p",
   "category": "solar_accessories",
   "brand": "Chint",
-  "model": "Chint Full Range (1P/2P/4P AC/DC Breakers, 4P SPD & MCCB 100A)",
-  "type": "AC 1P Rs 550 • AC 2P Rs 1,150 • AC 4P Rs 2,500 • DC 2P Rs 2,700 • DC 4P 1000V Rs 5,500",
-  "capacity": "MCBs, MCCBs & 40kA SPD",
+  "model": "Chint Full Range (1P/2P/4P AC/DC Breakers, 4P SPD, Earthing & MCCB)",
+  "type": "AC 1P Rs 550 • AC 2P Rs 1,300 • AC 4P Rs 2,600 • AC SPD Rs 12.5k • Earthing 2.5/4mm",
+  "capacity": "MCBs, MCCBs, 40kA SPD & Earthing",
   "pricePerWatt": null,
   "pricePerWattRange": "Switchgear Unit",
   "unitPriceMin": 550,
-  "unitPriceMax": 10500,
-  "trend": "stable",
+  "unitPriceMax": 17000,
+  "trend": "up",
   "trendPercent": "Updated N-Tech Sheet",
   "efficiency": "20kA / 40kA",
   "warranty": "2 Years Official Replacement",
   "badge": "Chint Complete Range",
-  "description": "Chint switchgear: 1P 25/40A (Rs 550), 2P 63A AC (Rs 1,150), 4P 63A AC (Rs 2,500), 2P 32A DC (Rs 2,700), DC 4P 1000V (Rs 5,500), MCCB 100A 3P (Rs 7,000) / 4P (Rs 9,500), AC SPD 4P 40kA (Rs 10,500).",
+  "description": "Chint switchgear: 1P 25/40A (Rs 550), 2P 63A AC (Rs 1,300), 4P 63A AC (Rs 2,600), 2P 32A DC (Rs 2,700), DC 4P 1000V (Rs 5,500), MCCB 100A 3P/4P (Rs 7k/9.5k), AC SPD 4P 40kA (Rs 12,500), Earthing 2.5mm/4mm DC Roll (Rs 10.5k/17k).",
   "popular": true
 },
   {
@@ -3820,27 +4317,27 @@ export const SOLAR_PRICES_DATA = [
   "category": "solar_accessories",
   "brand": "Tomzen",
   "model": "Tomzen Complete Lineup (Breakers, V/A Protectors, SPDs, Fuses & MTS)",
-  "type": "DC 2P Rs 1,200 • DC 2P 125A Rs 2,000 • V/A 2P/4P Rs 2k–5.5k • MTS Rs 1.9k–2.4k",
+  "type": "AC 2P Rs 1,000 • AC SPD 4P Rs 3,200 • C/O 4P Rs 2,500 • V/A 2P/4P Rs 2k–5.5k",
   "capacity": "20A–125A AC/DC & MTS",
   "pricePerWatt": null,
   "pricePerWattRange": "Tomzen Switchgear",
   "unitPriceMin": 900,
   "unitPriceMax": 5500,
-  "trend": "down",
-  "trendPercent": "Full N-Tech Rates",
+  "trend": "up",
+  "trendPercent": "Updated N-Tech Rates",
   "efficiency": "Digital + MTS + SPD",
   "warranty": "2 Years Warranty",
   "badge": "Tomzen Complete Range",
-  "description": "Tomzen AC 2P/4P (Rs 1,100/1,700), DC 2P 32A (Rs 1,200), DC 2P 125A (Rs 2,000), DC 2P+2P 63A (Rs 2,500), DC Fuse 20/32A (Rs 900), AC/DC SPD (Rs 2,000–3,000), Changeover 2P (Rs 1,200), Vol/Amp Protector 2P/4P (Rs 2,000/5,500), MTS 1P+1P / 2P+2P (Rs 1,900/2,400).",
+  "description": "Tomzen AC 2P/4P (Rs 1,000/1,700), DC 2P 32A (Rs 1,200), DC 2P 125A (Rs 2,000), DC 2P+2P 63A (Rs 2,500), DC Fuse 20/32A (Rs 900), AC/DC SPD (Rs 2,000–3,200), TOMZN Breaker C/O 4P (Rs 2,500), Changeover 2P (Rs 1,200), Vol/Amp Protector 2P/4P (Rs 2,000/5,500), MTS 1P+1P / 2P+2P (Rs 1,900/2,400).",
   "popular": true
 },
   {
   "id": "acc-distribution-box-ip65",
   "category": "solar_accessories",
   "brand": "Protection DB",
-  "model": "Solar DB Boxes (8/11/14/18 Way), MCCB Box, OPAS C/O, MC4 & Fire Breaker",
-  "type": "DB 8–18 Way (Rs 1,200–2,800) • OPAS 2P/4P (Rs 2,400–2,500) • MC4 Rs 120",
-  "capacity": "8 to 18 Way + OPAS + Ties",
+  "model": "Solar DB Boxes (8–18 Way), Accufit PVC Pipes, MC4 & Fire Breaker",
+  "type": "DB 8–18 Way (Rs 1,200–2,800) • Accufit PVC 1\"/3/4\" (Rs 350/260) • MC4 Rs 120",
+  "capacity": "8 to 18 Way + Accufit + Ties",
   "pricePerWatt": null,
   "pricePerWattRange": "DBs & Accessories",
   "unitPriceMin": 120,
@@ -3849,8 +4346,8 @@ export const SOLAR_PRICES_DATA = [
   "trendPercent": "Ready Trade Rates",
   "efficiency": "IP65 / UV Rated",
   "warranty": "Verified Hardware",
-  "badge": "8–18 Way DB & OPAS",
-  "description": "DB 8 Way (Rs 1,200), 11 Way (Rs 1,600), 14 Way (Rs 2,200), 18 Way (Rs 2,800), MCCB Box (Rs 2,300), MCCB Lot 4P 100A (Rs 4,000), OPAS Breaker/Rotary C/O (Rs 2,500/2,400), Fire Breaker (Rs 700), MC4 (Rs 120), Cable Ties 10\"/12\" (Rs 300/350), Copper Rod 4ft (Rs 5,100), Lightning Arrester (Rs 4,200).",
+  "badge": "8–18 Way DB & Pipes",
+  "description": "DB 8 Way (Rs 1,200), 11 Way (Rs 1,600), 14 Way (Rs 2,200), 18 Way (Rs 2,800), MCCB Box (Rs 2,300), MCCB Lot 4P 100A (Rs 4,000), TOMZN 4P C/O (Rs 2,500), OPAS Rotary C/O (Rs 2,400), Accufit PVC 1\"/3/4\" (Rs 350/260), Fire Breaker (Rs 700), MC4 (Rs 120), Cable Ties 10\"/12\" (Rs 300/350), Copper Rod 4ft (Rs 5,100), Lightning Arrester (Rs 4,200).",
   "popular": true
 },
   {
@@ -5214,71 +5711,156 @@ export const SOLAR_PRICES_DATA = [
     "popular": false
   },
   {
+    "id": "inv-growatt-spe-6kw-ip21",
+    "category": "inverter",
+    "brand": "Growatt",
+    "model": "Growatt SPE 6KW IP21 (5Y)",
+    "type": "Hybrid Single Phase IP21 (5Y Warranty)",
+    "capacity": "6.0 kW (Single Phase IP21)",
+    "unitPriceMin": 128000,
+    "unitPriceMax": 128000,
+    "trend": "new",
+    "trendPercent": "Rs 128,000",
+    "efficiency": "97.6%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "SPE 6KW IP21 • 5Y",
+    "description": "Growatt SPE 6KW single-phase IP21 hybrid inverter with 5-year official warranty and lithium battery BMS support.",
+    "popular": true
+  },
+  {
     "id": "inv-growatt-6kw-ip65-hybrid",
     "category": "inverter",
     "brand": "Growatt",
-    "model": "Growatt 6kW IP65 Hybrid (Single Phase)",
-    "type": "Hybrid Single Phase IP65",
-    "capacity": "6.0 kW (Single Phase IP65)",
-    "unitPriceMin": 185000,
-    "unitPriceMax": 195000,
-    "trend": "new",
-    "trendPercent": "Rs 185,000",
+    "model": "Growatt SPM 6KW IP66 (Single Phase)",
+    "type": "Hybrid Single Phase IP66",
+    "capacity": "6.0 kW (Single Phase IP66)",
+    "unitPriceMin": 188000,
+    "unitPriceMax": 188000,
+    "trend": "up",
+    "trendPercent": "+Rs 3,000",
     "efficiency": "97.8%",
     "warranty": "5 Years Warranty",
-    "badge": "6kW IP65 Hybrid",
-    "description": "Outdoor IP65 weatherproof 6kW single-phase Growatt hybrid solar inverter with lithium battery BMS support.",
+    "badge": "SPM 6KW IP66",
+    "description": "Outdoor IP66 weatherproof 6kW single-phase Growatt SPM hybrid solar inverter with lithium battery BMS support.",
+    "popular": true
+  },
+  {
+    "id": "inv-growatt-spm-6kw-hu2-ip66",
+    "category": "inverter",
+    "brand": "Growatt",
+    "model": "Growatt SPM 6KW-HU2 IP66",
+    "type": "Hybrid Single Phase HU2 IP66",
+    "capacity": "6.0 kW (Single Phase IP66)",
+    "unitPriceMin": 180000,
+    "unitPriceMax": 180000,
+    "trend": "new",
+    "trendPercent": "Rs 180,000",
+    "efficiency": "97.8%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "SPM 6KW-HU2 IP66",
+    "description": "Growatt SPM 6KW-HU2 IP66 single-phase hybrid inverter engineered for dusty and humid environments.",
+    "popular": true
+  },
+  {
+    "id": "inv-growatt-sph-10kw-ip66",
+    "category": "inverter",
+    "brand": "Growatt",
+    "model": "Growatt SPH 10KW IP66",
+    "type": "Hybrid Single Phase IP66",
+    "capacity": "10.0 kW (Single Phase IP66)",
+    "unitPriceMin": 353000,
+    "unitPriceMax": 353000,
+    "trend": "new",
+    "trendPercent": "Rs 353,000",
+    "efficiency": "98.0%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "SPH 10KW IP66",
+    "description": "Growatt SPH 10KW single-phase IP66 hybrid solar inverter supporting heavy AC loads and dual MPPT inputs.",
+    "popular": true
+  },
+  {
+    "id": "inv-growatt-spe-12kw-ip21",
+    "category": "inverter",
+    "brand": "Growatt",
+    "model": "Growatt SPE 12KW IP21 (5Y)",
+    "type": "Hybrid Single Phase IP21 (5Y Warranty)",
+    "capacity": "12.0 kW (Single Phase IP21)",
+    "unitPriceMin": 276000,
+    "unitPriceMax": 276000,
+    "trend": "new",
+    "trendPercent": "Rs 276,000",
+    "efficiency": "98.0%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "SPE 12KW IP21 • 5Y",
+    "description": "High-power Growatt SPE 12KW single-phase IP21 hybrid inverter with 5-year warranty.",
     "popular": true
   },
   {
     "id": "inv-growatt-10kw-hybrid",
     "category": "inverter",
     "brand": "Growatt",
-    "model": "Growatt 10kW Hybrid (3-Phase)",
+    "model": "Growatt WIT 10KW (3-Phase Hybrid)",
     "type": "Hybrid 3-Phase IP65",
     "capacity": "10.0 kW (3-Phase)",
     "unitPriceMin": 400000,
-    "unitPriceMax": 415000,
-    "trend": "up",
-    "trendPercent": "+7.0%",
+    "unitPriceMax": 400000,
+    "trend": "stable",
+    "trendPercent": "Rs 400,000",
     "efficiency": "98.2%",
     "warranty": "5 Years Extendable",
-    "badge": "3-Phase Hybrid",
-    "description": "Top-tier 3-phase hybrid energy storage inverter with seamless UPS switchover (<10ms) and generator support.",
+    "badge": "WIT 10KW 3P Hybrid",
+    "description": "Top-tier 3-phase WIT 10KW hybrid energy storage inverter with seamless UPS switchover (<10ms) and generator support.",
     "popular": true
   },
   {
     "id": "inv-growatt-15kw-hybrid",
     "category": "inverter",
     "brand": "Growatt",
-    "model": "Growatt 15kW Hybrid (3-Phase)",
+    "model": "Growatt WIT 15KW (3-Phase Hybrid)",
     "type": "Hybrid 3-Phase Inverter",
     "capacity": "15.0 kW (3-Phase)",
-    "unitPriceMin": 495000,
-    "unitPriceMax": 510000,
-    "trend": "new",
-    "trendPercent": "Rs 495,000",
+    "unitPriceMin": 485000,
+    "unitPriceMax": 485000,
+    "trend": "down",
+    "trendPercent": "-Rs 10,000",
     "efficiency": "98.2%",
     "warranty": "5 Years Warranty",
-    "badge": "15kW 3P Hybrid",
-    "description": "Growatt 15kW three-phase hybrid inverter designed for heavy residential and commercial backup with lithium batteries.",
+    "badge": "WIT 15KW 3P Hybrid",
+    "description": "Growatt WIT 15KW three-phase hybrid inverter designed for heavy residential and commercial backup with lithium batteries.",
+    "popular": true
+  },
+  {
+    "id": "inv-growatt-spe-15kw-3p",
+    "category": "inverter",
+    "brand": "Growatt",
+    "model": "Growatt SPE 15KW (5Y) (3-Phase)",
+    "type": "Hybrid 3-Phase Inverter (5Y Warranty)",
+    "capacity": "15.0 kW (3-Phase)",
+    "unitPriceMin": 395000,
+    "unitPriceMax": 395000,
+    "trend": "new",
+    "trendPercent": "Rs 395,000",
+    "efficiency": "98.1%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "SPE 15KW 3P • 5Y",
+    "description": "Growatt SPE 15KW three-phase hybrid inverter with 5-year official warranty for residential villas and commercial setups.",
     "popular": true
   },
   {
     "id": "inv-growatt-20kw-hybrid",
     "category": "inverter",
     "brand": "Growatt",
-    "model": "Growatt 20kW Hybrid (3-Phase)",
+    "model": "Growatt WIT 20KW (3-Phase Hybrid)",
     "type": "Commercial Hybrid 3-Phase",
     "capacity": "20.0 kW (3-Phase)",
-    "unitPriceMin": 655000,
-    "unitPriceMax": 675000,
-    "trend": "new",
-    "trendPercent": "Rs 655,000",
+    "unitPriceMin": 650000,
+    "unitPriceMax": 650000,
+    "trend": "down",
+    "trendPercent": "-Rs 5,000",
     "efficiency": "98.4%",
     "warranty": "5 Years Warranty",
-    "badge": "20kW 3P Hybrid",
-    "description": "Commercial 20kW three-phase Growatt hybrid energy storage inverter supporting parallel expansion and smart load management.",
+    "badge": "WIT 20KW 3P Hybrid",
+    "description": "Commercial 20kW three-phase Growatt WIT hybrid energy storage inverter supporting parallel expansion and smart load management.",
     "popular": false
   },
   {
@@ -5290,7 +5872,7 @@ export const SOLAR_PRICES_DATA = [
     "capacity": "25.0 kW (3-Phase)",
     "unitPriceMin": 730000,
     "unitPriceMax": 750000,
-    "trend": "new",
+    "trend": "stable",
     "trendPercent": "Rs 730,000",
     "efficiency": "98.4%",
     "warranty": "5 Years Warranty",
@@ -5461,13 +6043,13 @@ export const SOLAR_PRICES_DATA = [
     "model": "SOLIS 06KW PLUS Hybrid Inverter",
     "type": "Single Phase Dual MPPT Hybrid (Plus)",
     "capacity": "6.0 kW Plus",
-    "unitPriceMin": 207000,
-    "unitPriceMax": 207000,
-    "trend": "hot",
-    "trendPercent": "Rs 207,000",
+    "unitPriceMin": 190000,
+    "unitPriceMax": 190000,
+    "trend": "down",
+    "trendPercent": "-Rs 17,000",
     "efficiency": "97.6%",
     "warranty": "5 Years Official Warranty",
-    "badge": "Solis 6KW Plus ⭕️",
+    "badge": "Solis 6KW Plus",
     "description": "Solis 6KW Plus hybrid inverter with enhanced DC oversizing, rapid backup transfer, and verified official warranty.",
     "popular": true
   },
@@ -5478,13 +6060,13 @@ export const SOLAR_PRICES_DATA = [
     "model": "SOLIS 08KW PLUS Hybrid Inverter",
     "type": "Dual MPPT High Yield Hybrid (Plus)",
     "capacity": "8.0 kW Plus",
-    "unitPriceMin": 308000,
-    "unitPriceMax": 308000,
-    "trend": "hot",
-    "trendPercent": "Rs 308,000",
+    "unitPriceMin": 295000,
+    "unitPriceMax": 295000,
+    "trend": "down",
+    "trendPercent": "-Rs 13,000",
     "efficiency": "97.8%",
     "warranty": "5 Years Official Warranty",
-    "badge": "Solis 8KW Plus ⭕️",
+    "badge": "Solis 8KW Plus",
     "description": "Solis 8KW Plus hybrid inverter providing high efficiency power conversion and smart generator compatibility.",
     "popular": true
   },
@@ -5495,14 +6077,48 @@ export const SOLAR_PRICES_DATA = [
     "model": "SOLIS 10KW PLUS Hybrid Inverter",
     "type": "High Surge Hybrid Inverter (Plus)",
     "capacity": "10.0 kW Plus",
-    "unitPriceMin": 364000,
-    "unitPriceMax": 364000,
-    "trend": "hot",
-    "trendPercent": "Rs 364,000",
+    "unitPriceMin": 340000,
+    "unitPriceMax": 340000,
+    "trend": "down",
+    "trendPercent": "-Rs 24,000",
     "efficiency": "98.0%",
     "warranty": "5 Years Official Warranty",
-    "badge": "Solis 10KW Plus ⭕️",
+    "badge": "Solis 10KW Plus",
     "description": "Solis 10KW Plus top-tier hybrid inverter with industrial-grade reliability and high surge output capability.",
+    "popular": true
+  },
+  {
+    "id": "inv-solis-15kw-3p-lv",
+    "category": "inverter",
+    "brand": "Solis",
+    "model": "SOLIS 15-KW (3-Phase Hybrid L/V)",
+    "type": "3-Phase Hybrid L/V Inverter",
+    "capacity": "15.0 kW (3-Phase LV)",
+    "unitPriceMin": 580000,
+    "unitPriceMax": 580000,
+    "trend": "new",
+    "trendPercent": "Rs 580,000",
+    "efficiency": "98.2%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "3-Phase Hybrid L/V",
+    "description": "Solis 15kW three-phase low-voltage (48V) hybrid solar inverter built for 48V/51.2V lithium battery banks.",
+    "popular": true
+  },
+  {
+    "id": "inv-solis-18kw-3p-lv",
+    "category": "inverter",
+    "brand": "Solis",
+    "model": "SOLIS 18KW (3-Phase Hybrid L/V)",
+    "type": "3-Phase Hybrid L/V Inverter",
+    "capacity": "18.0 kW (3-Phase LV)",
+    "unitPriceMin": 715000,
+    "unitPriceMax": 715000,
+    "trend": "new",
+    "trendPercent": "Rs 715,000",
+    "efficiency": "98.4%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "3-Phase Hybrid L/V",
+    "description": "Solis 18kW three-phase low-voltage (48V) hybrid inverter for large homes and commercial battery backup.",
     "popular": true
   },
 
@@ -5958,34 +6574,51 @@ export const SOLAR_PRICES_DATA = [
     "id": "bat-growatt-5kw",
     "category": "battery",
     "brand": "Growatt",
-    "model": "Growatt 5kW Lithium Battery (5.12kWh)",
-    "type": "LiFePO4 Lithium Battery",
+    "model": "Growatt 05KWh IP20 Lithium Battery (5.12kWh)",
+    "type": "Indoor IP20 LiFePO4 Lithium Battery",
     "capacity": "5.0 kW / 5.12 kWh",
-    "unitPriceMin": 207000,
-    "unitPriceMax": 215000,
-    "trend": "new",
-    "trendPercent": "Rs 207,000",
+    "unitPriceMin": 205000,
+    "unitPriceMax": 205000,
+    "trend": "down",
+    "trendPercent": "-Rs 2,000",
     "efficiency": "6000+ Cycles @ 80% DoD",
     "warranty": "5 Years Official Warranty",
-    "badge": "Growatt 5kW Lithium",
-    "description": "Original Growatt 5kW (5.12kWh) LiFePO4 lithium battery with smart BMS and seamless plug-and-play CAN/RS485 inverter sync.",
+    "badge": "05KWh IP20",
+    "description": "Original Growatt 05kWh IP20 LiFePO4 lithium battery with smart BMS and seamless plug-and-play CAN/RS485 inverter sync.",
     "popular": true
   },
   {
     "id": "bat-growatt-16kw",
     "category": "battery",
     "brand": "Growatt",
-    "model": "Growatt 16kW Lithium Battery (16kWh)",
-    "type": "High Capacity LiFePO4 Battery",
+    "model": "Growatt 16KW IP21 Lithium Battery (16kWh)",
+    "type": "IP21 High Capacity LiFePO4 Battery",
     "capacity": "16.0 kW / 16.0 kWh",
-    "unitPriceMin": 555000,
-    "unitPriceMax": 570000,
-    "trend": "new",
-    "trendPercent": "Rs 555,000",
+    "unitPriceMin": 543000,
+    "unitPriceMax": 543000,
+    "trend": "down",
+    "trendPercent": "-Rs 12,000",
     "efficiency": "6000+ Cycles @ 90% DoD",
     "warranty": "5 Years Official Warranty",
-    "badge": "Growatt 16kW Lithium",
-    "description": "High-capacity Growatt 16kW (16kWh) LiFePO4 energy storage module built for all-night AC backup and 3-phase hybrid inverters.",
+    "badge": "16KW IP21",
+    "description": "High-capacity Growatt 16kW IP21 LiFePO4 energy storage module built for all-night AC backup and 3-phase hybrid inverters.",
+    "popular": true
+  },
+  {
+    "id": "bat-zetara-5kw-ip65",
+    "category": "battery",
+    "brand": "Zetara",
+    "model": "Zetara 5KW IP65 Lithium Battery",
+    "type": "Outdoor IP65 LiFePO4 Lithium Battery",
+    "capacity": "5.12 kWh (51.2V 100Ah IP65)",
+    "unitPriceMin": 230000,
+    "unitPriceMax": 230000,
+    "trend": "new",
+    "trendPercent": "Rs 230,000",
+    "efficiency": "6000+ Cycles @ 80% DoD",
+    "warranty": "Official Replacement Warranty",
+    "badge": "5KW IP65 Outdoor",
+    "description": "Zetara 5kW IP65 weatherproof LiFePO4 lithium battery with smart BMS compatibility across leading hybrid inverters.",
     "popular": true
   },
 
@@ -6222,11 +6855,11 @@ export const SOLAR_PRICES_DATA = [
     "capacity": "51.2V 100Ah (5.12 kWh)",
     "unitPriceMin": 213000,
     "unitPriceMax": 213000,
-    "trend": "new",
+    "trend": "stable",
     "trendPercent": "Rs 213,000",
     "efficiency": "6000+ Cycles @ 90% DoD",
     "warranty": "10 Years Official Warranty",
-    "badge": "New • Ready Stock",
+    "badge": "Ready Stock",
     "description": "Dyness DL 5.0C Pro 5.12kWh LiFePO4 Lithium Battery ready stock with smart BMS and wide hybrid inverter compatibility.",
     "popular": true
   },
@@ -6239,12 +6872,29 @@ export const SOLAR_PRICES_DATA = [
     "capacity": "51.2V 100Ah (5.12 kWh)",
     "unitPriceMin": 214000,
     "unitPriceMax": 214000,
-    "trend": "new",
+    "trend": "stable",
     "trendPercent": "Rs 214,000",
     "efficiency": "6000+ Cycles @ 90% DoD",
     "warranty": "10 Years Official Warranty",
-    "badge": "New • Ready Stock",
+    "badge": "Ready Stock",
     "description": "Dyness DL 5.0F 5.12kWh LiFePO4 Lithium Battery ready stock engineered for residential and commercial hybrid inverters.",
+    "popular": true
+  },
+  {
+    "id": "bat-dyness-16kwh-ip20-power-brick-sc",
+    "category": "battery",
+    "brand": "Dyness",
+    "model": "Dyness 16-Kwh IP20 Power brick SC",
+    "type": "Indoor IP20 Power Brick SC LiFePO4 Battery",
+    "capacity": "16.0 kWh (IP20 Power Brick SC)",
+    "unitPriceMin": 574000,
+    "unitPriceMax": 574000,
+    "trend": "new",
+    "trendPercent": "Rs 574,000",
+    "efficiency": "6000+ Cycles @ 90% DoD",
+    "warranty": "10 Years Official Warranty",
+    "badge": "IP20 Power Brick SC",
+    "description": "Dyness 16-KWh IP20 Power Brick SC LiFePO4 lithium battery bank ready stock for heavy residential and commercial backup.",
     "popular": true
   },
   {
@@ -6256,7 +6906,7 @@ export const SOLAR_PRICES_DATA = [
     "capacity": "16.0 kWh (51.2V 314Ah IP65)",
     "unitPriceMin": 585000,
     "unitPriceMax": 585000,
-    "trend": "new",
+    "trend": "stable",
     "trendPercent": "Rs 585,000",
     "efficiency": "6000+ Cycles @ 90% DoD",
     "warranty": "10 Years Official Warranty",

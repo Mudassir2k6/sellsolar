@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
 import Providers from './providers';
 import { Plus_Jakarta_Sans } from 'next/font/google';
@@ -158,35 +157,31 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  const hasValidGaId = typeof GA_MEASUREMENT_ID === 'string' && /^(G|GT)-[A-Z0-9]{6,}$/i.test(GA_MEASUREMENT_ID.trim());
+  const gaId = typeof GA_MEASUREMENT_ID === 'string' ? GA_MEASUREMENT_ID.trim() : '';
+  const hasValidGaId = /^(G|GT)-[A-Z0-9]{6,}$/i.test(gaId);
 
   return (
     <html lang="en-PK" dir="ltr" className={`${plusJakarta.variable} ${plusJakarta.className}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://zgfycrnmivfybbclflwf.supabase.co" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://zgfycrnmivfybbclflwf.supabase.co" />
-        {hasValidGaId && <link rel="dns-prefetch" href="https://www.googletagmanager.com" />}
-      </head>
-      <body className="font-sans antialiased" suppressHydrationWarning>
-        {/* Google Analytics 4 (GA4) Tag deferred via lazyOnload to avoid render-blocking initial paint */}
         {hasValidGaId && (
           <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="lazyOnload"
+            <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
             />
-            <Script id="google-analytics-init" strategy="lazyOnload">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}', {
-                  page_path: window.location.pathname,
-                });
-              `}
-            </Script>
+            <script
+              id="google-analytics-init"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{page_path:window.location.pathname});`,
+              }}
+            />
           </>
         )}
+      </head>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>

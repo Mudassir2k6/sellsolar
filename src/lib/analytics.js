@@ -1,10 +1,16 @@
 // Google Analytics 4 (GA4) Integration & SEO Diagnostics
 import { getPublicEnv } from './env';
 
-export const GA_MEASUREMENT_ID =
+const RAW_GA_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
+  process.env.VITE_GA_MEASUREMENT_ID ||
   getPublicEnv('GA_MEASUREMENT_ID') ||
   (typeof window !== 'undefined' && window.ENV_GA_ID) ||
   'G-SELLSOLAR01';
+
+export const GA_MEASUREMENT_ID = /^(G|GT)-[A-Z0-9]{6,}$/i.test(String(RAW_GA_ID || '').trim())
+  ? String(RAW_GA_ID).trim()
+  : 'G-SELLSOLAR01';
 
 /**
  * Ensures gtag is safely available on window

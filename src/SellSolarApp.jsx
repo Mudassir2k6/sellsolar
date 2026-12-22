@@ -29,6 +29,7 @@ import SocialInsightsPublicPage from './views/SocialInsightsPublicPage';
 import DailySolarNews from './components/DailySolarNews';
 import EmailContactModal from './components/EmailContactModal';
 import { applyPageSeo, parseLocation, pageToPath } from './lib/seo';
+import { trackPageView } from './lib/analytics';
 import {
   countUnreadInboxMessages,
   fetchSharedInboxMessages,
@@ -7722,9 +7723,16 @@ export default function App({ initialPathname, initialSlug }){
     }
   }, []);
 
+  const gaMountedRef = useRef(false);
   useEffect(() => {
     applyPageSeo(n, { listingId: a });
-    recordPageView(typeof window !== 'undefined' ? window.location.pathname : '/');
+    const path = typeof window !== 'undefined' ? window.location.pathname : '/';
+    recordPageView(path);
+    if (gaMountedRef.current) {
+      trackPageView(path, typeof document !== 'undefined' ? document.title : 'SellSolar');
+    } else {
+      gaMountedRef.current = true;
+    }
   }, [n, a]);
 
   // If user is already authenticated and visits login/signup, redirect automatically

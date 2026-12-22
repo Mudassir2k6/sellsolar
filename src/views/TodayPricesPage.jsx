@@ -1847,36 +1847,36 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Jinko Solar & LONGi</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 41.25/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 42.75/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • Jinko 645W (39.25) • Longi 645W (41.25)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • Jinko 645W (41.25) • Longi 645BF (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Aiko ABC & Canadian Solar</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.00 – 44.00/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 41.00 – 44.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 665W 3N (42.75) • 770W (44.00) • Canadian 585 (40.35) / 625 (40.10)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 650W (42.25) • 770W (44.00) • Canadian 590 (42.75) / 625 (41.00)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trina, Yingli & LEFN</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trox, Yingli & LEFN</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.00 – 36.75/W</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.50 – 36.75/W</span>
                   <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                     Best Value
                   </span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.00) • Trina 590 (34.50) • LEFN (34.50) • Yingli 630 (36.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.75) • Trox 590 (34.50) • LEFN 630 (36.00) • Yingli (36.75)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Astronergy & JA Solar</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 36.50 – 38.50/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 36.50 – 38.75/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 625 (37.00) • JA 590 (36.50) • JA 625 (37.10) • Astro 720 (38.50)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 625 (37.00) • JA 590 (36.50) • JA 625 (37.10) • Astro 720 (38.75)</span>
               </div>
             </div>
           ) : sheetCategory === 'inverter' ? (

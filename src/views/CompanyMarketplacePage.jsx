@@ -1153,11 +1153,57 @@ function BlogContent({ onNavigate }) {
               Authored by {selectedArticle.author} • Published {selectedArticle.date}
             </p>
 
-            <div className="mt-6 text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line space-y-4">
-              {selectedArticle.content}
+            <div className="mt-6 space-y-3 text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+              {String(selectedArticle.content || '')
+                .split('\n')
+                .map((line, idx) => {
+                  const trimmed = line.trim();
+                  if (!trimmed) return null;
+                  if (trimmed.startsWith('### ')) {
+                    return (
+                      <h3
+                        key={idx}
+                        className="pt-3 text-base sm:text-lg font-extrabold text-gray-900 dark:text-white"
+                      >
+                        {trimmed.replace(/^###\s+/, '')}
+                      </h3>
+                    );
+                  }
+                  if (trimmed.startsWith('- ')) {
+                    return (
+                      <div key={idx} className="flex items-start gap-2 pl-1">
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary-500 shrink-0" />
+                        <span>{trimmed.replace(/^-\s+/, '')}</span>
+                      </div>
+                    );
+                  }
+                  return <p key={idx}>{trimmed}</p>;
+                })}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedArticle(null);
+                    onNavigate && onNavigate('prices');
+                  }}
+                  className="rounded-xl border border-gray-200 dark:border-gray-700 px-3.5 py-2 text-xs font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
+                >
+                  Today&apos;s Rates
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedArticle(null);
+                    onNavigate && onNavigate('calculator');
+                  }}
+                  className="rounded-xl border border-gray-200 dark:border-gray-700 px-3.5 py-2 text-xs font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
+                >
+                  Load Calculator
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setSelectedArticle(null)}

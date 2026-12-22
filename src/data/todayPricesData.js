@@ -2400,8 +2400,8 @@ export const RAW_BASE_DAILY_SHEET_15_DEC = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"]
 
 // 21-Dec-2026 rates (Panels + Dyness, Growatt, Zetara, Solis, SAJ, GoodWe inverters & batteries + N-Tech Accessories, Cables & Structure Rates)
 ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
-  "sheetVersion": "21-Dec-2026-v2",
-  "publishedIso": "2026-12-21T14:00:00+05:00",
+  "sheetVersion": "21-Dec-2026-v3",
+  "publishedIso": "2026-12-22T14:44:00+05:00",
   "date": "21-December-2026",
   "label": "21-Dec-2026 (Ready Stock)",
   "rates": (() => {
@@ -2410,13 +2410,16 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
         return { ...item, rate: 42.75, prevRate: 41.25, change: 1.50, status: "up", badge: "Ready Stock" };
       }
       if (item.brand === "Aiko" && item.model === "Aiko 770W") {
-        return { ...item, rate: 43.90, prevRate: 44.00, change: -0.10, status: "down", badge: "ABC Commercial" };
+        return { ...item, rate: 44.00, prevRate: 44.00, change: 0, status: "stable", badge: "ABC Commercial" };
       }
       if (item.brand === "Aiko" && item.model === "Aiko 650W") {
         return { ...item, rate: 42.25, prevRate: 42.00, change: 0.25, status: "up", badge: "ABC Ready Stock" };
       }
+      if (item.brand === "Astronergy" && item.model === "Astro 720W") {
+        return { ...item, rate: 38.75, prevRate: 38.50, change: 0.25, status: "up", badge: "Ready Stock" };
+      }
       if (item.brand === "Jinko Solar" && item.model === "Jinko 645W") {
-        return { ...item, rate: 40.50, prevRate: 39.25, change: 1.25, status: "up", badge: "Ready Stock" };
+        return { ...item, rate: 41.25, prevRate: 39.25, change: 2.00, status: "up", badge: "Ready Stock" };
       }
       if (item.brand === "Canadian Solar" && item.model === "Canadian 625W") {
         return { ...item, rate: 41.00, prevRate: 40.10, change: 0.90, status: "up", badge: "Ready Stock" };
@@ -2425,19 +2428,10 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
         return { ...item, rate: 41.50, prevRate: 40.00, change: 1.50, status: "up", badge: "HJT Series" };
       }
       if (item.brand === "OSDA" && item.model === "Osda 585W") {
-        return {
-          ...item,
-          rate: 34.50,
-          prevRate: 34.00,
-          change: 0.50,
-          status: "up",
-          badge: "Expected delivery: Tuesday",
-          delivery: "Expected delivery: Tuesday",
-          note: "Expected delivery: Tuesday"
-        };
+        return { ...item, rate: 34.75, prevRate: 34.00, change: 0.75, status: "up", badge: "Ready Stock" };
       }
       if (item.brand === "OSDA" && item.model === "Osda 615W") {
-        return { ...item, rate: 34.50, prevRate: 34.00, change: 0.50, status: "up", badge: "Ready Stock" };
+        return { ...item, rate: 34.75, prevRate: 34.00, change: 0.75, status: "up", badge: "Ready Stock" };
       }
       return {
         ...item,
@@ -2455,10 +2449,10 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
         withNewModels.push({
           brand: "Canadian Solar",
           model: "Canadian 590W",
-          rate: 42.50,
+          rate: 42.75,
           prevRate: 40.35,
-          change: 2.15,
-          status: "new",
+          change: 2.40,
+          status: "up",
           badge: "Ready Stock"
         });
       }
@@ -2477,10 +2471,10 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
         withNewModels.push({
           brand: "LEFN",
           model: "LEFN 630W",
-          rate: 35.00,
+          rate: 36.00,
           prevRate: 34.50,
-          change: 0.50,
-          status: "new",
+          change: 1.50,
+          status: "up",
           badge: "Ready Stock"
         });
       }
@@ -3093,13 +3087,13 @@ if (_currentPkt?.yesterdayShortDate && !ISLAMABAD_DAILY_SHEETS[_currentPkt.yeste
 }
 
 export const MARKET_SUMMARY = {
-  "panelsPerWattAvg": "Rs 34.50 – 43.90 / W",
-  "panelsAvgRate": "Rs 38.88 / W",
+  "panelsPerWattAvg": "Rs 34.50 – 44.00 / W",
+  "panelsAvgRate": "Rs 39.25 / W",
   "invertersAvg": "Rs 43,000 – 6,930,000",
   "invertersAvgDetail": "Growatt SPE/SPM/SPH/WIT ~Rs 128k–650k • Solis Plus/LV ~Rs 190k–715k • SAJ ~Rs 168k–650k • GoodWe IP66 ~Rs 175k–680k • Itel/Inverex active",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
   "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Growatt ~Rs 205k–543k • Zetara 5kW IP65 (Rs 230k) • GoodWe 5–16kWh ~Rs 255k–705k • SAJ/Lithium 314Ah IP65 (Rs 565k)",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 43.90 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.50, Jinko 645W at Rs 40.50, Canadian 590W at Rs 42.50 / 625W at Rs 41.00 / 630W HJT at Rs 41.50 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W (Tue delivery) & 615W at Rs 34.50, Trox 590W at Rs 34.50, LEFN 630W at Rs 35.00, Korean 615W–715W (Rs 35.50–40.50).`,
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 44.00 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.75, Jinko 645W at Rs 41.25, Canadian 590W at Rs 42.75 / 625W at Rs 41.00 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W & 615W at Rs 34.75, Trox 590W at Rs 34.50, LEFN 630W at Rs 36.00.`,
   "invertersTrend": `Updated 21 Dec trade rates: Growatt 1P/3P (SPE 6kW Rs 128k, SPM 6kW HU2 Rs 180k, SPM 6kW IP66 Rs 188k, SPE 12kW Rs 276k, SPH 10kW Rs 353k, SPE 15kW Rs 395k, WIT 10–20kW Rs 400k–650k), Solis Plus (6–10kW Rs 190k–340k, 15/18kW LV Rs 580k–715k), GoodWe (6–12kW 1P Rs 175k–375k, 12–20kW 3P Rs 455k–680k), SAJ (Rs 168k–650k).`,
   "batteriesTrend": `Updated 21 Dec storage rates: Dyness (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP20 Power Brick SC Rs 574k, 16-KWh IP65 Rs 585k), Growatt (05kWh IP20 Rs 205k, 16kW IP21 Rs 543k), Zetara 5kW IP65 (Rs 230k), GoodWe (5kWh IP20 Rs 255k, 14.3kWh IP20 Rs 590k, 16kWh IP65 Rs 705k), 51V 314Ah IP65 (Rs 565k).`,
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
@@ -4530,16 +4524,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu6 (590W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "590W",
-    "pricePerWatt": 40.35,
-    "pricePerWattRange": "Rs 40.35 / W",
-    "unitPriceMin": 23807,
-    "unitPriceMax": 23807,
+    "pricePerWatt": 42.75,
+    "pricePerWattRange": "Rs 42.75 / W",
+    "unitPriceMin": 25223,
+    "unitPriceMax": 25223,
     "trend": "up",
-    "trendPercent": "+Rs 0.10/W",
+    "trendPercent": "+Rs 2.40/W",
     "efficiency": "23.0%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Canadian Solar 590W TopBiHiKu6 N-Type TOPCon high output bifacial module with enhanced lower temp coefficient.",
+    "description": "Canadian Solar 590W TopBiHiKu6 N-Type TOPCon high output bifacial module ready stock at Rs 42.75/W.",
     "popular": true
   },
   {
@@ -4549,16 +4543,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar TopBiHiKu7 (625W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "625W",
-    "pricePerWatt": 40.10,
-    "pricePerWattRange": "Rs 40.10 / W",
-    "unitPriceMin": 25063,
-    "unitPriceMax": 25063,
+    "pricePerWatt": 41.00,
+    "pricePerWattRange": "Rs 41.00 / W",
+    "unitPriceMin": 25625,
+    "unitPriceMax": 25625,
     "trend": "up",
-    "trendPercent": "+Rs 0.10/W",
+    "trendPercent": "+Rs 0.90/W",
     "efficiency": "23.1%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "High output 625W Canadian Solar dual-glass module with reinforced heavy snow/wind load frame. Ready stock rate Rs 40.10/W.",
+    "description": "High output 625W Canadian Solar dual-glass module with reinforced heavy snow/wind load frame. Ready stock rate Rs 41.00/W.",
     "popular": true
   },
   {
@@ -4568,16 +4562,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar HJT Bifacial (630W)",
     "type": "Heterojunction (HJT) Dual-Glass Bifacial",
     "capacity": "630W",
-    "pricePerWatt": 40.00,
-    "pricePerWattRange": "Rs 40.00 / W",
-    "unitPriceMin": 25200,
-    "unitPriceMax": 25200,
+    "pricePerWatt": 41.50,
+    "pricePerWattRange": "Rs 41.50 / W",
+    "unitPriceMin": 26145,
+    "unitPriceMax": 26145,
     "trend": "up",
-    "trendPercent": "+Rs 0.15/W",
+    "trendPercent": "+Rs 1.50/W",
     "efficiency": "23.4%",
     "warranty": "15 Yrs Product / 30 Yrs Linear",
     "badge": "HJT Ready Stock",
-    "description": "Canadian Solar 630W HJT high-efficiency bifacial module with ultra-low temperature coefficient at Rs 40.00/W.",
+    "description": "Canadian Solar 630W HJT high-efficiency bifacial module with ultra-low temperature coefficient at Rs 41.50/W.",
     "popular": true
   },
   {
@@ -4627,16 +4621,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Aiko Neostar ABC (650W)",
     "type": "ABC All-Back-Contact N-Type Bifacial",
     "capacity": "650W",
-    "pricePerWatt": 42.00,
-    "pricePerWattRange": "Rs 42.00 / W",
-    "unitPriceMin": 27300,
-    "unitPriceMax": 27300,
+    "pricePerWatt": 42.25,
+    "pricePerWattRange": "Rs 42.25 / W",
+    "unitPriceMin": 27463,
+    "unitPriceMax": 27463,
     "trend": "up",
     "trendPercent": "+Rs 0.25/W",
     "efficiency": "23.9%",
     "warranty": "15 Yrs Product / 30 Yrs Performance",
     "badge": "ABC Ready Stock",
-    "description": "Aiko 650W All-Back-Contact (ABC) high-yield solar module in ready stock at Rs 42.00/W.",
+    "description": "Aiko 650W All-Back-Contact (ABC) high-yield solar module in ready stock at Rs 42.25/W.",
     "popular": true
   },
   {
@@ -4705,16 +4699,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Jinko Tiger Neo 78HL4-BDV 645W BF",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "645W",
-    "pricePerWatt": 39.25,
-    "pricePerWattRange": "Rs 39.25 / W",
-    "unitPriceMin": 25316,
-    "unitPriceMax": 25316,
-    "trend": "stable",
-    "trendPercent": "Rs 39.25/W",
+    "pricePerWatt": 41.25,
+    "pricePerWattRange": "Rs 41.25 / W",
+    "unitPriceMin": 26606,
+    "unitPriceMax": 26606,
+    "trend": "up",
+    "trendPercent": "+Rs 2.00/W",
     "efficiency": "22.85%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "645W large format Tiger Neo bifacial module. Ready Stock rate Rs 39.25/W.",
+    "description": "645W large format Tiger Neo bifacial module. Ready Stock rate Rs 41.25/W.",
     "popular": true
   },
 
@@ -4726,16 +4720,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Longi Hi-MO X10 BF (645W)",
     "type": "HPBC 2.0 High Efficiency Bifacial",
     "capacity": "645W",
-    "pricePerWatt": 41.25,
-    "pricePerWattRange": "Rs 41.25 / W",
-    "unitPriceMin": 26606,
-    "unitPriceMax": 26606,
+    "pricePerWatt": 42.75,
+    "pricePerWattRange": "Rs 42.75 / W",
+    "unitPriceMin": 27574,
+    "unitPriceMax": 27574,
     "trend": "up",
-    "trendPercent": "+Rs 0.50/W",
+    "trendPercent": "+Rs 1.50/W",
     "efficiency": "24.8%",
     "warranty": "15 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Longi latest Hi-MO X10 HPBC 2.0 bifacial panel with TaiRay wafer technology and anti-dust accumulation coating. Ready Stock rate Rs 41.25/W.",
+    "description": "Longi latest Hi-MO X10 HPBC 2.0 bifacial panel with TaiRay wafer technology and anti-dust accumulation coating. Ready Stock rate Rs 42.75/W.",
     "popular": true
   },
   {
@@ -4941,16 +4935,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Astronergy ASTRO N7 (720W)",
     "type": "N-Type TOPCon Large Format Bifacial",
     "capacity": "720W",
-    "pricePerWatt": 38.50,
-    "pricePerWattRange": "Rs 38.50 / W",
-    "unitPriceMin": 27720,
-    "unitPriceMax": 27720,
-    "trend": "down",
-    "trendPercent": "-Rs 0.40/W",
+    "pricePerWatt": 38.75,
+    "pricePerWattRange": "Rs 38.75 / W",
+    "unitPriceMin": 27900,
+    "unitPriceMax": 27900,
+    "trend": "up",
+    "trendPercent": "+Rs 0.25/W",
     "efficiency": "23.2%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "Astronergy 720W high-power ASTRO N7 commercial bifacial module engineered for high ROI utility and industrial rooftops. Ready Stock rate Rs 38.50/W.",
+    "description": "Astronergy 720W high-power ASTRO N7 commercial bifacial module engineered for high ROI utility and industrial rooftops. Ready Stock rate Rs 38.75/W.",
     "popular": true
   },
 
@@ -5042,16 +5036,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 34.00,
-    "pricePerWattRange": "Rs 34.00 / W",
-    "unitPriceMin": 19890,
-    "unitPriceMax": 19890,
-    "trend": "drop",
-    "trendPercent": "-Rs 0.25/W",
+    "pricePerWatt": 34.75,
+    "pricePerWattRange": "Rs 34.75 / W",
+    "unitPriceMin": 20329,
+    "unitPriceMax": 20329,
+    "trend": "up",
+    "trendPercent": "+Rs 0.75/W",
     "efficiency": "22.5%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Cost-effective Tier-1 module in ready stock at Rs 34.00/W, perfect for high ROI residential and commercial installs.",
+    "description": "Cost-effective Tier-1 module in ready stock at Rs 34.75/W, perfect for high ROI residential and commercial installs.",
     "popular": true
   },
   {
@@ -5061,16 +5055,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (615W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "615W",
-    "pricePerWatt": 34.00,
-    "pricePerWattRange": "Rs 34.00 / W",
-    "unitPriceMin": 20910,
-    "unitPriceMax": 20910,
-    "trend": "drop",
-    "trendPercent": "-Rs 0.25/W",
+    "pricePerWatt": 34.75,
+    "pricePerWattRange": "Rs 34.75 / W",
+    "unitPriceMin": 21371,
+    "unitPriceMax": 21371,
+    "trend": "up",
+    "trendPercent": "+Rs 0.75/W",
     "efficiency": "22.7%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "OSDA 615W N-Type bifacial panel ready stock at Rs 34.00/W.",
+    "description": "OSDA 615W N-Type bifacial panel ready stock at Rs 34.75/W.",
     "popular": true
   },
   {
@@ -5158,16 +5152,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "LEFN Solar N-Type (630W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "630W",
-    "pricePerWatt": 35.00,
-    "pricePerWattRange": "Rs 35.00 / W",
-    "unitPriceMin": 22050,
-    "unitPriceMax": 22050,
+    "pricePerWatt": 36.00,
+    "pricePerWattRange": "Rs 36.00 / W",
+    "unitPriceMin": 22680,
+    "unitPriceMax": 22680,
     "trend": "up",
-    "trendPercent": "+Rs 0.50/W",
+    "trendPercent": "+Rs 1.50/W",
     "efficiency": "22.6%",
     "warranty": "12 Yrs Product / 25 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "High-efficiency 630W LEFN N-Type dual-glass solar module ready stock at Rs 35.00/W trade rate.",
+    "description": "High-efficiency 630W LEFN N-Type dual-glass solar module ready stock at Rs 36.00/W trade rate.",
     "popular": true
   },
 

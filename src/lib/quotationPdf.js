@@ -245,7 +245,7 @@ export async function downloadQuotationPdf(quote) {
   }
 
   // ---- Bottom Summary: Serial Numbers (left) + Subtotal/Discount/Final Price (right) ----
-  if (y + 115 > pageH - 40) {
+  if (y + 132 > pageH - 46) {
     doc.addPage();
     y = 44;
   }
@@ -255,11 +255,16 @@ export async function downloadQuotationPdf(quote) {
   const discount = Number(quote.discount) || 0;
   const finalPrice = Math.max(0, subtotal - discount);
 
-  // Left: Signature & Date
-  doc.setFont('helvetica', 'normal');
+  // Left: Equipment Serial Numbers & Signature
+  doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(55, 65, 81);
-  doc.text('Signature: ______________________     Date: ____________', margin, y + 52);
+  doc.text('Panel SN#:    ______________________________________', margin, y + 12);
+  doc.text('Battery SN#:  ______________________________________', margin, y + 27);
+  doc.text('Inverter SN#: ______________________________________', margin, y + 42);
+
+  doc.setFont('helvetica', 'normal');
+  doc.text('Signature: ______________________     Date: ____________', margin, y + 62);
 
   // Right: Totals box
   const totBoxW = 190;

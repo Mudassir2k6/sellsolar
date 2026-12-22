@@ -3,7 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import { Megaphone, ArrowRight, ExternalLink, Plus, X, ZoomIn } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
-import { normalizeAdvertisementSettings } from '../lib/advertisementDefaults';
+import {
+  normalizeAdvertisementSettings,
+  optimizeAdThumbUrl,
+  optimizeAdFullUrl,
+} from '../lib/advertisementDefaults';
 import {
   createAdvertiseHerePlaceholders,
   getApprovedPartnerAdsForMarquee,
@@ -87,9 +91,10 @@ export function AdImageLightbox({ ad, onClose }) {
           <X className="h-5 w-5" />
         </button>
         <img
-          src={ad.imageUrl}
+          src={optimizeAdFullUrl(ad.imageUrl)}
           alt={ad.title || 'Advertisement banner'}
-          className="max-h-[75vh] w-full rounded-xl object-contain bg-gray-50 dark:bg-gray-950"
+          decoding="async"
+          className="max-h-[75vh] max-w-full w-auto h-auto rounded-xl object-contain bg-gray-50 dark:bg-gray-950"
         />
         <div className="mt-3 flex w-full flex-wrap items-center justify-between gap-2 px-1">
           <div className="min-w-0">
@@ -159,9 +164,15 @@ function MarqueeRow({ ads, onNavigate, onAdvertiseClick, onPreview }) {
                       onPreview?.(ad);
                     }
                   }}
-                  className="group/thumb relative flex h-12 w-16 items-center justify-center overflow-hidden rounded-lg bg-white dark:bg-gray-950 shrink-0 cursor-zoom-in border border-gray-200/70 dark:border-gray-700/60"
+                  className="group/thumb relative flex h-12 w-20 items-center justify-center overflow-hidden rounded-lg bg-white dark:bg-gray-950 shrink-0 cursor-zoom-in border border-gray-200/70 dark:border-gray-700/60 p-0.5"
                 >
-                  <img src={ad.imageUrl} alt={ad.title || ''} className="h-full w-full object-contain p-0.5" />
+                  <img
+                    src={optimizeAdThumbUrl(ad.imageUrl)}
+                    alt={ad.title || ''}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-full max-w-full w-auto h-auto object-contain"
+                  />
                   <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition-opacity group-hover/thumb:opacity-100">
                     <ZoomIn className="h-3.5 w-3.5 text-white" />
                   </span>
@@ -227,8 +238,9 @@ export default function HomeAdvertisementBoard({ onNavigate, configOverride }) {
   const packagesLink = adCfg.packagesPageLink || '/pricing';
   const packagesNav = resolveHref(packagesLink, onNavigate);
 
-  // Homepage marquee: approved partner banners + "Advertise here" slots (no demo clutter)
-  const movingAds = [...approvedAds, ...createAdvertiseHerePlaceholders(8)];
+  // Homepage marquee: approved partner banners + minimal "Advertise here" slots
+  const placeholderCount = Math.max(2, 4 - approvedAds.length);
+  const movingAds = [...approvedAds, ...createAdvertiseHerePlaceholders(placeholderCount)];
 
   return (
     <section
@@ -287,8 +299,8 @@ export default function HomeAdvertisementBoard({ onNavigate, configOverride }) {
         />
       </div>
 
-      <AdvertiseHereForm isOpen={formOpen} onClose={() => setFormOpen(false)} />
-      <AdImageLightbox ad={previewAd} onClose={() => setPreviewAd(null)} />
+      {formOpen ? <AdvertiseHereForm isOpen={formOpen} onClose={() => setFormOpen(false)} /> : null}
+      {previewAd ? <AdImageLightbox ad={previewAd} onClose={() => setPreviewAd(null)} /> : null}
     </section>
   );
 }

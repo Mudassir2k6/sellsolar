@@ -24,12 +24,12 @@ import { isValidUuid } from '../lib/auth';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 const QUICK_STOCK_IMAGES = [
-  { label: 'Longi Hi-MO 6 (585W)', url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=800&auto=format&fit=crop&q=80' },
-  { label: 'Canadian Solar Bifacial', url: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?w=800&auto=format&fit=crop&q=80' },
-  { label: 'Jinko Tiger Neo TopCon', url: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?w=800&auto=format&fit=crop&q=80' },
-  { label: 'Inverex Hybrid Inverter', url: 'https://images.unsplash.com/photo-1558441719-8b489c63f7bc?w=800&auto=format&fit=crop&q=80' },
-  { label: 'Lithium / Tubular Battery', url: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&auto=format&fit=crop&q=80' },
-  { label: 'Complete Solar Rooftop', url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=800&auto=format&fit=crop&q=80' },
+  { label: 'Longi Hi-MO 6 (585W)', url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=600&auto=format&fit=crop&q=80&fm=webp' },
+  { label: 'Canadian Solar Bifacial', url: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?w=600&auto=format&fit=crop&q=80&fm=webp' },
+  { label: 'Jinko Tiger Neo TopCon', url: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?w=600&auto=format&fit=crop&q=80&fm=webp' },
+  { label: 'Inverex Hybrid Inverter', url: 'https://images.unsplash.com/photo-1558441719-8b489c63f7bc?w=600&auto=format&fit=crop&q=80&fm=webp' },
+  { label: 'Lithium / Tubular Battery', url: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&auto=format&fit=crop&q=80&fm=webp' },
+  { label: 'Complete Solar Rooftop', url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=600&auto=format&fit=crop&q=80&fm=webp' },
 ];
 
 export default function EditSolarAdModal({

@@ -25,6 +25,7 @@ const PREFERRED_PANELS = [
   ['astronergy', '720'],
 ];
 const VISIBLE_ROWS = 3; // lists longer than this get the duplicated seamless-loop copy
+const MAX_SIDE_ROWS = 12; // full sheet opens in TodayPricesPage via button below
 const SCROLL_PX_PER_SECOND = 22;
 
 function orderRows(rates, tabId) {
@@ -107,8 +108,18 @@ function RateRow({ r, tab }) {
  * "Full rate sheet" opens the rates page on the same category and highlights the rate sheet area.
  */
 export default function HeroSideRatesCard({ onOpenRates }) {
+  const [isDesktopXl, setIsDesktopXl] = useState(false);
   const [activeTab, setActiveTab] = useState('panel');
   const [ratesRevision, setRatesRevision] = useState(0);
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const sync = () => setIsDesktopXl(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   React.useEffect(() => {
     const onUpdate = () => setRatesRevision((r) => r + 1);
@@ -127,7 +138,7 @@ export default function HeroSideRatesCard({ onOpenRates }) {
 
   const tabsWithRows = useMemo(
     () =>
-      TABS.map((tab) => ({ tab, rows: orderRows(sheet.data?.[tab.field], tab.id) })).filter(
+      TABS.map((tab) => ({ tab, rows: orderRows(sheet.data?.[tab.field], tab.id).slice(0, MAX_SIDE_ROWS) })).filter(
         (entry) => entry.rows.length > 0
       ),
     [sheet.data]
@@ -140,12 +151,12 @@ export default function HeroSideRatesCard({ onOpenRates }) {
   // Auto-scroll (seamless loop over a duplicated list); a new tab restarts from the top.
   const scrollRef = useRef(null);
   const { pause, resume } = useAutoScrollLoop(scrollRef, {
-    enabled: rows.length > VISIBLE_ROWS,
+    enabled: isDesktopXl && rows.length > VISIBLE_ROWS,
     resetKey: tab.id,
     pxPerSecond: SCROLL_PX_PER_SECOND,
   });
 
-  if (!tabsWithRows.length) return null;
+  if (!isDesktopXl || !tabsWithRows.length) return null;
 
   const openFullSheet = () => {
     try {

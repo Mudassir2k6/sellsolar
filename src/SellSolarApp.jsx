@@ -134,7 +134,7 @@ import WarrantySelector, { formatWarrantyShort, formatWarrantyLong } from './com
 import InstallationRequestPage from './views/InstallationRequestPage';
 import DealersPage from './views/DealersPage';
 import ListingPhotoUploader from './components/ListingPhotoUploader';
-import { listingImages, uploadListingPhotos } from './lib/images';
+import { listingImages, optimizeListingImageUrl, uploadListingPhotos } from './lib/images';
 import GlobalNavbarSearch from './components/GlobalNavbarSearch';
 import { useSiteSettings } from './context/SiteSettingsContext';
 import { DEFAULT_SUPPORT_PHONE, buildWhatsAppUrl } from './lib/whatsapp';
@@ -260,7 +260,7 @@ function buildLiveTickerItems(sheet) {
   }
 
   return items.length
-    ? items
+    ? items.slice(0, 8)
     : [{ text: `Live Solar Benchmarks: ${MARKET_SUMMARY?.panelsPerWattAvg || 'Rs 34.25 – 42.50 / W'}`, color: 'text-emerald-400', icon: '🟢' }];
 }
 
@@ -585,6 +585,9 @@ function Xy({
                     ? jsx('img', {
                         src: settings.logoUrl,
                         alt: settings.siteTitle || 'SellSolar',
+                        width: 24,
+                        height: 24,
+                        decoding: 'async',
                         className: 'h-6 w-6 object-contain',
                       })
                     : jsx(Sun, {
@@ -2301,7 +2304,10 @@ function ax({
   const toastCtx = useToast();
   const r=t.condition==="used";
   const allImages = listingImages(t);
-  const imgUrl = allImages[0] || t.image_url || getEquipmentFallbackImage(t.category, t.title);
+  const imgUrl = optimizeListingImageUrl(
+    allImages[0] || t.image_url || getEquipmentFallbackImage(t.category, t.title),
+    480
+  );
 
   const { settings: cardSettings } = useSiteSettings();
   const handleWhatsApp = (ev) => {
@@ -2353,12 +2359,15 @@ function ax({
       jsxs("div", {
         children: [
           jsxs("div", {
-            className: "relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center",
+            className: "relative aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center",
             children: [
               jsx("img", {
                 src: imgUrl,
                 alt: t.title,
+                width: 400,
+                height: 300,
                 loading: "lazy",
+                decoding: "async",
                 referrerPolicy: "no-referrer",
                 className: "h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105",
                 onError: s => {
@@ -2750,7 +2759,7 @@ function lx({
           id:"listings-skeleton-grid",
           className:"grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4",children:[1,2,3,4,5,6,7,8].map(sk=>jsxs("div",{
             className:"rounded-2xl overflow-hidden animate-pulse bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800/80 shadow-xs",children:[jsx("div",{
-              className:"aspect-[16/11] bg-gray-200 dark:bg-gray-800"
+              className:"aspect-[4/3] bg-gray-200 dark:bg-gray-800"
             }),jsxs("div",{
               className:"p-3.5 space-y-2.5",children:[jsx("div",{
                 className:"h-3 bg-gray-200 dark:bg-gray-800 rounded-md w-1/3"
@@ -2995,22 +3004,6 @@ function hx({
                   jsxs("div", {
                     className: "mt-6 space-y-2.5 text-xs sm:text-sm",
                     children: [
-                      /* WhatsApp direct link (Hidden per user request) */
-                      jsxs("a", {
-                        href: waUrl,
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                        className: "hidden",
-                        children: [
-                          jsx(MessageCircle, { className: "h-4 w-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" }),
-                          jsxs("span", {
-                            children: [
-                              "WhatsApp: ",
-                              jsx("span", { className: "font-semibold text-white", children: settings?.whatsAppDisplayNumber || supportPhoneStr })
-                            ]
-                          })
-                        ]
-                      }),
                       /* Email Modal Trigger */
                       jsxs("button", {
                         type: "button",
@@ -3022,15 +3015,6 @@ function hx({
                             className: "group-hover:underline",
                             children: ["info", "sellsolar.pk"].join("@")
                           })
-                        ]
-                      }),
-                      /* Phone Call (Hidden per user request) */
-                      jsxs("a", {
-                        href: `tel:${supportPhoneStr.replace(/\s+/g, "")}`,
-                        className: "hidden",
-                        children: [
-                          jsx(Phone, { className: "h-4 w-4 text-amber-400 group-hover:scale-110 transition-transform shrink-0" }),
-                          jsx("span", { children: supportPhoneStr })
                         ]
                       }),
                       /* Office Location */
@@ -3093,16 +3077,10 @@ function hx({
                   { label: "Solar Plates Price in Pakistan", page: "prices" },
                   { label: "Solar Authorised Dealers", page: "dealers" },
                   { label: "Calculate Solar Load", page: "calculator" },
-                  { label: "Solar Plates Rate Today", page: "prices" },
                   { label: "Tier-1 Solar Plates", page: "solar-panels" },
-                  { label: "550W Solar Plates", page: "solar-panels" },
-                  { label: "Solar Inverter Price", page: "solar-inverter" },
                   { label: "Hybrid Solar Inverter", page: "solar-inverter" },
-                  { label: "Lithium Battery for Solar", page: "solar-batteries" },
-                  { label: "Tubular Solar Battery", page: "solar-batteries" },
+                  { label: "Lithium Solar Battery", page: "solar-batteries" },
                   { label: "Used Solar Plates", page: "used-solar" },
-                  { label: "Used Solar Inverters", page: "used-solar" },
-                  { label: "Solar Load Calculator", page: "calculator" },
                   { label: "Tier 1 Verification", page: "verification" }
                 ].map((item, kIdx) =>
                   jsx("a", {

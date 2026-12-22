@@ -3,7 +3,11 @@
 import React, { useState } from 'react';
 import { Megaphone, Plus, ArrowRight, Star, ZoomIn } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
-import { normalizeAdvertisementSettings, collectSpotlightAds } from '../lib/advertisementDefaults';
+import {
+  normalizeAdvertisementSettings,
+  collectSpotlightAds,
+  optimizeAdThumbUrl,
+} from '../lib/advertisementDefaults';
 import { AdLink, AdImageLightbox } from './HomeAdvertisementBoard';
 
 const SPOTLIGHT_SLOTS = 2;
@@ -97,10 +101,11 @@ export function HomeStaticSpotlight({ onNavigate }) {
                     className="group/thumb relative flex h-20 w-28 sm:h-24 sm:w-36 items-center justify-center overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-950 shrink-0 cursor-zoom-in border border-gray-200/70 dark:border-gray-800"
                   >
                     <img
-                      src={slot.ad.imageUrl}
+                      src={optimizeAdThumbUrl(slot.ad.imageUrl)}
                       alt={slot.ad.title || 'Sponsored'}
                       loading="lazy"
-                      className="h-full w-full object-contain p-0.5"
+                      decoding="async"
+                      className="max-h-full max-w-full w-auto h-auto object-contain p-0.5"
                     />
                     <span className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex items-center gap-0.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[9px] font-semibold text-white opacity-0 transition-opacity group-hover/thumb:opacity-100">
                       <ZoomIn className="h-2.5 w-2.5" /> Zoom
@@ -146,7 +151,7 @@ export function HomeStaticSpotlight({ onNavigate }) {
           )}
         </div>
       </div>
-      <AdImageLightbox ad={previewAd} onClose={() => setPreviewAd(null)} />
+      {previewAd ? <AdImageLightbox ad={previewAd} onClose={() => setPreviewAd(null)} /> : null}
     </section>
   );
 }

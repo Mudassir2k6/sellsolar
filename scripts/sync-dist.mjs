@@ -154,6 +154,33 @@ function optimizeHtmlDirectory(targetBaseDir) {
     '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>'
   ].join('');
 
+  // Critical minimal CSS inlined so SellSolarBootShell & .sr-only render cleanly with zero FOUC
+  // while the full stylesheet loads asynchronously without blocking First Contentful Paint.
+  const criticalShellCss = [
+    '*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}',
+    'html{line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:clip}',
+    'body{margin:0;font-family:var(--font-plus-jakarta),system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#111827;overflow-x:clip}',
+    '.dark body{background:#030712;color:#f3f4f6}',
+    '.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+    '.container-page{margin-left:auto;margin-right:auto;width:100%;max-width:80rem;padding-left:1rem;padding-right:1rem}',
+    '@media(min-width:640px){.container-page{padding-left:1.5rem;padding-right:1.5rem}}',
+    '@media(min-width:1024px){.container-page{padding-left:2rem;padding-right:2rem}}',
+    'a{color:inherit;text-decoration:inherit}',
+    '.min-h-screen{min-height:100vh}.bg-slate-50{background-color:#f8fafc}.dark .dark\\:bg-slate-950{background-color:#020617}',
+    '.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}',
+    '@media(min-width:768px){.md\\:flex{display:flex}.md\\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\\:block{display:block}}',
+    '.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}',
+    '.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}',
+    '.h-14{height:3.5rem}.h-8{height:2rem}.w-8{width:2rem}.h-14.w-full{height:3.5rem}.h-44{height:11rem}.w-full{width:100%}',
+    '.mx-auto{margin-left:auto;margin-right:auto}.max-w-3xl{max-width:48rem}.max-w-xl{max-width:36rem}',
+    '.pt-12{padding-top:3rem}.pb-8{padding-bottom:2rem}.px-3{padding-left:.75rem;padding-right:.75rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.mt-8{margin-top:2rem}.pt-2{padding-top:.5rem}',
+    '.space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}.text-center{text-align:center}.text-balance{text-wrap:balance}',
+    '.rounded-lg{border-radius:.5rem}.rounded-full{border-radius:9999px}.rounded-2xl{border-radius:1rem}',
+    '.bg-amber-400{background-color:#fbbf24}.bg-amber-50{background-color:#fffbeb}.text-amber-500{color:#f59e0b}.text-amber-800{color:#92400e}',
+    '.bg-slate-100{background-color:#f1f5f9}.bg-slate-200\\/80{background-color:rgba(226,232,240,.8)}.text-slate-900{color:#0f172a}.text-slate-600{color:#475569}',
+    '.font-black{font-weight:900}.font-extrabold{font-weight:800}.font-bold{font-weight:700}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}'
+  ].join('');
+
   let processedCount = 0;
 
   function walk(currentDir) {
@@ -193,23 +220,31 @@ function optimizeHtmlDirectory(targetBaseDir) {
           }
         }
 
-        // 3. Main stylesheet stays a normal (render-blocking) <link rel="stylesheet">.
-        // It used to be converted to media="print" onload="this.media='all'", but that made the page paint
-        // unstyled raw HTML (plain links / SEO text) on slow connections until the CSS arrived. Correct,
-        // flash-free rendering matters more than the "render-blocking" lint warning. We only raise its
-        // priority so the browser fetches it first.
-        const blockingCssRegex = /<link\s+rel="stylesheet"\s+href="(\/_next\/static\/css\/[^"]+\.css)"\s+data-precedence="next"\s*\/?>/gi;
+        // 3. Defer main stylesheet (eliminate render-blocking CSS) while inlining critical boot-shell CSS for zero FOUC
+        const blockingCssRegex = /<link\s+rel="stylesheet"\s+href="(\/_next\/static\/css\/[^"]+\.css)"(?:\s+data-precedence="next")?\s*\/?>/gi;
         if (blockingCssRegex.test(html)) {
           html = html.replace(blockingCssRegex, (match, href) => {
-            return `<link rel="stylesheet" href="${href}" fetchpriority="high"/>`;
+            if (fontCssFile && href.endsWith(`/${fontCssFile}`)) return match;
+            return `<link rel="preload" href="${href}" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="${href}"/></noscript>`;
           });
+          if (!html.includes('data-critical="sellsolar"')) {
+            html = html.replace('<head>', `<head><style data-critical="sellsolar">${criticalShellCss}</style>`);
+          }
           modified = true;
         }
 
-        // Clean up any existing noscript stylesheet links
-        const noscriptCssRegex = /<noscript><link\s+rel="stylesheet"[^>]*\/><\/noscript>/gi;
-        if (noscriptCssRegex.test(html)) {
-          html = html.replace(noscriptCssRegex, '');
+        // 3b. Ensure at most one canonical link tag exists in static HTML
+        const canonicalTagRegex = /<link\b[^>]*rel=["']canonical["'][^>]*\/?>/gi;
+        const canonicalMatches = html.match(canonicalTagRegex);
+        if (canonicalMatches && canonicalMatches.length > 1) {
+          let keptFirst = false;
+          html = html.replace(canonicalTagRegex, (tag) => {
+            if (!keptFirst) {
+              keptFirst = true;
+              return tag;
+            }
+            return '';
+          });
           modified = true;
         }
 

@@ -1,6 +1,8 @@
-﻿# Ads.txt - SellSolar.pk Authorized Digital Sellers
+# Ads.txt - SellSolar.pk Authorized Digital Sellers
 # Specification: https://iabtechlab.com/ads-txt/
-contact=https://sellsolar.pk/contact
+ownerdomain=sellsolar.pk
+contact=mailto:info@sellsolar.pk
 
-# Direct Authorized Sellers (Google AdSense / Authorized Digital Sellers)
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Direct Authorized Sellers (Google AdSense)
+# Add your verified publisher line below once approved by Google AdSense:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

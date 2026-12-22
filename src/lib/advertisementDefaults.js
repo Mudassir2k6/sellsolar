@@ -153,7 +153,7 @@ export const DEFAULT_ADVERTISEMENT_SETTINGS = {
       id: 'scroll-aman-solutions',
       title: 'Buy Solar Here',
       subtitle: 'Aman Solutions — panels, inverters & batteries',
-      imageUrl: '/og-image.jpg',
+      imageUrl: '/og-banner-thumb.webp',
       linkUrl: '/buy-solar',
       packageId: 'free',
       isActive: true,
@@ -175,7 +175,7 @@ export const DEFAULT_ADVERTISEMENT_SETTINGS = {
       id: 'scroll-sellsolar-free',
       title: 'Post Your Solar Ad — 100% FREE',
       subtitle: 'SellSolar.pk Marketplace',
-      imageUrl: '/og-image.jpg',
+      imageUrl: '/og-banner-thumb.webp',
       linkUrl: '/post-ad',
       packageId: 'free',
       isActive: true,
@@ -237,7 +237,7 @@ export const DEFAULT_ADVERTISEMENT_SETTINGS = {
       id: 'static-aman-solutions',
       title: 'Buy Solar Here',
       subtitle: 'Aman Solutions — shop new & used solar across Pakistan',
-      imageUrl: '/og-image.jpg',
+      imageUrl: '/og-banner-thumb.webp',
       linkUrl: '/buy-solar',
       packageId: 'free',
       isActive: true,
@@ -247,7 +247,7 @@ export const DEFAULT_ADVERTISEMENT_SETTINGS = {
       id: 'static-pricing',
       title: 'Advertise on SellSolar.pk',
       subtitle: 'Scroll & static banners • Start free',
-      imageUrl: '/architecture-diagram.png',
+      imageUrl: '/arch-banner-thumb.webp',
       linkUrl: '/pricing',
       packageId: 'free',
       isActive: true,
@@ -257,7 +257,7 @@ export const DEFAULT_ADVERTISEMENT_SETTINGS = {
       id: 'static-dummy-lahore',
       title: 'Lahore Solar Store — Install in 7 Days',
       subtitle: 'Demo dealer spotlight • Panels + inverter bundle',
-      imageUrl: '/architecture-diagram.png',
+      imageUrl: '/arch-banner-thumb.webp',
       linkUrl: '/dealers',
       packageId: 'static',
       isActive: true,
@@ -291,7 +291,7 @@ const PARTNER_ADS_ALWAYS = {
     id: 'scroll-aman-solutions',
     title: 'Buy Solar Here',
     subtitle: 'Aman Solutions — panels, inverters & batteries',
-    imageUrl: '/og-image.jpg',
+    imageUrl: '/og-banner-thumb.webp',
     linkUrl: '/buy-solar',
     packageId: 'free',
     isActive: true,
@@ -301,13 +301,33 @@ const PARTNER_ADS_ALWAYS = {
     id: 'static-aman-solutions',
     title: 'Buy Solar Here',
     subtitle: 'Aman Solutions — shop new & used solar across Pakistan',
-    imageUrl: '/og-image.jpg',
+    imageUrl: '/og-banner-thumb.webp',
     linkUrl: '/buy-solar',
     packageId: 'free',
     isActive: true,
     advertiser: 'Aman Solutions',
   },
 };
+
+export function optimizeAdThumbUrl(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  if (s === '/og-image.jpg' || s === '/og-image.png' || s === '/og-image.webp') return '/og-banner-thumb.webp';
+  if (s === '/architecture-diagram.png' || s === '/request-flow-architecture.png') return '/arch-banner-thumb.webp';
+  if (s.includes('images.unsplash.com') && !s.includes('fm=webp')) {
+    const clean = s.replace(/([?&])w=\d+/g, '$1w=320');
+    return clean + (clean.includes('?') ? '&fm=webp' : '?fm=webp&w=320');
+  }
+  return s;
+}
+
+export function optimizeAdFullUrl(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  if (s === '/og-banner-thumb.webp' || s === '/og-image.jpg' || s === '/og-image.png') return '/og-image.webp';
+  if (s === '/arch-banner-thumb.webp') return '/architecture-diagram.png';
+  return s;
+}
 
 const GOOGLE_SCROLL_SEED_ID = 'scroll-google-solar-1';
 
@@ -368,6 +388,8 @@ export function normalizeAdvertisementSettings(raw) {
   let staticAds =
     Array.isArray(raw.staticAds) && raw.staticAds.length > 0 ? raw.staticAds : base.staticAds;
   ({ scrollAds, staticAds } = ensurePartnerAds(scrollAds, staticAds));
+  scrollAds = scrollAds.map((a) => (a?.imageUrl ? { ...a, imageUrl: optimizeAdThumbUrl(a.imageUrl) } : a));
+  staticAds = staticAds.map((a) => (a?.imageUrl ? { ...a, imageUrl: optimizeAdThumbUrl(a.imageUrl) } : a));
 
   return {
     ...base,

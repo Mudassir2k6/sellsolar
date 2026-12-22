@@ -158,29 +158,24 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  const hasValidGaId = typeof GA_MEASUREMENT_ID === 'string' && /^(G|GT)-[A-Z0-9]{6,}$/i.test(GA_MEASUREMENT_ID.trim());
+
   return (
     <html lang="en-PK" dir="ltr" className={`${plusJakarta.variable} ${plusJakarta.className}`} suppressHydrationWarning>
       <head>
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-        <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://zgfycrnmivfybbclflwf.supabase.co" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://zgfycrnmivfybbclflwf.supabase.co" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        {hasValidGaId && <link rel="dns-prefetch" href="https://www.googletagmanager.com" />}
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {/* Google Analytics 4 (GA4) Tag for SEO Diagnostics & Traffic Attribution */}
-        {GA_MEASUREMENT_ID && (
+        {/* Google Analytics 4 (GA4) Tag deferred via lazyOnload to avoid render-blocking initial paint */}
+        {hasValidGaId && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="google-analytics-init" strategy="afterInteractive">
+            <Script id="google-analytics-init" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}

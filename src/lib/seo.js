@@ -562,7 +562,14 @@ function upsertLink(rel, href, attrs = {}) {
   const attrSelector = Object.entries(attrs)
     .map(([k, v]) => `[${k}="${v}"]`)
     .join('');
-  let el = document.head.querySelector(`link[rel="${rel}"]${attrSelector}`);
+  const selector = rel === 'canonical' && !attrSelector
+    ? 'link[rel="canonical"]'
+    : `link[rel="${rel}"]${attrSelector}`;
+  const matches = Array.from(document.head.querySelectorAll(selector));
+  let el = matches[0];
+  for (let i = 1; i < matches.length; i += 1) {
+    matches[i].remove();
+  }
   if (!el) {
     el = document.createElement('link');
     el.setAttribute('rel', rel);
@@ -571,18 +578,20 @@ function upsertLink(rel, href, attrs = {}) {
     });
     document.head.appendChild(el);
   }
-  el.setAttribute('href', href);
+  if (el.getAttribute('href') !== href) {
+    el.setAttribute('href', href);
+  }
 }
 
 function breadcrumbFor(page, listing, path, origin) {
   const items = [
-    { name: 'Home', item: `${origin}/` },
+    { name: 'Home', item: origin },
   ];
   const key = canonicalPage(page);
   if (key === 'home') return items;
   const meta = PAGE_SEO[key];
   if (key === 'listing-detail' && listing?.title) {
-    items.push({ name: 'Listings', item: `${origin}/` });
+    items.push({ name: 'Listings', item: origin });
     items.push({ name: listing.title, item: `${origin}${path}` });
   } else if (meta) {
     items.push({
@@ -622,7 +631,8 @@ export function applyPageSeo(page, { listing, listingId } = {}) {
   const key = canonicalPage(page);
   const meta = PAGE_SEO[key] || PAGE_SEO.home;
   const origin = originUrl();
-  const path = pageToPath(key, listingId || listing?.id);
+  const rawPath = pageToPath(key, listingId || listing?.id);
+  const path = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
   const url = `${origin}${path}`;
   const ogImage =
     key === 'listing-detail' && listing

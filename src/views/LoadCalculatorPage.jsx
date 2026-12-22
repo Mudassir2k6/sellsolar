@@ -33,10 +33,13 @@ import {
   Download,
   LocateFixed,
   X,
-  ChevronUp
+  ChevronUp,
+  FileText,
+  Send
 } from 'lucide-react';
 import { downloadQuotationPdf } from '../lib/quotationPdf';
 import { recordQuotationDownload } from '../lib/quotationTracking';
+import { buildWhatsAppUrl, DEFAULT_WHATSAPP_NUMBER, normalizeWhatsAppNumber } from '../lib/whatsapp';
 import { getActiveDailyRates } from '../data/todayPricesData';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 import { useAuth } from '../context/AuthContext';
@@ -218,6 +221,8 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   ).trim();
 
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [quoteModalStep, setQuoteModalStep] = useState('options'); // 'options' | 'pdf_form'
+  const [targetWhatsAppPhone, setTargetWhatsAppPhone] = useState('');
   const [quoteName, setQuoteName] = useState(() => resolvedAccountName);
   const [quotePhone, setQuotePhone] = useState(() => resolvedAccountPhone);
   const [quoteError, setQuoteError] = useState('');
@@ -1034,30 +1039,64 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     };
   }, [sizingMetrics, liveBom.finalTotal]);
 
-  // Copy Summary to Clipboard
-  const handleCopySummary = () => {
-    if (calculations.recommendedKw <= 0) return;
+  const quotationSummaryText = useMemo(() => {
+    if (calculations.recommendedKw <= 0) return '';
     const panelTitle = selectedPanelOption?.displayTitle || `${panelWattage}W N-Type TOPCon`;
-    const summary = `☀️ *SellSolar.pk - Solar Sizing Quotation* ☀️
+    return `☀️ *SellSolar.pk - Solar System Sizing Quotation* ☀️
 ------------------------------------------------
 🎯 *Recommended System:* ${calculations.recommendedKw} kW (${systemType.toUpperCase()})
-⚡ *Solar Panels Needed:* ${calculations.numberOfPanels}x Plates (${panelTitle} = ${calculations.totalPanelCapacityActualKw} kW)
+⚡ *Solar Panels:* ${calculations.numberOfPanels}x Plates (${panelTitle} = ${calculations.totalPanelCapacityActualKw} kW)
 🔌 *Inverter:* ${liveBom.matchedInverterTitle}
-🔋 *Battery Bank:* ${systemType === 'ongrid' ? 'None (Net Metering Only)' : liveBom.matchedBatterySummary}
+🔋 *Battery Storage:* ${systemType === 'ongrid' ? 'None (Net Metering Only)' : liveBom.matchedBatterySummary}
 🏡 *Rooftop Space Needed:* ~${calculations.rooftopAreaSqFt} Sq. Ft.
-💡 *Monthly Bill Saved:* ${formatPrice(calculations.monthlyBillSavedPk)} (~${calculations.systemMonthlyGenUnits} units/mo output)
+💡 *Estimated Monthly Bill Saved:* ${formatPrice(calculations.monthlyBillSavedPk)} (~${calculations.systemMonthlyGenUnits} units/mo)
 💵 *Estimated Turnkey Quote:* ${formatPrice(calculations.bomFinalTotal)} (${formatPrice(calculations.estimatedSystemCostMin)} - ${formatPrice(calculations.estimatedSystemCostMax)})
 ⏱️ *Estimated Payback Period:* ~${calculations.paybackYears} Years
 ------------------------------------------------
-Calculated on SellSolar.pk Load Calculator:
+Calculated on SellSolar Pakistan Load Calculator:
 https://sellsolar.pk/calculator`;
+  }, [
+    calculations.bomFinalTotal,
+    calculations.estimatedSystemCostMax,
+    calculations.estimatedSystemCostMin,
+    calculations.monthlyBillSavedPk,
+    calculations.numberOfPanels,
+    calculations.paybackYears,
+    calculations.recommendedKw,
+    calculations.rooftopAreaSqFt,
+    calculations.systemMonthlyGenUnits,
+    calculations.totalPanelCapacityActualKw,
+    liveBom.matchedBatterySummary,
+    liveBom.matchedInverterTitle,
+    panelWattage,
+    selectedPanelOption,
+    systemType,
+  ]);
 
+  const normalizedTargetWa = normalizeWhatsAppNumber(targetWhatsAppPhone);
+  const customWhatsAppHref =
+    normalizedTargetWa.length >= 11
+      ? buildWhatsAppUrl(normalizedTargetWa, quotationSummaryText)
+      : `https://api.whatsapp.com/send?text=${encodeURIComponent(quotationSummaryText)}`;
+  const sellSolarWhatsAppHref = buildWhatsAppUrl(DEFAULT_WHATSAPP_NUMBER, quotationSummaryText);
+  const openWhatsAppPickerHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(quotationSummaryText)}`;
+
+  const openQuotationHub = () => {
+    if (calculations.recommendedKw <= 0) return;
+    setQuoteError('');
+    setQuoteModalStep('options');
+    setQuoteModalOpen(true);
+  };
+
+  // Copy Summary to Clipboard
+  const handleCopySummary = () => {
+    if (!quotationSummaryText) return;
     try {
       if (navigator?.clipboard?.writeText) {
-        navigator.clipboard.writeText(summary);
+        navigator.clipboard.writeText(quotationSummaryText);
       } else {
         const ta = document.createElement('textarea');
-        ta.value = summary;
+        ta.value = quotationSummaryText;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
@@ -1085,6 +1124,7 @@ https://sellsolar.pk/calculator`;
       return;
     }
     setQuoteError('');
+    setQuoteModalStep('pdf_form');
     setQuoteModalOpen(true);
   };
 
@@ -1146,30 +1186,10 @@ https://sellsolar.pk/calculator`;
     }
   };
 
-  // Direct 1-Click WhatsApp Share
-  const handleShareWhatsApp = () => {
-    if (calculations.recommendedKw <= 0) return;
-    const panelTitle = selectedPanelOption?.displayTitle || `${panelWattage}W TOPCon`;
-    const summary = `☀️ *SellSolar.pk - Solar System Sizing Quotation* ☀️
-------------------------------------------------
-🎯 *Recommended System:* ${calculations.recommendedKw} kW (${systemType.toUpperCase()})
-⚡ *Solar Panels:* ${calculations.numberOfPanels}x Plates (${panelTitle} = ${calculations.totalPanelCapacityActualKw} kW)
-🔌 *Inverter:* ${liveBom.matchedInverterTitle}
-🔋 *Battery Storage:* ${systemType === 'ongrid' ? 'None (Net-Metered)' : liveBom.matchedBatterySummary}
-🏡 *Rooftop Space Required:* ~${calculations.rooftopAreaSqFt} Sq. Ft.
-💰 *Estimated Monthly Bill Saved:* ${formatPrice(calculations.monthlyBillSavedPk)} (~${calculations.systemMonthlyGenUnits} units/mo)
-💵 *Estimated Turnkey Quote:* ${formatPrice(calculations.bomFinalTotal)} (${formatPrice(calculations.estimatedSystemCostMin)} - ${formatPrice(calculations.estimatedSystemCostMax)})
-⏱️ *Estimated Payback Period:* ~${calculations.paybackYears} Years
-------------------------------------------------
-Calculated on SellSolar Pakistan Load Calculator:
-https://sellsolar.pk/calculator`;
-
-    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(summary)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
   const handlePrint = () => {
-    window.print();
+    if (typeof window !== 'undefined' && typeof window.print === 'function') {
+      window.print();
+    }
   };
 
   const toggleCategory = (catId) => {
@@ -1213,54 +1233,18 @@ https://sellsolar.pk/calculator`;
               </p>
             </div>
 
-            {/* Quick Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {/* Single Primary CTA */}
+            <div className="flex items-center shrink-0">
               <button
                 type="button"
-                onClick={handleShareWhatsApp}
+                onClick={openQuotationHub}
                 disabled={calculations.recommendedKw <= 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                title="Share quotation via WhatsApp"
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm shadow-amber-500/25 transition-all cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                title="Download PDF or send this quotation"
               >
-                <WhatsAppIcon className="h-4 w-4" />
-                <span>Share WhatsApp</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                disabled={calculations.recommendedKw <= 0}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50 dark:hover:bg-gray-700 transition-all cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                title="Copy full sizing summary"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-500" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="h-4 w-4 text-gray-500" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={pdfBusy || calculations.recommendedKw <= 0}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300 shadow-xs hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-all cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                title="Download quotation as PDF"
-              >
-                <Download className="h-4 w-4" />
-                <span>{pdfBusy ? 'Preparing…' : 'PDF'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50 dark:hover:bg-gray-700 transition-all cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <Printer className="h-4 w-4 text-gray-500" />
-                <span>Print</span>
+                <FileText className="h-4 w-4" />
+                <span>Get Quotation</span>
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -2472,46 +2456,118 @@ https://sellsolar.pk/calculator`;
                 )}
               </div>
 
-              {/* Marketplace Action Buttons */}
-              <div className="mt-5 flex flex-col gap-2.5">
-                {/* WhatsApp Button */}
-                <button
-                  type="button"
-                  onClick={handleShareWhatsApp}
-                  disabled={calculations.recommendedKw <= 0}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 py-3 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.01] active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Send Quotation to WhatsApp</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+              {/* End-of-Card Send & Download Quotation Options */}
+              <div className="mt-5 pt-4 border-t border-white/10 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-primary-300">
+                      Get Quotation — Send or Download
+                    </div>
+                    <p className="text-[11px] text-gray-400">
+                      Choose where to send this quotation or how to download it.
+                    </p>
+                  </div>
+                </div>
 
-                {/* PDF Download Button */}
-                <button
-                  id="download-quotation-pdf-btn"
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={pdfBusy || calculations.recommendedKw <= 0}
-                  className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                    quoteHighlight
-                      ? 'bg-amber-500 hover:bg-amber-600 ring-4 ring-amber-300/60 shadow-lg animate-pulse'
-                      : 'bg-white/10 hover:bg-white/20 border border-white/20'
-                  }`}
-                >
-                  <Download className="h-4 w-4" />
-                  <span>{pdfBusy ? 'Preparing PDF…' : 'Download Quotation PDF'}</span>
-                </button>
-
-                {onNavigate && (
+                {/* How to Download / Save */}
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                    <Download className="h-3 w-3" /> How to Download &amp; Save
+                  </div>
                   <button
+                    id="download-quotation-pdf-btn"
                     type="button"
-                    onClick={() => onNavigate('install')}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer"
+                    onClick={handleDownloadPdf}
+                    disabled={pdfBusy || calculations.recommendedKw <= 0}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs sm:text-sm font-extrabold text-white transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                      quoteHighlight
+                        ? 'bg-amber-500 hover:bg-amber-600 ring-4 ring-amber-300/60 shadow-lg animate-pulse'
+                        : 'bg-amber-500 hover:bg-amber-600 shadow-md shadow-amber-500/20'
+                    }`}
                   >
-                    <ShieldCheck className="h-4 w-4" />
-                    <span>Request Free Turnkey Installation Quote</span>
+                    <Download className="h-4 w-4" />
+                    <span>{pdfBusy ? 'Preparing PDF…' : 'Download Official Quotation PDF'}</span>
                   </button>
-                )}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopySummary}
+                      disabled={calculations.recommendedKw <= 0}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 py-2 text-xs font-bold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-400" />
+                          <span className="text-emerald-300">Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 className="h-3.5 w-3.5" />
+                          <span>Copy Summary</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handlePrint}
+                      disabled={calculations.recommendedKw <= 0}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 py-2 text-xs font-bold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <Printer className="h-3.5 w-3.5" />
+                      <span>Print / Save PDF</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Where to Send */}
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                    <Send className="h-3 w-3" /> Where to Send Quotation
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {calculations.recommendedKw > 0 ? (
+                      <a
+                        href={openWhatsAppPickerHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-3 text-xs font-extrabold text-white shadow-sm shadow-emerald-600/20 transition-all"
+                      >
+                        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span>Send via WhatsApp</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600/50 py-2.5 px-3 text-xs font-extrabold text-white/60 cursor-not-allowed"
+                      >
+                        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span>Send via WhatsApp</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={openQuotationHub}
+                      disabled={calculations.recommendedKw <= 0}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 py-2.5 px-3 text-xs font-bold text-white transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <Send className="h-3.5 w-3.5 text-emerald-300 shrink-0" />
+                      <span>Specific Number / Desk</span>
+                    </button>
+                  </div>
+
+                  {onNavigate && (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('install')}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 py-2.5 text-xs font-bold text-white transition-all cursor-pointer"
+                    >
+                      <ShieldCheck className="h-4 w-4 text-primary-300" />
+                      <span>Send to SellSolar Turnkey Installation Team</span>
+                    </button>
+                  )}
+                </div>
 
                 <button
                   type="button"
@@ -2584,23 +2640,12 @@ https://sellsolar.pk/calculator`;
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={handleShareWhatsApp}
+              onClick={openQuotationHub}
               disabled={calculations.recommendedKw <= 0}
-              className="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              title="Share on WhatsApp"
-              aria-label="Share on WhatsApp"
+              className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <WhatsAppIcon className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              disabled={pdfBusy || calculations.recommendedKw <= 0}
-              className="p-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              title="Download quotation PDF"
-              aria-label="Download quotation PDF"
-            >
-              <Download className="h-4 w-4" />
+              <FileText className="h-3.5 w-3.5" />
+              <span>Get Quotation</span>
             </button>
             <button
               type="button"
@@ -2608,9 +2653,9 @@ https://sellsolar.pk/calculator`;
                 const el = document.getElementById('sizing-result-card');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-3.5 py-2 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs font-extrabold shadow-xs flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="px-3 py-2 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs font-extrabold shadow-xs flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
-              <span>View Sizing</span>
+              <span>Sizing</span>
               <ArrowRight className="h-3 w-3" />
             </button>
           </div>
@@ -2621,72 +2666,223 @@ https://sellsolar.pk/calculator`;
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Enter details for quotation PDF"
+          aria-label="Get Solar Quotation"
           onClick={() => !pdfBusy && setQuoteModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
         >
-          <form
-            onSubmit={handleConfirmDownloadPdf}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-2xl space-y-4"
-          >
-            <div>
-              <h3 className="text-lg font-black text-gray-900 dark:text-white">Download Solar Quotation PDF</h3>
-              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                Enter your name and mobile number to print on your itemized quotation.
-              </p>
-            </div>
-            <div className="space-y-3">
-              <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                  Your Name *
-                </label>
-                <input
-                  type="text"
-                  autoFocus
-                  value={quoteName}
-                  onChange={(e) => setQuoteName(e.target.value)}
-                  placeholder="e.g. Muhammad Ali"
-                  required
-                  className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
-                />
+          {quoteModalStep === 'options' ? (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-2xl space-y-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-black text-gray-900 dark:text-white">Get Your Solar Quotation</h3>
+                  <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    Choose how to download your quote or where you want to send it.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setQuoteModalOpen(false)}
+                  aria-label="Close quotation options"
+                  className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                  Mobile / WhatsApp Number *
-                </label>
-                <input
-                  type="tel"
-                  value={quotePhone}
-                  onChange={(e) => setQuotePhone(e.target.value)}
-                  placeholder="e.g. 0300-1234567"
-                  required
-                  className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
-                />
+
+              {/* Quick System Summary Strip */}
+              <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
+                <span className="font-extrabold text-amber-950 dark:text-amber-200">
+                  {calculations.recommendedKw} kW {systemType.toUpperCase()} · {calculations.numberOfPanels} Plates
+                </span>
+                <span className="font-black text-amber-700 dark:text-amber-300">
+                  {formatPrice(calculations.bomFinalTotal)}
+                </span>
               </div>
-              {quoteError ? (
-                <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{quoteError}</p>
-              ) : null}
+
+              {/* Option Group 1: How to Download / Save */}
+              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/40 p-3.5 space-y-2.5">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
+                  <Download className="h-3.5 w-3.5 text-amber-500" />
+                  1. How to Download &amp; Save
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={pdfBusy}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>{pdfBusy ? 'Preparing PDF…' : 'Download Official Quotation PDF'}</span>
+                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-xs font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="h-3.5 w-3.5 text-gray-500" />
+                        <span>Copy Summary</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuoteModalOpen(false);
+                      setTimeout(handlePrint, 120);
+                    }}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-xs font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                  >
+                    <Printer className="h-3.5 w-3.5 text-gray-500" />
+                    <span>Print / Save PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Option Group 2: Where to Send */}
+              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/40 p-3.5 space-y-2.5">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
+                  <Send className="h-3.5 w-3.5 text-emerald-500" />
+                  2. Where to Send Quotation
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-400 mb-1">
+                    WhatsApp Number (optional — leave blank to pick any contact in WhatsApp)
+                  </label>
+                  <input
+                    type="tel"
+                    value={targetWhatsAppPhone}
+                    onChange={(e) => setTargetWhatsAppPhone(e.target.value)}
+                    placeholder="e.g. 0300-1234567 (your number, family, or installer)"
+                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-xs font-semibold text-gray-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <a
+                  href={customWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setQuoteModalOpen(false)}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>
+                    {normalizedTargetWa.length >= 11
+                      ? `Send on WhatsApp to ${targetWhatsAppPhone.trim()}`
+                      : 'Send on WhatsApp (Choose Contact)'}
+                  </span>
+                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <a
+                    href={sellSolarWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setQuoteModalOpen(false)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>SellSolar WhatsApp Desk</span>
+                  </a>
+                  {onNavigate && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuoteModalOpen(false);
+                        onNavigate('install');
+                      }}
+                      className="flex items-center justify-center gap-1.5 rounded-xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-950/30 px-3 py-2 text-xs font-bold text-primary-800 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors cursor-pointer"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                      <span>Turnkey Quote Form</span>
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="flex items-center justify-end gap-2 pt-1">
-              <button
-                type="button"
-                disabled={pdfBusy}
-                onClick={() => setQuoteModalOpen(false)}
-                className="rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-2 text-xs font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={pdfBusy}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2 text-xs font-extrabold text-white shadow-xs cursor-pointer disabled:opacity-60"
-              >
-                <Download className="h-3.5 w-3.5" />
-                {pdfBusy ? 'Generating...' : 'Download PDF'}
-              </button>
-            </div>
-          </form>
+          ) : (
+            <form
+              onSubmit={handleConfirmDownloadPdf}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-2xl space-y-4"
+            >
+              <div>
+                <button
+                  type="button"
+                  disabled={pdfBusy}
+                  onClick={() => {
+                    setQuoteError('');
+                    setQuoteModalStep('options');
+                  }}
+                  className="mb-2 text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline cursor-pointer"
+                >
+                  ← Back to send / download options
+                </button>
+                <h3 className="text-lg font-black text-gray-900 dark:text-white">Download Solar Quotation PDF</h3>
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  Enter your name and mobile number to print on your itemized quotation.
+                </p>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    autoFocus
+                    value={quoteName}
+                    onChange={(e) => setQuoteName(e.target.value)}
+                    placeholder="e.g. Muhammad Ali"
+                    required
+                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                    Mobile / WhatsApp Number *
+                  </label>
+                  <input
+                    type="tel"
+                    value={quotePhone}
+                    onChange={(e) => setQuotePhone(e.target.value)}
+                    placeholder="e.g. 0300-1234567"
+                    required
+                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
+                  />
+                </div>
+                {quoteError ? (
+                  <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{quoteError}</p>
+                ) : null}
+              </div>
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={pdfBusy}
+                  onClick={() => setQuoteModalOpen(false)}
+                  className="rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-2 text-xs font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={pdfBusy}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2 text-xs font-extrabold text-white shadow-xs cursor-pointer disabled:opacity-60"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  {pdfBusy ? 'Generating...' : 'Download PDF'}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       )}
 

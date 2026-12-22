@@ -64,16 +64,16 @@ export function buildMetadataForSlug(slug) {
           },
         },
     alternates: {
-      canonical: path,
+      canonical: path === '/' ? SITE_URL : path,
       languages: {
-        'en-PK': path,
-        'x-default': path,
+        'en-PK': path === '/' ? SITE_URL : path,
+        'x-default': path === '/' ? SITE_URL : path,
       },
     },
     openGraph: {
       type: 'website',
       locale: 'en_PK',
-      url: `${SITE_URL}${path}`,
+      url: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
       siteName: SITE_NAME,
       title,
       description,

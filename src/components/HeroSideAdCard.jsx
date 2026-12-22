@@ -8,6 +8,7 @@ import {
   syncApprovedPartnerAds,
 } from '../lib/partnerAdSubmissions';
 import { useAutoScrollLoop } from '../lib/useAutoScrollLoop';
+import { optimizeAdThumbUrl, optimizeAdFullUrl } from '../lib/advertisementDefaults';
 import AdvertiseHereForm from './AdvertiseHereForm';
 
 const cardBase =
@@ -26,12 +27,14 @@ function BannerItem({ ad, onPreview }) {
           type="button"
           onClick={() => onPreview?.(ad)}
           title="Click to view full banner"
-          className="relative block w-full overflow-hidden rounded-lg bg-white dark:bg-gray-950 cursor-zoom-in"
+          className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-lg bg-white dark:bg-gray-950 p-0.5 cursor-zoom-in"
         >
           <img
-            src={ad.imageUrl}
+            src={optimizeAdThumbUrl(ad.imageUrl)}
             alt={ad.title}
-            className="h-24 w-full object-contain p-0.5 transition-transform duration-200 group-hover:scale-[1.02]"
+            loading="lazy"
+            decoding="async"
+            className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
           <span className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex items-center gap-0.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[9px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
             <ZoomIn className="h-2.5 w-2.5" /> Zoom
@@ -93,10 +96,20 @@ function AdvertiseItem({ onAdvertise }) {
  *  - "Verify plates before buy" shortcut
  */
 export default function HeroSideAdCard({ onVerifyPlates }) {
+  const [isDesktopXl, setIsDesktopXl] = useState(false);
   const [ads, setAds] = useState([]);
   const [formOpen, setFormOpen] = useState(false);
   const [previewAd, setPreviewAd] = useState(null);
   const onAdvertise = () => setFormOpen(true);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const sync = () => setIsDesktopXl(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     const refresh = () => {
@@ -130,10 +143,9 @@ export default function HeroSideAdCard({ onVerifyPlates }) {
     () => [...ads.map((ad) => ({ key: `ad-${ad.id}`, ad })), { key: 'advertise-here', ad: null }],
     [ads]
   );
-  // Always scroll (like the rates card). The loop needs content taller than the box, so a short
-  // list is repeated until one "half" holds at least MIN_PER_LOOP slots.
-  const loops = true;
-  const MIN_PER_LOOP = 4;
+  // Always scroll on xl desktop (like the rates card).
+  const loops = isDesktopXl;
+  const MIN_PER_LOOP = 3;
   const repeats = Math.max(1, Math.ceil(MIN_PER_LOOP / items.length));
 
   const scrollRef = useRef(null);
@@ -142,6 +154,8 @@ export default function HeroSideAdCard({ onVerifyPlates }) {
     resetKey: `${items.length}-${repeats}`,
     pxPerSecond: 20,
   });
+
+  if (!isDesktopXl) return null;
 
   const renderItems = (prefix) =>
     Array.from({ length: repeats }).flatMap((_, rep) =>
@@ -211,7 +225,7 @@ export default function HeroSideAdCard({ onVerifyPlates }) {
             <p className="mt-0.5 text-[10px] text-gray-500 dark:text-gray-400">Check used plates for Tier-1 quality.</p>
           </button>
         ) : null}
-        <AdvertiseHereForm isOpen={formOpen} onClose={() => setFormOpen(false)} />
+        {formOpen ? <AdvertiseHereForm isOpen={formOpen} onClose={() => setFormOpen(false)} /> : null}
       </aside>
 
       {previewAd ? (
@@ -235,9 +249,10 @@ export default function HeroSideAdCard({ onVerifyPlates }) {
               <X className="h-5 w-5" />
             </button>
             <img
-              src={previewAd.imageUrl}
+              src={optimizeAdFullUrl(previewAd.imageUrl)}
               alt={previewAd.title || 'Sponsored banner'}
-              className="max-h-[75vh] w-full rounded-xl object-contain bg-gray-50 dark:bg-gray-950"
+              decoding="async"
+              className="max-h-[75vh] max-w-full w-auto h-auto rounded-xl object-contain bg-gray-50 dark:bg-gray-950"
             />
             <div className="mt-3 flex w-full flex-wrap items-center justify-between gap-2 px-1">
               <div className="min-w-0">

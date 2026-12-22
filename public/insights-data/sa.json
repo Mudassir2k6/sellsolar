@@ -2,13 +2,24 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-12-21T04:01:47+05:00",
-  "lastUpdatedLabel": "21 Dec 2026, 4:01 am PKT",
+  "lastUpdated": "2026-12-22T06:57:00+05:00",
+  "lastUpdatedLabel": "22 Dec 2026, 6:57 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solarmarks, solarpanel, solarprojects",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Saudi Energy Ministry and Syrian Electricity Co. ink solar energy projects deals",
+      "summary": "Trending solar coverage from Arab News — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "Arab News",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjZjTjlkZG5FSWs4dE1kb2xub0t3YlFmSXlyMW9NdWUxY1NQNEtXenhVUEhWS3ZNOS1qUVlXeVhlSXRNZUVtMWp6cW1Bck83OGdFTExSWDN1UUV2TlJuNlRxeUF1ZTNfZFRPNmF4d3JWRWhxRktpTVpUR2VSZzdvbkhLRUwxYWJwY1hwYVlsbE5KQ2FoRzJ1dXRtYTF3dl85Zm13ZlNkS3RMa2d0RVBoTjhwVVE2R3JwWUtF?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSaudiArabia"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "Jinko Solar Marks 20th Anniversary with Tiger Neo 3.0 Launch in Saudi Arabia in Partnership with AFKAR",
       "summary": "Trending solar coverage from SolarQuarter — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "SolarQuarter",
@@ -17,17 +28,6 @@
         "#solarmarks",
         "#solarSaudiArabia",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
-      "title": "Saudi Energy Ministry and Syrian Electricity Co. ink solar energy projects deals",
-      "summary": "Trending solar coverage from Arab News — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "Arab News",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjZjTjlkZG5FSWs4dE1kb2xub0t3YlFmSXlyMW9NdWUxY1NQNEtXenhVUEhWS3ZNOS1qUVlXeVhlSXRNZUVtMWp6cW1Bck83OGdFTExSWDN1UUV2TlJuNlRxeUF1ZTNfZFRPNmF4d3JWRWhxRktpTVpUR2VSZzdvbkhLRUwxYWJwY1hwYVlsbE5KQ2FoRzJ1dXRtYTF3dl85Zm13ZlNkS3RMa2d0RVBoTjhwVVE2R3JwWUtF?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSaudiArabia"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "974K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "488K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "92K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsaudiarabia/"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "29K+"
+          "posts": "30K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmarks/"
@@ -243,7 +243,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "11K+"
+          "posts": "10K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarprojects/"

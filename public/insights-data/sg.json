@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "SG",
   "location": "Singapore",
-  "lastUpdated": "2026-12-21T04:01:47+05:00",
-  "lastUpdatedLabel": "21 Dec 2026, 4:01 am PKT",
+  "lastUpdated": "2026-12-22T06:57:00+05:00",
+  "lastUpdatedLabel": "22 Dec 2026, 6:57 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsingapore, solarpanel, solarpush",
   "trendingNews": [
@@ -22,8 +22,8 @@
     {
       "id": "tn-2",
       "title": "Chinese Solar Panel Prices Double in Singapore, Distributor Says",
-      "summary": "Trending solar coverage from Bloomberg — use this Singapore topic for your own posts and SEO content.",
-      "source": "Bloomberg",
+      "summary": "Trending solar coverage from Bloomberg.com — use this Singapore topic for your own posts and SEO content.",
+      "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSWVOZjM4TVZfRHVTZ2NyQXBNR0ZncGI4V2dlSDV6U2lhZmh4YklLbVlFc1NTNjlESlRTV1R1QU52Zms4N2o3U3N3SWxBSGNzcThFOERUTEd3NWFrc2xOS0JFMUJVWnRFZEtmSXZGN1RzT094Zy1mT2xWWmJ1WWRHc0phcHAzNE5MQmZ4Sm9ObmpPd0gydS1JTGRDOWpUZTVJUlRsQlhldk9PcGtSYU1fOGgxUDQ5Q3cxRVE?oc=5",
       "tags": [
         "#solarpanel",
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "974K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "488K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "92K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsingapore/"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

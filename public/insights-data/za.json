@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2026-12-21T04:01:47+05:00",
-  "lastUpdatedLabel": "21 Dec 2026, 4:01 am PKT",
+  "lastUpdated": "2026-12-22T06:57:00+05:00",
+  "lastUpdatedLabel": "22 Dec 2026, 6:57 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarshock, solarusers, solartechnology, solarinputs",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarshock, solartechnology, solarinputs",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -67,12 +67,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Eskom chair doesn’t understand why solar users won’t register with Nersa",
-      "summary": "Trending solar coverage from The Citizen — use this South Africa topic for your own posts and SEO content.",
-      "source": "The Citizen",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcnB3M3pLeGtHdDdQbEJyTkVzTWdFVGpWN1pQV3hmTVo0S3V0Wm9yZHlHQ1NrQXB6ckhSRjJxODR2bzdBeGlQcU9ybEVxYUJJNlRaOEplcnZYUTU1akJSRGF5aFNJSTJtRHJTNjNkenJ5MnNuR2p2Q29FSUR2NlBMWDlxUS10SG5aMFlPb0hBdy1HZzRoYmh3dzVEeGtHSV9HV0VZQQ?oc=5",
+      "title": "A visit to a solar panel graveyard reveals new uses rising from waste",
+      "summary": "Trending solar coverage from Daily Maverick — use this South Africa topic for your own posts and SEO content.",
+      "source": "Daily Maverick",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUU9PWW9jMVFCNE5Uc3NtM2RwejRqS3EtNEMwQzF1SjdZeFdLWmJyWGRyZ3dTaEJSeldvbElxSW1ydTJBYXFMUGRWcU9mcEJPZktEUWRiT0JpUmxtcTJJZ1lIdU02eDV1UnU1R29NM3ZzSjBTRnR0Q3lFNTFiaGJQQ3NRcGtaQk1PNGltLV9KU3BaZTVCVGxTV2pud1BGSWNaQWdJSmlyLWZ2NC05TnBPY0ZLNGVHdw?oc=5",
       "tags": [
-        "#solarusers",
+        "#solarpanel",
         "#solarSouthAfrica",
         "#solarenergy"
       ]
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "974K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "488K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "92K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsouthafrica/"
@@ -224,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -238,16 +238,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarshock/"
-    },
-    {
-      "tag": "#solarusers",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "22K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarusers/"
     },
     {
       "tag": "#solartechnology",

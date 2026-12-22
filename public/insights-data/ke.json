@@ -2,17 +2,17 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-12-21T04:01:47+05:00",
-  "lastUpdatedLabel": "21 Dec 2026, 4:01 am PKT",
+  "lastUpdated": "2026-12-22T06:57:00+05:00",
+  "lastUpdatedLabel": "22 Dec 2026, 6:57 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarpanel, solarcell",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
       "title": "Kenya, India ink deals on extradition, wildlife and solar energy",
-      "summary": "Trending solar coverage from the-star.co.ke — use this Kenya topic for your own posts and SEO content.",
-      "source": "the-star.co.ke",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUzFkdzN1ZExxb3JrcTk4X3hfU3Z6UGVPRmVxZDdiMVFsM21CWDBLSk04RWxfejc5LWVZQ2FyR0hRX3V3a0NHNWlhTXI4MUVIVmFoaU91V1Y1UktFRWQ2WDBMT2xGdTBMbGF3cFBtSlVTNXhhMG5Xejlmc1V3VVBqOFczX1FUSUR2cGZ5dGZFbHdlZVdVRG8zWVk4SGhzRmloQ2lXSmI4cTNYWFROcHRBSXE5V1J4N2FRYzRCQ1RR?oc=5",
+      "summary": "Trending solar coverage from The Star, Kenya — use this Kenya topic for your own posts and SEO content.",
+      "source": "The Star, Kenya",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnNuR3BuZ1p4NzJiSEJzbkd5aGpPN0VxRVp6U2VtSG5BalJwNGhQODFGZ3ZJQzJrUnpFalF2bm9FLVJuQ1lEYThzenR3YjFSXzlzUm9SRmJoZTA3ZkJxNVlkX3pMUnFSeGI0VXNQaW92WTFJMXJhWXR0M0tVeEZwLWVrUF8zWjE0WTVrQm9qMFhtZF85VUdBQWh1UGxnZXYzb3k1UVEwTEdKSU9yQ1E?oc=5",
       "tags": [
         "#solarenergy",
         "#solarKenya"
@@ -64,10 +64,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Kenyans protest soaring Kenya Power bills as faulty meters push some to solar energy",
-      "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
-      "source": "Daily Nation",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNS3VLLU40YVcyVURqSTBfUndxekhqSFJhNDN3amFaaUhUT3ZQSEtzalRGMnhvRTU5QzNtdkk4WDgxQlVrNTU1TzFUYXhZVGZaUHhYS3U1UTdJZVpNbWx6S1hKMFJMNWlqNkJQS0RKY1dEaGF4NGlxVEZtSnM4RC0xRHJoNk9aNnVsblFtV0ltMF9kandxa051Si12MjBBTFJFcUJGTzdmYWdubW9HQ0xVQXlnRy1mcHJOdzJIT3IxYmJZTjNhRl9N?oc=5",
+      "title": "Kenya Power Urges Caution While Onboarding Wind, Solar Energy Sources to the Grid",
+      "summary": "Trending solar coverage from Business Today Kenya — use this Kenya topic for your own posts and SEO content.",
+      "source": "Business Today Kenya",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0yZU1rdVR4TFc5Z1o3cVFXQkZDVHYzSjVpMWUwQ01MckZVT2ZieEx0RUl2TmNzOENKQjFmaVNVUHM3R2VENzI3a0gtd0hkVEh4RmJ2VXVTWFdUcjl3T1daWWJNWTFPV1BUZHlhVTZ0OWpOR3p4WWZQVk1QcmRrNE0?oc=5",
       "tags": [
         "#solarenergy",
         "#solarKenya"
@@ -140,7 +140,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "974K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -170,7 +170,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -200,7 +200,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "488K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -210,7 +210,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "92K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarkenya/"
@@ -220,20 +220,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarcell",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "25K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcell/"
     }
   ],
   "contentIdeas": [

@@ -2,13 +2,25 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-21T04:01:47+05:00",
-  "lastUpdatedLabel": "21 Dec 2026, 4:01 am PKT",
+  "lastUpdated": "2026-12-22T06:57:00+05:00",
+  "lastUpdatedLabel": "22 Dec 2026, 6:57 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solararrays, solarcentury",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solararrays",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "SolarMax moves into US solar panel manufacturing with new venture",
+      "summary": "Trending solar coverage from Renewables Now — use this United States topic for your own posts and SEO content.",
+      "source": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdGpFYml2X0VtLUNHZGMzTlM0MFRjX1BQR0ZIOXVuV1FKb3Vrem1uZENsQ1Z6ZllKYXduLURLTGxrWE1pME4tVE9kdGplVFlRZ0I3MGNFS3FVbUx5bERXZng5bE9UWkt1NU5tcWtub1JfMl9iUnRXVFl2WnlNcE1YTUtVNnFwanVFTHN3eE9Ea0otZ0hlOVNfam9OYWRXSkkwWjA0RmZBTkY?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
       "title": "The Role Of Solar Energy And Energy Storage In America's Energy Future (Video)",
       "summary": "Trending solar coverage from Legal 500 — use this United States topic for your own posts and SEO content.",
       "source": "Legal 500",
@@ -19,7 +31,7 @@
       ]
     },
     {
-      "id": "tn-2",
+      "id": "tn-3",
       "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
       "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
       "source": "Department of Energy (.gov)",
@@ -30,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "SolarMax forms US panel assembly venture with AI Solar Energy",
       "summary": "Trending solar coverage from Solarbytes — use this United States topic for your own posts and SEO content.",
       "source": "Solarbytes",
@@ -38,18 +50,6 @@
       "tags": [
         "#solarenergy",
         "#solarUSA"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "Europe’s India Deal Stops at the Solar Panel",
-      "summary": "Trending solar coverage from Modern Diplomacy — use this United States topic for your own posts and SEO content.",
-      "source": "Modern Diplomacy",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQM085TTNFZTF6ZjVycTAzbUlYNzRPUlAySUpXbnFhWkVVVXp2UTNnMGJ3NnktRWdsOWo0TkFqWmZlNTRHNExKYmF6eWEyV1otRGllNlFtc3RQOVdZaTBmWDBTZ3RBOHhhMkRDNExCTmlwbkgwRG9TdnhFbVBNakplWlI3WnVMUWl1S0E?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUSA",
-        "#solarenergy"
       ]
     },
     {
@@ -66,12 +66,12 @@
     },
     {
       "id": "tn-6",
-      "title": "Cyberpunk Vibes Intensify as Sketchy Solar Arrays Sweep the Nation",
-      "summary": "Trending solar coverage from Futurism — use this United States topic for your own posts and SEO content.",
-      "source": "Futurism",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSHlhU3REZ29PQlBfTXhWV2FfMERfOU9UMWRuTEI5SUVUNUlDZ3YxQks4azlpa0pocEt1dzlnWlJ1X1VNN2NuYS1nWmlacDFJWFR2ODdHS0ZDRlNoYVZoTjZjMS1iRThyeDRzUElWejFJMDBlTW1jQzA2dkRvcUZTc2lSWGx3U2NQbkln?oc=5",
+      "title": "Europe’s India Deal Stops at the Solar Panel",
+      "summary": "Trending solar coverage from Modern Diplomacy — use this United States topic for your own posts and SEO content.",
+      "source": "Modern Diplomacy",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQM085TTNFZTF6ZjVycTAzbUlYNzRPUlAySUpXbnFhWkVVVXp2UTNnMGJ3NnktRWdsOWo0TkFqWmZlNTRHNExKYmF6eWEyV1otRGllNlFtc3RQOVdZaTBmWDBTZ3RBOHhhMkRDNExCTmlwbkgwRG9TdnhFbVBNakplWlI3WnVMUWl1S0E?oc=5",
       "tags": [
-        "#solararrays",
+        "#solarpanel",
         "#solarUSA",
         "#solarenergy"
       ]
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "974K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "178K+"
+          "posts": "179K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "488K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "92K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarusa/"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -237,16 +237,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
-    },
-    {
-      "tag": "#solarcentury",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "35K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcentury/"
     }
   ],
   "contentIdeas": [

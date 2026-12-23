@@ -35,7 +35,8 @@ import {
   X,
   ChevronUp,
   FileText,
-  Send
+  Send,
+  CircleAlert
 } from 'lucide-react';
 import { downloadQuotationPdf } from '../lib/quotationPdf';
 import { recordQuotationDownload } from '../lib/quotationTracking';
@@ -225,13 +226,15 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   const [targetWhatsAppPhone, setTargetWhatsAppPhone] = useState('');
   const [quoteName, setQuoteName] = useState(() => resolvedAccountName);
   const [quotePhone, setQuotePhone] = useState(() => resolvedAccountPhone);
+  const [quoteAddress, setQuoteAddress] = useState(() => resolvedAccountAddress);
   const [quoteError, setQuoteError] = useState('');
   const [quoteHighlight, setQuoteHighlight] = useState(false);
 
   useEffect(() => {
     if (resolvedAccountName && !quoteName) setQuoteName(resolvedAccountName);
     if (resolvedAccountPhone && !quotePhone) setQuotePhone(resolvedAccountPhone);
-  }, [resolvedAccountName, resolvedAccountPhone]);
+    if (resolvedAccountAddress && !quoteAddress) setQuoteAddress(resolvedAccountAddress);
+  }, [resolvedAccountName, resolvedAccountPhone, resolvedAccountAddress]);
 
   useEffect(() => {
     try {
@@ -319,6 +322,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   // ================= SYSTEM CONFIGURATION OPTIONS =================
   const [systemType, setSystemType] = useState('hybrid'); // 'hybrid', 'ongrid', 'offgrid'
   const [batteryType, setBatteryType] = useState('lithium'); // 'lithium', 'tubular'
+  const [batteryBackupFactor, setBatteryBackupFactor] = useState(1.15); // 1.15x = 1 night + 15% reserve, 1.5x, 2.0x
   const [selectedPanelId, setSelectedPanelId] = useState('std::585');
   const [selectedInverterId, setSelectedInverterId] = useState('auto');
   const [showBomBreakdown, setShowBomBreakdown] = useState(false);
@@ -366,8 +370,14 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         setLocationNote(`Location detected: ${c ? c.name : id}`);
         setLocating(false);
       },
-      () => {
-        setLocationNote('Could not get your location. Please allow location access or choose your region.');
+      (err) => {
+        if (err?.code === 1) {
+          setLocationNote('Location permission was denied in your browser. Please allow access or select your city manually.');
+        } else if (err?.code === 3) {
+          setLocationNote('Location request timed out. Please try again or pick your city below.');
+        } else {
+          setLocationNote('Could not detect GPS location on this network. Please select your region below.');
+        }
         setLocating(false);
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
@@ -590,21 +600,19 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         estimatedMonthlyBillPk = Math.round(monthlyUnits * safeTariff);
       }
 
-      // Coverage adjustment (e.g. 100% net zero, 75%, 120%)
+      // Coverage adjustment (Off-grid caps strictly at 100% because surplus cannot export to grid)
       const effectiveOffsetPct = systemType === 'offgrid' ? Math.min(100, solarCoverage) : solarCoverage;
-      const targetMonthlyUnits = monthlyUnits * (solarCoverage / 100);
-      totalDailyKwh = targetMonthlyUnits > 0 ? (targetMonthlyUnits / 30) : 0;
+      const targetMonthlyUnits = monthlyUnits * (effectiveOffsetPct / 100);
+      totalDailyKwh = targetMonthlyUnits > 0 ? targetMonthlyUnits / 30 : 0;
       dayKwh = totalDailyKwh * (dayNightSplit / 100);
-      nightKwh = totalDailyKwh * (1 - (dayNightSplit / 100));
+      nightKwh = totalDailyKwh * (1 - dayNightSplit / 100);
 
       rawTargetKw = totalDailyKwh > 0 ? totalDailyKwh / effectiveSunHours : 0;
 
-      // Realistic estimated continuous & surge running loads for this capacity tier
+      // Indicative average load only (Bill Mode cannot see simultaneous heavy ACs / water motors)
       totalRunningWatts = Math.round(rawTargetKw * 650);
       totalConnectedWatts = totalRunningWatts;
       totalSurgeWatts = Math.round(totalRunningWatts * 1.65);
-
-      monthlyBillSavedPk = Math.round(estimatedMonthlyBillPk * (effectiveOffsetPct / 100));
     } else {
       // APPLIANCES MODE SIZING
       let continuousWatts = 0;
@@ -639,7 +647,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         }
       });
 
-      // Concurrent demand: 100% of continuous appliances + realistic 55% concurrency for short-burst appliances
+      // Concurrent demand: 100% of continuous appliances + 55% concurrency for short-burst appliances
       totalRunningWatts = Math.round(
         continuousWatts + Math.max(maxIntermittentWatts, intermittentWatts * 0.55)
       );
@@ -649,22 +657,30 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       nightKwh = totalNightEnergyWh / 1000;
       monthlyUnits = Math.round(totalDailyKwh * 30);
       estimatedMonthlyBillPk = Math.round(monthlyUnits * safeTariff);
-      monthlyBillSavedPk = estimatedMonthlyBillPk;
 
       const calculatedSystemKw = totalDailyKwh > 0 ? totalDailyKwh / effectiveSunHours : 0;
       const inverterSafetyFactor = 1.25;
-      const loadBasedInverterKw = (totalRunningWatts * inverterSafetyFactor) / 1000;
+      const loadBasedInverterKw = Math.max(
+        (totalRunningWatts * inverterSafetyFactor) / 1000,
+        totalSurgeWatts / 1900 // Standard inverters handle ~1.9x brief startup surge
+      );
       rawTargetKw = Math.max(calculatedSystemKw, loadBasedInverterKw);
     }
 
-    // Standardize to realistic Pakistan Solar Inverter / System Tiers:
+    // Standardize to realistic Pakistan Solar Inverter / System Tiers (including 1.6 & 2.2 kW small tiers)
     let recommendedKw = 0;
     if (rawTargetKw === 0) {
       recommendedKw = 0;
+    } else if (rawTargetKw <= 1.6) {
+      recommendedKw = 1.6;
+    } else if (rawTargetKw <= 2.4) {
+      recommendedKw = 2.2;
     } else if (rawTargetKw <= 3.2) {
       recommendedKw = 3.2;
     } else if (rawTargetKw <= 4.2) {
       recommendedKw = 4.2;
+    } else if (rawTargetKw <= 5.0) {
+      recommendedKw = 5.0;
     } else if (rawTargetKw <= 6.0) {
       recommendedKw = 6.0;
     } else if (rawTargetKw <= 8.0) {
@@ -691,15 +707,27 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const totalPanelCapacityActualKw = ((numberOfPanels * panelWattage) / 1000).toFixed(2);
     const rooftopAreaSqFt = numberOfPanels * (PAKISTAN_SOLAR_PARAMS.panelDimensionsSqFt || 28);
 
-    // Solar generation output from recommended system size
+    // Unified Solar Generation Output & Value (Units × Tariff ALWAYS matches displayed savings)
     const systemDailyGenKwh = recommendedKw > 0 ? +(recommendedKw * effectiveSunHours).toFixed(1) : 0;
     const systemMonthlyGenUnits = recommendedKw > 0 ? Math.round(recommendedKw * effectiveSunHours * 30) : 0;
+    const monthlyGenerationValuePk = Math.round(systemMonthlyGenUnits * safeTariff);
+    // Off-Grid cannot export surplus to WAPDA, so actual savings are capped at monthly bill demand
+    monthlyBillSavedPk =
+      systemType === 'offgrid' && estimatedMonthlyBillPk > 0
+        ? Math.min(estimatedMonthlyBillPk, monthlyGenerationValuePk)
+        : monthlyGenerationValuePk;
+    const billCoveragePct =
+      estimatedMonthlyBillPk > 0 ? Math.round((monthlyGenerationValuePk / estimatedMonthlyBillPk) * 100) : 0;
 
-    // Battery Bank Requirement (kWh)
+    // Realistic Battery Bank Requirement (factors DoD, 92% inverter DC->AC efficiency, and reserve/cloudy buffer)
     const dodLithium = 0.85; // 85% DoD LiFePO4
     const dodTubular = 0.50; // 50% DoD Tubular Lead-Acid
-    const lithiumKwhRequired = nightKwh > 0 ? (nightKwh / dodLithium).toFixed(1) : '0';
-    const tubularKwhRequired = nightKwh > 0 ? (nightKwh / dodTubular).toFixed(1) : '0';
+    const inverterEff = 0.92;
+    const safeBuffer = Math.max(1.0, Number(batteryBackupFactor) || 1.15);
+    const lithiumKwhRequired =
+      nightKwh > 0 ? ((nightKwh / (dodLithium * inverterEff)) * safeBuffer).toFixed(1) : '0';
+    const tubularKwhRequired =
+      nightKwh > 0 ? ((nightKwh / (dodTubular * inverterEff)) * safeBuffer).toFixed(1) : '0';
 
     return {
       totalRunningWatts,
@@ -711,9 +739,11 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       nightKwh: nightKwh.toFixed(1),
       systemDailyGenKwh,
       systemMonthlyGenUnits,
+      monthlyGenerationValuePk,
       monthlyUnits,
       estimatedMonthlyBillPk,
       monthlyBillSavedPk,
+      billCoveragePct,
       yearlySavings: monthlyBillSavedPk * 12,
       recommendedKw,
       numberOfPanels,
@@ -730,6 +760,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     monthlyUnitsPkr,
     solarCoverage,
     dayNightSplit,
+    batteryBackupFactor,
     activeCityObj,
     safeTariff,
     allActiveItems,
@@ -737,17 +768,19 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     systemType,
   ]);
 
-  // Compatible live inverters from daily sheet for selected systemSize & type
+  // Compatible live inverters from daily sheet for selected systemSize & type (prefers 3-Phase above 5kW for Net Metering)
   const compatibleInverters = useMemo(() => {
     const invertersList = Array.isArray(activeLiveSheet?.inverterRates) ? activeLiveSheet.inverterRates : [];
     const targetKw = Math.max(1, Number(sizingMetrics.recommendedKw) || 6);
+    const prefersThreePhase = targetKw > 5 && systemType !== 'offgrid';
+
     const parsed = invertersList
       .map((inv, idx) => {
         const capMatch = String(inv?.capacity || inv?.model || '').match(/(\d+(?:\.\d+)?)\s*k\s*w/i);
         const invKw = capMatch ? parseFloat(capMatch[1]) : NaN;
         const rate = Number(inv?.rate);
         const typeText = `${inv?.type || ''} ${inv?.model || ''}`.toLowerCase();
-        const isThreePhase = /3-?phase|three-?phase|3p/i.test(`${inv?.type || ''} ${inv?.model || ''} ${inv?.capacity || ''}`);
+        const isThreePhase = /3-?phase|three-?phase|\b3p\b/i.test(`${inv?.type || ''} ${inv?.model || ''} ${inv?.capacity || ''}`);
         const title = formatEquipmentTitle(inv?.brand, inv?.model);
         const id = `inv::${String(inv?.brand || '').toLowerCase()}::${String(inv?.model || idx).toLowerCase()}`;
         return { id, inv, invKw, rate, typeText, isThreePhase, title };
@@ -761,12 +794,14 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const sized = pool
       .filter((x) => x.invKw >= targetKw)
       .sort((a, b) => {
+        if (prefersThreePhase && a.isThreePhase !== b.isThreePhase) {
+          return a.isThreePhase ? -1 : 1;
+        }
         if (a.invKw !== b.invKw) return a.invKw - b.invKw;
-        if (targetKw >= 10 && a.isThreePhase !== b.isThreePhase) return a.isThreePhase ? -1 : 1;
         return a.rate - b.rate;
       });
     return sized.length > 0
-      ? sized.slice(0, 12)
+      ? sized.slice(0, 14)
       : [...pool].sort((a, b) => Math.abs(a.invKw - targetKw) - Math.abs(b.invKw - targetKw)).slice(0, 8);
   }, [activeLiveSheet, sizingMetrics.recommendedKw, systemType]);
 
@@ -805,9 +840,10 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     );
     const inverterDesc = matchedInvObj?.title || `${targetKw}kW ${systemType.toUpperCase()} Solar Inverter (5 Years Warranty)`;
 
-    // 3. Smart Battery Bank (Hybrid & Off-Grid only)
+    // 3. Smart Battery Bank (Hybrid & Off-Grid only — closest capacity fit without arbitrary jumps)
     const needsBattery = systemType !== 'ongrid';
     const validBatteries = batteriesList.filter((b) => Number(b?.rate) > 0);
+    const minVoltKwh = targetKw <= 3.5 ? 2.4 : 4.5;
     const lvLithiumBatteries = validBatteries
       .filter((b) => {
         const text = `${b.brand || ''} ${b.model || ''} ${b.capacity || ''} ${b.type || ''}`;
@@ -820,7 +856,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         const kwh = kwhMatch ? parseFloat(kwhMatch[1]) : 0;
         return { ...b, parsedKwh: kwh, title: formatEquipmentTitle(b.brand, b.model) };
       })
-      .filter((b) => b.parsedKwh >= 4.5);
+      .filter((b) => b.parsedKwh >= minVoltKwh);
 
     const tubularBatteries = validBatteries
       .filter((b) => /tubular/i.test(`${b.brand || ''} ${b.model || ''} ${b.capacity || ''}`))
@@ -833,27 +869,41 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     if (needsBattery) {
       if (batteryType === 'lithium') {
         const reqKwh = Math.max(2.5, Number(sizingMetrics.lithiumKwhRequired) || 5);
-        const smallPacks = lvLithiumBatteries.filter((b) => b.parsedKwh >= 4.8 && b.parsedKwh <= 6.0).sort((a, b) => a.rate - b.rate);
-        const medPacks = lvLithiumBatteries.filter((b) => b.parsedKwh >= 9.5 && b.parsedKwh <= 11.5).sort((a, b) => a.rate - b.rate);
-        const largePacks = lvLithiumBatteries.filter((b) => b.parsedKwh >= 14.0 && b.parsedKwh <= 16.5).sort((a, b) => a.rate - b.rate);
+        const candidates = [];
+        lvLithiumBatteries.forEach((pack) => {
+          const maxUnits = pack.parsedKwh <= 6.5 ? 4 : pack.parsedKwh <= 11.5 ? 3 : 4;
+          for (let q = 1; q <= maxUnits; q++) {
+            const totalKwh = q * pack.parsedKwh;
+            if (totalKwh >= reqKwh * 0.94) {
+              const overage = Math.max(0, totalKwh - reqKwh);
+              candidates.push({
+                pack,
+                qty: q,
+                totalKwh,
+                overage,
+                totalCost: q * Number(pack.rate),
+              });
+            }
+          }
+        });
 
-        if (reqKwh <= 6.2 && smallPacks.length > 0) {
-          matchedBat = smallPacks[0];
-          batteryQty = 1;
-        } else if (reqKwh <= 11.2 && medPacks.length > 0) {
-          matchedBat = medPacks[0];
-          batteryQty = 1;
-        } else if (reqKwh <= 17.5 && largePacks.length > 0) {
-          matchedBat = largePacks[0];
-          batteryQty = 1;
-        } else if (reqKwh <= 21.5 && medPacks.length > 0) {
-          matchedBat = medPacks[0];
-          batteryQty = 2;
-        } else if (largePacks.length > 0) {
-          matchedBat = largePacks[0];
-          batteryQty = Math.max(1, Math.ceil(reqKwh / matchedBat.parsedKwh));
-        } else if (smallPacks.length > 0) {
-          matchedBat = smallPacks[0];
+        candidates.sort((a, b) => {
+          const aMeets = a.totalKwh >= reqKwh ? 0 : 1;
+          const bMeets = b.totalKwh >= reqKwh ? 0 : 1;
+          if (aMeets !== bMeets) return aMeets - bMeets;
+          // Group within 1.5 kWh overage bands so closely sized banks don't jump to 16 kWh unnecessarily
+          const aBand = Math.floor(a.overage / 1.5);
+          const bBand = Math.floor(b.overage / 1.5);
+          if (aBand !== bBand) return aBand - bBand;
+          return a.totalCost - b.totalCost;
+        });
+
+        if (candidates.length > 0) {
+          matchedBat = candidates[0].pack;
+          batteryQty = candidates[0].qty;
+        } else if (lvLithiumBatteries.length > 0) {
+          const sortedLargest = [...lvLithiumBatteries].sort((a, b) => b.parsedKwh - a.parsedKwh);
+          matchedBat = sortedLargest[0];
           batteryQty = Math.max(1, Math.ceil(reqKwh / matchedBat.parsedKwh));
         }
 
@@ -883,7 +933,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const batteryUnitPrice = needsBattery ? (matchedBat?.rate || 213000) : 0;
     const batteryTotal = batteryUnitPrice * batteryQty;
 
-    // 4. Live AC & DC Cable Rates from daily sheet
+    // 4. Live AC & DC Cable Rates from daily sheet (realistic AC + DC lengths for residential runs)
     const acCable = cablesList.find((c) =>
       targetKw >= 8
         ? /6\s*mm/i.test(c.model || '') && /\bAC\b/i.test(`${c.model || ''} ${c.type || ''}`)
@@ -891,8 +941,11 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     );
     const acCoilRate = Number(acCable?.rate);
     const acWireUnit = acCoilRate > 5000 ? Math.round(acCoilRate / 295) : targetKw >= 8 ? 105 : 70; // 90m coil ≈ 295ft
-    const acWireLabel = targetKw >= 8 ? 'AC Wire 6mm Pure Copper' : 'AC Wire 4mm Pure Copper';
-    const acWireQty = Math.round(targetKw * 12);
+    const acWireLabel =
+      targetKw >= 8
+        ? 'AC Wire 6mm Pure Copper (Est. run — verified at survey)'
+        : 'AC Wire 4mm Pure Copper (Est. run — verified at survey)';
+    const acWireQty = Math.max(75, Math.round(targetKw * 18));
     const acWireTotal = acWireQty * acWireUnit;
 
     const dcCable = cablesList.find((c) =>
@@ -901,7 +954,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const dcRawRate = Number(dcCable?.rate) || 360;
     const dcPerMeter = dcRawRate > 5000 ? dcRawRate / 90 : dcRawRate;
     const dcWireUnit = Math.round(dcPerMeter * 0.9144); // per Yard
-    const dcWireQty = Math.round(targetKw * 10);
+    const dcWireQty = Math.max(40, Math.round(targetKw * 12));
     const dcWireTotal = dcWireQty * dcWireUnit;
 
     // 5. Turnkey Structure, Protection DB, Earthing, Consumables, Logistics & Installation
@@ -939,14 +992,14 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
           ]
         : []),
       {
-        product: 'Electrical Items',
+        product: 'Mounting Structure',
         description: 'Base Plates, C-Channel, SS Nut, Mid & End Clamps, Rawl Bolts & Civil Work',
         qty: '1',
         unitPrice: structureCost,
         total: structureCost,
       },
       {
-        product: 'DB',
+        product: 'Protection DB',
         description: 'Metal DB, DC Breaker 2P, AC Breaker, Changeover, VA Protector & Surge Arrestor',
         qty: '1',
         unitPrice: dbCost,
@@ -960,7 +1013,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         total: consumablesCost,
       },
       {
-        product: 'EARTHING',
+        product: 'Earthing',
         description: 'Copper Rod, Copper Wire, Earth Chemical Bag, Clamp & Earth Bore',
         qty: '1',
         unitPrice: earthingCost,
@@ -988,7 +1041,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         total: transportCost,
       },
       {
-        product: 'INSTALLATION',
+        product: 'Installation',
         description: 'Complete Turnkey Installation & Commissioning',
         qty: '1',
         unitPrice: installCost,
@@ -997,8 +1050,8 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     ];
 
     const subtotal = lineItems.reduce((sum, it) => sum + (Number(it.total) || 0), 0);
-    const discount = Math.round(subtotal * 0.01);
-    const finalTotal = Math.max(0, subtotal - discount);
+    const discount = 0;
+    const finalTotal = subtotal;
 
     return {
       lineItems,
@@ -1006,6 +1059,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       discount,
       finalTotal,
       matchedInverterTitle: inverterDesc,
+      matchedInverterIsThreePhase: Boolean(matchedInvObj?.isThreePhase),
       matchedBatterySummary: batteryDesc,
     };
   }, [
@@ -1042,23 +1096,30 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   const quotationSummaryText = useMemo(() => {
     if (calculations.recommendedKw <= 0) return '';
     const panelTitle = selectedPanelOption?.displayTitle || `${panelWattage}W N-Type TOPCon`;
-    return `☀️ *SellSolar.pk - Solar System Sizing Quotation* ☀️
+    const bomLines = liveBom.lineItems
+      .map((it, idx) => `${idx + 1}. ${it.product} (${it.qty}): ${formatPrice(it.total)}`)
+      .join('\n');
+    return `☀️ *SellSolar.pk - Preliminary Solar Cost Estimate* ☀️
 ------------------------------------------------
-🎯 *Recommended System:* ${calculations.recommendedKw} kW (${systemType.toUpperCase()})
-⚡ *Solar Panels:* ${calculations.numberOfPanels}x Plates (${panelTitle} = ${calculations.totalPanelCapacityActualKw} kW)
+📍 *City / Tariff:* ${activeCityObj?.name || selectedCity} (Rs ${safeTariff}/unit)
+🎯 *System:* ${calculations.recommendedKw} kW (${systemType.toUpperCase()})
+⚡ *Panels:* ${calculations.numberOfPanels}x (${panelTitle} = ${calculations.totalPanelCapacityActualKw} kW)
 🔌 *Inverter:* ${liveBom.matchedInverterTitle}
-🔋 *Battery Storage:* ${systemType === 'ongrid' ? 'None (Net Metering Only)' : liveBom.matchedBatterySummary}
-🏡 *Rooftop Space Needed:* ~${calculations.rooftopAreaSqFt} Sq. Ft.
-💡 *Estimated Monthly Bill Saved:* ${formatPrice(calculations.monthlyBillSavedPk)} (~${calculations.systemMonthlyGenUnits} units/mo)
-💵 *Estimated Turnkey Quote:* ${formatPrice(calculations.bomFinalTotal)} (${formatPrice(calculations.estimatedSystemCostMin)} - ${formatPrice(calculations.estimatedSystemCostMax)})
-⏱️ *Estimated Payback Period:* ~${calculations.paybackYears} Years
+🔋 *Battery:* ${systemType === 'ongrid' ? 'None (Net Metering Only)' : liveBom.matchedBatterySummary}
+🏡 *Rooftop Space:* ~${calculations.rooftopAreaSqFt} Sq. Ft.
+
+📋 *Itemized BOM Breakdown:*
+${bomLines}
+
+💵 *Estimated Turnkey Total:* ${formatPrice(calculations.bomFinalTotal)}
+💡 *Est. Monthly Savings:* ${formatPrice(calculations.monthlyBillSavedPk)} (~${calculations.systemMonthlyGenUnits} u/mo × Rs ${safeTariff})
+⏱️ *Est. Payback Period:* ~${calculations.paybackYears} Years
 ------------------------------------------------
-Calculated on SellSolar Pakistan Load Calculator:
+_Valid 7 days. Preliminary estimate subject to rooftop site survey._
 https://sellsolar.pk/calculator`;
   }, [
+    activeCityObj,
     calculations.bomFinalTotal,
-    calculations.estimatedSystemCostMax,
-    calculations.estimatedSystemCostMin,
     calculations.monthlyBillSavedPk,
     calculations.numberOfPanels,
     calculations.paybackYears,
@@ -1066,9 +1127,12 @@ https://sellsolar.pk/calculator`;
     calculations.rooftopAreaSqFt,
     calculations.systemMonthlyGenUnits,
     calculations.totalPanelCapacityActualKw,
+    liveBom.lineItems,
     liveBom.matchedBatterySummary,
     liveBom.matchedInverterTitle,
     panelWattage,
+    safeTariff,
+    selectedCity,
     selectedPanelOption,
     systemType,
   ]);
@@ -1086,6 +1150,37 @@ https://sellsolar.pk/calculator`;
     setQuoteError('');
     setQuoteModalStep('options');
     setQuoteModalOpen(true);
+  };
+
+  // Send full calculated quote + itemized BOM directly to Turnkey Installation Request form
+  const handleSendToInstallTeam = () => {
+    if (!onNavigate) return;
+    try {
+      const payload = {
+        createdAt: new Date().toISOString(),
+        systemKw: calculations.recommendedKw,
+        systemType,
+        city: activeCityObj?.name || selectedCity,
+        cityId: selectedCity,
+        tariff: safeTariff,
+        panelSummary: `${calculations.numberOfPanels}x ${selectedPanelOption?.displayTitle || `${panelWattage}W`} (${calculations.totalPanelCapacityActualKw} kW)`,
+        inverterTitle: liveBom.matchedInverterTitle,
+        batterySummary: systemType === 'ongrid' ? 'None (Net Metering Only)' : liveBom.matchedBatterySummary,
+        monthlyBillSavedPk: calculations.monthlyBillSavedPk,
+        systemMonthlyGenUnits: calculations.systemMonthlyGenUnits,
+        paybackYears: calculations.paybackYears,
+        bomTotal: calculations.bomFinalTotal,
+        lineItems: liveBom.lineItems,
+        customerName: String(quoteName || resolvedAccountName || '').trim(),
+        customerPhone: String(quotePhone || resolvedAccountPhone || '').trim(),
+        customerAddress: String(quoteAddress || resolvedAccountAddress || '').trim(),
+      };
+      sessionStorage.setItem('sellsolar_pending_install_quote', JSON.stringify(payload));
+    } catch {
+      /* ignore sessionStorage errors */
+    }
+    setQuoteModalOpen(false);
+    onNavigate('install');
   };
 
   // Copy Summary to Clipboard
@@ -1111,17 +1206,24 @@ https://sellsolar.pk/calculator`;
     }
   };
 
-  // Signed-in users download directly using their account details (without Name/Mobile prompts)
+  // Require Name, Phone, and Address for all PDF downloads (auto-download for signed-in users ONLY if all 3 exist)
   const handleDownloadPdf = () => {
     if (pdfBusy || calculations.recommendedKw <= 0) return;
     if (isSignedIn) {
       const autoName =
         resolvedAccountName ||
         String(quoteName || '').trim() ||
-        (user?.email && !/@sellsolar\.local$/i.test(user.email) ? user.email.split('@')[0] : 'Customer');
-      const autoPhone = resolvedAccountPhone || String(quotePhone || '').trim();
-      executePdfDownload(autoName, autoPhone);
-      return;
+        (user?.email && !/@sellsolar\.local$/i.test(user.email) ? user.email.split('@')[0] : '');
+      const autoPhone = String(resolvedAccountPhone || quotePhone || '').trim();
+      const autoAddress = String(resolvedAccountAddress || quoteAddress || '').trim();
+      const phoneDigits = autoPhone.replace(/\D/g, '');
+      if (autoName.length >= 2 && phoneDigits.length >= 10 && autoAddress.length >= 5) {
+        executePdfDownload(autoName, autoPhone, autoAddress);
+        return;
+      }
+      if (autoName && !quoteName) setQuoteName(autoName);
+      if (autoPhone && !quotePhone) setQuotePhone(autoPhone);
+      if (autoAddress && !quoteAddress) setQuoteAddress(autoAddress);
     }
     setQuoteError('');
     setQuoteModalStep('pdf_form');
@@ -1134,6 +1236,7 @@ https://sellsolar.pk/calculator`;
 
     const cleanName = String(quoteName || '').trim();
     const cleanPhone = String(quotePhone || '').trim();
+    const cleanAddress = String(quoteAddress || '').trim();
     const phoneDigits = cleanPhone.replace(/\D/g, '');
     if (cleanName.length < 2) {
       setQuoteError('Please enter your full name.');
@@ -1143,11 +1246,15 @@ https://sellsolar.pk/calculator`;
       setQuoteError('Please enter a valid mobile / WhatsApp number (e.g. 0300-1234567).');
       return;
     }
-    await executePdfDownload(cleanName, cleanPhone);
+    if (cleanAddress.length < 5) {
+      setQuoteError('Please enter your installation address / area (e.g. House 12, Sector F-10, Islamabad).');
+      return;
+    }
+    await executePdfDownload(cleanName, cleanPhone, cleanAddress);
   };
 
   // Build itemized BOM using live site rates, download PDF, and track in Admin
-  const executePdfDownload = async (cleanName, cleanPhone) => {
+  const executePdfDownload = async (cleanName, cleanPhone, cleanAddress) => {
     if (pdfBusy || calculations.recommendedKw <= 0) return;
     setQuoteError('');
     setPdfBusy(true);
@@ -1157,8 +1264,12 @@ https://sellsolar.pk/calculator`;
         location: activeCityObj?.name || selectedCity,
         customerName: cleanName,
         customerPhone: cleanPhone,
-        customerAddress: resolvedAccountAddress,
+        customerAddress: cleanAddress || resolvedAccountAddress,
         systemSummary: `${targetKw} kW ${systemType.toUpperCase()} System`,
+        tariff: safeTariff,
+        monthlyGenUnits: calculations.systemMonthlyGenUnits,
+        monthlySavings: calculations.monthlyBillSavedPk,
+        paybackYears: calculations.paybackYears,
         lineItems: liveBom.lineItems,
         subtotal: liveBom.subtotal,
         discount: liveBom.discount,
@@ -1324,7 +1435,7 @@ https://sellsolar.pk/calculator`;
       </section>
 
       {/* Main Content Layout */}
-      <div className="container-page mt-8">
+      <div className="container-page mt-8 print:hidden">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           
           {/* Left Column (Inputs): 7 Columns on desktop */}
@@ -1482,27 +1593,36 @@ https://sellsolar.pk/calculator`;
                     <div className="flex items-center justify-between text-xs font-bold">
                       <span className="text-gray-700 dark:text-gray-300">Target Electricity Offset Goal:</span>
                       <span className="text-primary-600 dark:text-primary-400 font-extrabold text-sm tabular-nums">
-                        {solarCoverage}% {solarCoverage === 100 ? '(Net Zero Bill)' : solarCoverage > 100 ? '(Net Exporter)' : ''}
+                        {systemType === 'offgrid' ? Math.min(100, solarCoverage) : solarCoverage}%{' '}
+                        {(systemType === 'offgrid' ? Math.min(100, solarCoverage) : solarCoverage) === 100
+                          ? systemType === 'offgrid'
+                            ? '(Max Off-Grid Demand)'
+                            : '(Net Zero Bill)'
+                          : solarCoverage > 100
+                            ? '(Net Exporter)'
+                            : ''}
                       </span>
                     </div>
                     <input
                       type="range"
                       min="50"
-                      max="130"
+                      max={systemType === 'offgrid' ? 100 : 130}
                       step="5"
-                      value={solarCoverage}
+                      value={systemType === 'offgrid' ? Math.min(100, solarCoverage) : solarCoverage}
                       onChange={(e) => setSolarCoverage(Number(e.target.value))}
                       className="w-full accent-primary-500 h-2 rounded-lg bg-gray-200 dark:bg-gray-700 cursor-pointer"
                     />
                     <div className="flex justify-between text-[10px] text-gray-400 font-semibold pt-0.5">
                       <span>50% (Day Load)</span>
                       <span>75% (Substantial)</span>
-                      <span className="text-primary-600 dark:text-primary-400 font-bold">100% (Zero Bill)</span>
-                      <span>120% (Export Units)</span>
+                      <span className="text-primary-600 dark:text-primary-400 font-bold">
+                        100% ({systemType === 'offgrid' ? 'Full Demand' : 'Zero Bill'})
+                      </span>
+                      {systemType !== 'offgrid' && <span>130% (Export Units)</span>}
                     </div>
-                    {systemType === 'offgrid' && solarCoverage > 100 && (
+                    {systemType === 'offgrid' && (
                       <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 pt-1">
-                        Note: Off-Grid systems do not export excess units to WAPDA. Extra capacity charges batteries faster on cloudy days.
+                        Off-Grid systems cannot export surplus power to WAPDA, so coverage is capped at 100% of your usage.
                       </p>
                     )}
                   </div>
@@ -1513,7 +1633,7 @@ https://sellsolar.pk/calculator`;
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                         <span className="text-gray-700 dark:text-gray-300">Daytime vs Nighttime Usage Split:</span>
                         <span className="text-emerald-700 dark:text-emerald-400 font-extrabold tabular-nums">
-                          {dayNightSplit}% Day · {100 - dayNightSplit}% Night ({calculations.nightKwh} kWh backup)
+                          {dayNightSplit}% Day · {100 - dayNightSplit}% Night ({calculations.nightKwh} kWh load)
                         </span>
                       </div>
                       <div className="grid grid-cols-3 gap-1.5">
@@ -1548,12 +1668,35 @@ https://sellsolar.pk/calculator`;
                     </div>
                   )}
 
-                  {/* Explanation card */}
-                  <div className="rounded-2xl p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-                    <Info className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                    <p className="leading-relaxed tabular-nums">
-                      At Rs {safeTariff}/unit, a bill of <strong>{formatPrice(calculations.estimatedMonthlyBillPk)}</strong> equals ~<strong>{calculations.monthlyUnits} units/month</strong>. Your <strong>{solarCoverage}%</strong> offset target needs ~<strong>{calculations.totalDailyKwh} kWh/day</strong> and saves ~<strong>{formatPrice(calculations.monthlyBillSavedPk)}/month</strong>.
-                    </p>
+                  {/* Unified Explanation + Peak-Load Warning */}
+                  <div className="space-y-2.5">
+                    <div className="rounded-2xl p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+                      <Info className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                      <p className="leading-relaxed tabular-nums">
+                        At Rs {safeTariff}/unit, a bill of <strong>{formatPrice(calculations.estimatedMonthlyBillPk)}</strong> equals ~<strong>{calculations.monthlyUnits} units/mo</strong>. Recommended <strong>{calculations.recommendedKw} kW</strong> generates ~<strong>{calculations.systemMonthlyGenUnits} units/mo</strong> (worth <strong>{formatPrice(calculations.monthlyGenerationValuePk)}</strong>
+                        {systemType === 'offgrid' && calculations.monthlyGenerationValuePk > calculations.estimatedMonthlyBillPk
+                          ? `, saving up to your ${formatPrice(calculations.monthlyBillSavedPk)} bill without export`
+                          : calculations.billCoveragePct > 100
+                            ? ` — ${calculations.billCoveragePct}% of bill incl. surplus export`
+                            : ''}).
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl p-3.5 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-950 dark:text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div className="flex items-start gap-2">
+                        <CircleAlert className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                        <p className="leading-relaxed">
+                          <strong>Peak Load Advisory:</strong> Bill Mode sizes strictly from monthly units consumed — it cannot detect simultaneous startup surges (e.g. 2+ ACs or a 1.5 HP water pump).
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setCalculationMode('appliances')}
+                        className="shrink-0 rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-1.5 text-[11px] font-bold text-white cursor-pointer whitespace-nowrap"
+                      >
+                        Verify Peak Load →
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2134,6 +2277,9 @@ https://sellsolar.pk/calculator`;
                       type="button"
                       onClick={() => {
                         setSystemType(st.id);
+                        if (st.id === 'offgrid' && solarCoverage > 100) {
+                          setSolarCoverage(100);
+                        }
                         setSelectedInverterId('auto');
                       }}
                       className={`rounded-xl px-2 py-2 text-center text-[11px] font-bold transition-all cursor-pointer ${
@@ -2148,35 +2294,66 @@ https://sellsolar.pk/calculator`;
                 </div>
               </div>
 
-              {/* Battery Storage Type */}
+              {/* Battery Storage Type & Backup Buffer */}
               {systemType !== 'ongrid' && (
-                <div>
-                  <label className="text-xs font-bold text-gray-700 dark:text-gray-300">Battery Chemistry</label>
-                  <div className="mt-1.5 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setBatteryType('lithium')}
-                      className={`rounded-xl p-2.5 text-left border transition-all cursor-pointer ${
-                        batteryType === 'lithium'
-                          ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-200 font-bold'
-                          : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                      }`}
-                    >
-                      <div className="text-xs font-extrabold">Lithium LiFePO4</div>
-                      <div className="text-[10px] text-gray-500 dark:text-gray-400">10-15 yr life, 6000 cycles</div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBatteryType('tubular')}
-                      className={`rounded-xl p-2.5 text-left border transition-all cursor-pointer ${
-                        batteryType === 'tubular'
-                          ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-200 font-bold'
-                          : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                      }`}
-                    >
-                      <div className="text-xs font-extrabold">Tubular Lead Acid</div>
-                      <div className="text-[10px] text-gray-500 dark:text-gray-400">2-3 yr life, low initial cost</div>
-                    </button>
+                <div className="space-y-2.5">
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 dark:text-gray-300">Battery Chemistry</label>
+                    <div className="mt-1.5 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setBatteryType('lithium')}
+                        className={`rounded-xl p-2.5 text-left border transition-all cursor-pointer ${
+                          batteryType === 'lithium'
+                            ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-200 font-bold'
+                            : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                        }`}
+                      >
+                        <div className="text-xs font-extrabold">Lithium LiFePO4</div>
+                        <div className="text-[10px] text-gray-500 dark:text-gray-400">10-15 yr life, 6000 cycles</div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBatteryType('tubular')}
+                        className={`rounded-xl p-2.5 text-left border transition-all cursor-pointer ${
+                          batteryType === 'tubular'
+                            ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-200 font-bold'
+                            : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                        }`}
+                      >
+                        <div className="text-xs font-extrabold">Tubular Lead Acid</div>
+                        <div className="text-[10px] text-gray-500 dark:text-gray-400">2-3 yr life, low initial cost</div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">
+                      <span>Backup Reserve &amp; Cloudy Buffer</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        {batteryType === 'lithium' ? calculations.lithiumKwhRequired : calculations.tubularKwhRequired} kWh gross needed
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {[
+                        { label: '1 Night + 15% Loss', value: 1.15 },
+                        { label: '1.5× Cloudy Buffer', value: 1.5 },
+                        { label: '2× Extended Backup', value: 2.0 },
+                      ].map((buf) => (
+                        <button
+                          key={buf.value}
+                          type="button"
+                          onClick={() => setBatteryBackupFactor(buf.value)}
+                          className={`rounded-xl px-2 py-1.5 text-[10px] font-bold transition-colors cursor-pointer ${
+                            batteryBackupFactor === buf.value
+                              ? 'bg-emerald-600 text-white shadow-xs'
+                              : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                          }`}
+                        >
+                          {buf.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
@@ -2251,14 +2428,19 @@ https://sellsolar.pk/calculator`;
                     className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-2.5 py-2 text-xs font-bold text-gray-800 dark:text-gray-200 outline-none cursor-pointer"
                   >
                     <option value="auto">
-                      Auto Best Match — {compatibleInverters[0]?.title} (Rs. {Math.round(compatibleInverters[0]?.rate || 0).toLocaleString()})
+                      Auto Best Match — {compatibleInverters[0]?.title} [{compatibleInverters[0]?.isThreePhase ? '3-Phase' : '1-Phase'}] (Rs. {Math.round(compatibleInverters[0]?.rate || 0).toLocaleString()})
                     </option>
                     {compatibleInverters.map((inv) => (
                       <option key={inv.id} value={inv.id}>
-                        {inv.title} — {inv.invKw}kW (Rs. {Math.round(inv.rate).toLocaleString()})
+                        {inv.title} — {inv.invKw}kW [{inv.isThreePhase ? '3-Phase' : '1-Phase'}] (Rs. {Math.round(inv.rate).toLocaleString()})
                       </option>
                     ))}
                   </select>
+                  {calculations.recommendedKw > 5 && systemType !== 'offgrid' && !liveBom.matchedInverterIsThreePhase && (
+                    <p className="mt-1 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
+                      Note: Selected inverter is Single-Phase. DISCOs require a 3-phase meter &amp; 3-phase inverter for net metering above 5 kW.
+                    </p>
+                  )}
                 </div>
               )}
             </div>
@@ -2285,13 +2467,15 @@ https://sellsolar.pk/calculator`;
               <div className="mt-4 grid grid-cols-2 gap-2.5 tabular-nums">
                 <div className="rounded-2xl bg-white/5 p-3 border border-white/10">
                   <div className="text-[11px] text-gray-400 flex items-center gap-1">
-                    <Zap className="h-3.5 w-3.5 text-amber-400" /> Continuous Load
+                    <Zap className="h-3.5 w-3.5 text-amber-400" /> {calculationMode === 'bill' ? 'Est. Avg Load' : 'Continuous Load'}
                   </div>
                   <div className="mt-1 text-base sm:text-lg font-black text-white">
                     {calculations.totalRunningWatts.toLocaleString()} <span className="text-xs font-medium text-gray-400">W</span>
                   </div>
                   <div className="text-[10px] text-gray-400">
-                    ({calculations.totalRunningKw} kW active{calculations.totalConnectedWatts > calculations.totalRunningWatts ? ` · ${(calculations.totalConnectedWatts / 1000).toFixed(1)} kW max` : ''})
+                    {calculationMode === 'bill'
+                      ? 'Estimated from bill — verify in Appliances'
+                      : `(${calculations.totalRunningKw} kW active${calculations.totalConnectedWatts > calculations.totalRunningWatts ? ` · ${(calculations.totalConnectedWatts / 1000).toFixed(1)} kW max` : ''})`}
                   </div>
                 </div>
 
@@ -2302,7 +2486,9 @@ https://sellsolar.pk/calculator`;
                   <div className="mt-1 text-base sm:text-lg font-black text-rose-300">
                     {calculations.totalSurgeKva} <span className="text-xs font-medium text-gray-400">kVA</span>
                   </div>
-                  <div className="text-[10px] text-gray-400">Compressor / motor startup</div>
+                  <div className="text-[10px] text-gray-400">
+                    {calculationMode === 'bill' ? 'Bill mode estimate (non-binding)' : 'Compressor / motor startup'}
+                  </div>
                 </div>
 
                 <div className="rounded-2xl bg-white/5 p-3 border border-white/10">
@@ -2319,13 +2505,14 @@ https://sellsolar.pk/calculator`;
 
                 <div className="rounded-2xl bg-white/5 p-3 border border-white/10">
                   <div className="text-[11px] text-gray-400 flex items-center gap-1">
-                    <DollarSign className="h-3.5 w-3.5 text-primary-400" /> Monthly Bill Saved
+                    <DollarSign className="h-3.5 w-3.5 text-primary-400" /> Est. Monthly Savings
                   </div>
                   <div className="mt-1 text-base sm:text-lg font-black text-primary-300">
                     {formatPrice(calculations.monthlyBillSavedPk)}
                   </div>
                   <div className="text-[10px] text-gray-400">
-                    At Rs {safeTariff}/unit (~{calculations.systemMonthlyGenUnits} u/mo)
+                    ~{calculations.systemMonthlyGenUnits} u/mo × Rs {safeTariff}
+                    {systemType === 'offgrid' ? ' (capped at bill)' : ''}
                   </div>
                 </div>
               </div>
@@ -2410,7 +2597,7 @@ https://sellsolar.pk/calculator`;
                     </div>
                     {calculations.recommendedKw > 0 && (
                       <div className="text-[11px] text-primary-200/90 font-semibold mt-0.5">
-                        Exact PDF Quote Total: {formatPrice(calculations.bomFinalTotal)} (after 1% discount)
+                        Preliminary Estimate Total: {formatPrice(calculations.bomFinalTotal)} (Valid 7 Days)
                       </div>
                     )}
                   </div>
@@ -2486,7 +2673,7 @@ https://sellsolar.pk/calculator`;
                     }`}
                   >
                     <Download className="h-4 w-4" />
-                    <span>{pdfBusy ? 'Preparing PDF…' : 'Download Official Quotation PDF'}</span>
+                    <span>{pdfBusy ? 'Preparing PDF…' : 'Download Cost Estimate PDF'}</span>
                   </button>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -2560,11 +2747,12 @@ https://sellsolar.pk/calculator`;
                   {onNavigate && (
                     <button
                       type="button"
-                      onClick={() => onNavigate('install')}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 py-2.5 text-xs font-bold text-white transition-all cursor-pointer"
+                      onClick={handleSendToInstallTeam}
+                      disabled={calculations.recommendedKw <= 0}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 py-2.5 text-xs font-bold text-white transition-all cursor-pointer disabled:opacity-50"
                     >
                       <ShieldCheck className="h-4 w-4 text-primary-300" />
-                      <span>Send to SellSolar Turnkey Installation Team</span>
+                      <span>Send Quote &amp; BOM to Turnkey Installation Team</span>
                     </button>
                   )}
                 </div>
@@ -2598,7 +2786,7 @@ https://sellsolar.pk/calculator`;
               <ul className="mt-3 space-y-2 text-xs text-gray-600 dark:text-gray-300">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                  <span><strong>Net Metering (3-Phase):</strong> DISCOs (LESCO, IESCO, K-Electric) require 3-phase green meters for 5kW+ systems.</span>
+                  <span><strong>Net Metering (3-Phase):</strong> DISCOs (LESCO, IESCO, K-Electric) require a 3-phase green meter &amp; 3-phase inverter above 5 kW (&gt;5 kW).</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
@@ -2614,6 +2802,98 @@ https://sellsolar.pk/calculator`;
           </div>
         </div>
       </div>
+
+      {/* CLEAN LIGHT-MODE PRINTABLE COST ESTIMATE (shown only on window.print()) */}
+      {calculations.recommendedKw > 0 && (
+        <section className="hidden print:block max-w-4xl mx-auto p-4 text-gray-900 bg-white">
+          <div className="flex items-start justify-between border-b-2 border-gray-800 pb-3">
+            <div>
+              <h2 className="text-xl font-black text-gray-900">SellSolar.pk — Solar Cost Estimate</h2>
+              <p className="text-xs text-gray-600">Islamabad, Pakistan · Helpline / WhatsApp: 0308-3888043 · info@sellsolar.pk</p>
+            </div>
+            <div className="text-right text-xs">
+              <div className="font-bold text-gray-900">
+                {calculations.recommendedKw} kW {systemType.toUpperCase()} System
+              </div>
+              <div className="text-gray-600">Date: {new Date().toLocaleDateString('en-GB')}</div>
+              <div className="font-semibold text-amber-800">Valid for 7 Days</div>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-4 gap-2 border border-gray-300 bg-gray-50 p-2.5 text-xs">
+            <div>
+              <div className="text-[10px] font-bold uppercase text-gray-500">City / Region</div>
+              <div className="font-bold text-gray-900">{activeCityObj?.name || selectedCity}</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase text-gray-500">Tariff</div>
+              <div className="font-bold text-gray-900">Rs. {safeTariff}/kWh</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase text-gray-500">Est. Monthly Savings</div>
+              <div className="font-bold text-gray-900">
+                {formatPrice(calculations.monthlyBillSavedPk)} (~{calculations.systemMonthlyGenUnits} u/mo)
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase text-gray-500">Est. Payback</div>
+              <div className="font-bold text-gray-900">~{calculations.paybackYears} Years</div>
+            </div>
+          </div>
+
+          {(quoteName || quotePhone || quoteAddress) && (
+            <div className="mt-2.5 border border-gray-200 p-2 text-xs text-gray-800">
+              {quoteName ? <span className="mr-4"><strong>Prepared For:</strong> {quoteName}</span> : null}
+              {quotePhone ? <span className="mr-4"><strong>Phone:</strong> {quotePhone}</span> : null}
+              {quoteAddress ? <span><strong>Address:</strong> {quoteAddress}</span> : null}
+            </div>
+          )}
+
+          <table className="mt-3 w-full border-collapse border border-gray-300 text-xs">
+            <thead>
+              <tr className="bg-gray-100 text-left">
+                <th className="border border-gray-300 px-2 py-1.5 text-center w-10">#</th>
+                <th className="border border-gray-300 px-2 py-1.5">Product</th>
+                <th className="border border-gray-300 px-2 py-1.5">Description</th>
+                <th className="border border-gray-300 px-2 py-1.5 text-center">Qty</th>
+                <th className="border border-gray-300 px-2 py-1.5 text-right">Unit (Rs.)</th>
+                <th className="border border-gray-300 px-2 py-1.5 text-right">Total (Rs.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {liveBom.lineItems.map((row, idx) => (
+                <tr key={row.product} className={idx % 2 === 1 ? 'bg-gray-50/70' : 'bg-white'}>
+                  <td className="border border-gray-300 px-2 py-1 text-center">{idx + 1}</td>
+                  <td className="border border-gray-300 px-2 py-1 font-bold">{row.product}</td>
+                  <td className="border border-gray-300 px-2 py-1">{row.description}</td>
+                  <td className="border border-gray-300 px-2 py-1 text-center">{row.qty}</td>
+                  <td className="border border-gray-300 px-2 py-1 text-right">{Math.round(row.unitPrice).toLocaleString()}</td>
+                  <td className="border border-gray-300 px-2 py-1 text-right font-bold">{Math.round(row.total).toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div className="mt-3 flex items-start justify-between gap-6">
+            <div className="flex-1 border border-gray-200 bg-gray-50 p-2.5 text-[11px] text-gray-700 space-y-1">
+              <div className="font-bold text-gray-900">Estimate Terms &amp; Disclaimer</div>
+              <div>• Validity: 7 days from issue date subject to live USD/PKR &amp; stock availability.</div>
+              <div>• Warranty: Tier-1 Panels (12-yr product / 25-yr output); Inverter &amp; Battery per OEM warranty.</div>
+              <div>• Disclaimer: Preliminary cost estimate only — not a firm offer; final cable &amp; structure scope verified at physical survey.</div>
+            </div>
+            <div className="w-60 border border-gray-300 text-xs">
+              <div className="flex justify-between px-3 py-1.5 border-b border-gray-300">
+                <span className="font-semibold">Subtotal</span>
+                <span>{formatPrice(liveBom.subtotal)}</span>
+              </div>
+              <div className="flex justify-between px-3 py-2 bg-gray-100 font-black text-sm">
+                <span>Estimated Total</span>
+                <span>{formatPrice(liveBom.finalTotal)}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* MOBILE STICKY BOTTOM SUMMARY BAR */}
       <div className="fixed bottom-14 left-0 right-0 z-40 lg:hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 p-3 shadow-lg print:hidden">
@@ -2668,7 +2948,7 @@ https://sellsolar.pk/calculator`;
           aria-modal="true"
           aria-label="Get Solar Quotation"
           onClick={() => !pdfBusy && setQuoteModalOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs print:hidden"
         >
           {quoteModalStep === 'options' ? (
             <div
@@ -2677,9 +2957,9 @@ https://sellsolar.pk/calculator`;
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-lg font-black text-gray-900 dark:text-white">Get Your Solar Quotation</h3>
+                  <h3 className="text-lg font-black text-gray-900 dark:text-white">Get Your Solar Cost Estimate</h3>
                   <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                    Choose how to download your quote or where you want to send it.
+                    Choose how to download your preliminary estimate or where to send it.
                   </p>
                 </div>
                 <button
@@ -2715,7 +2995,7 @@ https://sellsolar.pk/calculator`;
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <Download className="h-4 w-4" />
-                  <span>{pdfBusy ? 'Preparing PDF…' : 'Download Official Quotation PDF'}</span>
+                  <span>{pdfBusy ? 'Preparing PDF…' : 'Download Cost Estimate PDF'}</span>
                 </button>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -2777,8 +3057,8 @@ https://sellsolar.pk/calculator`;
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>
                     {normalizedTargetWa.length >= 11
-                      ? `Send on WhatsApp to ${targetWhatsAppPhone.trim()}`
-                      : 'Send on WhatsApp (Choose Contact)'}
+                      ? `Send Full BOM on WhatsApp to ${targetWhatsAppPhone.trim()}`
+                      : 'Send Full BOM on WhatsApp (Choose Contact)'}
                   </span>
                 </a>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2795,14 +3075,11 @@ https://sellsolar.pk/calculator`;
                   {onNavigate && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setQuoteModalOpen(false);
-                        onNavigate('install');
-                      }}
+                      onClick={handleSendToInstallTeam}
                       className="flex items-center justify-center gap-1.5 rounded-xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-950/30 px-3 py-2 text-xs font-bold text-primary-800 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors cursor-pointer"
                     >
                       <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-                      <span>Turnkey Quote Form</span>
+                      <span>Send Quote &amp; BOM</span>
                     </button>
                   )}
                 </div>
@@ -2826,9 +3103,9 @@ https://sellsolar.pk/calculator`;
                 >
                   ← Back to send / download options
                 </button>
-                <h3 className="text-lg font-black text-gray-900 dark:text-white">Download Solar Quotation PDF</h3>
+                <h3 className="text-lg font-black text-gray-900 dark:text-white">Download Cost Estimate PDF</h3>
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  Enter your name and mobile number to print on your itemized quotation.
+                  Enter your name, mobile number, and installation address to print on your itemized estimate.
                 </p>
               </div>
               <div className="space-y-3">
@@ -2855,6 +3132,19 @@ https://sellsolar.pk/calculator`;
                     value={quotePhone}
                     onChange={(e) => setQuotePhone(e.target.value)}
                     placeholder="e.g. 0300-1234567"
+                    required
+                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                    Site Address / Area *
+                  </label>
+                  <input
+                    type="text"
+                    value={quoteAddress}
+                    onChange={(e) => setQuoteAddress(e.target.value)}
+                    placeholder="e.g. House 14, DHA Phase 6, Lahore"
                     required
                     className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none"
                   />

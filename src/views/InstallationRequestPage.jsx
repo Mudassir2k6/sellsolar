@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { digitsOnlyPhone, isValidPhone, normalizePhone } from '../lib/auth';
-import { CITIES } from '../lib/constants';
+import { CITIES, formatPrice } from '../lib/constants';
 import { submitInstallationRequest, ADMIN_NOTIFICATION_EMAIL, INSTALLATION_ALERT_PHONE, INSTALLATION_ALERT_WHATSAPP } from '../lib/installation';
 
 const PAKISTAN_CITIES = [
@@ -89,8 +89,49 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
   const [systemSize, setSystemSize] = useState('5 kW (Standard 5-10 Marla Home)');
   const [propertyType, setPropertyType] = useState('Residential');
   const [notes, setNotes] = useState('');
+  const [attachedQuote, setAttachedQuote] = useState(null);
   const [honeypot, setHoneypot] = useState('');
   const [formMountTime] = useState(() => Date.now());
+
+  useEffect(() => {
+    try {
+      const raw = typeof window !== 'undefined' ? sessionStorage.getItem('sellsolar_pending_install_quote') : null;
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.systemKw) return;
+      setAttachedQuote(parsed);
+
+      const calcSizeLabel = `${parsed.systemKw} kW ${String(parsed.systemType || 'hybrid').toUpperCase()} (Calculator Estimate: ${formatPrice(parsed.bomTotal)})`;
+      setSystemSize(calcSizeLabel);
+
+      if (parsed.city) {
+        const matchedCity = PAKISTAN_CITIES.find(
+          (c) => c !== 'Other' && String(parsed.city).toLowerCase().includes(c.toLowerCase())
+        );
+        if (matchedCity) setCity(matchedCity);
+      }
+      if (parsed.customerName) setFullName((prev) => prev || parsed.customerName);
+      if (parsed.customerPhone) setPhone((prev) => prev || digitsOnlyPhone(parsed.customerPhone));
+      if (parsed.customerAddress) setAddress((prev) => prev || parsed.customerAddress);
+
+      const bomSummaryLines = Array.isArray(parsed.lineItems)
+        ? parsed.lineItems.map((it, idx) => `${idx + 1}. ${it.product} (${it.qty}): ${formatPrice(it.total)}`).join('\n')
+        : '';
+      const prefillNotes = [
+        `Calculator Quote: ${parsed.systemKw} kW ${String(parsed.systemType || '').toUpperCase()}`,
+        parsed.panelSummary ? `Panels: ${parsed.panelSummary}` : '',
+        parsed.inverterTitle ? `Inverter: ${parsed.inverterTitle}` : '',
+        parsed.batterySummary ? `Battery: ${parsed.batterySummary}` : '',
+        parsed.bomTotal ? `Estimated Total: ${formatPrice(parsed.bomTotal)}` : '',
+        bomSummaryLines ? `\nItemized BOM:\n${bomSummaryLines}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+      setNotes((prev) => prev || prefillNotes);
+    } catch {
+      /* ignore malformed quote cache */
+    }
+  }, []);
 
   useEffect(() => {
     if (resolvedAccountName && !fullName) setFullName(resolvedAccountName);
@@ -166,6 +207,12 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
 
       if (!res.success) {
         throw new Error('Could not submit request. Please verify your connection.');
+      }
+
+      try {
+        sessionStorage.removeItem('sellsolar_pending_install_quote');
+      } catch {
+        /* ignore */
       }
 
       setSubmittedData({
@@ -406,6 +453,43 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
                 </div>
               </div>
 
+              {/* Attached Calculator Quote & BOM Banner */}
+              {attachedQuote && (
+                <div className="mt-5 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 text-xs space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-extrabold text-emerald-900 dark:text-emerald-200">
+                        Calculator Quote &amp; Itemized BOM Attached
+                      </div>
+                      <div className="mt-0.5 text-emerald-800 dark:text-emerald-300 font-semibold">
+                        {attachedQuote.systemKw} kW {String(attachedQuote.systemType || '').toUpperCase()} · {attachedQuote.panelSummary} · Est. {formatPrice(attachedQuote.bomTotal)}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAttachedQuote(null);
+                        setSystemSize('5 kW (Standard 5-10 Marla Home)');
+                        setNotes('');
+                        try {
+                          sessionStorage.removeItem('sellsolar_pending_install_quote');
+                        } catch {
+                          /* ignore */
+                        }
+                      }}
+                      className="text-[11px] font-bold text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 underline cursor-pointer shrink-0"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  {Array.isArray(attachedQuote.lineItems) && attachedQuote.lineItems.length > 0 && (
+                    <div className="text-[11px] text-emerald-900/80 dark:text-emerald-200/80">
+                      Includes {attachedQuote.lineItems.length} itemized components ({attachedQuote.inverterTitle}{attachedQuote.batterySummary && attachedQuote.batterySummary !== 'None (Net Metering Only)' ? ` + ${attachedQuote.batterySummary}` : ''}).
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Instructions banner */}
               <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 p-3.5 text-xs text-amber-900 dark:text-amber-300">
                 <CircleAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
@@ -618,6 +702,9 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
                       onChange={(ev) => setSystemSize(ev.target.value)}
                       className="input-field text-xs sm:text-sm bg-white dark:bg-gray-900"
                     >
+                      {attachedQuote && !SYSTEM_SIZES.includes(systemSize) && (
+                        <option value={systemSize}>{systemSize}</option>
+                      )}
                       {SYSTEM_SIZES.map((sz) => (
                         <option key={sz} value={sz}>
                           {sz}

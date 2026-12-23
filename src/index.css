@@ -132,3 +132,24 @@
 .email-protect-at::before {
   content: "@";
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  header,
+  footer,
+  nav#mobile-bottom-nav,
+  .print\:hidden {
+    display: none !important;
+  }
+}
+

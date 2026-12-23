@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste, solarboom",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,6 +21,18 @@
     },
     {
       "id": "tn-2",
+      "title": "Government reboots solar panel recycling pilot with $24.7 million in grants",
+      "summary": "Trending solar coverage from pv magazine Australia — use this Australia topic for your own posts and SEO content.",
+      "source": "pv magazine Australia",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaHBVbk0xdDFLWjNCVTlmYW53X1VDNm5FS0YyWTBLOUw5SUFPcmhaSTBZTFhyTXZDZE1vT3RYWDJWa2g1NDZnMXE3TmhScHhtcWtMa3c2b0hRdVcyTmJvUEluM3RVUUxfbE5qQ1ZQTEJkX3Uya0dfUFhaZXBGUkNEa0RVYkw0WF9ZRmlxUkVoZnpjN3hUcWFXYjdxM0h3M1Y4VWIyODJHU01wNktZQ1E?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Australia backs solar panel recycling pilot with $24.7m in grants",
       "summary": "Trending solar coverage from Inside Government NZ — use this Australia topic for your own posts and SEO content.",
       "source": "Inside Government NZ",
@@ -32,7 +44,19 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
+      "title": "Solar panel recycling pilot to be rebooted in 2027",
+      "summary": "Trending solar coverage from Waste Management Review — use this Australia topic for your own posts and SEO content.",
+      "source": "Waste Management Review",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNFhCUHFsOXdvd2ljYURGYW16ME41RWFUdVBQR0JMWkJYZkdHVHBtTWZCeUtja2NtWVhYa2xMbENpRmlPeVFUTG9vdlFVUUxVdlFiLUVGaUFsRDFLM1R4UFRrdjJsQ1gyVDNpX1hqSGFDVEhmd0ZvWTJmRjJ0OVVGSEVFUzRMRy1sMzdvRHluZHhyUQ?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarAustralia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "Solar panel recycling efforts to be rebooted in pilot plan after missteps in first attempt",
       "summary": "Trending solar coverage from Renew Economy — use this Australia topic for your own posts and SEO content.",
       "source": "Renew Economy",
@@ -44,35 +68,11 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-6",
       "title": "NSW leads Australia with new solar panel recycling mandate",
       "summary": "Trending solar coverage from NSW Government — use this Australia topic for your own posts and SEO content.",
       "source": "NSW Government",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd2d5TVN5cFZIcEhHTEg5aXNlM1otRkJ6dHZDQ2tRLW4yT2xaUHBFN3pUbnNOcTdLWTh5MlpacDBpX0hDNUVwS2ZvOW9SNmFHbXZzZHQ1aEZWUGhVT2xsOEZXZnNDd2hMUVB4cGUwOEZmdXFBemE3UGxYanBFTUM3NkxzVlVkQTMyU08wSE1HUVpETDg1VzJaVUdNWHdJdw?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "Labor scraps $25m solar panel recycling pilot contract amid mounting waste crisis",
-      "summary": "Trending solar coverage from The Australian — use this Australia topic for your own posts and SEO content.",
-      "source": "The Australian",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObjlFdjVpYnVPOTdaNGdPMEJBMFZxYXYtdEhmZzJoQTlvQ0dpSlFTV1JkejVzTlJVMmJlVDMwMDVoMzRFZ3p1eHlwd3QzMWUyRVM3aDZTcGpKckp4VjhTT3FXaHNZZU95cTZ4ZFFsZjZPQ0dKNmc2SGxhbld5eVF0eUtFWDNLMDZjZk5NSTltY1VzNUU3aFpLdms0SnA0MnlrbHgxNnBDcmNfSkhUNGJ6dGl2Y0wyWUMxMGFBbnhzTEZaYlI5cng4QXhHZG1KNVlYZUtRY1B5TzBKLWhYWjNnWTI4M2NyRFZX?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarAustralia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Solar panel waste in perspective",
-      "summary": "Trending solar coverage from Australian Geographic — use this Australia topic for your own posts and SEO content.",
-      "source": "Australian Geographic",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTmNZU2pLRS1lb2tBMTJIajZDTUVsZjJlalZXczUtWFFya0NmbzJlT2M5WDVGNmxtblhkY2FOMlVOS0JqWk5QQnRhMU8xLXFaNVh2dmROei0wc3hRbWZrT2FLdlhMVXluSEVWdXNOY05PT1RFcVdrQ3czOHUtN0hkb3h0U2lHS3VESUVsQjVXVlBjcjFTeURrcWV5dGtyei1lNGRFa0JfMUxLTVk1c2dBUjdBbw?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -240,16 +240,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarwaste/"
-    },
-    {
-      "tag": "#solarboom",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "43K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
     }
   ],
   "contentIdeas": [

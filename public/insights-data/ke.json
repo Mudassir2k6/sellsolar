@@ -2,24 +2,13 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Kenya, India ink deals on extradition, wildlife and solar energy",
-      "summary": "Trending solar coverage from The Star, Kenya — use this Kenya topic for your own posts and SEO content.",
-      "source": "The Star, Kenya",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnNuR3BuZ1p4NzJiSEJzbkd5aGpPN0VxRVp6U2VtSG5BalJwNGhQODFGZ3ZJQzJrUnpFalF2bm9FLVJuQ1lEYThzenR3YjFSXzlzUm9SRmJoZTA3ZkJxNVlkX3pMUnFSeGI0VXNQaW92WTFJMXJhWXR0M0tVeEZwLWVrUF8zWjE0WTVrQm9qMFhtZF85VUdBQWh1UGxnZXYzb3k1UVEwTEdKSU9yQ1E?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarKenya"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "Kenya, India sign agreements on extradition, solar energy and big cat conservation",
       "summary": "Trending solar coverage from Citizen Digital — use this Kenya topic for your own posts and SEO content.",
       "source": "Citizen Digital",
@@ -30,11 +19,22 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-2",
       "title": "Why more Kenyans are turning to solar energy as electricity costs and fuel prices bite",
       "summary": "Trending solar coverage from People Daily — use this Kenya topic for your own posts and SEO content.",
       "source": "People Daily",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQX3dsdGpGZFU1clcxXzJjbFJDVFpyTDJzbnV6aUZCbE9KZDVrTzVJQjRSaEhrSncybkE4aXU5azZCbzdWdHJmTUFmYWp1UzRQYUEza2NQeFBsZzlZYkhrVzJ0d09lY3YteVpRZHdPN01LdjdBMlU2VnV1Wno2SUZyZlFxTmVHLTEzc2oxaTlQdmt5TlQzUG90WHU2T0hkYkNaeENsX2tWQzdETnl4d2pKcUR2ckxJUVp5dmJHSWJ3bS0?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarKenya"
+      ]
+    },
+    {
+      "id": "tn-3",
+      "title": "Kenya, India ink deals on extradition, wildlife and solar energy",
+      "summary": "Trending solar coverage from the-star.co.ke — use this Kenya topic for your own posts and SEO content.",
+      "source": "the-star.co.ke",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnNuR3BuZ1p4NzJiSEJzbkd5aGpPN0VxRVp6U2VtSG5BalJwNGhQODFGZ3ZJQzJrUnpFalF2bm9FLVJuQ1lEYThzenR3YjFSXzlzUm9SRmJoZTA3ZkJxNVlkX3pMUnFSeGI0VXNQaW92WTFJMXJhWXR0M0tVeEZwLWVrUF8zWjE0WTVrQm9qMFhtZF85VUdBQWh1UGxnZXYzb3k1UVEwTEdKSU9yQ1E?oc=5",
       "tags": [
         "#solarenergy",
         "#solarKenya"
@@ -53,17 +53,6 @@
     },
     {
       "id": "tn-5",
-      "title": "Kikuyu Dairy Cooperative cuts power bill by 93 percent through solar energy",
-      "summary": "Trending solar coverage from Kenya News Agency — use this Kenya topic for your own posts and SEO content.",
-      "source": "Kenya News Agency",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPc2RYNU1HQU5yQnlqS1dsM3B1V0lwQXZaZG9fbFphc01OQjhwWUxYOWRVLXpTcWFuZ1FZdDZTTlNhVlM0Z0hQLXljeE8zRjdVZnpKeExwX0ZrenVoSlpzdTA2S29JSDVQaDJDLUFGOGhhYlI3a2F0S1NpcXdHUEZhZTVUbDFmaEItMDVsMUZYUDdvd05vSFlVQ1RvVkF5ZmtPNW1mU2cyUQ?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarKenya"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "Kenya Power Urges Caution While Onboarding Wind, Solar Energy Sources to the Grid",
       "summary": "Trending solar coverage from Business Today Kenya — use this Kenya topic for your own posts and SEO content.",
       "source": "Business Today Kenya",
@@ -71,6 +60,18 @@
       "tags": [
         "#solarenergy",
         "#solarKenya"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Kenya’s energy dilemma: Leading in renewables, lagging in solar power",
+      "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
+      "source": "Daily Nation",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeGNOWXhBelhhSlhvTmRJelNJNXNMMmYzUXRJcEprdUFUZFlyQUFKWmVZcVFCMEdfQjdXT1FwdG5zUnZZanl2dm1wNXhPS2V4eC1iT0ZmZmxsMmNYcFNLTFAzR0hvYWRvc1lZZEFUb0dBenI1Rjd3aVh6ZEI4Q1hNVmNhRzhDMm9wSmlSMXZKY1lCV0N3NFE3V2VzNngybm1MSjc1VS16dENRRUxwaE5n?oc=5",
+      "tags": [
+        "#solarpower",
+        "#solarKenya",
+        "#solarenergy"
       ]
     }
   ],

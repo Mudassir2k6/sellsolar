@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AE",
   "location": "United Arab Emirates",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarstocks, solarpanel, solarplans, solarcapacity, solarapproves",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarexpands, solarstocks, solarpanel, solarplans, solarapproves",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,6 +20,18 @@
     },
     {
       "id": "tn-2",
+      "title": "Sahaj Solar Expands Global Presence With New Solar Panel Manufacturing Joint Venture In The UAE",
+      "summary": "Trending solar coverage from SolarQuarter — use this United Arab Emirates topic for your own posts and SEO content.",
+      "source": "SolarQuarter",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPbG1ETXlmTnkwd2pXSExLNTNtbHVnWjAxYWk1U0dGNkt3THotNmNzRzZEdkpxWlFnOVF0QzZzUjJlR29zamdjZGRUOGlWVzNuUTF5aHltempqajY2TUpldXVEanJ6MWtXQS1wbU1IRjBhQjVQbFRBaTlhNzFWRGgwME1oMGROOGpsbEpnckJMSThHSV9VRWJQS2lhVk10RTd5SDRTT3pLb1R0b1BXcDd5dzcxSDZqeURkamtLbTJnZHZYaVNaVzU1dVBlT0Q?oc=5",
+      "tags": [
+        "#solarexpands",
+        "#solarUAE",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Nepal seeks UAE investment in hydropower and solar energy",
       "summary": "Trending solar coverage from The Himalayan Times — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "The Himalayan Times",
@@ -30,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-4",
       "title": "Comoros Inaugurates 20 MW of Solar Power Financed by the UAE",
       "summary": "Trending solar coverage from energynews.pro — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "energynews.pro",
@@ -42,7 +54,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "Chinese solar stocks rally on reports Elon Musk's Space X, Tesla staff visited suppliers",
       "summary": "Trending solar coverage from CNBC — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "CNBC",
@@ -54,7 +66,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Abu Dhabi launches Solar Energy Self-Supply Policy to boost clean energy",
       "summary": "Trending solar coverage from Consultancy-me.com — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "Consultancy-me.com",
@@ -62,18 +74,6 @@
       "tags": [
         "#solarenergy",
         "#solarUAE"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Shafaq News..Iraq ranks fifth in Arab solar panel imports from China",
-      "summary": "Trending solar coverage from شفق نيوز — use this United Arab Emirates topic for your own posts and SEO content.",
-      "source": "شفق نيوز",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZFFMTk5vUjMydjhMRmRpLVhJSVJra0tSbW9NazBEbHVlTnpaUXc1OVhFS0UyeXltUE12YVMxekw3aWx2cjNwcDRzZGhaOTktak9Qc2tNNWpORHJYblBPMW5UYUEzaWpJTXFTOUhYWi1PX2tnZmpKZGR2QkJhZzNCblVnSFJCRG5POTlBLUZ3?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUAE",
-        "#solarenergy"
       ]
     }
   ],
@@ -219,6 +219,16 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solaruae/"
     },
     {
+      "tag": "#solarexpands",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "30K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarexpands/"
+    },
+    {
       "tag": "#solarstocks",
       "platforms": [
         {
@@ -233,7 +243,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -247,16 +257,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplans/"
-    },
-    {
-      "tag": "#solarcapacity",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "43K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarcapacity/"
     },
     {
       "tag": "#solarapproves",

@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarfarm, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarfarm, solarpanel, solarsummit",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -43,6 +43,17 @@
     },
     {
       "id": "tn-4",
+      "title": "Solar energy just won't quit",
+      "summary": "Trending solar coverage from Canada's National Observer — use this Canada topic for your own posts and SEO content.",
+      "source": "Canada's National Observer",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONFpac0doUllGWU52VlFpc2JNRVh2OUd0U3lYN0JiUDhNbkplY1pEeGxJVW4zYVQ0aWowQVdmbXFXRjh6TEpIX0Jack5BQ3pfX3REQ1lZVko2SkllVTh0OE1keEgwREN6LXIwTFliRVdoeHVnaWhoVE9vS2dwQVd4eG52a3U2Zw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarCanada"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "Alberta government touts Oct. 1 launch of $14 solar panel recycling fee, landfill ban",
       "summary": "Trending solar coverage from CBC — use this Canada topic for your own posts and SEO content.",
       "source": "CBC",
@@ -54,23 +65,11 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "New Alberta solar panel fee has opaque costing",
       "summary": "Trending solar coverage from REMI Network - Real Estate Management Industry Network — use this Canada topic for your own posts and SEO content.",
       "source": "REMI Network - Real Estate Management Industry Network",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTlBsUm82YzhvaEdhci1MTlQzcVVCTkRqTG5tRlZFTEJhdlFyUWIxS0Z2cWhWT1kwdWtLaTJTLXVKMEp1eHQtVzhvNzFqOGdJSUVqR092R2ZoNXdmcFJTLXdqdWhBcndJUG84VVlXbmlMWC1FRm9sLVIzMnFSbmFTTncxb1BjU3RLbGtlOA?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarCanada",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "Alberta launches solar panel recycling program",
-      "summary": "Trending solar coverage from RealAgriculture — use this Canada topic for your own posts and SEO content.",
-      "source": "RealAgriculture",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZG5ZSnVmSlRwOWNvWHpQT3BTczdlTzVIWXE1VFd4ODdiME1JNUpISzFheTFzRzhDX2g3ZE9kSUZrc3J1a19HcUF4dEVyN1AyUURsb2tpbEp6R2VCblg3Q0lPUlltdXA4aTZ6SEZhV2dUZkVMREo1Mmg4emoyVWJ4dnJsMG1UWlNDQlM0bWN6dDY?oc=5",
       "tags": [
         "#solarpanel",
         "#solarCanada",
@@ -238,6 +237,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarsummit",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "45K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarsummit/"
     }
   ],
   "contentIdeas": [

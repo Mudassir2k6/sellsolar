@@ -2,26 +2,14 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarstorage, solararrays",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solararrays, solarrooftop",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Sanctions on solar panel importers put Cuba at the center of the dispute between the US and China",
-      "summary": "Trending solar coverage from BNamericas — use this United States topic for your own posts and SEO content.",
-      "source": "BNamericas",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQendEemNEcGFVdjc1QjVVX0tnNmI0aGREVThmWkRHeFhJeEFHZUZiVmliMzdUR0FOLUdyZEU3Rzl5bzZTYzdUSzdCdWVhOVFrT0Nqb2NSM19qQVpSREZ4WlpQMHExbjdCV0JmWXlqU2U3TXRndHl4djlUZ3J2MEhrN3JNXzhLRHI1YU9SQnk0czNQeG5xNllGNjJKTy16ZlpJYzZBTThiNEVITElWeHByQjM5a2MyM2phR1k0QTI3a2N6SWxJSjFVQVNrM0Q?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
-      "title": "US Air Force Tests New Solar Panel Optimizer For Energy Security",
+      "title": "Got Clouds? No Problem! US Air Force Tests New Solar Panel Optimizer",
       "summary": "Trending solar coverage from CleanTechnica — use this United States topic for your own posts and SEO content.",
       "source": "CleanTechnica",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOR2RvUjd3OEVtdDhlOGxzQnJXX284OGFoN0tidzM0enczXzRQbGdLODdGdGw1d3dyZDd1VWNJcjBaNjJodE5qWDVmc0YyWXBGd2VCSHZLdm94dGlNdDdrNjBuNnNTR1l3blMwRjFUcmNZN3ZNUHlJZnlEQWl3Q1E4bDhsdU1GbElxUG5lYlc2YWhHdTJjTHpwazF2VGR0eXZVb0Y3cjhjR251Smc?oc=5",
@@ -32,11 +20,22 @@
       ]
     },
     {
+      "id": "tn-2",
+      "title": "DOE Study Lays Groundwork For Solar Energy Development",
+      "summary": "Trending solar coverage from Legal 500 — use this United States topic for your own posts and SEO content.",
+      "source": "Legal 500",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd3dBQU9OdkZXdUloTXplMF94YWtuRks2ZWdlNmlpWVdncDk4a1BJa2UzMWRsX2ZwUUVzZEhGTkZRVV9sTF92VDVtdmk2dEhhYXZCS3lFaWNKZFhpUVJWa2xHQXA4cUw0VXRHMHVQRzZwN2V6Z3dHM290aTJydmx2dUFXdHVQTUxWbDRMdjNkVVdRUVAtTUdDXzZ4OU9HQUs2ZFk0T29jQ1o2cjRpTHh0VG5hbjJaRFJjVnc?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUSA"
+      ]
+    },
+    {
       "id": "tn-3",
-      "title": "SolarMax moves into US solar panel manufacturing with new venture",
-      "summary": "Trending solar coverage from Renewables Now — use this United States topic for your own posts and SEO content.",
-      "source": "Renewables Now",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdGpFYml2X0VtLUNHZGMzTlM0MFRjX1BQR0ZIOXVuV1FKb3Vrem1uZENsQ1Z6ZllKYXduLURLTGxrWE1pME4tVE9kdGplVFlRZ0I3MGNFS3FVbUx5bERXZng5bE9UWkt1NU5tcWtub1JfMl9iUnRXVFl2WnlNcE1YTUtVNnFwanVFTHN3eE9Ea0otZ0hlOVNfam9OYWRXSkkwWjA0RmZBTkY?oc=5",
+      "title": "Sanctions on solar panel importers put Cuba at the center of the dispute between the US and China",
+      "summary": "Trending solar coverage from BNamericas — use this United States topic for your own posts and SEO content.",
+      "source": "BNamericas",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQendEemNEcGFVdjc1QjVVX0tnNmI0aGREVThmWkRHeFhJeEFHZUZiVmliMzdUR0FOLUdyZEU3Rzl5bzZTYzdUSzdCdWVhOVFrT0Nqb2NSM19qQVpSREZ4WlpQMHExbjdCV0JmWXlqU2U3TXRndHl4djlUZ3J2MEhrN3JNXzhLRHI1YU9SQnk0czNQeG5xNllGNjJKTy16ZlpJYzZBTThiNEVITElWeHByQjM5a2MyM2phR1k0QTI3a2N6SWxJSjFVQVNrM0Q?oc=5",
       "tags": [
         "#solarpanel",
         "#solarUSA",
@@ -57,24 +56,26 @@
     },
     {
       "id": "tn-5",
-      "title": "The Role Of Solar Energy And Energy Storage In America's Energy Future (Video)",
-      "summary": "Trending solar coverage from Legal 500 — use this United States topic for your own posts and SEO content.",
-      "source": "Legal 500",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPS0RaVllqMHVlRVU3Vmg2UEJxdG5FNU5oUElwdXM0a0Q0aWtMVzhfdl9ITV9OUHRTcXJ1MjBXTVdkajlPS0l1MGVpYkk3UTAyZDN0bVY2WGsxSnA1cUNxdTVyeGhqRUNFUm51VFJ2bEFVSzFYSzdhamE0dmM2VkhXMS1PNzQwZEo1OGhxdXJtb1E5YUFLYndiR0JERUd4Y2pyTk1EZ3ZWbGhRMmRJaE5tZjU0dzhCZnVWX3U2cEdLUFMtUU9ERU52WHF2bzdrc0o0S29Pd2g2N3FmZTlvRnltMHJkdzZqQ2VINWRTaXNn?oc=5",
+      "title": "A New Crop of Solar Panels Is the U.S.’s Best Hope of Catching China",
+      "summary": "Trending solar coverage from The New York Times — use this United States topic for your own posts and SEO content.",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWXg5WXJhQ29jY2xtUGRWdndidTNUdFlCRi16c201RGpyM0VwdHZvNGN4Y2l0el9ubmxnc0x5dWtmd2JRR01GRHRjSFNuMk9aeXYtYzNvTDR6MW1HWUtNT3E4ZEpZT1lXMW4zT00xRG9UbGI4OHNNbkdUMjFzdHdBWmNKUWhzUWpabDhSMXg5ckZkWVFTRWE5SkVBclA?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarUSA"
+        "#solarpanels",
+        "#solarUSA",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-6",
-      "title": "Learning a Better Way To Forecast Wind and Solar Energy Costs",
-      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
-      "source": "Department of Energy (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTHdkTVREYm1yWjFFS3psZTVzQVg5REN1ZWNWZFNXWjdqLVRjOWZpcVF1cTlhLUd3bERWS2kteHBRMXEwdHdpUUl0UUlJcXd3ZTdNS0dUZnI0b0tjMDB0RC1pUERDVUFWYThibk8zcll0V0YtNUNESmxtVHF0WFF2VTZWXzJobWtoQmc2THlWWjdDN3JBbUl1UzhXVVBzbE5f?oc=5",
+      "title": "Europe’s India Deal Stops at the Solar Panel",
+      "summary": "Trending solar coverage from Modern Diplomacy — use this United States topic for your own posts and SEO content.",
+      "source": "Modern Diplomacy",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQM085TTNFZTF6ZjVycTAzbUlYNzRPUlAySUpXbnFhWkVVVXp2UTNnMGJ3NnktRWdsOWo0TkFqWmZlNTRHNExKYmF6eWEyV1otRGllNlFtc3RQOVdZaTBmWDBTZ3RBOHhhMkRDNExCTmlwbkgwRG9TdnhFbVBNakplWlI3WnVMUWl1S0E?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarUSA"
+        "#solarpanel",
+        "#solarUSA",
+        "#solarenergy"
       ]
     }
   ],
@@ -230,24 +231,24 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solarstorage",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "33K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarstorage/"
-    },
-    {
       "tag": "#solararrays",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "15K+"
+          "posts": "16K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solararrays/"
+    },
+    {
+      "tag": "#solarrooftop",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "43K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarrooftop/"
     }
   ],
   "contentIdeas": [

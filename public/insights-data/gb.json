@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "GB",
   "location": "United Kingdom",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarpanel, solarfires",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarpanel, solargrowth",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,6 +20,18 @@
     },
     {
       "id": "tn-2",
+      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
+      "summary": "Trending solar coverage from AIKO Website — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "AIKO Website",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMmcxanlrU1E0ZlVEVktoTHA1S0pTOEdKeEROM0dJd25UUmdSYnozdDlaeUtLM3hpV2RQbnhIS3JuTDZxN0FJcnRINGthQnVuVm1KTnpQS2hzNk9JMVdBaDJoSG0wYU16aUlrYWoxT3NRSE1jdWpzRTU2d2pIdVlfWUxXbVA1dnB0cEE?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarUK",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Solar Energy UK welcomes PM’s plan to ‘grip the grid dysfunction’",
       "summary": "Trending solar coverage from megaproject.com — use this United Kingdom topic for your own posts and SEO content.",
       "source": "megaproject.com",
@@ -27,18 +39,6 @@
       "tags": [
         "#solarenergy",
         "#solarUK"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
-      "summary": "Trending solar coverage from TaiyangNews — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "TaiyangNews",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSUozS1k4ZzdTYjhFZmJxN1NnWHhsbVFxN3hhQk5GZnVKaGE2Y2xoZVBXRHNMOWxyaDRFVUo2SzVleGxGNUEzVGJ3Z1JSWUxtY01qR2hMVmFaNTU1enU4TTFyaWJrOVZMb0NqZVk1SHEwOEU0TEVrel9SaDhDZ01tc2prNzM5c2EyckZhd2hrVVVkTFpCdjQ3TTFYNkxtY0lpZXhkYURieWRBTGRlUmtwUHZxQ2lRMVY1OTY3RE9Tb1BLaUQ2U2dLYk5fcWJIc1c0OXc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUK",
-        "#solarenergy"
       ]
     },
     {
@@ -230,14 +230,14 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
-      "tag": "#solarfires",
+      "tag": "#solargrowth",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "43K+"
+          "posts": "35K+"
         }
       ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarfires/"
+      "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
     }
   ],
   "contentIdeas": [

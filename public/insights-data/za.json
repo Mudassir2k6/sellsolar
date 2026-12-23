@@ -2,13 +2,36 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarshock, solarpanel, solarinputs, solartechnology",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarshock, solarinputs, solartechnology",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
+      "summary": "Trending solar coverage from AIKO Website — use this South Africa topic for your own posts and SEO content.",
+      "source": "AIKO Website",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMmcxanlrU1E0ZlVEVktoTHA1S0pTOEdKeEROM0dJd25UUmdSYnozdDlaeUtLM3hpV2RQbnhIS3JuTDZxN0FJcnRINGthQnVuVm1KTnpQS2hzNk9JMVdBaDJoSG0wYU16aUlrYWoxT3NRSE1jdWpzRTU2d2pIdVlfWUxXbVA1dnB0cEE?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarSouthAfrica",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "South Africa- and India-focused solar energy firm receives new funding",
+      "summary": "Trending solar coverage from Engineering News — use this South Africa topic for your own posts and SEO content.",
+      "source": "Engineering News",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZmthZ19xR1Nid2VLeVJFUEtRbHlSTmFiYm40dl9TY1B1Q2FMRUo4ZUxndDZxczZYNmVRWHNFTVE4TjFEMFhnOTBIRUtfbV84SUJPRzM3dWtMZ1VzSlZJbHlQUmVyeHZVbFNrQThWRnZyMFlSMGl4enVsWlB1ZXhpTV9ERTExUURuQzVkcUctYTN1dVhjVklqclMtY2ljaDdkNGRGZmFSU2F2U3hDWHJ4OUtlMmpCVHlZbUc1Wmo5NA?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSouthAfrica"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "Solar shock looms as South Africans face higher prices in 2027",
       "summary": "Trending solar coverage from African Insider — use this South Africa topic for your own posts and SEO content.",
       "source": "African Insider",
@@ -17,29 +40,6 @@
         "#solarshock",
         "#solarSouthAfrica",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
-      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
-      "summary": "Trending solar coverage from TaiyangNews — use this South Africa topic for your own posts and SEO content.",
-      "source": "TaiyangNews",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSUozS1k4ZzdTYjhFZmJxN1NnWHhsbVFxN3hhQk5GZnVKaGE2Y2xoZVBXRHNMOWxyaDRFVUo2SzVleGxGNUEzVGJ3Z1JSWUxtY01qR2hMVmFaNTU1enU4TTFyaWJrOVZMb0NqZVk1SHEwOEU0TEVrel9SaDhDZ01tc2prNzM5c2EyckZhd2hrVVVkTFpCdjQ3TTFYNkxtY0lpZXhkYURieWRBTGRlUmtwUHZxQ2lRMVY1OTY3RE9Tb1BLaUQ2U2dLYk5fcWJIc1c0OXc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarSouthAfrica",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "South Africa- and India-focused solar energy firm receives new funding",
-      "summary": "Trending solar coverage from Engineering News — use this South Africa topic for your own posts and SEO content.",
-      "source": "Engineering News",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZmthZ19xR1Nid2VLeVJFUEtRbHlSTmFiYm40dl9TY1B1Q2FMRUo4ZUxndDZxczZYNmVRWHNFTVE4TjFEMFhnOTBIRUtfbV84SUJPRzM3dWtMZ1VzSlZJbHlQUmVyeHZVbFNrQThWRnZyMFlSMGl4enVsWlB1ZXhpTV9ERTExUURuQzVkcUctYTN1dVhjVklqclMtY2ljaDdkNGRGZmFSU2F2U3hDWHJ4OUtlMmpCVHlZbUc1Wmo5NA?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSouthAfrica"
       ]
     },
     {
@@ -220,6 +220,16 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarsouthafrica/"
     },
     {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "37K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
       "tag": "#solarshock",
       "platforms": [
         {
@@ -228,16 +238,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarshock/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
       "tag": "#solarinputs",

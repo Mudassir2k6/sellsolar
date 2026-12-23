@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-12-23T05:08:21+05:00",
-  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
+  "lastUpdated": "2026-12-24T04:56:19+05:00",
+  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solartender, solarmarks, solarpanel, solarprojects",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solartender, solarpanel, solarprojects",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -32,18 +32,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Jinko Solar Marks 20th Anniversary with Tiger Neo 3.0 Launch in Saudi Arabia in Partnership with AFKAR",
-      "summary": "Trending solar coverage from SolarQuarter — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "SolarQuarter",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSjMyWE9sUURpWjhLZTF4RzBDT3lFSHZyYWZGTS1ZdENxazM0ZlpOa0o0MmQtSTk5d3BSNHJMMndHSmlCU3lnSTQyYnB3TDJrX04xZDhoUGZvLUlmN09HemthOXRsd0NGVzAwdUNCaXBoeHptQ24zVkpjTGZMRHpMcG84TVdnNE5heklESXZKOXZFMm5KcE5KRVZ2TEdBZy1tOEJuX3JYOU13UE13T1VEVmxvRVZkV2xQQ045YVhaU3BQdmJVY3dPY1pjekNFRUdETGRMVDdn?oc=5",
-      "tags": [
-        "#solarmarks",
-        "#solarSaudiArabia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "Türkiye signs $2B energy investment agreement with Saudi Arabia on solar energy projects",
       "summary": "Trending solar coverage from Anadolu Ajansı — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "Anadolu Ajansı",
@@ -54,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Saudi Arabia’s Al-Harfi Sign 3 PPAs With Syria For Solar Energy Projects",
       "summary": "Trending solar coverage from Forbes Middle East — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "Forbes Middle East",
@@ -65,13 +53,25 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "War disruption erodes Gulf solar panel imports",
       "summary": "Trending solar coverage from Arabian Gulf Business Insight | AGBI — use this Saudi Arabia topic for your own posts and SEO content.",
       "source": "Arabian Gulf Business Insight | AGBI",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaWdxam12cW9tN1MtWWhSbkxDSFF0ZkpJOEpZbDN1dGNuZnFiV2IxeXIxOE5iblN0dEVuckhCRENXOEVleUR5dHIyX1ZWN1FuajVyOGI1eW5tNGNzQnl6azBWMVFPZkxueVVtYlEwVWdINlVTejQ2NktuYXpkTFhzbVAyRWRTRlhyRXI5SVZsazBrWHlSZEZENg?oc=5",
       "tags": [
         "#solarpanel",
+        "#solarSaudiArabia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Saudi Arabia Solar Projects 2026: GW-Scale Pipeline & NREP",
+      "summary": "Trending solar coverage from vision2030.ai — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "vision2030.ai",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hMldLQlgyaDQzVVdxMlpDR2U3R0RJNUZxVmR2cnNuS3NMMzF4U2pydGVFU01MNzhDTEtvVlNZLXMzNnY5V01ILXFVZjlGMi1uelhYbnUtRzJVMVVoQ0daVHh5dmVoTVU?oc=5",
+      "tags": [
+        "#solarprojects",
         "#solarSaudiArabia",
         "#solarenergy"
       ]
@@ -229,21 +229,11 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solartender/"
     },
     {
-      "tag": "#solarmarks",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "30K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarmarks/"
-    },
-    {
       "tag": "#solarpanel",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

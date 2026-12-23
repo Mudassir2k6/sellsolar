@@ -2,21 +2,20 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-22T06:57:00+05:00",
-  "lastUpdatedLabel": "22 Dec 2026, 6:57 am PKT",
+  "lastUpdated": "2026-12-23T05:08:21+05:00",
+  "lastUpdatedLabel": "23 Dec 2026, 5:08 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solarapplications, solarcell, solargrowth",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solargrowth, solarapplications, solarcell",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "India becomes World’s third-largest renewable energy capacity holder: Pralhad Joshi",
-      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
-      "source": "DD News",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVy1JYWJIalpkSV8tUlBSUHN6Z0JSQWpQTm85YXRhaDVTcUQ2TWJYYmc3VkJqQkN0ODZ6amMtRnoyTnh4RW1JVDZTV055WnhRRm4zd0EyVzNXMXRPREtsbDB0aW9PbHZNM3dmZXQ2WHVCTVpDTDMtZ0hQb1pPYlRvUVdETnJuUHhFZWZmbUtqTGd0a2Z3eWNoUEI0cHhBV2dySHdGZ2xzc08tU00?oc=5",
+      "title": "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
+      "summary": "Trending solar coverage from Energy-Storage.News — use this India topic for your own posts and SEO content.",
+      "source": "Energy-Storage.News",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOX2pqc08xMFpjNENSSEJCN1dLTUlrY2U5UlItNFBQejFRZFFhOENuN1lnd280ZzFuNUo3QUd5MFJmR0tHbUJ4VzdWRnRyUldzSmdLNnlMOU50YmlCQXFYZWlrWTM0eWtqOFdMWFZfWHdGQ0hMWDM4aWt1RDVEWXNQeklEYWtKSVQwVm1kd3U2Ty1JMldfNExia2oySkpfV01Ea3ZXN2lZaEdkc3Q1NVREbGhCQTdLTllhakhGcmNkNjZteGc4WjZKV1B6UDdMSDFTWDhXQQ?oc=5",
       "tags": [
-        "#renewableenergy",
-        "#solarIndia",
-        "#solarenergy"
+        "#solarenergy",
+        "#solarIndia"
       ]
     },
     {
@@ -33,24 +32,26 @@
     },
     {
       "id": "tn-3",
-      "title": "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
-      "summary": "Trending solar coverage from Energy-Storage.News — use this India topic for your own posts and SEO content.",
-      "source": "Energy-Storage.News",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOX2pqc08xMFpjNENSSEJCN1dLTUlrY2U5UlItNFBQejFRZFFhOENuN1lnd280ZzFuNUo3QUd5MFJmR0tHbUJ4VzdWRnRyUldzSmdLNnlMOU50YmlCQXFYZWlrWTM0eWtqOFdMWFZfWHdGQ0hMWDM4aWt1RDVEWXNQeklEYWtKSVQwVm1kd3U2Ty1JMldfNExia2oySkpfV01Ea3ZXN2lZaEdkc3Q1NVREbGhCQTdLTllhakhGcmNkNjZteGc4WjZKV1B6UDdMSDFTWDhXQQ?oc=5",
+      "title": "From 3 GW to 162 GW: The rise of India’s solar power sector",
+      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
+      "source": "DD News",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa2U0TTMybTFNWHdIeFozSnZUS1ZzN3dkVWZQVDNucWRIOUZNRjBqaEdPb3lsSTRuQWlHd1J4OHZvbktSVnhlaTFlcEhwWWxRMl93OHlKNC1fNE15UGhBZEVEVnRsZGd4aDZjMTFEZ3RPSUtXM05FVEU3WnNKcG5nVUdmMGFJY3U4N3Zr?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarIndia"
+        "#solarpower",
+        "#solarIndia",
+        "#solarenergy"
       ]
     },
     {
       "id": "tn-4",
-      "title": "Can India power its AI boom with surplus solar energy?",
-      "summary": "Trending solar coverage from The Times of India — use this India topic for your own posts and SEO content.",
-      "source": "The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVDFIRTlMRUhyUzkzQmhKX3F5WXA2SVM1LXdsdFRoMVIwUWF5amhBS2MtWVRJcS16Q1pNanAyMnAzdVNhaGZkd25ZSHl1VENrbk43Vk96QXN2eUFNUEJybTctZDNPN19yb28teklpdm16MENla1B2WFQ2UFQxeTd3aElRNEY2ME93U0RsMWlocWQxYWRKRU5CYlFKOHRXWjhSTy1vUmRtOWNnWG5uaGw2bzB6U2NRTDhIQ1dDTUhYWmo0clBpbEhLaTZIVkY4eENsSHprddIB2gFBVV95cUxQLTNNTUkzdEs1cVJWMmdibkdZRlJXcXRvcmQ3aXRsekJzQUM5dHB6emRZSmlNZ2s4RjM1QnY2Z2xtd0ZXcC00NExLTjB2X0ZDMm5FRVptRFNmd1EwUUFPRjNTcmZMWVA4VXA4djRDQ0Z4c05qb1VSNVdXUmZiR3VIaXdVcjBIc3BRV1pERC1jT1hoM3ZJcmM5S2pKYWNzazFPeGE5bmdzN2s0NXFjNnJCbGlVNzJnbFYxallQZ3I1blVQQ1FiWTVtZnljcEhxeXFSa0dnUU9Xazc5UQ?oc=5",
+      "title": "India's Solar Growth Enters a New Era",
+      "summary": "Trending solar coverage from Press Information Bureau — use this India topic for your own posts and SEO content.",
+      "source": "Press Information Bureau",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03T1NQNkhPaXhuT0NRSTB0TDhrSmM2WUs4WjVaaGJhMFdpandHOVJBTTlLMURPaGFWR09uS1FhNVVRU294R1N6SlRXUWxjVDBYODVSQlQzZjQ5OWxDUFVweklFVzZTVHJn?oc=5",
       "tags": [
-        "#solarenergy",
-        "#solarIndia"
+        "#solargrowth",
+        "#solarIndia",
+        "#solarenergy"
       ]
     },
     {
@@ -67,12 +68,12 @@
     },
     {
       "id": "tn-6",
-      "title": "India retains Dec 31 solar cell rule: Jefferies decodes what it means for manufacturers",
-      "summary": "Trending solar coverage from The Financial Express — use this India topic for your own posts and SEO content.",
-      "source": "The Financial Express",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQZENiSy1idmJ1dm1tcUotTlV2U09DNTVJUGRUWDd2M0lCUHRkTklwbi1yaS01RXNRaVF3YWxwR0dJSE8yOWJOQlBVVmNjalozVnduNzJLb1VtUl9oS19NanNMMHNZTDk0RU5UOXpwSEJtellXU28zdUpFQkJfblRSOU5qLXhIWHlub0hUUDJRcVJCOXJDTkJxY1QydHJSb2N6VktWUTRRMlVBTW81S3hsaTJyTEI4VFZQV3dBWUhPODFEdjJMb2JCWTZVMU1UU0ZvbXRHM2RVdE5mYnYzV3F30gHmAUFVX3lxTE9rODd5a1JQQVk2aFNSbWhfSG15MGc0dF9SQXVObWJvblVjY2tvVllvZmNUcjJkRUd3a2lhTkZ6WG55VjVmSEp5dk1Ka0p4ME5KdFF3dWFUZ1NMeVg1SnlQcU5idE9ZaVFfTDRwdjZxUmR0cjRMaEVnN3ZwVUZYTkU5cjd2eWRGVXJaSmExMWpMNlRxeGhSWTZCcnRPeUZyWEdPWFNEaUg4dE1Jdk9Dam10ZnhDakNNRkpGRmlLcjJ1MW9oOHUxUWlwTFN3NUVIdE5vQWNCOVhIOTJObFBBVVgzZWJDRm9n?oc=5",
+      "title": "Solar panel makers seek one-year extension for importing Chinese cells",
+      "summary": "Trending solar coverage from Business Standard — use this India topic for your own posts and SEO content.",
+      "source": "Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdzg3QmxIal9UVE81NEo1Rk5EYzZnV1VpWEE0NzB1UUNTZW1adkZuVVo1SjlHS2dzZEo2VXkyM2w5ZVR6M2JMdnJrTWZCbGMxc24xMFpKbVlLUXVMbld2U0podG9CclBTQzVPSHJzbFVJZXQyLVpIUnc5VE1GRVpZNFlWellqUmp3clo5Q2FyVGp2NndNWi1kM2VoV0FYSVp2aUx0S3QzdjU5dU1YQ2FSNHRzT1h2VnJKR2JRWVIzMGZERU44QzBYR2NMMXdsTGU4RjBScNIB2gFBVV95cUxQdVlUdHBXcDZmZlJCYjRSSUhBUFQxMG5HQU5GN19ycmJlN3pLMU9pRHE4SWhLNUVJS0JpemJyQ1pTQmRjLTFmRldYVl9mT3NPcnN5OVR6dlJzYUh5a0RqUzFVYzAyeFBkZm5DNU9WNVJERDlRMURDcExSTHVSdl84eFowS0o2bnpiQ3o3S09pcDRCUGxvY2J0V2NrblRGMDBhcDREa0ZBcDNWRFhyLUlvODFKXzRpaW1xd2djUHVfYXM5RUthQkJQcE01WHN4UEljYmdYc2FmNVVJdw?oc=5",
       "tags": [
-        "#solarcell",
+        "#solarpanel",
         "#solarIndia",
         "#solarenergy"
       ]
@@ -144,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "974K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "179K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "120K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "494K+"
+          "posts": "510K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +215,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "92K+"
+          "posts": "95K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarindia/"
@@ -230,11 +231,21 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     },
     {
+      "tag": "#solargrowth",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "35K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
+    },
+    {
       "tag": "#solarapplications",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "30K+"
+          "posts": "29K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarapplications/"
@@ -248,16 +259,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcell/"
-    },
-    {
-      "tag": "#solargrowth",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "34K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
     }
   ],
   "contentIdeas": [

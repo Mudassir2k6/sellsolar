@@ -822,6 +822,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const liveRates = activeLiveSheet || {};
     const batteriesList = Array.isArray(liveRates.batteryRates) ? liveRates.batteryRates : [];
     const cablesList = Array.isArray(liveRates.cableRates) ? liveRates.cableRates : [];
+    const structuresList = Array.isArray(liveRates.structureRates) ? liveRates.structureRates : [];
 
     // 1. Solar Panels
     const perWattRate = activePanelRatePerWatt;
@@ -933,37 +934,85 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const batteryUnitPrice = needsBattery ? (matchedBat?.rate || 213000) : 0;
     const batteryTotal = batteryUnitPrice * batteryQty;
 
-    // 4. Live AC & DC Cable Rates from daily sheet (realistic AC + DC lengths for residential runs)
+    // 4. Live AC & DC Cable Rates from daily sheet (5 Meter base run at actual per-meter rate)
     const acCable = cablesList.find((c) =>
       targetKw >= 8
         ? /6\s*mm/i.test(c.model || '') && /\bAC\b/i.test(`${c.model || ''} ${c.type || ''}`)
         : /4\s*mm/i.test(c.model || '') && /\bAC\b/i.test(`${c.model || ''} ${c.type || ''}`)
     );
     const acCoilRate = Number(acCable?.rate);
-    const acWireUnit = acCoilRate > 5000 ? Math.round(acCoilRate / 295) : targetKw >= 8 ? 105 : 70; // 90m coil ≈ 295ft
+    const acWireUnit =
+      Number.isFinite(acCoilRate) && acCoilRate > 0
+        ? acCoilRate > 5000
+          ? Math.round(acCoilRate / 90)
+          : Math.round(acCoilRate)
+        : targetKw >= 8
+          ? 328
+          : 217;
     const acWireLabel =
       targetKw >= 8
-        ? 'AC Wire 6mm Pure Copper (Est. run — verified at survey)'
-        : 'AC Wire 4mm Pure Copper (Est. run — verified at survey)';
-    const acWireQty = Math.max(75, Math.round(targetKw * 18));
+        ? 'AC Wire 6mm Pure Copper (Base 5m — extra as per site)'
+        : 'AC Wire 4mm Pure Copper (Base 5m — extra as per site)';
+    const acWireQty = 5;
     const acWireTotal = acWireQty * acWireUnit;
 
     const dcCable = cablesList.find((c) =>
       /6\s*mm/i.test(c.model || '') && /xlp|dc|fast|jukai|pakistan/i.test(`${c.brand || ''} ${c.model || ''} ${c.type || ''}`)
     );
-    const dcRawRate = Number(dcCable?.rate) || 360;
-    const dcPerMeter = dcRawRate > 5000 ? dcRawRate / 90 : dcRawRate;
-    const dcWireUnit = Math.round(dcPerMeter * 0.9144); // per Yard
-    const dcWireQty = Math.max(40, Math.round(targetKw * 12));
+    const dcRawRate = Number(dcCable?.rate);
+    const dcWireUnit =
+      Number.isFinite(dcRawRate) && dcRawRate > 0
+        ? dcRawRate > 5000
+          ? Math.round(dcRawRate / 90)
+          : Math.round(dcRawRate)
+        : 370;
+    const dcWireQty = 5;
     const dcWireTotal = dcWireQty * dcWireUnit;
 
-    // 5. Turnkey Structure, Protection DB, Earthing, Consumables, Logistics & Installation
-    const structureCost = Math.max(24000, Math.round(panelQty * 6500));
+    // 5. Turnkey Structure (from live structureRates), Protection DB, Earthing, Consumables, Logistics & Installation
+    const findStructureRate = (regex, fallback) => {
+      const match = structuresList.find((s) => regex.test(`${s.brand || ''} ${s.model || ''} ${s.type || ''}`));
+      const r = Number(match?.rate);
+      return Number.isFinite(r) && r > 0 ? r : fallback;
+    };
+    const l2StdRate = findStructureRate(/14-gauge l2 solar mounting frame(?!.*700w)/i, 4000);
+    const l2HeavyRate = findStructureRate(/14-gauge l2.*700w/i, 5500);
+    const l3Rate = findStructureRate(/14-gauge l3 solar mounting frame/i, 7000);
+    const endClampRate = findStructureRate(/\bend clamp\b(?!.*75mm)/i, 140);
+    const midClampRate = findStructureRate(/\bmid clamp\b(?!.*75mm)/i, 170);
+    const rawlboltRate = findStructureRate(/rawlbolts m10\b(?!.*power)/i, 65);
+    const nutBoltRate = findStructureRate(/nut \+ bolt \+ 2 x washers/i, 23);
+    const epoxyRate = findStructureRate(/magic epoxy/i, 1700);
+
+    let l2Count = 0;
+    let l3Count = 0;
+    let frameCost = 0;
+    let frameLabel = '';
+    if (panelWattage >= 680) {
+      l2Count = Math.ceil(panelQty / 2);
+      frameCost = l2Count * l2HeavyRate;
+      frameLabel = `${l2Count}× 14G L2 (700W+)`;
+    } else {
+      l3Count = panelQty >= 3 && panelQty % 2 === 1 ? 1 : 0;
+      l2Count = Math.ceil((panelQty - l3Count * 3) / 2);
+      frameCost = l2Count * l2StdRate + l3Count * l3Rate;
+      frameLabel = [l2Count ? `${l2Count}× 14G L2` : '', l3Count ? `${l3Count}× 14G L3` : '']
+        .filter(Boolean)
+        .join(' + ');
+    }
+    const totalStands = Math.max(1, l2Count + l3Count);
+    const hardwareCost =
+      totalStands * 6 * rawlboltRate +
+      panelQty * 4 * nutBoltRate +
+      Math.max(4, totalStands * 2) * endClampRate +
+      Math.max(2, panelQty) * midClampRate +
+      Math.max(1, Math.ceil(totalStands / 6)) * epoxyRate;
+    const structureCost = frameCost + hardwareCost;
+
     const dbCost = Math.round(targetKw * 4200);
     const consumablesCost = Math.round(targetKw * 2000);
     const earthingCost = targetKw >= 10 ? 35000 : 25000;
-    const transportCost = targetKw >= 10 ? 5000 : 3000;
-    const installCost = Math.round(targetKw * 3000);
+    const installCost = Math.max(25000, Math.round(targetKw * 2500));
 
     const lineItems = [
       {
@@ -993,7 +1042,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         : []),
       {
         product: 'Mounting Structure',
-        description: 'Base Plates, C-Channel, SS Nut, Mid & End Clamps, Rawl Bolts & Civil Work',
+        description: `14-Gauge GI Structure (${frameLabel}, Clamps, Rawlbolts M10 & Epoxy)`,
         qty: '1',
         unitPrice: structureCost,
         total: structureCost,
@@ -1022,23 +1071,24 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       {
         product: 'AC Wire',
         description: acWireLabel,
-        qty: `${acWireQty} Ft`,
+        qty: `${acWireQty} M`,
         unitPrice: acWireUnit,
         total: acWireTotal,
       },
       {
         product: 'DC Wire',
-        description: 'DC Cable 6mm CU/XLPE Tin Coated Rated 1000-1500V',
-        qty: `${dcWireQty} Yd`,
+        description: 'DC Cable 6mm CU/XLPE Tin Coated Rated 1000-1500V (Base 5m — extra as per site)',
+        qty: `${dcWireQty} M`,
         unitPrice: dcWireUnit,
         total: dcWireTotal,
       },
       {
         product: 'Transportation',
-        description: 'Equipment Delivery & Handling',
+        description: 'Equipment Delivery & Handling (Site Distance Based)',
         qty: '1',
-        unitPrice: transportCost,
-        total: transportCost,
+        unitPrice: null,
+        total: null,
+        displayPrice: 'As per actual',
       },
       {
         product: 'Installation',
@@ -1097,7 +1147,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     if (calculations.recommendedKw <= 0) return '';
     const panelTitle = selectedPanelOption?.displayTitle || `${panelWattage}W N-Type TOPCon`;
     const bomLines = liveBom.lineItems
-      .map((it, idx) => `${idx + 1}. ${it.product} (${it.qty}): ${formatPrice(it.total)}`)
+      .map((it, idx) => `${idx + 1}. ${it.product} (${it.qty}): ${it.displayPrice ? it.displayPrice : formatPrice(it.total)}`)
       .join('\n');
     return `☀️ *SellSolar.pk - Preliminary Solar Cost Estimate* ☀️
 ------------------------------------------------
@@ -2633,7 +2683,7 @@ https://sellsolar.pk/calculator`;
                               <div className="text-[10px] text-gray-300/80 line-clamp-1">{row.description}</div>
                             </div>
                             <div className="font-extrabold text-white shrink-0">
-                              Rs. {Math.round(row.total).toLocaleString()}
+                              {row.displayPrice ? row.displayPrice : `Rs. ${Math.round(row.total).toLocaleString()}`}
                             </div>
                           </div>
                         ))}
@@ -2867,8 +2917,12 @@ https://sellsolar.pk/calculator`;
                   <td className="border border-gray-300 px-2 py-1 font-bold">{row.product}</td>
                   <td className="border border-gray-300 px-2 py-1">{row.description}</td>
                   <td className="border border-gray-300 px-2 py-1 text-center">{row.qty}</td>
-                  <td className="border border-gray-300 px-2 py-1 text-right">{Math.round(row.unitPrice).toLocaleString()}</td>
-                  <td className="border border-gray-300 px-2 py-1 text-right font-bold">{Math.round(row.total).toLocaleString()}</td>
+                  <td className="border border-gray-300 px-2 py-1 text-right">
+                    {row.displayPrice ? row.displayPrice : Math.round(row.unitPrice).toLocaleString()}
+                  </td>
+                  <td className="border border-gray-300 px-2 py-1 text-right font-bold">
+                    {row.displayPrice ? row.displayPrice : Math.round(row.total).toLocaleString()}
+                  </td>
                 </tr>
               ))}
             </tbody>

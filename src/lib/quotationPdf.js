@@ -370,11 +370,13 @@ export async function downloadQuotationPdf(quote) {
       doc.text(descLines, margin + cols[0].w + cols[1].w + 6, textY);
       const qtyX = margin + cols[0].w + cols[1].w + cols[2].w + cols[3].w / 2;
       doc.text(safeAsciiText(item.qty), qtyX, textY, { align: 'center' });
+      const unitStr = item.displayPrice ? safeAsciiText(item.displayPrice) : fmtRs(item.unitPrice);
+      const totStr = item.displayPrice ? safeAsciiText(item.displayPrice) : fmtRs(item.total);
       const unitX = margin + cols[0].w + cols[1].w + cols[2].w + cols[3].w + cols[4].w - 6;
-      doc.text(fmtRs(item.unitPrice), unitX, textY, { align: 'right' });
+      doc.text(unitStr, unitX, textY, { align: 'right' });
       doc.setFont('helvetica', 'bold');
       const totX = margin + innerW - 6;
-      doc.text(fmtRs(item.total), totX, textY, { align: 'right' });
+      doc.text(totStr, totX, textY, { align: 'right' });
 
       y += rowH;
     });

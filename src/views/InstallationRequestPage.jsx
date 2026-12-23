@@ -115,7 +115,7 @@ export default function InstallationRequestPage({ onBack, onNavigate, hasOuterNa
       if (parsed.customerAddress) setAddress((prev) => prev || parsed.customerAddress);
 
       const bomSummaryLines = Array.isArray(parsed.lineItems)
-        ? parsed.lineItems.map((it, idx) => `${idx + 1}. ${it.product} (${it.qty}): ${formatPrice(it.total)}`).join('\n')
+        ? parsed.lineItems.map((it, idx) => `${idx + 1}. ${it.product} (${it.qty}): ${it.displayPrice ? it.displayPrice : formatPrice(it.total)}`).join('\n')
         : '';
       const prefillNotes = [
         `Calculator Quote: ${parsed.systemKw} kW ${String(parsed.systemType || '').toUpperCase()}`,

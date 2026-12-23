@@ -105,11 +105,20 @@ import {
   isInboxMessageUnread,
 } from '../services/inboxService';
 import { getAnalyticsSummary, resetAllAnalyticsToZero } from '../services/analyticsService';
-import { fetchAdminQuotationDownloads, QUOTATION_DOWNLOAD_EVENT } from '../lib/quotationTracking';
+import {
+  fetchAdminQuotationDownloads,
+  QUOTATION_DOWNLOAD_EVENT,
+  QUOTATION_DOWNLOADS_KEY,
+  QUOTATION_SEEN_MAP_KEY,
+  isQuotationUnread,
+  markAllQuotationsAsSeen,
+  getQuotationKey,
+} from '../lib/quotationTracking';
 import { formatPrice, CATEGORIES } from '../lib/constants';
 import AdminDailyRatesModule from './AdminDailyRatesModule';
 import AdminDealersModule from './AdminDealersModule';
 import AdminInstallationsModule from './AdminInstallationsModule';
+import AdminQuotationsModule from './AdminQuotationsModule';
 import AdminDrillDownModal from './AdminDrillDownModal';
 import EditSolarAdModal from './EditSolarAdModal';
 import AdminAdvertisementSettings from './AdminAdvertisementSettings';
@@ -1006,16 +1015,108 @@ export default function AdminSuperDashboard({
   // Analytics summary with live event listener
   const [analyticsTick, setAnalyticsTick] = useState(0);
   const [quotationDownloads, setQuotationDownloads] = useState([]);
+  const knownQuoteKeysRef = useRef(null);
+
+  const loadQuotes = useCallback(async () => {
+    if (!effectiveIsAdmin) {
+      setQuotationDownloads([]);
+      return [];
+    }
+    try {
+      const res = await fetchAdminQuotationDownloads();
+      const items = Array.isArray(res?.items) ? res.items : [];
+      setQuotationDownloads(items);
+
+      if (knownQuoteKeysRef.current === null) {
+        knownQuoteKeysRef.current = new Set(items.map((it) => getQuotationKey(it)).filter(Boolean));
+        return items;
+      }
+
+      const newlyArrived = items.filter((it) => {
+        const k = getQuotationKey(it);
+        return k && !knownQuoteKeysRef.current.has(k) && isQuotationUnread(it);
+      });
+      items.forEach((it) => {
+        const k = getQuotationKey(it);
+        if (k) knownQuoteKeysRef.current.add(k);
+      });
+
+      if (newlyArrived.length > 0 && effectiveIsAdmin) {
+        const latest = newlyArrived[0];
+        showToast({
+          title: `New Solar Quotation (${latest.system_kw || '?'} kW)`,
+          message: `${latest.customer_name || 'Customer'} (${latest.customer_phone || 'No phone'}) — ${latest.city || 'Pakistan'} · ${formatPrice(latest.total_amount || 0)}`,
+          type: 'info',
+        });
+      }
+      return items;
+    } catch {
+      return [];
+    }
+  }, [effectiveIsAdmin, showToast]);
+
+  const unreadQuotationsCount = useMemo(
+    () => quotationDownloads.filter((q) => isQuotationUnread(q)).length,
+    [quotationDownloads]
+  );
+
+  const latestUnreadQuote = useMemo(
+    () => quotationDownloads.find((q) => isQuotationUnread(q)) || quotationDownloads[0] || null,
+    [quotationDownloads]
+  );
+
   useEffect(() => {
-    const loadQuotes = () => {
-      fetchAdminQuotationDownloads().then((res) => {
-        if (Array.isArray(res?.items)) setQuotationDownloads(res.items);
-      }).catch(() => {});
-    };
     loadQuotes();
+    if (typeof window === 'undefined') return undefined;
+
+    const handleStorageSync = (e) => {
+      if (!e.key || e.key === QUOTATION_DOWNLOADS_KEY || e.key === QUOTATION_SEEN_MAP_KEY) {
+        loadQuotes();
+      }
+    };
     window.addEventListener(QUOTATION_DOWNLOAD_EVENT, loadQuotes);
-    return () => window.removeEventListener(QUOTATION_DOWNLOAD_EVENT, loadQuotes);
-  }, []);
+    window.addEventListener('sellsolar_inbox_updated', loadQuotes);
+    window.addEventListener('storage', handleStorageSync);
+
+    const pollTimer = setInterval(loadQuotes, 20000);
+
+    let realtimeChannel = null;
+    if (effectiveIsAdmin && isSupabaseConfigured() && supabase) {
+      try {
+        realtimeChannel = supabase
+          .channel('admin-quotation-alerts')
+          .on(
+            'postgres_changes',
+            { event: 'INSERT', schema: 'public', table: 'quotation_downloads' },
+            () => loadQuotes()
+          )
+          .on(
+            'postgres_changes',
+            { event: 'INSERT', schema: 'public', table: 'enquiries' },
+            (payload) => {
+              if (!payload?.new?.category || payload.new.category === 'Solar Quotation') {
+                loadQuotes();
+              }
+            }
+          )
+          .subscribe();
+      } catch {
+        /* realtime optional fallback */
+      }
+    }
+
+    return () => {
+      window.removeEventListener(QUOTATION_DOWNLOAD_EVENT, loadQuotes);
+      window.removeEventListener('sellsolar_inbox_updated', loadQuotes);
+      window.removeEventListener('storage', handleStorageSync);
+      clearInterval(pollTimer);
+      if (realtimeChannel && supabase) {
+        try {
+          supabase.removeChannel(realtimeChannel);
+        } catch {}
+      }
+    };
+  }, [loadQuotes, effectiveIsAdmin]);
   useEffect(() => {
     const handleAnalyticsUpdate = () => {
       setAnalyticsTick((prev) => prev + 1);
@@ -2972,6 +3073,27 @@ export default function AdminSuperDashboard({
             </button>
           </div>
 
+          {effectiveIsAdmin && (
+            <button
+              type="button"
+              onClick={() => selectTab('quotations')}
+              className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-colors shrink-0 cursor-pointer ${
+                unreadQuotationsCount > 0
+                  ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300'
+                  : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100'
+              }`}
+              title="Customer Quotation Alerts"
+            >
+              <Bell className={`h-3.5 w-3.5 ${unreadQuotationsCount > 0 ? 'animate-bounce text-red-600 dark:text-red-400' : ''}`} />
+              <span className="hidden xl:inline">Quotes</span>
+              {unreadQuotationsCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-red-600 text-white">
+                  {unreadQuotationsCount}
+                </span>
+              )}
+            </button>
+          )}
+
           <ThemeRadioToggle className="shrink-0" />
 
           {onPostAd && (
@@ -3248,6 +3370,23 @@ export default function AdminSuperDashboard({
               {pendingLeadsCount > 0 && (
                 <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-red-600 text-white animate-pulse">
                   {pendingLeadsCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => selectTab('quotations')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors flex items-center gap-1.5 ${
+                activeTab === 'quotations'
+                  ? 'bg-red-600 text-white shadow-xs'
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
+              }`}
+            >
+              <span>Quotations</span>
+              {unreadQuotationsCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-red-600 text-white animate-pulse ring-1 ring-white/50">
+                  {unreadQuotationsCount}
                 </span>
               )}
             </button>
@@ -3606,6 +3745,34 @@ export default function AdminSuperDashboard({
               </button>
             )}
 
+            {/* TAB 10: CUSTOMER QUOTATIONS & LIVE ALERTS */}
+            {effectiveIsAdmin && (
+              <button
+                type="button"
+                onClick={() => selectTab('quotations')}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeTab === 'quotations'
+                    ? 'bg-red-600 text-white shadow-sm font-black'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <FileText className={`h-4 w-4 ${activeTab === 'quotations' ? 'text-white' : 'text-amber-500'}`} />
+                  <span>Customer Quotations</span>
+                </div>
+                {unreadQuotationsCount > 0 ? (
+                  <span className="flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-black rounded-full bg-red-600 text-white shadow-xs animate-pulse ring-1 ring-white/50">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" />
+                    {unreadQuotationsCount} New
+                  </span>
+                ) : (
+                  <span className={`text-[10px] font-mono ${activeTab === 'quotations' ? 'text-red-100' : 'text-gray-400'}`}>
+                    {quotationDownloads.length}
+                  </span>
+                )}
+              </button>
+            )}
+
             {/* SUPER ADMIN & ADMIN ROLES TABS */}
             {effectiveIsAdmin && (
               <>
@@ -3737,6 +3904,61 @@ export default function AdminSuperDashboard({
 
         {/* Content Area */}
         <main className="flex-1 min-w-0 p-3 sm:p-6 lg:p-8 overflow-y-auto">
+          {effectiveIsAdmin && unreadQuotationsCount > 0 && (
+            <div className="mb-5 p-3.5 sm:p-4 rounded-2xl border-2 border-red-400/80 dark:border-red-700 bg-gradient-to-r from-red-50 via-amber-50/80 to-white dark:from-red-950/60 dark:via-amber-950/30 dark:to-gray-900 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-xs animate-pulse">
+                  <Bell className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-black uppercase tracking-wider text-red-700 dark:text-red-300">
+                      New Solar Quotation Alert ({unreadQuotationsCount} Unseen)
+                    </span>
+                    {latestUnreadQuote?.quotation_ref && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/90 dark:bg-gray-800 border border-red-200 dark:border-red-800 text-gray-800 dark:text-gray-200">
+                        {latestUnreadQuote.quotation_ref}
+                      </span>
+                    )}
+                  </div>
+                  {latestUnreadQuote && (
+                    <p className="text-xs text-gray-800 dark:text-gray-200 mt-1">
+                      <strong>{latestUnreadQuote.customer_name || 'Customer'}</strong>
+                      {latestUnreadQuote.customer_phone ? ` (${latestUnreadQuote.customer_phone})` : ''} took a{' '}
+                      <strong className="text-amber-700 dark:text-amber-400">
+                        {latestUnreadQuote.system_kw} kW {String(latestUnreadQuote.system_type || '').toUpperCase()}
+                      </strong>{' '}
+                      quotation in <strong>{latestUnreadQuote.city || 'Pakistan'}</strong> (
+                      <strong className="text-emerald-700 dark:text-emerald-400">
+                        {formatPrice(latestUnreadQuote.total_amount || 0)}
+                      </strong>
+                      ).
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                <button
+                  type="button"
+                  onClick={() => selectTab('quotations')}
+                  className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-black shadow-xs cursor-pointer"
+                >
+                  Open Quotations →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    markAllQuotationsAsSeen(quotationDownloads);
+                    loadQuotes();
+                  }}
+                  className="px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-xs font-bold cursor-pointer"
+                >
+                  Mark Seen
+                </button>
+              </div>
+            </div>
+          )}
+
           <TabErrorBoundary activeTab={activeTab} onReset={() => selectTab('dashboard')}>
           {/* TAB 1: DASHBOARD / OVERVIEW */}
           {activeTab === 'dashboard' && (
@@ -3851,9 +4073,47 @@ export default function AdminSuperDashboard({
               </div>
 
               {/* KPI Cards: Platform KPIs (if Super Admin/Admin) or Personal KPIs (if Dealer/Customer) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-3 sm:gap-4">
                 {effectiveIsAdmin ? (
                   <>
+                    {/* Customer Quotations Alert KPI Card */}
+                    <button
+                      type="button"
+                      onClick={() => selectTab('quotations')}
+                      className={`p-4 rounded-2xl border-2 shadow-xs hover:shadow-md transition-all cursor-pointer group text-left relative overflow-hidden ${
+                        unreadQuotationsCount > 0
+                          ? 'bg-red-50/90 dark:bg-red-950/50 border-red-500/80 dark:border-red-500/60'
+                          : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <p className="text-[11px] font-black text-red-900 dark:text-red-200 uppercase tracking-wider flex items-center gap-1.5">
+                          <span>Quotations</span>
+                          {unreadQuotationsCount > 0 && (
+                            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+                          )}
+                        </p>
+                        <FileText className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                      </div>
+                      <div className="flex items-baseline justify-between mt-1">
+                        <p className="text-2xl font-black text-gray-900 dark:text-white">
+                          {quotationDownloads.length}
+                        </p>
+                        {unreadQuotationsCount > 0 ? (
+                          <span className="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-red-600 text-white animate-pulse">
+                            {unreadQuotationsCount} New
+                          </span>
+                        ) : (
+                          <span className="text-[9px] font-bold text-amber-700 dark:text-amber-400">
+                            Saved
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[10px] text-amber-700 dark:text-amber-300 font-bold flex items-center gap-0.5 mt-1">
+                        Customer Alerts →
+                      </span>
+                    </button>
+
                     {/* Synchronized Turnkey Installation Leads KPI Card (Highlighted - Real Data) */}
                     <button
                       type="button"
@@ -8179,6 +8439,15 @@ export default function AdminSuperDashboard({
           {/* TAB 9: TURNKEY SOLAR INSTALLATION LEADS */}
           {activeTab === 'installation-leads' && effectiveIsAdmin && (
             <AdminInstallationsModule />
+          )}
+
+          {/* TAB 10: CUSTOMER SOLAR QUOTATIONS & LIVE ALERTS */}
+          {activeTab === 'quotations' && effectiveIsAdmin && (
+            <AdminQuotationsModule
+              quotations={quotationDownloads}
+              onRefresh={loadQuotes}
+              onShowToast={showToast}
+            />
           )}
 
           {/* TAB: MY SOLAR ADS & PLATFORM EQUIPMENT */}

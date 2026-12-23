@@ -1279,6 +1279,31 @@ https://sellsolar.pk/calculator`;
     setQuoteModalOpen(true);
   };
 
+  const trackQuotationInteraction = async (channel, overrides = {}) => {
+    if (calculations.recommendedKw <= 0) return null;
+    const panelSummary = `${calculations.numberOfPanels}x ${selectedPanelOption?.displayTitle || `${panelWattage}W`} (${calculations.totalPanelCapacityActualKw} kW)`;
+    const batterySummary = systemType === 'ongrid' ? 'None (Net Metering Only)' : liveBom.matchedBatterySummary;
+    const cleanName = String(overrides.customerName || quoteName || resolvedAccountName || 'Website Visitor').trim();
+    const cleanPhone = String(overrides.customerPhone || quotePhone || targetWhatsAppPhone || resolvedAccountPhone || '').trim();
+    const cleanAddress = String(overrides.customerAddress || quoteAddress || resolvedAccountAddress || '').trim();
+
+    return recordQuotationDownload({
+      customerName: cleanName || 'Website Visitor',
+      customerPhone: cleanPhone,
+      customerAddress: cleanAddress,
+      city: activeCityObj?.name || selectedCity,
+      systemKw: Math.max(1, Number(calculations.recommendedKw) || 5),
+      systemType,
+      panelSummary,
+      inverterTitle: liveBom.matchedInverterTitle,
+      batterySummary,
+      totalAmount: liveBom.finalTotal,
+      quotationRef: overrides.quotationRef || `SS-${Date.now().toString().slice(-6)}`,
+      channel,
+      bomItems: liveBom.lineItems,
+    });
+  };
+
   // Send full calculated quote + itemized BOM directly to Turnkey Installation Request form
   const handleSendToInstallTeam = () => {
     if (!onNavigate) return;
@@ -1306,6 +1331,7 @@ https://sellsolar.pk/calculator`;
     } catch {
       /* ignore sessionStorage errors */
     }
+    trackQuotationInteraction('Install Team Request').catch(() => {});
     setQuoteModalOpen(false);
     onNavigate('install');
   };
@@ -1402,13 +1428,10 @@ https://sellsolar.pk/calculator`;
         discount: liveBom.discount,
       });
 
-      await recordQuotationDownload({
+      await trackQuotationInteraction('PDF Download', {
         customerName: cleanName,
         customerPhone: cleanPhone,
-        city: activeCityObj?.name || selectedCity,
-        systemKw: targetKw,
-        systemType,
-        totalAmount: liveBom.finalTotal,
+        customerAddress: cleanAddress || resolvedAccountAddress,
         quotationRef: ref,
       });
 
@@ -1425,6 +1448,7 @@ https://sellsolar.pk/calculator`;
   };
 
   const handlePrint = () => {
+    trackQuotationInteraction('Print / PDF').catch(() => {});
     if (typeof window !== 'undefined' && typeof window.print === 'function') {
       window.print();
     }
@@ -2844,6 +2868,7 @@ https://sellsolar.pk/calculator`;
                         href={openWhatsAppPickerHref}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => { trackQuotationInteraction('WhatsApp Share').catch(() => {}); }}
                         className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-3 text-xs font-extrabold text-white shadow-sm shadow-emerald-600/20 transition-all"
                       >
                         <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
@@ -3182,7 +3207,12 @@ https://sellsolar.pk/calculator`;
                   href={customWhatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => setQuoteModalOpen(false)}
+                  onClick={() => {
+                    trackQuotationInteraction('WhatsApp Quotation', {
+                      customerPhone: normalizedTargetWa.length >= 11 ? targetWhatsAppPhone.trim() : undefined,
+                    }).catch(() => {});
+                    setQuoteModalOpen(false);
+                  }}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
@@ -3197,7 +3227,10 @@ https://sellsolar.pk/calculator`;
                     href={sellSolarWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => setQuoteModalOpen(false)}
+                    onClick={() => {
+                      trackQuotationInteraction('SellSolar WhatsApp Desk').catch(() => {});
+                      setQuoteModalOpen(false);
+                    }}
                     className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />

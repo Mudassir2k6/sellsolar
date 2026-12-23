@@ -36,6 +36,13 @@ import {
   getInboxMessages,
 } from './services/inboxService';
 import { getStoredInstallationRequests } from './lib/installation';
+import {
+  fetchAdminQuotationDownloads,
+  isQuotationUnread,
+  QUOTATION_DOWNLOAD_EVENT,
+  QUOTATION_DOWNLOADS_KEY,
+  QUOTATION_SEEN_MAP_KEY,
+} from './lib/quotationTracking';
 import { MARKET_SUMMARY, getActiveDailyRates } from './data/todayPricesData';
 import {
   ArrowLeft,
@@ -388,6 +395,38 @@ function Xy({
     return () =>
       window.removeEventListener('sellsolar_installation_updated', updateLeads);
   }, []);
+
+  const [unreadQuotationsCount, setUnreadQuotationsCount] = useState(0);
+  useEffect(() => {
+    if (!isUserAdmin) {
+      setUnreadQuotationsCount(0);
+      return;
+    }
+    const updateQuotes = () => {
+      fetchAdminQuotationDownloads()
+        .then((res) => {
+          const items = Array.isArray(res?.items) ? res.items : [];
+          setUnreadQuotationsCount(items.filter((q) => isQuotationUnread(q)).length);
+        })
+        .catch(() => {});
+    };
+    const handleStorage = (ev) => {
+      if (!ev.key || ev.key === QUOTATION_DOWNLOADS_KEY || ev.key === QUOTATION_SEEN_MAP_KEY) {
+        updateQuotes();
+      }
+    };
+    updateQuotes();
+    window.addEventListener(QUOTATION_DOWNLOAD_EVENT, updateQuotes);
+    window.addEventListener('sellsolar_inbox_updated', updateQuotes);
+    window.addEventListener('storage', handleStorage);
+    const pollId = setInterval(updateQuotes, 25000);
+    return () => {
+      window.removeEventListener(QUOTATION_DOWNLOAD_EVENT, updateQuotes);
+      window.removeEventListener('sellsolar_inbox_updated', updateQuotes);
+      window.removeEventListener('storage', handleStorage);
+      clearInterval(pollId);
+    };
+  }, [isUserAdmin]);
 
   const h = (j) => {
     t(j);
@@ -866,6 +905,14 @@ function Xy({
                                   title: displayUserName,
                                   children: shortUserName,
                                 }),
+                                isUserAdmin &&
+                                  (unreadQuotationsCount > 0 || pendingLeadsCount > 0) &&
+                                  jsx('span', {
+                                    className:
+                                      'px-1.5 py-0.2 rounded-full text-[10px] font-black bg-red-600 text-white animate-pulse',
+                                    title: 'Unseen Admin Alerts',
+                                    children: unreadQuotationsCount + pendingLeadsCount,
+                                  }),
                                 jsx(ChevronDown, {
                                   className: 'h-4 w-4 text-gray-400 shrink-0',
                                 }),
@@ -926,11 +973,23 @@ function Xy({
                                             : '📊 My Dashboard',
                                         ],
                                       }),
-                                      pendingLeadsCount > 0 && isUserAdmin &&
-                                        jsx('span', {
-                                          className:
-                                            'flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white animate-pulse',
-                                          children: `${pendingLeadsCount} Leads`,
+                                      isUserAdmin &&
+                                        jsxs('div', {
+                                          className: 'flex items-center gap-1',
+                                          children: [
+                                            unreadQuotationsCount > 0 &&
+                                              jsx('span', {
+                                                className:
+                                                  'px-1.5 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white animate-pulse',
+                                                children: `${unreadQuotationsCount} Quotes`,
+                                              }),
+                                            pendingLeadsCount > 0 &&
+                                              jsx('span', {
+                                                className:
+                                                  'flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-600 text-white animate-pulse',
+                                                children: `${pendingLeadsCount} Leads`,
+                                              }),
+                                          ],
                                         }),
                                     ],
                                   }),
@@ -1577,8 +1636,20 @@ function Xy({
                                           }),
                                         ],
                                       }),
-                                      jsx(ChevronRight, {
-                                        className: 'h-4 w-4 text-gray-400',
+                                      jsxs('div', {
+                                        className: 'flex items-center gap-1.5',
+                                        children: [
+                                          isUserAdmin &&
+                                            unreadQuotationsCount > 0 &&
+                                            jsx('span', {
+                                              className:
+                                                'px-1.5 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white animate-pulse',
+                                              children: `${unreadQuotationsCount} Quotes`,
+                                            }),
+                                          jsx(ChevronRight, {
+                                            className: 'h-4 w-4 text-gray-400',
+                                          }),
+                                        ],
                                       }),
                                     ],
                                   }),

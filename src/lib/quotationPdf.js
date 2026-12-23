@@ -419,10 +419,21 @@ export async function downloadQuotationPdf(quote) {
   const totBoxX = pageW - margin - totBoxW;
   const termsW = totBoxX - margin - 14;
 
-  // Left: Estimate Terms, Warranty & Disclaimer (replaces delivery-challan serial numbers)
+  // Left: Estimate Terms, Warranty & Disclaimer
+  const termsRaw = [
+    `• Validity: Estimate valid for 7 days (until ${validUntilLabel}) subject to stock & USD/PKR rate.`,
+    '• Warranty: Tier-1 PV panels (12-yr product / 25-yr linear); Inverter/Battery per brand policy.',
+    '• Payment Terms: Standard turnkey schedule (equipment advance, delivery, & commissioning balance).',
+    '• Disclaimer: This is a preliminary cost estimate only and does not constitute a firm offer. The final cable and structure scope will be confirmed after a physical site survey.',
+  ];
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.4);
+  const wrappedTermsLines = termsRaw.flatMap((line) => doc.splitTextToSize(line, termsW - 16));
+  const termsBoxH = Math.max(84, 24 + wrappedTermsLines.length * 10.5 + 8);
+
   doc.setDrawColor(229, 231, 235);
   doc.setFillColor(249, 250, 251);
-  doc.rect(margin, y, termsW, 84, 'FD');
+  doc.rect(margin, y, termsW, termsBoxH, 'FD');
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
@@ -432,17 +443,10 @@ export async function downloadQuotationPdf(quote) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.4);
   doc.setTextColor(75, 85, 99);
-  const termsLines = [
-    `• Validity: Estimate valid for 7 days (until ${validUntilLabel}) subject to stock & USD/PKR rate.`,
-    '• Warranty: Tier-1 PV panels (12-yr product / 25-yr linear); Inverter/Battery per brand policy.',
-    '• Payment Terms: Standard turnkey schedule (equipment advance, delivery, & commissioning balance).',
-    '• Disclaimer: Preliminary cost estimate only — not a firm contract offer. Exact wiring, structure',
-    '  & net-metering charges are finalized after physical rooftop site survey.',
-  ];
   let ty = y + 25;
-  termsLines.forEach((line) => {
+  wrappedTermsLines.forEach((line) => {
     doc.text(line, margin + 8, ty);
-    ty += 11;
+    ty += 10.5;
   });
 
   // Right: Totals box

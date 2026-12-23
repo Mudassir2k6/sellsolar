@@ -1009,9 +1009,86 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       Math.max(1, Math.ceil(totalStands / 6)) * epoxyRate;
     const structureCost = frameCost + hardwareCost;
 
-    const dbCost = Math.round(targetKw * 4200);
-    const consumablesCost = Math.round(targetKw * 2000);
-    const earthingCost = targetKw >= 10 ? 35000 : 25000;
+    const accessoriesList = Array.isArray(liveRates.accessoriesRates) ? liveRates.accessoriesRates : [];
+    const findAccessoryRate = (regex, fallback) => {
+      const match = accessoriesList.find((a) => regex.test(`${a.brand || ''} ${a.model || ''} ${a.type || ''}`));
+      const r = Number(match?.rate);
+      return Number.isFinite(r) && r > 0 ? r : fallback;
+    };
+
+    // 5. Protection DB (from live Chint / Tomzen / DB rates)
+    const isThreePhaseSystem = Boolean(matchedInvObj?.isThreePhase) || (targetKw > 5 && systemType !== 'ongrid');
+    const stringCount = Math.min(3, Math.max(1, Math.ceil(targetKw / 5.5)));
+    const dbBoxRate = isThreePhaseSystem
+      ? findAccessoryRate(/db 18 way/i, 2800)
+      : targetKw >= 4
+        ? findAccessoryRate(/db 14 way/i, 2200)
+        : findAccessoryRate(/db 11 way/i, 1600);
+    const dcBreakerRate = findAccessoryRate(/chint.*dc breaker 2p 32a/i, 2700);
+    const dcBatBreakerRate = needsBattery ? findAccessoryRate(/dc 2p 125a/i, 2000) : 0;
+    const acMainBreakerRate = isThreePhaseSystem
+      ? findAccessoryRate(/chint.*ac breaker 4p 63a/i, 2600)
+      : findAccessoryRate(/chint.*ac breaker 2p 63a/i, 1300);
+    const acLoadBreakerRate = isThreePhaseSystem
+      ? findAccessoryRate(/tomzen.*ac 4p 63a/i, 1700)
+      : findAccessoryRate(/tomzen.*ac 2p 63a/i, 1000);
+    const vaProtectorRate = isThreePhaseSystem
+      ? findAccessoryRate(/vol\/amp protector 4p/i, 5500)
+      : findAccessoryRate(/vol\/amp protector 2p/i, 2000);
+    const changeoverRate = isThreePhaseSystem
+      ? findAccessoryRate(/tomzn breaker c\/o 4p|opas breaker c\/o 4p/i, 2500)
+      : findAccessoryRate(/mts 2p\+2p/i, 2400);
+    const dcSpdRate = findAccessoryRate(/chint dc surge protective/i, 3950);
+    const acSpdRate = isThreePhaseSystem
+      ? findAccessoryRate(/chint.*ac spd 4p/i, 12500)
+      : findAccessoryRate(/tomzen.*ac spd 2p/i, 2000);
+
+    const dbCost =
+      dbBoxRate +
+      stringCount * dcBreakerRate +
+      dcBatBreakerRate +
+      acMainBreakerRate +
+      acLoadBreakerRate +
+      vaProtectorRate +
+      changeoverRate +
+      stringCount * dcSpdRate +
+      acSpdRate;
+
+    // 6. Consumables (from live Accufit PVC conduit, MC4, PV fuses, cable ties, fire breaker)
+    const mc4Rate = findAccessoryRate(/mc4 connector/i, 120);
+    const dcFuseRate = findAccessoryRate(/dc fuse 20a/i, 900);
+    const pvc1InchRate = findAccessoryRate(/pvc pipes accufit 1 inch/i, 350);
+    const pvc34InchRate = findAccessoryRate(/pvc pipes accufit 3\/4 inch/i, 260);
+    const cableTie10Rate = findAccessoryRate(/cable tie 10/i, 300);
+    const cableTie12Rate = findAccessoryRate(/cable tie 12/i, 350);
+    const fireBreakerRate = findAccessoryRate(/fire breaker/i, 700);
+    const mc4Pairs = Math.max(2, Math.ceil(panelQty / 3));
+    const pvc1Lengths = Math.max(3, Math.ceil(targetKw * 1.2));
+    const pvc34Lengths = Math.max(2, Math.ceil(targetKw * 0.8));
+    const tiePacks = Math.max(1, Math.ceil(targetKw / 5));
+    const hardwareAllowance = Math.max(1500, Math.round(targetKw * 550)); // bends, glands, lugs, duct/tray hardware
+    const consumablesCost =
+      mc4Pairs * mc4Rate +
+      stringCount * dcFuseRate +
+      pvc1Lengths * pvc1InchRate +
+      pvc34Lengths * pvc34InchRate +
+      tiePacks * (cableTie10Rate + cableTie12Rate) +
+      fireBreakerRate +
+      hardwareAllowance;
+
+    // 7. Earthing & Lightning Protection (from live Copper Rod, Bentonite Kit, Lightning Arrestor, Earthing Wire)
+    const earthRodRate =
+      targetKw >= 10
+        ? findAccessoryRate(/pure copper earthing rod 10ft/i, 18500)
+        : findAccessoryRate(/copper rod 4ft/i, 5100);
+    const lightningArrestorRate = findAccessoryRate(/lighte?ning arrester|lightning arrestor/i, 4200);
+    const earthWireRollRate =
+      targetKw >= 15
+        ? findAccessoryRate(/earthing 4mm dc roll/i, 17000)
+        : findAccessoryRate(/earthing 2\.5mm dc roll/i, 10500);
+    const earthClampRate = findStructureRate(/\bclamp\b(?!.*end|.*mid|.*75mm)/i, 200);
+    const earthingCost = earthRodRate + lightningArrestorRate + earthWireRollRate + earthClampRate * 2;
+
     const installCost = Math.max(25000, Math.round(targetKw * 2500));
 
     const lineItems = [
@@ -1165,7 +1242,7 @@ ${bomLines}
 💡 *Est. Monthly Savings:* ${formatPrice(calculations.monthlyBillSavedPk)} (~${calculations.systemMonthlyGenUnits} u/mo × Rs ${safeTariff})
 ⏱️ *Est. Payback Period:* ~${calculations.paybackYears} Years
 ------------------------------------------------
-_Valid 7 days. Preliminary estimate subject to rooftop site survey._
+_Valid 7 days. Disclaimer: This is a preliminary cost estimate only and does not constitute a firm offer. The final cable and structure scope will be confirmed after a physical site survey._
 https://sellsolar.pk/calculator`;
   }, [
     activeCityObj,
@@ -2933,7 +3010,7 @@ https://sellsolar.pk/calculator`;
               <div className="font-bold text-gray-900">Estimate Terms &amp; Disclaimer</div>
               <div>• Validity: 7 days from issue date subject to live USD/PKR &amp; stock availability.</div>
               <div>• Warranty: Tier-1 Panels (12-yr product / 25-yr output); Inverter &amp; Battery per OEM warranty.</div>
-              <div>• Disclaimer: Preliminary cost estimate only — not a firm offer; final cable &amp; structure scope verified at physical survey.</div>
+              <div>• Disclaimer: This is a preliminary cost estimate only and does not constitute a firm offer. The final cable and structure scope will be confirmed after a physical site survey.</div>
             </div>
             <div className="w-60 border border-gray-300 text-xs">
               <div className="flex justify-between px-3 py-1.5 border-b border-gray-300">

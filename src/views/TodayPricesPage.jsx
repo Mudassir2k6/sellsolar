@@ -344,8 +344,17 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
   const [activeHintIndex, setActiveHintIndex] = useState(-1);
   const searchContainerRef = useRef(null);
 
-  // Keep keystrokes instant across all three search inputs via deferred filtering
-  const deferredGlobalSearch = useDeferredValue(globalSearch);
+  // Daily sheet search live suggestion dropdown state
+  const [sheetHintsOpen, setSheetHintsOpen] = useState(false);
+  const [sheetActiveHintIndex, setSheetActiveHintIndex] = useState(-1);
+  const sheetSearchContainerRef = useRef(null);
+
+  // Catalog search live suggestion dropdown state
+  const [catalogHintsOpen, setCatalogHintsOpen] = useState(false);
+  const [catalogActiveHintIndex, setCatalogActiveHintIndex] = useState(-1);
+  const catalogSearchContainerRef = useRef(null);
+
+  // Keep keystrokes instant across heavy table/catalog filtering
   const deferredSheetSearchQuery = useDeferredValue(sheetSearchQuery);
   const deferredCatalogSearchQuery = useDeferredValue(searchQuery);
 
@@ -354,10 +363,18 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target)) {
         setSearchHintsOpen(false);
       }
+      if (sheetSearchContainerRef.current && !sheetSearchContainerRef.current.contains(e.target)) {
+        setSheetHintsOpen(false);
+      }
+      if (catalogSearchContainerRef.current && !catalogSearchContainerRef.current.contains(e.target)) {
+        setCatalogHintsOpen(false);
+      }
     };
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSearchHintsOpen(false);
+        setSheetHintsOpen(false);
+        setCatalogHintsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -385,6 +402,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     setCatalogCurrentPage(1);
     setSearchHintsOpen(false);
     setActiveHintIndex(-1);
+    setSheetHintsOpen(false);
+    setSheetActiveHintIndex(-1);
+    setCatalogHintsOpen(false);
+    setCatalogActiveHintIndex(-1);
 
     if (directItem) {
       setSelectedDirectRate(directItem);
@@ -414,6 +435,10 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     setSelectedDirectRate(null);
     setSearchHintsOpen(false);
     setActiveHintIndex(-1);
+    setSheetHintsOpen(false);
+    setSheetActiveHintIndex(-1);
+    setCatalogHintsOpen(false);
+    setCatalogActiveHintIndex(-1);
   };
 
   const handleSelectHint = (item) => {
@@ -446,6 +471,27 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     } else if (e.key === 'Escape') {
       setSearchHintsOpen(false);
     }
+  };
+
+  const handleSelectSheetHint = (item) => {
+    const searchTerm = item.model || item.fullName || `${item.brand} ${item.model}`;
+    if (item.source === 'catalog') {
+      setSheetHintsOpen(false);
+      setSheetActiveHintIndex(-1);
+      setSelectedDirectRate(item);
+      openItemInCatalog(item.category, item.brand, item.model);
+      return;
+    }
+    setSheetSearchQuery(searchTerm);
+    setSheetFilterStatus('all');
+    if (sheetCategory !== 'all' && item.category && sheetCategory !== item.category) {
+      setSheetCategory('all');
+      setSelectedCategory('all');
+    }
+    setSelectedDirectRate(item);
+    setSheetCurrentPage(1);
+    setSheetHintsOpen(false);
+    setSheetActiveHintIndex(-1);
   };
 
   const jumpToResults = (tab) => {
@@ -506,6 +552,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         entry.type,
         entry.unit,
         entry.badge,
+        entry.rate != null ? String(entry.rate) : '',
+        entry.formattedRate,
         entry.note,
         entry.searchKeywords,
       ]);
@@ -802,17 +850,17 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     return scored.map((entry) => entry.item);
   }, [allRateItemsPool, deferredSheetSearchQuery]);
 
-  // Autocomplete hints filtered & relevance-ranked from pre-indexed pool
+  // Autocomplete hints filtered & relevance-ranked instantly on keystrokes
   const searchHints = useMemo(() => {
-    const prepared = prepareRateSearchQuery(deferredGlobalSearch);
+    const prepared = prepareRateSearchQuery(globalSearch);
     if (prepared.empty) {
       return allRateItemsPool
         .filter((item) =>
-          ['645w', '585w', '625w', 'knox', 'nitrox', 'narada', 'power tank', 'fast'].some((k) =>
+          ['jinko', 'x 20', '645w', '585w', '625w', 'knox', 'nitrox', 'narada', 'power tank', 'fast'].some((k) =>
             item._exactIdx.spaced.includes(k)
           )
         )
-        .slice(0, 8);
+        .slice(0, 10);
     }
     const scored = [];
     for (let i = 0; i < allRateItemsPool.length; i += 1) {
@@ -820,12 +868,71 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
       if (!matchesCompiledRateSearch(item._searchIdx, prepared)) continue;
       scored.push({
         item,
-        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet'),
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet') + (item.source === 'sheet' ? 8 : 0),
       });
     }
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 12).map((entry) => entry.item);
-  }, [allRateItemsPool, deferredGlobalSearch]);
+  }, [allRateItemsPool, globalSearch]);
+
+  // Daily sheet live search suggestions (instant, zero deferred lag)
+  const sheetSearchHints = useMemo(() => {
+    const prepared = prepareRateSearchQuery(sheetSearchQuery);
+    const sheetPool = allRateItemsPool.filter((item) => item.source === 'sheet');
+    if (prepared.empty) {
+      const scoped =
+        sheetCategory !== 'all'
+          ? sheetPool.filter((item) => item.category === sheetCategory)
+          : sheetPool.filter((item) =>
+              ['jinko', 'x 20', '645w', '585w', 'dyness', 'growatt', 'knox', 'narada', 'power tank', 'fast'].some((k) =>
+                item._exactIdx.spaced.includes(k)
+              )
+            );
+      return (scoped.length > 0 ? scoped : sheetPool).slice(0, 8);
+    }
+    const scored = [];
+    for (let i = 0; i < allRateItemsPool.length; i += 1) {
+      const item = allRateItemsPool[i];
+      if (!matchesCompiledRateSearch(item._searchIdx, prepared)) continue;
+      const categoryBonus = sheetCategory !== 'all' && item.category === sheetCategory ? 12 : 0;
+      const sheetBonus = item.source === 'sheet' ? 14 : 0;
+      scored.push({
+        item,
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, prepared, item.source === 'sheet') + categoryBonus + sheetBonus,
+      });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 10).map((entry) => entry.item);
+  }, [allRateItemsPool, sheetSearchQuery, sheetCategory]);
+
+  const handleSheetSearchKeyDown = (e) => {
+    if (!sheetHintsOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      setSheetHintsOpen(true);
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (sheetSearchHints.length > 0) {
+        setSheetActiveHintIndex((prev) => (prev < sheetSearchHints.length - 1 ? prev + 1 : 0));
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (sheetSearchHints.length > 0) {
+        setSheetActiveHintIndex((prev) => (prev > 0 ? prev - 1 : sheetSearchHints.length - 1));
+      }
+    } else if (e.key === 'Enter') {
+      if (sheetHintsOpen && sheetActiveHintIndex >= 0 && sheetSearchHints[sheetActiveHintIndex]) {
+        e.preventDefault();
+        handleSelectSheetHint(sheetSearchHints[sheetActiveHintIndex]);
+      } else {
+        setSheetHintsOpen(false);
+        setSheetActiveHintIndex(-1);
+      }
+    } else if (e.key === 'Escape') {
+      setSheetHintsOpen(false);
+      setSheetActiveHintIndex(-1);
+    }
+  };
 
   // Calculator state removed — full calculator lives at /calculator
 
@@ -940,6 +1047,22 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
     }));
   }, [ratesVersion]);
 
+  const catalogSearchHints = useMemo(() => {
+    const pq = prepareRateSearchQuery(searchQuery);
+    if (pq.empty) {
+      return syncedCatalog.filter((item) => item.popular).slice(0, 8);
+    }
+    return syncedCatalog
+      .filter((item) => matchesCompiledRateSearch(item._searchIdx, pq))
+      .map((item) => ({
+        item,
+        score: scoreRateSearchMatch(item._exactIdx, item._searchIdx, pq, Boolean(item.popular)),
+      }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((entry) => entry.item);
+  }, [syncedCatalog, searchQuery]);
+
   // Filtered & Sorted items (sub-millisecond filtering over pre-indexed catalog)
   const filteredItems = useMemo(() => {
     const prepared = prepareRateSearchQuery(deferredCatalogSearchQuery);
@@ -993,6 +1116,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           i.type,
           i.capacity,
           i.badge,
+          i.rate != null ? String(i.rate) : '',
+          i.priceDisplay,
           i.note,
           i.warranty,
           getCategorySearchKeywords(cat),
@@ -1214,7 +1339,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                     <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-400" />
                     <input
                       id="prices-global-search"
-                      type="search"
+                      type="text"
                       value={globalSearch}
                       onChange={(e) => {
                         setGlobalSearch(e.target.value);
@@ -1223,7 +1348,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       }}
                       onFocus={() => setSearchHintsOpen(true)}
                       onKeyDown={handleSearchKeyDown}
-                      placeholder="Search any item: Longi 645, Power Tank, ESS, Dyness, Knox..."
+                      placeholder="Search any item: Jinko X-20 645, Longi 645, Power Tank, Dyness, Knox..."
                       autoComplete="off"
                       className="w-full rounded-xl border border-white/20 bg-white/10 py-3 pl-10 pr-24 text-sm text-white placeholder-gray-300 backdrop-blur-md transition-all focus:border-amber-400 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400/40 shadow-inner"
                     />
@@ -1490,7 +1615,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 ) : !selectedDirectRate ? (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span className="text-gray-400">Popular:</span>
-                    {['Longi', 'Jinko', 'Canadian', 'ESS', 'Power Tank', 'Dyness', 'Itel', 'Hybrid', 'Lithium'].map((term) => (
+                    {['Jinko X-20', 'Longi', 'Canadian', 'ESS', 'Power Tank', 'Dyness', 'Itel', 'Hybrid', 'Lithium'].map((term) => (
                       <button
                         key={term}
                         type="button"
@@ -2213,56 +2338,193 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           {/* Collapsible Sheet Table */}
           {showDailySheetDetail && (
             <div>
-              {/* Sheet Quick Filter and Search Bar */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 mb-3">
-                <div className="relative flex-1 max-w-sm">
-                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="text"
-                    value={sheetSearchQuery}
-                    onChange={(e) => {
-                      setSheetSearchQuery(e.target.value);
-                      setSheetCurrentPage(1);
-                    }}
-                    placeholder={
-                      sheetCategory === 'panel'
-                        ? 'Filter panels (e.g. Canadian, Jinko, 645W, Astro...)'
-                        : sheetCategory === 'inverter'
-                        ? 'Filter inverters (e.g. Nitrox, 6kW, Knox, Huawei, Fronus...)'
-                        : sheetCategory === 'battery'
-                        ? 'Filter batteries (e.g. Narada, LiFePO4, Phoenix, TX2500...)'
-                        : sheetCategory === 'ess'
-                        ? 'Filter ESS & Storage (e.g. Power Tank, Power Rover, Energy Storage, Itel, GoodWe, Solis...)'
-                        : sheetCategory === 'cables_wiring'
-                        ? 'Filter cables (e.g. Fast, Pakistan, MCI, Jukai, Newage, 4mm, 6mm...)'
-                        : sheetCategory === 'solar_accessories'
-                        ? 'Filter accessories (e.g. Chint, CNC, Tomzen, DB 14 Way, OPAS, MC4...)'
-                        : sheetCategory === 'complete_system'
-                        ? 'Filter systems (e.g. 5kW, 10kW Net Metering, Commercial...)'
-                        : sheetCategory === 'structure_accessories'
-                        ? 'Filter structures (e.g. L2 14G, C-Channel, Girder, Clamp, Rawlbolt, Earthing...)'
-                        : 'Search across all solar rates (brand, model, spec...)'
-                    }
-                    className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/80 pl-8 pr-8 py-1.5 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-                  />
-                  {sheetSearchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSheetSearchQuery('');
-                        setSelectedDirectRate(null);
+              {/* Sheet Quick Search Bar (Full Spacious Width) & Filter Chips */}
+              <div className="flex flex-col gap-2.5 mb-3.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div ref={sheetSearchContainerRef} className="relative w-full sm:flex-1 sm:max-w-lg z-30">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-500 dark:text-amber-400" />
+                    <input
+                      id="sheet-rate-search"
+                      type="text"
+                      value={sheetSearchQuery}
+                      onChange={(e) => {
+                        setSheetSearchQuery(e.target.value);
                         setSheetCurrentPage(1);
+                        setSheetHintsOpen(true);
+                        setSheetActiveHintIndex(-1);
                       }}
-                      aria-label="Clear sheet filter"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-0.5 cursor-pointer"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  )}
+                      onFocus={() => setSheetHintsOpen(true)}
+                      onKeyDown={handleSheetSearchKeyDown}
+                      autoComplete="off"
+                      aria-label="Search daily solar equipment rates"
+                      aria-expanded={sheetHintsOpen}
+                      placeholder={
+                        sheetCategory === 'panel'
+                          ? 'Search panels (e.g. Jinko X-20 645, Canadian, Longi, Astro...)'
+                          : sheetCategory === 'inverter'
+                          ? 'Search inverters (e.g. Nitrox, 6kW, Knox, Growatt, Solis...)'
+                          : sheetCategory === 'battery'
+                          ? 'Search batteries (e.g. Dyness, Narada, LiFePO4, Daewoo...)'
+                          : sheetCategory === 'ess'
+                          ? 'Search ESS & Storage (e.g. Power Tank, GoodWe, Solis, Itel...)'
+                          : sheetCategory === 'cables_wiring'
+                          ? 'Search cables (e.g. Fast, Pakistan, MCI, Newage, 4mm, 6mm...)'
+                          : sheetCategory === 'solar_accessories'
+                          ? 'Search accessories (e.g. Chint, CNC, Tomzen, SPD, DB Box...)'
+                          : sheetCategory === 'complete_system'
+                          ? 'Search systems (e.g. 5kW, 10kW Net Metering, Zapher...)'
+                          : sheetCategory === 'structure_accessories'
+                          ? 'Search structures (e.g. L2 14G, C-Channel, Girder, Clamp...)'
+                          : 'Search brand, model, wattage or rate (e.g. Jinko 645, X-20, Dyness, 6kW)...'
+                      }
+                      className="w-full min-w-0 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800/90 pl-9 pr-20 py-2.5 text-xs sm:text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 shadow-2xs transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                    />
+                    {sheetSearchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSheetSearchQuery('');
+                          setSelectedDirectRate(null);
+                          setSheetCurrentPage(1);
+                          setSheetActiveHintIndex(-1);
+                        }}
+                        aria-label="Clear sheet filter"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-2 py-1 text-[11px] font-bold text-gray-700 dark:text-gray-200 transition-colors cursor-pointer"
+                      >
+                        <X className="h-3 w-3" />
+                        <span>Clear</span>
+                      </button>
+                    )}
+
+                    {/* Instant Sheet Search Suggestions Dropdown */}
+                    {sheetHintsOpen && (
+                      <div
+                        role="listbox"
+                        aria-label="Solar rate search suggestions"
+                        className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl border border-gray-200 dark:border-amber-500/40 bg-white dark:bg-slate-900 shadow-2xl p-2 text-slate-900 dark:text-slate-100 max-h-[340px] overflow-y-auto ring-1 ring-black/5 dark:ring-white/10"
+                      >
+                        <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-gray-50 dark:bg-slate-800/90 border border-gray-200/80 dark:border-slate-700 text-[11px] font-bold">
+                          <span className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 truncate">
+                            <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                            {sheetSearchQuery.trim()
+                              ? `Suggestions for "${sheetSearchQuery.trim()}" (${sheetSearchHints.length})`
+                              : 'Quick Rate Suggestions (Click to select)'}
+                          </span>
+                          <span className="text-[10px] text-gray-500 dark:text-gray-400 font-semibold shrink-0 hidden sm:inline">
+                            ↑↓ Navigate &bull; Enter
+                          </span>
+                        </div>
+
+                        {sheetSearchHints.length === 0 ? (
+                          <div className="p-4 text-center text-xs text-gray-600 dark:text-gray-300">
+                            No rate found for "{sheetSearchQuery.trim()}". Try "Jinko X-20", "645W", "Longi", "Dyness", or "6kW".
+                          </div>
+                        ) : (
+                          <div className="divide-y divide-gray-100 dark:divide-slate-800 mt-1">
+                            {sheetSearchHints.map((item, idx) => (
+                              <button
+                                key={item.id || idx}
+                                type="button"
+                                role="option"
+                                aria-selected={sheetActiveHintIndex === idx}
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  handleSelectSheetHint(item);
+                                }}
+                                className={`w-full flex items-center justify-between gap-2 p-2.5 rounded-xl transition-all text-left cursor-pointer group ${
+                                  sheetActiveHintIndex === idx
+                                    ? 'bg-amber-50 dark:bg-amber-950/50 ring-1 ring-amber-400'
+                                    : 'hover:bg-gray-50 dark:hover:bg-slate-800/80'
+                                }`}
+                              >
+                                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                  <span
+                                    className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider border ${
+                                      item.category === 'panel'
+                                        ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30'
+                                        : item.category === 'inverter'
+                                        ? 'bg-blue-100 text-blue-900 border-blue-300 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30'
+                                        : item.category === 'battery'
+                                        ? 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30'
+                                        : item.category === 'cables_wiring'
+                                        ? 'bg-orange-100 text-orange-900 border-orange-300 dark:bg-orange-500/20 dark:text-orange-300 dark:border-orange-500/30'
+                                        : 'bg-violet-100 text-violet-900 border-violet-300 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-500/30'
+                                    }`}
+                                  >
+                                    {item.categoryLabel}
+                                  </span>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 truncate">
+                                      {item.fullName}
+                                    </div>
+                                    <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate flex items-center gap-1.5">
+                                      <span className="font-medium text-gray-700 dark:text-gray-300">{item.brand}</span>
+                                      {item.badge && (
+                                        <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                                          &bull; {item.badge}
+                                        </span>
+                                      )}
+                                      {item.unit && (
+                                        <span className="hidden sm:inline">&bull; {item.unit}</span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="shrink-0 text-right pl-2">
+                                  <div className="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-300 font-mono">
+                                    {item.formattedRate}
+                                  </div>
+                                  {item.change !== undefined && item.change !== 0 ? (
+                                    <div
+                                      className={`text-[10px] font-bold ${
+                                        item.change < 0
+                                          ? 'text-emerald-600 dark:text-emerald-400'
+                                          : 'text-rose-600 dark:text-rose-400'
+                                      }`}
+                                    >
+                                      {item.change < 0
+                                        ? `↓ -Rs ${Math.abs(item.change)}`
+                                        : `↑ +Rs ${item.change}`}
+                                    </div>
+                                  ) : (
+                                    <div className="text-[10px] font-semibold text-gray-400 dark:text-gray-500">
+                                      Select &rarr;
+                                    </div>
+                                  )}
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Live Match Counter + Quick Reset */}
+                  <div className="flex items-center justify-between sm:justify-end gap-2 text-[11px] font-semibold text-gray-600 dark:text-gray-300 shrink-0">
+                    <span className="rounded-lg bg-gray-100 dark:bg-gray-800 px-2.5 py-1.5 border border-gray-200/80 dark:border-gray-700">
+                      <span className="font-extrabold text-gray-900 dark:text-white">{displayedSheetRates.length}</span> matching rates
+                    </span>
+                    {(sheetSearchQuery.trim() || sheetFilterStatus !== 'all') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSheetSearchQuery('');
+                          setSheetFilterStatus('all');
+                          setSelectedDirectRate(null);
+                          setSheetCurrentPage(1);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        Reset
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Dynamic Filter Chips per Category */}
-                <div className="flex items-center gap-1.5 overflow-x-auto text-[11px] pb-1 sm:pb-0 scrollbar-hide">
+                <div className="flex items-center gap-1.5 overflow-x-auto text-[11px] pb-1 scrollbar-hide w-full min-w-0">
                   {sheetCategory === 'panel' ? (
                     [
                       { id: 'all', label: 'All Panels' },
@@ -2555,8 +2817,27 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               {sheetMobileView === 'cards' && (
                 <div className="md:hidden space-y-2.5 mb-3">
                   {displayedSheetRates.length === 0 ? (
-                    <div className="p-6 text-center text-gray-500 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 text-xs">
-                      No matching items found in daily {sheetCategory === 'all' ? 'solar' : sheetCategory} rate sheet.
+                    <div className="p-6 text-center text-gray-500 dark:text-gray-400 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 text-xs space-y-2.5">
+                      <div>
+                        No matching items found in daily {sheetCategory === 'all' ? 'solar' : sheetCategory.replace(/_/g, ' ')} rate sheet.
+                      </div>
+                      {(sheetSearchQuery.trim() || sheetFilterStatus !== 'all' || sheetCategory !== 'all') && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSheetSearchQuery('');
+                            setSheetFilterStatus('all');
+                            setSheetCategory('all');
+                            setSelectedCategory('all');
+                            setSelectedDirectRate(null);
+                            setSheetCurrentPage(1);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition-colors cursor-pointer"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          Show All Solar Rates
+                        </button>
+                      )}
                     </div>
                   ) : (
                     paginatedSheetRates.map((item, idx) => {
@@ -3113,8 +3394,27 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <tbody className="divide-y divide-gray-100 dark:divide-gray-800 font-medium">
                     {displayedSheetRates.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
-                          No matching items found in daily {sheetCategory === 'all' ? 'solar' : sheetCategory} rate sheet.
+                        <td colSpan={7} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400 space-y-2.5">
+                          <div>
+                            No matching items found in daily {sheetCategory === 'all' ? 'solar' : sheetCategory.replace(/_/g, ' ')} rate sheet.
+                          </div>
+                          {(sheetSearchQuery.trim() || sheetFilterStatus !== 'all' || sheetCategory !== 'all') && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSheetSearchQuery('');
+                                setSheetFilterStatus('all');
+                                setSheetCategory('all');
+                                setSelectedCategory('all');
+                                setSelectedDirectRate(null);
+                                setSheetCurrentPage(1);
+                              }}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition-colors cursor-pointer"
+                            >
+                              <RotateCcw className="h-3.5 w-3.5" />
+                              Show All Solar Rates
+                            </button>
+                          )}
                         </td>
                       </tr>
                     ) : (
@@ -3688,18 +3988,47 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         {/* Filter controls & Search */}
         <div id="catalog-results" className="rounded-2xl bg-white dark:bg-gray-900 p-4 sm:p-5 shadow-sm ring-1 ring-gray-200/70 dark:ring-gray-800 mb-8 scroll-mt-36 sm:scroll-mt-40 lg:scroll-mt-44">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            {/* Search Input */}
-            <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            {/* Search Input with Live Suggestions */}
+            <div ref={catalogSearchContainerRef} className="relative flex-1 z-30">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setCatalogCurrentPage(1);
+                  setCatalogHintsOpen(true);
+                  setCatalogActiveHintIndex(-1);
                 }}
-                placeholder="Search brand, model (e.g. Longi Hi-MO 7, 6kW Hybrid, Narada 100Ah, 585W)..."
-                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-10 pr-14 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors focus:border-primary-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                onFocus={() => setCatalogHintsOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setCatalogHintsOpen(true);
+                    if (catalogSearchHints.length > 0) {
+                      setCatalogActiveHintIndex((prev) => (prev < catalogSearchHints.length - 1 ? prev + 1 : 0));
+                    }
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (catalogSearchHints.length > 0) {
+                      setCatalogActiveHintIndex((prev) => (prev > 0 ? prev - 1 : catalogSearchHints.length - 1));
+                    }
+                  } else if (e.key === 'Enter' && catalogHintsOpen && catalogActiveHintIndex >= 0 && catalogSearchHints[catalogActiveHintIndex]) {
+                    e.preventDefault();
+                    const picked = catalogSearchHints[catalogActiveHintIndex];
+                    setSearchQuery(picked.model || `${picked.brand} ${picked.model}`);
+                    setSelectedCategory('all');
+                    setSelectedBrand('');
+                    setCatalogCurrentPage(1);
+                    setCatalogHintsOpen(false);
+                    setCatalogActiveHintIndex(-1);
+                  } else if (e.key === 'Escape') {
+                    setCatalogHintsOpen(false);
+                  }
+                }}
+                autoComplete="off"
+                placeholder="Search brand, model (e.g. Jinko X-20 645W, Longi Hi-MO 7, 6kW Hybrid, Narada)..."
+                className="w-full min-w-0 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-10 pr-16 text-xs sm:text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors focus:border-primary-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {searchQuery && (
                 <button
@@ -3707,11 +4036,61 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   onClick={() => {
                     setSearchQuery('');
                     setCatalogCurrentPage(1);
+                    setCatalogActiveHintIndex(-1);
                   }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
                 >
                   Clear
                 </button>
+              )}
+
+              {catalogHintsOpen && (
+                <div className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow-2xl p-2 max-h-[320px] overflow-y-auto">
+                  <div className="px-2.5 py-1.5 rounded-lg bg-gray-50 dark:bg-slate-800 text-[11px] font-bold text-amber-700 dark:text-amber-300 flex items-center justify-between">
+                    <span>{!searchQuery.trim() ? 'Popular Equipment Suggestions' : `Catalog Matches (${catalogSearchHints.length})`}</span>
+                    <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Click to filter</span>
+                  </div>
+                  {catalogSearchHints.length === 0 ? (
+                    <div className="p-3 text-center text-xs text-gray-500 dark:text-gray-400">
+                      No catalog items matching "{searchQuery.trim()}".
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-gray-100 dark:divide-slate-800 mt-1">
+                      {catalogSearchHints.map((item, idx) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            setSearchQuery(item.model || `${item.brand} ${item.model}`);
+                            setSelectedCategory('all');
+                            setSelectedBrand('');
+                            setCatalogCurrentPage(1);
+                            setCatalogHintsOpen(false);
+                            setCatalogActiveHintIndex(-1);
+                          }}
+                          className={`w-full flex items-center justify-between gap-2 p-2 rounded-xl text-left transition-colors cursor-pointer ${
+                            catalogActiveHintIndex === idx
+                              ? 'bg-amber-50 dark:bg-amber-950/50 ring-1 ring-amber-400'
+                              : 'hover:bg-gray-50 dark:hover:bg-slate-800/80'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white truncate">
+                              {item.brand} {item.model}
+                            </div>
+                            <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
+                              {item.type || item.capacity}
+                            </div>
+                          </div>
+                          <span className="text-xs font-extrabold text-amber-700 dark:text-amber-300 font-mono shrink-0">
+                            {item.pricePerWatt ? `Rs ${item.pricePerWatt}/W` : item.unitPriceMin ? `Rs ${formatPrice(item.unitPriceMin)}` : 'Benchmark'}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
 

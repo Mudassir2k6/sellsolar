@@ -1712,7 +1712,7 @@ ISLAMABAD_DAILY_SHEETS["23-Nov-2026"] = {
     {"brand": "Tomzen", "model": "Vol/Amp Protector 4P", "capacity": "4-Pole Three-Phase V/A Guard", "type": "3-Phase Voltage & Amp Protector", "rate": 5500, "prevRate": 5500, "change": 0, "status": "new", "badge": "4P 3-Phase Guard", "warranty": "2 Years Warranty"},
     {"brand": "Tomzen", "model": "MTS 1P+1P C/O", "capacity": "1P+1P Manual Transfer Switch", "type": "MTS Manual Changeover Switch", "rate": 1900, "prevRate": 1900, "change": 0, "status": "new", "badge": "MTS 1P+1P", "warranty": "Official Warranty"},
     {"brand": "Tomzen", "model": "MTS 2P+2P C/O", "capacity": "2P+2P Manual Transfer Switch", "type": "MTS Dual Manual Changeover Switch", "rate": 2400, "prevRate": 2400, "change": 0, "status": "new", "badge": "MTS 2P+2P", "warranty": "Official Warranty"},
-    {"brand": "Earthing", "model": "Copper Rod 4ft", "capacity": "4 Feet Pure Copper", "type": "Solar Earthing Grounding Rod", "rate": 5100, "prevRate": 5100, "change": 0, "status": "new", "badge": "4ft Copper Rod", "warranty": "Pure Copper Spec"},
+    {"brand": "Earthing", "model": "Copper Rod 4ft", "capacity": "4 Feet Pure Copper", "type": "Solar Earthing Grounding Rod", "rate": 5200, "prevRate": 5100, "change": 100, "status": "up", "badge": "4ft Copper Rod", "warranty": "Pure Copper Spec"},
     {"brand": "Earthing", "model": "Lightening Arrester", "capacity": "Rooftop Spike & Base", "type": "Solar Lightning Arrester Protection", "rate": 4200, "prevRate": 4200, "change": 0, "status": "new", "badge": "Lightning Guard", "warranty": "Surge Safety"},
     {"brand": "Protection DB", "model": "DB 8 WAY", "capacity": "8-Way Enclosure", "type": "Solar Distribution DB Box", "rate": 1200, "prevRate": 1200, "change": 0, "status": "new", "badge": "8 Way DB", "warranty": "Heavy Duty DB"},
     {"brand": "Protection DB", "model": "DB 11 Way", "capacity": "11-Way Enclosure", "type": "Solar Distribution DB Box", "rate": 1600, "prevRate": 1600, "change": 0, "status": "new", "badge": "11 Way DB", "warranty": "Heavy Duty DB"},
@@ -2989,7 +2989,173 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
   "structureRates": ISLAMABAD_DAILY_SHEETS["15-Dec-2026"].structureRates
 };
 
-export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["21-Dec-2026"];
+// 24-Dec-2026 Verified Live Rates (Panels + Structure & Girder + Complete 36-Item Structure Rate Sheet)
+ISLAMABAD_DAILY_SHEETS["24-Dec-2026"] = {
+  "sheetVersion": "24-Dec-2026-v2",
+  "publishedIso": "2026-12-24T12:00:00+05:00",
+  "date": "24-December-2026",
+  "label": "24-Dec-2026 (Ready Stock)",
+  "rates": (() => {
+    const mapped = ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].rates.map((item) => {
+      if (item.brand === "LONGi" && item.model === "Longi 645W BF") {
+        return { ...item, model: "Longi Himo X10 645W BF", capacity: "645W", type: "Hi-MO X10 N-Type | Bifacial", rate: 42.75, prevRate: 42.75, change: 0, status: "stable", badge: "Ready Stock" };
+      }
+      if (item.brand === "Astronergy" && item.model === "Astro 620W") {
+        return { ...item, model: "Astro N-Type BF 620W", capacity: "620W", type: "N-Type | Bifacial", rate: 37.50, prevRate: 37.00, change: 0.50, status: "up", badge: "Ready Stock" };
+      }
+      if (item.brand === "Astronergy" && item.model === "Astro 625W") {
+        return { ...item, rate: 37.25, prevRate: 37.00, change: 0.25, status: "up", badge: "Ready Stock" };
+      }
+      if (item.brand === "Astronergy" && item.model === "Astro 720W") {
+        return { ...item, model: "Astro N-Type BF 720W", capacity: "720W", type: "N-Type | Bifacial", rate: 38.75, prevRate: 38.50, change: 0.25, status: "up", badge: "Ready Stock" };
+      }
+      if (item.brand === "Jinko Solar" && item.model === "Jinko 645W") {
+        return { ...item, rate: 39.90, prevRate: 41.25, change: -1.35, status: "down", badge: "Ready Stock" };
+      }
+      if (item.brand === "Jinko Solar" && item.model === "Jinko X-20 645W BF") {
+        return { ...item, rate: 39.90, prevRate: 39.90, change: 0, status: "stable", badge: "A-Grade | Documented" };
+      }
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 590W") {
+        return { ...item, rate: 42.75, prevRate: 42.75, change: 0, status: "stable", badge: "Ready Stock" };
+      }
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 625W") {
+        return { ...item, rate: 41.00, prevRate: 41.00, change: 0, status: "stable", badge: "Ready Stock" };
+      }
+      if (item.brand === "Canadian Solar" && item.model === "Canadian 710W") {
+        return { ...item, rate: 41.25, prevRate: 41.50, change: -0.25, status: "down", badge: "Ready Stock" };
+      }
+      if (item.brand === "Inverex" && item.model === "Inverex Mustang 620W") {
+        return { ...item, rate: 42.00, prevRate: 42.00, change: 0, status: "stable", badge: "A-Grade w/ Docs" };
+      }
+      if (item.brand === "OSDA" && item.model === "Osda 585W") {
+        return { ...item, rate: 34.50, prevRate: 34.75, change: -0.25, status: "down", badge: "Ready Stock" };
+      }
+      if (item.brand === "OSDA" && item.model === "Osda 615W") {
+        return { ...item, rate: 34.50, prevRate: 34.75, change: -0.25, status: "down", badge: "Ready Stock" };
+      }
+      if (item.brand === "Trox" && item.model === "Trox 590W") {
+        return { ...item, rate: 34.50, prevRate: 34.50, change: 0, status: "stable", badge: "Ready Stock" };
+      }
+      if (item.brand === "LEFN" && item.model === "LEFN 630W") {
+        return { ...item, rate: 36.00, prevRate: 36.00, change: 0, status: "stable", badge: "Ready Stock" };
+      }
+      return {
+        ...item,
+        prevRate: item.rate != null ? item.rate : item.prevRate,
+        change: 0,
+        status: "stable"
+      };
+    });
+
+    return [
+      ...mapped,
+      { brand: "JA Solar", model: "JA N-Type BF 585W", capacity: "585W", type: "N-Type | Bifacial", rate: 38.50, prevRate: 38.50, change: 0, status: "new", badge: "Ready Stock" },
+      { brand: "JESKO", model: "JESKO N-Type BF 585W", capacity: "585W", type: "N-Type | Bifacial", rate: 35.75, prevRate: 35.75, change: 0, status: "new", badge: "Ready Stock" },
+      { brand: "JESKO", model: "JESKO HJT 740W", capacity: "740W", type: "HJT | Bifacial", rate: 36.50, prevRate: 36.50, change: 0, status: "new", badge: "HJT Ready Stock" },
+      { brand: "TCL", model: "TCL N-Type BF 615W", capacity: "615W", type: "N-Type | Bifacial", rate: 36.50, prevRate: 36.50, change: 0, status: "new", badge: "Ready Stock" },
+      { brand: "Astronergy", model: "Astro N-Type BF 590W", capacity: "590W", type: "N-Type | Bifacial", rate: 38.00, prevRate: 38.00, change: 0, status: "new", badge: "Ready Stock" }
+    ];
+  })(),
+  "inverterRates": [
+    ...ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].inverterRates.map((item) => ({
+      ...item,
+      prevRate: item.rate != null ? item.rate : item.prevRate,
+      change: 0,
+      status: "stable"
+    })),
+    { brand: "Sofar", model: "Sofar 6KW Single Phase Hybrid Inverter", capacity: "6.0 kW (Single Phase)", type: "Hybrid Single Phase Inverter", rate: 195000, prevRate: 195000, change: 0, status: "new", badge: "Sofar 1P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "Sofar", model: "Sofar 8KW Single Phase Hybrid Inverter", capacity: "8.0 kW (Single Phase)", type: "Hybrid Single Phase Inverter", rate: 275000, prevRate: 275000, change: 0, status: "new", badge: "Sofar 1P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "Sofar", model: "Sofar 10KW Single Phase Hybrid Inverter", capacity: "10.0 kW (Single Phase)", type: "Hybrid Single Phase Inverter", rate: 350000, prevRate: 350000, change: 0, status: "new", badge: "Sofar 1P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "Sofar", model: "Sofar 12KW Single Phase Hybrid Inverter", capacity: "12.0 kW (Single Phase)", type: "Hybrid Single Phase Inverter", rate: 390000, prevRate: 390000, change: 0, status: "new", badge: "Sofar 1P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "Sofar", model: "Sofar 12KW 3-Phase Hybrid Inverter", capacity: "12.0 kW (3-Phase)", type: "Hybrid 3-Phase Inverter", rate: 480000, prevRate: 480000, change: 0, status: "new", badge: "Sofar 3P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "Sofar", model: "Sofar 15KW 3-Phase Hybrid Inverter", capacity: "15.0 kW (3-Phase)", type: "Hybrid 3-Phase Inverter", rate: 550000, prevRate: 550000, change: 0, status: "new", badge: "Sofar 3P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "Sofar", model: "Sofar 20KW 3-Phase Hybrid Inverter", capacity: "20.0 kW (3-Phase)", type: "Hybrid 3-Phase Inverter", rate: 690000, prevRate: 690000, change: 0, status: "new", badge: "Sofar 3P Hybrid", warranty: "5 Years Official Warranty", popular: true },
+    { brand: "PAWA", model: "PAWA 4KW PRO PV5600 Hybrid Inverter", capacity: "4.0 kW (PV5600)", type: "Hybrid Single Phase PRO Inverter", rate: 102000, prevRate: 102000, change: 0, status: "new", badge: "PAWA PRO PV5600", warranty: "Official Warranty", popular: true }
+  ],
+  "batteryRates": [
+    ...ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].batteryRates.map((item) => ({
+      ...item,
+      prevRate: item.rate != null ? item.rate : item.prevRate,
+      change: 0,
+      status: "stable"
+    })),
+    { brand: "JESKO", model: "JESKO 5kWh Lithium Battery", capacity: "5kWh (5.12 kWh LiFePO4)", type: "LiFePO4 Lithium Battery", rate: 210000, prevRate: 210000, change: 0, status: "new", badge: "JESKO 5kWh", warranty: "Official Replacement Warranty", popular: true },
+    { brand: "JESKO", model: "JESKO 10kWh Lithium Battery", capacity: "10kWh (10.24 kWh LiFePO4)", type: "LiFePO4 Lithium Battery", rate: 420000, prevRate: 420000, change: 0, status: "new", badge: "JESKO 10kWh", warranty: "Official Replacement Warranty", popular: true },
+    { brand: "JESKO", model: "JESKO 16kWh Lithium Battery", capacity: "16kWh (16.0 kWh LiFePO4)", type: "LiFePO4 Lithium Battery", rate: 550000, prevRate: 550000, change: 0, status: "new", badge: "JESKO 16kWh", warranty: "Official Replacement Warranty", popular: true }
+  ],
+  "essRates": ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].essRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "cableRates": ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].cableRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].accessoriesRates.map((item) => {
+    if (item.brand === "Earthing" && /copper rod 4ft/i.test(item.model || "")) {
+      return { ...item, rate: 5200, prevRate: 5100, change: 100, status: "up" };
+    }
+    return {
+      ...item,
+      prevRate: item.rate != null ? item.rate : item.prevRate,
+      change: 0,
+      status: "stable"
+    };
+  }),
+  "systemRates": ISLAMABAD_DAILY_SHEETS["21-Dec-2026"].systemRates.map((item) => ({
+    ...item,
+    prevRate: item.rate != null ? item.rate : item.prevRate,
+    change: 0,
+    status: "stable"
+  })),
+  "structureRates": [
+    {"brand": "GI Frame", "model": "14-Gauge L2 Solar Mounting Frame", "capacity": "Standard Panels (14 SWG)", "type": "L2 Mounting Frame", "rate": 4000, "prevRate": 4000, "change": 0, "status": "stable", "badge": "14-Gauge L2", "warranty": "Hot-Dip Galvanized"},
+    {"brand": "GI Frame", "model": "14-Gauge L2 Solar Mounting Frame (700W)", "capacity": "700W High-Watt Panels (14 SWG)", "type": "L2 Heavy Mounting Frame", "rate": 5500, "prevRate": 5500, "change": 0, "status": "stable", "badge": "700W 14-Gauge L2", "warranty": "Heavy Duty"},
+    {"brand": "GI Frame", "model": "14-Gauge L3 Solar Mounting Frame", "capacity": "3 Panels / Wide Span (14 SWG)", "type": "L3 Mounting Frame", "rate": 7000, "prevRate": 7000, "change": 0, "status": "stable", "badge": "14-Gauge L3", "warranty": "Heavy Duty"},
+    {"brand": "Mughal Steel", "model": "Mughal Girder / Feet", "capacity": "Per Foot", "type": "Elevated Girder Beam", "rate": 435, "prevRate": 435, "change": 0, "status": "stable", "badge": "Elevated Structure", "warranty": "Structural Steel"},
+    {"brand": "GI Channel", "model": "C-Channel 15.5FT (16 SWG)", "capacity": "15.5 Feet (16 SWG)", "type": "Galvanized C-Channel", "rate": 2800, "prevRate": 2800, "change": 0, "status": "stable", "badge": "16 SWG • 15.5FT", "warranty": "Anti-Rust Coated"},
+    {"brand": "GI Channel", "model": "C-Channel 11.5FT (16 SWG)", "capacity": "11.5 Feet (16 SWG)", "type": "Galvanized C-Channel", "rate": 2300, "prevRate": 2300, "change": 0, "status": "stable", "badge": "16 SWG • 11.5FT", "warranty": "Anti-Rust Coated"},
+    {"brand": "GI Channel", "model": "C-Channel 15.5FT (14 SWG)", "capacity": "15.5 Feet (14 SWG)", "type": "Heavy Galvanized C-Channel", "rate": 3800, "prevRate": 3800, "change": 0, "status": "stable", "badge": "14 SWG • 15.5FT", "warranty": "Heavy Duty 14G"},
+    {"brand": "GI Channel", "model": "C-Channel 11.5FT (14 SWG)", "capacity": "11.5 Feet (14 SWG)", "type": "Heavy Galvanized C-Channel", "rate": 2800, "prevRate": 2800, "change": 0, "status": "stable", "badge": "14 SWG • 11.5FT", "warranty": "Heavy Duty 14G"},
+    {"brand": "Cutting Tools", "model": "Cutting Disk - 14\"", "capacity": "14-Inch Per Piece", "type": "Steel Fabrication Cutting Disc", "rate": 600, "prevRate": 600, "change": 0, "status": "stable", "badge": "14-Inch Disc", "warranty": "Fabrication Consumable"},
+    {"brand": "Cutting Tools", "model": "Cutting Milli Disk-5\"", "capacity": "5-Inch Per Piece", "type": "Angle Grinder Cutting Disc", "rate": 100, "prevRate": 100, "change": 0, "status": "stable", "badge": "5-Inch Disc", "warranty": "Fabrication Consumable"},
+    {"brand": "Cutting Tools", "model": "Cutting Milli Disk-4\"", "capacity": "4-Inch Per Piece", "type": "Angle Grinder Cutting Disc", "rate": 70, "prevRate": 70, "change": 0, "status": "stable", "badge": "4-Inch Disc", "warranty": "Fabrication Consumable"},
+    {"brand": "Cutting Tools", "model": "Cutting Milli Disk-7\"", "capacity": "7-Inch Per Piece", "type": "Angle Grinder Cutting Disc", "rate": 150, "prevRate": 150, "change": 0, "status": "stable", "badge": "7-Inch Disc", "warranty": "Fabrication Consumable"},
+    {"brand": "Cutting Tools", "model": "Cutting Milli Disk-9\"", "capacity": "9-Inch Per Piece", "type": "Angle Grinder Cutting Disc", "rate": 250, "prevRate": 250, "change": 0, "status": "stable", "badge": "9-Inch Disc", "warranty": "Fabrication Consumable"},
+    {"brand": "Iron Pipe", "model": "Iron Pipe 1.5\" x 1.5\" (18 SWG)", "capacity": "1.5\" x 1.5\" Square (18 SWG)", "type": "Structural Square Pipe", "rate": 2300, "prevRate": 2300, "change": 0, "status": "stable", "badge": "18 SWG Square Pipe", "warranty": "Elevated Frame Spec"},
+    {"brand": "Iron Pipe", "model": "Iron Pipe 1.5\" x 1.5\" (16 SWG)", "capacity": "1.5\" x 1.5\" Square (16 SWG)", "type": "Heavy Structural Square Pipe", "rate": 2900, "prevRate": 2900, "change": 0, "status": "stable", "badge": "16 SWG Heavy Pipe", "warranty": "Elevated Frame Spec"},
+    {"brand": "Mounting Plate", "model": "Base Plate 7\" x 7\"", "capacity": "7\" x 7\" Per Piece", "type": "Roof Anchor Base Plate", "rate": 400, "prevRate": 400, "change": 0, "status": "stable", "badge": "7x7 Base Plate", "warranty": "Heavy MS Steel"},
+    {"brand": "Mounting Plate", "model": "Base Plate 8\" x 8\"", "capacity": "8\" x 8\" Per Piece", "type": "Heavy Roof Anchor Base Plate", "rate": 500, "prevRate": 500, "change": 0, "status": "stable", "badge": "8x8 Base Plate", "warranty": "Heavy MS Steel"},
+    {"brand": "Mounting Plate", "model": "Top Plate", "capacity": "Per Piece", "type": "Girder & Column Top Plate", "rate": 300, "prevRate": 300, "change": 0, "status": "stable", "badge": "Top Plate", "warranty": "Structural Steel"},
+    {"brand": "Consumables", "model": "Welding Electrodes (Box)", "capacity": "Per Full Box", "type": "Structure Fabrication Welding Rods", "rate": 1100, "prevRate": 1100, "change": 0, "status": "stable", "badge": "Full Box", "warranty": "Fabrication Supply"},
+    {"brand": "Consumables", "model": "Magic Epoxy (500 gram x 2)", "capacity": "1 Kg Twin Pack (500g x 2)", "type": "Waterproof Roof Anchor Epoxy", "rate": 1700, "prevRate": 1700, "change": 0, "status": "stable", "badge": "500g x 2 Pack", "warranty": "Sealing & Grouting"},
+    {"brand": "Paints & Coat", "model": "Paint Enamel -Qtr (Black)", "capacity": "Quarter Tin (Black)", "type": "Anti-Rust Structure Enamel", "rate": 800, "prevRate": 800, "change": 0, "status": "stable", "badge": "Quarter Tin", "warranty": "Weather Shield"},
+    {"brand": "Paints & Coat", "model": "Roller", "capacity": "Per Piece", "type": "Structure Paint Roller", "rate": 90, "prevRate": 90, "change": 0, "status": "stable", "badge": "Paint Tool", "warranty": "Fabrication Supply"},
+    {"brand": "Paints & Coat", "model": "Spray Paint (Silver) + (Black)", "capacity": "Per Can", "type": "Weld Joint Touch-Up Spray", "rate": 500, "prevRate": 500, "change": 0, "status": "stable", "badge": "Silver / Black", "warranty": "Anti-Rust Touch-Up"},
+    {"brand": "Consumables", "model": "Kerosene Oil", "capacity": "Per Bottle / Unit", "type": "Paint Thinner & Surface Cleaner", "rate": 500, "prevRate": 500, "change": 0, "status": "stable", "badge": "Solvent", "warranty": "Fabrication Supply"},
+    {"brand": "Fasteners", "model": "Rawlbolts M10", "capacity": "Per Piece (M10)", "type": "Concrete Expansion Anchor Bolt", "rate": 65, "prevRate": 65, "change": 0, "status": "stable", "badge": "M10 Anchor", "warranty": "Heavy Fixing"},
+    {"brand": "Fasteners", "model": "Rawlbolts M10 Power", "capacity": "Per Piece (M10 Power)", "type": "High-Load Power Expansion Bolt", "rate": 70, "prevRate": 70, "change": 0, "status": "stable", "badge": "M10 Power", "warranty": "High Pullout Load"},
+    {"brand": "Fasteners", "model": "Power Anchor Bolt 4\"", "capacity": "4-Inch Per Piece", "type": "Heavy Roof Power Anchor Bolt", "rate": 90, "prevRate": 90, "change": 0, "status": "stable", "badge": "4-Inch Anchor", "warranty": "Elevated Roof Spec"},
+    {"brand": "Fasteners", "model": "Power Anchor Bolt 6\"", "capacity": "6-Inch Per Piece", "type": "Extra-Deep Power Anchor Bolt", "rate": 100, "prevRate": 100, "change": 0, "status": "stable", "badge": "6-Inch Anchor", "warranty": "High Wind Anchoring"},
+    {"brand": "Fasteners", "model": "Rawlbolts M12", "capacity": "Per Piece (M12)", "type": "Heavy Duty M12 Concrete Rawlbolt", "rate": 100, "prevRate": 100, "change": 0, "status": "stable", "badge": "M12 Heavy", "warranty": "Industrial Fixing"},
+    {"brand": "Fasteners", "model": "Nut + Bolt + 2 x Washers", "capacity": "Per Set", "type": "Solar Frame Assembly Hardware", "rate": 23, "prevRate": 23, "change": 0, "status": "stable", "badge": "Full Set", "warranty": "Zinc / SS Fastener"},
+    {"brand": "Fasteners", "model": "Nut + Bolt + (Collar)", "capacity": "Per Set (With Collar)", "type": "Collar Lock Frame Hardware", "rate": 23, "prevRate": 23, "change": 0, "status": "stable", "badge": "Collar Set", "warranty": "Anti-Slip Lock"},
+    {"brand": "Solar Clamps", "model": "END CLAMP", "capacity": "Per Piece", "type": "Aluminum Solar Panel End Clamp", "rate": 140, "prevRate": 140, "change": 0, "status": "stable", "badge": "End Clamp", "warranty": "Anodized Aluminum"},
+    {"brand": "Solar Clamps", "model": "MID CLAMP", "capacity": "Per Piece", "type": "Aluminum Solar Panel Mid Clamp", "rate": 170, "prevRate": 170, "change": 0, "status": "stable", "badge": "Mid Clamp", "warranty": "Anodized Aluminum"},
+    {"brand": "Solar Clamps", "model": "END CLAMP(75mm) with U bolt", "capacity": "75mm Per Piece + U-Bolt", "type": "Heavy 75mm Rail End Clamp", "rate": 230, "prevRate": 230, "change": 0, "status": "stable", "badge": "75mm + U-Bolt", "warranty": "Anodized + U-Bolt"},
+    {"brand": "Solar Clamps", "model": "MID CLAMP(75mm) with U bolt", "capacity": "75mm Per Piece + U-Bolt", "type": "Heavy 75mm Rail Mid Clamp", "rate": 230, "prevRate": 230, "change": 0, "status": "stable", "badge": "75mm + U-Bolt", "warranty": "Anodized + U-Bolt"},
+    {"brand": "Paints & Coat", "model": "Paint Enamel -Gallen (Black)", "capacity": "Full Gallon Tin (Black)", "type": "Industrial Anti-Rust Enamel", "rate": 3400, "prevRate": 3400, "change": 0, "status": "stable", "badge": "Full Gallon", "warranty": "Weather Shield"},
+    {"brand": "Safety & Earth", "model": "Lightning Arrestor", "capacity": "Per Unit", "type": "Rooftop Solar Lightning Protection", "rate": 4200, "prevRate": 4200, "change": 0, "status": "stable", "badge": "Lightning Guard", "warranty": "Surge & Strike Safety"},
+    {"brand": "Safety & Earth", "model": "Earthing Rod (4ft copper)", "capacity": "4 Feet Pure Copper", "type": "AC/DC Solar Earthing Ground Rod", "rate": 5200, "prevRate": 5200, "change": 0, "status": "stable", "badge": "4ft Copper Rod", "warranty": "Pure Copper Spec"},
+    {"brand": "Solar Clamps", "model": "Clamp", "capacity": "Per Piece", "type": "Heavy Mounting & Earthing Clamp", "rate": 200, "prevRate": 200, "change": 0, "status": "stable", "badge": "Universal Clamp", "warranty": "Galvanized / Copper"}
+  ]
+};
+
+export const RAW_BASE_DAILY_SHEET = ISLAMABAD_DAILY_SHEETS["24-Dec-2026"];
 
 export function makeRateItemKey(category, brand, model) {
   return [
@@ -3074,9 +3240,9 @@ export function applyAutoFetchedRatesToSheet(baseSheet, autoSnapshot = AUTO_FETC
   return nextSheet;
 }
 
-// Active sheet aliases (Latest sheet is 21-Dec-2026 + automated nightly Option B overlay)
+// Active sheet aliases (Latest sheet is 24-Dec-2026 + automated nightly Option B overlay)
 ISLAMABAD_DAILY_SHEETS["today"] = applyAutoFetchedRatesToSheet(RAW_BASE_DAILY_SHEET, AUTO_FETCHED_RATES);
-ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["15-Dec-2026"];
+ISLAMABAD_DAILY_SHEETS["yesterday"] = ISLAMABAD_DAILY_SHEETS["21-Dec-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["06-Oct-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["16-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
@@ -3084,13 +3250,13 @@ ISLAMABAD_DAILY_SHEETS["15-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["14-Sep-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 ISLAMABAD_DAILY_SHEETS["24-Sept-2026"] = ISLAMABAD_DAILY_SHEETS["05-Oct-2026"];
 
-const todayKey = _currentPkt?.shortDate || "21-Dec-2026";
-const yesterdayKey = _currentPkt?.yesterdayShortDate || "15-Dec-2026";
+const todayKey = _currentPkt?.shortDate || "24-Dec-2026";
+const yesterdayKey = _currentPkt?.yesterdayShortDate || "21-Dec-2026";
 
 if (!ISLAMABAD_DAILY_SHEETS[todayKey]) {
   ISLAMABAD_DAILY_SHEETS[todayKey] = {
     ...ISLAMABAD_DAILY_SHEETS["today"],
-    date: _currentPkt?.todayStr || "21 December 2026",
+    date: _currentPkt?.todayStr || "24 December 2026",
     label: `${todayKey} (Ready Stock)`
   };
 }
@@ -3105,12 +3271,12 @@ export const MARKET_SUMMARY = {
   "panelsPerWattAvg": "Rs 34.50 – 44.00 / W",
   "panelsAvgRate": "Rs 39.25 / W",
   "invertersAvg": "Rs 43,000 – 6,930,000",
-  "invertersAvgDetail": "Growatt SPE/SPM/SPH/WIT ~Rs 128k–650k • Solis Plus/LV ~Rs 190k–715k • SAJ ~Rs 168k–650k • GoodWe IP66 ~Rs 175k–680k • Itel/Inverex active",
+  "invertersAvgDetail": "Sofar 1P/3P Hybrid ~Rs 195k–690k • PAWA 4kW PRO (Rs 102k) • Growatt ~Rs 128k–650k • Solis ~Rs 190k–715k • GoodWe IP66 ~Rs 175k–680k",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
-  "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Growatt ~Rs 205k–543k • Zetara 5kW IP65 (Rs 230k) • GoodWe 5–16kWh ~Rs 255k–705k • SAJ/Lithium 314Ah IP65 (Rs 565k)",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 44.00 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.75, Jinko X-20 645W at Rs 39.90 & Jinko 645W at Rs 41.25, Canadian 590W at Rs 42.75 / 625W at Rs 41.00 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W & 615W at Rs 34.75, Trox 590W at Rs 34.50, LEFN 630W at Rs 36.00.`,
-  "invertersTrend": `Updated 21 Dec trade rates: Growatt 1P/3P (SPE 6kW Rs 128k, SPM 6kW HU2 Rs 180k, SPM 6kW IP66 Rs 188k, SPE 12kW Rs 276k, SPH 10kW Rs 353k, SPE 15kW Rs 395k, WIT 10–20kW Rs 400k–650k), Solis Plus (6–10kW Rs 190k–340k, 15/18kW LV Rs 580k–715k), GoodWe (6–12kW 1P Rs 175k–375k, 12–20kW 3P Rs 455k–680k), SAJ (Rs 168k–650k).`,
-  "batteriesTrend": `Updated 21 Dec storage rates: Dyness (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP20 Power Brick SC Rs 574k, 16-KWh IP65 Rs 585k), Growatt (05kWh IP20 Rs 205k, 16kW IP21 Rs 543k), Zetara 5kW IP65 (Rs 230k), GoodWe (5kWh IP20 Rs 255k, 14.3kWh IP20 Rs 590k, 16kWh IP65 Rs 705k), 51V 314Ah IP65 (Rs 565k).`,
+  "batteriesAvgDetail": "JESKO Lithium 5–16kWh ~Rs 210k–550k • Dyness ~Rs 213k–585k • Growatt ~Rs 205k–543k • Zetara 5kW IP65 (Rs 230k) • GoodWe ~Rs 255k–705k",
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi Himo X10 645BF at Rs 42.75, JA 585W BF at Rs 38.50, JESKO 585W at Rs 35.75 & 740W HJT at Rs 36.50, TCL 615W BF at Rs 36.50, Astro 590W at Rs 38.00 / 620W at Rs 37.50 / 625W at Rs 37.25 / 720W at Rs 38.75, Jinko 645W at Rs 39.90, Canadian 590W at Rs 42.75 / 625W at Rs 41.00 / 710W at Rs 41.25.`,
+  "invertersTrend": `Updated trade rates: Sofar Hybrid (1P 6–12kW Rs 195k–390k, 3P 12–20kW Rs 480k–690k), PAWA 4kW PRO PV5600 (Rs 102k), Growatt (Rs 128k–650k), Solis Plus (Rs 190k–715k), GoodWe (Rs 175k–680k), SAJ (Rs 168k–650k).`,
+  "batteriesTrend": `Updated storage rates: JESKO Lithium (5kWh Rs 210k, 10kWh Rs 420k, 16kWh Rs 550k), Dyness (Rs 213k–585k), Growatt (Rs 205k–543k), Zetara 5kW IP65 (Rs 230k), GoodWe (Rs 255k–705k).`,
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
   "schedule": "Daily verified trade benchmark & ready stock feed",
   "cities": [
@@ -4350,13 +4516,13 @@ export const SOLAR_PRICES_DATA = [
   "pricePerWatt": null,
   "pricePerWattRange": "DBs & Accessories",
   "unitPriceMin": 120,
-  "unitPriceMax": 5100,
+  "unitPriceMax": 5200,
   "trend": "new",
   "trendPercent": "Ready Trade Rates",
   "efficiency": "IP65 / UV Rated",
   "warranty": "Verified Hardware",
   "badge": "8–18 Way DB & Pipes",
-  "description": "DB 8 Way (Rs 1,200), 11 Way (Rs 1,600), 14 Way (Rs 2,200), 18 Way (Rs 2,800), MCCB Box (Rs 2,300), MCCB Lot 4P 100A (Rs 4,000), TOMZN 4P C/O (Rs 2,500), OPAS Rotary C/O (Rs 2,400), Accufit PVC 1\"/3/4\" (Rs 350/260), Fire Breaker (Rs 700), MC4 (Rs 120), Cable Ties 10\"/12\" (Rs 300/350), Copper Rod 4ft (Rs 5,100), Lightning Arrester (Rs 4,200).",
+  "description": "DB 8 Way (Rs 1,200), 11 Way (Rs 1,600), 14 Way (Rs 2,200), 18 Way (Rs 2,800), MCCB Box (Rs 2,300), MCCB Lot 4P 100A (Rs 4,000), TOMZN 4P C/O (Rs 2,500), OPAS Rotary C/O (Rs 2,400), Accufit PVC 1\"/3/4\" (Rs 350/260), Fire Breaker (Rs 700), MC4 (Rs 120), Cable Ties 10\"/12\" (Rs 300/350), Copper Rod 4ft (Rs 5,200), Lightning Arrester (Rs 4,200).",
   "popular": true
 },
   {
@@ -4596,16 +4762,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Canadian Solar BiHiKu7 Bifacial (710W)",
     "type": "N-Type TOPCon High-Power Commercial Bifacial",
     "capacity": "710W",
-    "pricePerWatt": 41.50,
-    "pricePerWattRange": "Rs 41.50 / W",
-    "unitPriceMin": 29465,
-    "unitPriceMax": 29465,
-    "trend": "stable",
-    "trendPercent": "Rs 41.50/W",
+    "pricePerWatt": 41.25,
+    "pricePerWattRange": "Rs 41.25 / W",
+    "unitPriceMin": 29288,
+    "unitPriceMax": 29288,
+    "trend": "down",
+    "trendPercent": "-Rs 0.25/W",
     "efficiency": "23.2%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Canadian Solar 710W high-capacity commercial bifacial module for large residential and industrial roofs at Rs 41.50/W.",
+    "description": "Canadian Solar 710W high-capacity commercial bifacial module for large residential and industrial roofs at Rs 41.25/W.",
     "popular": true
   },
 
@@ -4714,16 +4880,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "Jinko Tiger Neo 78HL4-BDV 645W BF",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "645W",
-    "pricePerWatt": 41.25,
-    "pricePerWattRange": "Rs 41.25 / W",
-    "unitPriceMin": 26606,
-    "unitPriceMax": 26606,
-    "trend": "up",
-    "trendPercent": "+Rs 2.00/W",
+    "pricePerWatt": 39.90,
+    "pricePerWattRange": "Rs 39.90 / W",
+    "unitPriceMin": 25736,
+    "unitPriceMax": 25736,
+    "trend": "down",
+    "trendPercent": "-Rs 1.35/W",
     "efficiency": "22.85%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "645W large format Tiger Neo bifacial module. Ready Stock rate Rs 41.25/W.",
+    "description": "645W large format Tiger Neo bifacial module. Ready Stock rate Rs 39.90/W.",
     "popular": true
   },
   {
@@ -4928,20 +5094,20 @@ export const SOLAR_PRICES_DATA = [
     "id": "panel-astro-620",
     "category": "panel",
     "brand": "Astronergy",
-    "model": "Astronergy ASTRO N5s (620W)",
+    "model": "Astronergy N-Type BF (620W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "620W",
-    "pricePerWatt": 37.00,
-    "pricePerWattRange": "Rs 37.00 / W",
-    "unitPriceMin": 22940,
-    "unitPriceMax": 22940,
-    "trend": "stable",
-    "trendPercent": "Rs 37.00/W",
+    "pricePerWatt": 37.50,
+    "pricePerWattRange": "Rs 37.50 / W",
+    "unitPriceMin": 23250,
+    "unitPriceMax": 23250,
+    "trend": "up",
+    "trendPercent": "+Rs 0.50/W",
     "efficiency": "22.7%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "620W high efficiency module with non-destructive cutting technology reducing micro-crack risks. Price: Rs 37.00/W.",
-    "popular": false
+    "description": "620W high efficiency N-Type Bifacial module with non-destructive cutting technology reducing micro-crack risks. Ready Stock rate: Rs 37.50/W.",
+    "popular": true
   },
   {
     "id": "panel-astro-625",
@@ -4950,23 +5116,23 @@ export const SOLAR_PRICES_DATA = [
     "model": "Astronergy ASTRO N5s (625W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "625W",
-    "pricePerWatt": 37.00,
-    "pricePerWattRange": "Rs 37.00 / W",
-    "unitPriceMin": 23125,
-    "unitPriceMax": 23125,
+    "pricePerWatt": 37.25,
+    "pricePerWattRange": "Rs 37.25 / W",
+    "unitPriceMin": 23281,
+    "unitPriceMax": 23281,
     "trend": "up",
-    "trendPercent": "+Rs 0.75/W",
+    "trendPercent": "+Rs 0.25/W",
     "efficiency": "22.8%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "Astronergy 625W dual-glass N-Type bifacial panel with SMBB high output and CHINT Tier-1 reliability. Ready Stock rate Rs 37.00/W.",
+    "description": "Astronergy 625W dual-glass N-Type bifacial panel with SMBB high output and CHINT Tier-1 reliability. Ready Stock rate Rs 37.25/W.",
     "popular": false
   },
   {
     "id": "panel-astro-720",
     "category": "panel",
     "brand": "Astronergy",
-    "model": "Astronergy ASTRO N7 (720W)",
+    "model": "Astronergy N-Type BF (720W)",
     "type": "N-Type TOPCon Large Format Bifacial",
     "capacity": "720W",
     "pricePerWatt": 38.75,
@@ -4978,7 +5144,7 @@ export const SOLAR_PRICES_DATA = [
     "efficiency": "23.2%",
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
-    "description": "Astronergy 720W high-power ASTRO N7 commercial bifacial module engineered for high ROI utility and industrial rooftops. Ready Stock rate Rs 38.75/W.",
+    "description": "Astronergy 720W high-power N-Type Bifacial commercial module engineered for high ROI utility and industrial rooftops. Ready Stock rate Rs 38.75/W.",
     "popular": true
   },
 
@@ -5070,16 +5236,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 34.75,
-    "pricePerWattRange": "Rs 34.75 / W",
-    "unitPriceMin": 20329,
-    "unitPriceMax": 20329,
-    "trend": "up",
-    "trendPercent": "+Rs 0.75/W",
+    "pricePerWatt": 34.50,
+    "pricePerWattRange": "Rs 34.50 / W",
+    "unitPriceMin": 20183,
+    "unitPriceMax": 20183,
+    "trend": "down",
+    "trendPercent": "-Rs 0.25/W",
     "efficiency": "22.5%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "Cost-effective Tier-1 module in ready stock at Rs 34.75/W, perfect for high ROI residential and commercial installs.",
+    "description": "Cost-effective Tier-1 module in ready stock at Rs 34.50/W, perfect for high ROI residential and commercial installs.",
     "popular": true
   },
   {
@@ -5089,16 +5255,16 @@ export const SOLAR_PRICES_DATA = [
     "model": "OSDA Solar N-Type (615W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "615W",
-    "pricePerWatt": 34.75,
-    "pricePerWattRange": "Rs 34.75 / W",
-    "unitPriceMin": 21371,
-    "unitPriceMax": 21371,
-    "trend": "up",
-    "trendPercent": "+Rs 0.75/W",
+    "pricePerWatt": 34.50,
+    "pricePerWattRange": "Rs 34.50 / W",
+    "unitPriceMin": 21218,
+    "unitPriceMax": 21218,
+    "trend": "down",
+    "trendPercent": "-Rs 0.25/W",
     "efficiency": "22.7%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "Ready Stock",
-    "description": "OSDA 615W N-Type bifacial panel ready stock at Rs 34.75/W.",
+    "description": "OSDA 615W N-Type bifacial panel ready stock at Rs 34.50/W.",
     "popular": true
   },
   {
@@ -5199,24 +5365,43 @@ export const SOLAR_PRICES_DATA = [
     "popular": true
   },
 
-  // ---------------- JESCO ----------------
+  // ---------------- JESKO / JESCO ----------------
   {
     "id": "panel-jesco-585",
     "category": "panel",
-    "brand": "Jesco",
-    "model": "Jesco Solar N-Type (585W)",
+    "brand": "JESKO",
+    "model": "JESKO N-Type Bifacial (585W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "585W",
-    "pricePerWatt": 36.00,
-    "pricePerWattRange": "Rs 36.00 / W",
-    "unitPriceMin": 21060,
-    "unitPriceMax": 21060,
-    "trend": "drop",
-    "trendPercent": "Rs 36.00/W Budget",
-    "efficiency": "22.5%",
-    "warranty": "12 Yrs Product / 25 Yrs Linear",
-    "badge": "Budget Tier-1",
-    "description": "Jesco Solar 585W N-Type bifacial solar module providing economical high efficiency power at Rs 36.00/W.",
+    "pricePerWatt": 35.75,
+    "pricePerWattRange": "Rs 35.75 / W",
+    "unitPriceMin": 20914,
+    "unitPriceMax": 20914,
+    "trend": "down",
+    "trendPercent": "Rs 35.75/W",
+    "efficiency": "22.6%",
+    "warranty": "12 Yrs Product / 30 Yrs Linear",
+    "badge": "N-Type BF Ready Stock",
+    "description": "JESKO 585W N-Type bifacial solar module providing economical high efficiency output at Rs 35.75/W.",
+    "popular": true
+  },
+  {
+    "id": "panel-jesko-740",
+    "category": "panel",
+    "brand": "JESKO",
+    "model": "JESKO HJT Bifacial (740W)",
+    "type": "Heterojunction (HJT) Dual-Glass Bifacial",
+    "capacity": "740W",
+    "pricePerWatt": 36.50,
+    "pricePerWattRange": "Rs 36.50 / W",
+    "unitPriceMin": 27010,
+    "unitPriceMax": 27010,
+    "trend": "new",
+    "trendPercent": "Rs 36.50/W HJT",
+    "efficiency": "23.6%",
+    "warranty": "15 Yrs Product / 30 Yrs Linear",
+    "badge": "HJT 740W Ready Stock",
+    "description": "JESKO 740W high-output HJT bifacial solar panel offering superior temperature performance and utility-grade yield at Rs 36.50/W.",
     "popular": true
   },
 
@@ -5225,19 +5410,19 @@ export const SOLAR_PRICES_DATA = [
     "id": "panel-tcl-615",
     "category": "panel",
     "brand": "TCL",
-    "model": "TCL Solar N-Type TOPCon (615W)",
+    "model": "TCL Solar N-Type BF (615W)",
     "type": "N-Type TOPCon Dual-Glass Bifacial",
     "capacity": "615W",
-    "pricePerWatt": 37.00,
-    "pricePerWattRange": "Rs 37.00 / W",
-    "unitPriceMin": 22755,
-    "unitPriceMax": 22755,
-    "trend": "new",
-    "trendPercent": "Rs 37.00/W",
+    "pricePerWatt": 36.50,
+    "pricePerWattRange": "Rs 36.50 / W",
+    "unitPriceMin": 22448,
+    "unitPriceMax": 22448,
+    "trend": "down",
+    "trendPercent": "Rs 36.50/W",
     "efficiency": "22.8%",
     "warranty": "12 Yrs Product / 30 Yrs Linear",
     "badge": "TCL Solar 615W",
-    "description": "TCL Solar 615W TOPCon module with excellent temperature coefficient and heavy duty dual-glass build.",
+    "description": "TCL Solar 615W N-Type Bifacial TOPCon module with excellent temperature coefficient and heavy duty dual-glass build at Rs 36.50/W.",
     "popular": true
   },
   {
@@ -6150,6 +6335,146 @@ export const SOLAR_PRICES_DATA = [
     "popular": true
   },
 
+  // ---------------- SOFAR HYBRID INVERTERS ----------------
+  {
+    "id": "inv-sofar-6kw-1p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 6KW Single Phase Hybrid Inverter",
+    "type": "Single Phase Hybrid Inverter",
+    "capacity": "6.0 kW (1-Phase)",
+    "unitPriceMin": 195000,
+    "unitPriceMax": 195000,
+    "trend": "new",
+    "trendPercent": "Rs 195,000",
+    "efficiency": "97.6%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 1P Hybrid",
+    "description": "Sofar 6kW single-phase hybrid inverter with dual MPPT, smart battery management, and net-metering support.",
+    "popular": true
+  },
+  {
+    "id": "inv-sofar-8kw-1p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 8KW Single Phase Hybrid Inverter",
+    "type": "Single Phase Hybrid Inverter",
+    "capacity": "8.0 kW (1-Phase)",
+    "unitPriceMin": 275000,
+    "unitPriceMax": 275000,
+    "trend": "new",
+    "trendPercent": "Rs 275,000",
+    "efficiency": "97.8%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 1P Hybrid",
+    "description": "Sofar 8kW single-phase hybrid inverter engineered for heavy residential loads with lithium & tubular battery compatibility.",
+    "popular": true
+  },
+  {
+    "id": "inv-sofar-10kw-1p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 10KW Single Phase Hybrid Inverter",
+    "type": "Single Phase Hybrid Inverter",
+    "capacity": "10.0 kW (1-Phase)",
+    "unitPriceMin": 350000,
+    "unitPriceMax": 350000,
+    "trend": "new",
+    "trendPercent": "Rs 350,000",
+    "efficiency": "98.0%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 1P Hybrid",
+    "description": "Sofar 10kW single-phase hybrid inverter featuring high PV input capacity and fast UPS transfer.",
+    "popular": true
+  },
+  {
+    "id": "inv-sofar-12kw-1p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 12KW Single Phase Hybrid Inverter",
+    "type": "Single Phase Hybrid Inverter",
+    "capacity": "12.0 kW (1-Phase)",
+    "unitPriceMin": 390000,
+    "unitPriceMax": 390000,
+    "trend": "new",
+    "trendPercent": "Rs 390,000",
+    "efficiency": "98.0%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 1P Hybrid",
+    "description": "Sofar 12kW high-capacity single-phase hybrid inverter supporting dual battery banks and full home backup.",
+    "popular": true
+  },
+  {
+    "id": "inv-sofar-12kw-3p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 12KW 3-Phase Hybrid Inverter",
+    "type": "Three Phase Hybrid Inverter",
+    "capacity": "12.0 kW (3-Phase)",
+    "unitPriceMin": 480000,
+    "unitPriceMax": 480000,
+    "trend": "new",
+    "trendPercent": "Rs 480,000",
+    "efficiency": "98.2%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 3P Hybrid",
+    "description": "Sofar 12kW 3-phase hybrid inverter ideal for 1-kanal residences and WAPDA three-phase green net metering.",
+    "popular": true
+  },
+  {
+    "id": "inv-sofar-15kw-3p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 15KW 3-Phase Hybrid Inverter",
+    "type": "Three Phase Hybrid Inverter",
+    "capacity": "15.0 kW (3-Phase)",
+    "unitPriceMin": 550000,
+    "unitPriceMax": 550000,
+    "trend": "new",
+    "trendPercent": "Rs 550,000",
+    "efficiency": "98.4%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 3P Hybrid",
+    "description": "Sofar 15kW 3-phase hybrid inverter delivering unbalanced phase output and reliable commercial solar backup.",
+    "popular": true
+  },
+  {
+    "id": "inv-sofar-20kw-3p",
+    "category": "inverter",
+    "brand": "Sofar",
+    "model": "Sofar 20KW 3-Phase Hybrid Inverter",
+    "type": "Three Phase Hybrid Inverter",
+    "capacity": "20.0 kW (3-Phase)",
+    "unitPriceMin": 690000,
+    "unitPriceMax": 690000,
+    "trend": "new",
+    "trendPercent": "Rs 690,000",
+    "efficiency": "98.5%",
+    "warranty": "5 Years Official Warranty",
+    "badge": "Sofar 3P Hybrid",
+    "description": "Sofar 20kW heavy-duty 3-phase commercial hybrid inverter with parallel capability and smart grid compliance.",
+    "popular": true
+  },
+
+  // ---------------- PAWA HYBRID INVERTERS ----------------
+  {
+    "id": "inv-pawa-4kw-pro-pv5600",
+    "category": "inverter",
+    "brand": "PAWA",
+    "model": "PAWA 4KW PRO PV5600 Hybrid Inverter",
+    "type": "Single Phase PRO Hybrid Inverter",
+    "capacity": "4.0 kW (PV5600)",
+    "unitPriceMin": 102000,
+    "unitPriceMax": 102000,
+    "trend": "new",
+    "trendPercent": "Rs 102,000",
+    "efficiency": "97.2%",
+    "warranty": "Official Warranty",
+    "badge": "PAWA PRO PV5600",
+    "description": "PAWA 4KW PRO PV5600 compact single-phase hybrid solar inverter offering 5600W PV support at an economical Rs 102,000 rate.",
+    "popular": true
+  },
+
   {
     "id": "inv-solis-s6-6kw",
     "category": "inverter",
@@ -6734,6 +7059,59 @@ export const SOLAR_PRICES_DATA = [
     "warranty": "Zilo Official Warranty",
     "badge": "24V 100Ah Cube 🇵🇰",
     "description": "Zilo 24V Cube Series 100Ah (2560Wh) compact modular LiFePO4 battery pack for 24V solar setups. Made in Pakistan.",
+    "popular": true
+  },
+
+  // ---------------- JESKO LITHIUM BATTERIES ----------------
+  {
+    "id": "bat-jesko-5kwh",
+    "category": "battery",
+    "brand": "JESKO",
+    "model": "JESKO 5kWh Lithium Battery",
+    "type": "Lithium Iron Phosphate (LiFePO4)",
+    "capacity": "5kWh (5.12 kWh)",
+    "unitPriceMin": 210000,
+    "unitPriceMax": 210000,
+    "trend": "new",
+    "trendPercent": "Rs 210,000",
+    "efficiency": "6000+ Cycles @ 85% DoD",
+    "warranty": "Official Replacement Warranty",
+    "badge": "JESKO 5kWh",
+    "description": "JESKO 5kWh LiFePO4 lithium battery with smart BMS and wide hybrid inverter compatibility at Rs 210,000.",
+    "popular": true
+  },
+  {
+    "id": "bat-jesko-10kwh",
+    "category": "battery",
+    "brand": "JESKO",
+    "model": "JESKO 10kWh Lithium Battery",
+    "type": "Lithium Iron Phosphate (LiFePO4)",
+    "capacity": "10kWh (10.24 kWh)",
+    "unitPriceMin": 420000,
+    "unitPriceMax": 420000,
+    "trend": "new",
+    "trendPercent": "Rs 420,000",
+    "efficiency": "6000+ Cycles @ 85% DoD",
+    "warranty": "Official Replacement Warranty",
+    "badge": "JESKO 10kWh",
+    "description": "JESKO 10kWh high-capacity LiFePO4 storage battery pack built for overnight AC and whole-home solar backup at Rs 420,000.",
+    "popular": true
+  },
+  {
+    "id": "bat-jesko-16kwh",
+    "category": "battery",
+    "brand": "JESKO",
+    "model": "JESKO 16kWh Lithium Battery",
+    "type": "Lithium Iron Phosphate (LiFePO4)",
+    "capacity": "16kWh (16.0 kWh)",
+    "unitPriceMin": 550000,
+    "unitPriceMax": 550000,
+    "trend": "new",
+    "trendPercent": "Rs 550,000",
+    "efficiency": "6000+ Cycles @ 90% DoD",
+    "warranty": "Official Replacement Warranty",
+    "badge": "JESKO 16kWh",
+    "description": "JESKO 16kWh commercial & residential LiFePO4 lithium battery offering deep cycle backup and rapid charging at Rs 550,000.",
     "popular": true
   },
 
@@ -7911,6 +8289,7 @@ export const CUSTOM_DAILY_RATES_STORAGE_KEY = 'sellsolar_custom_daily_rates';
 export function getActiveDailyRates(sheetDateKey = 'today') {
   const baseSheet = ISLAMABAD_DAILY_SHEETS[sheetDateKey]
     || ISLAMABAD_DAILY_SHEETS['today']
+    || ISLAMABAD_DAILY_SHEETS['24-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['21-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['15-Dec-2026']
     || ISLAMABAD_DAILY_SHEETS['14-Dec-2026']
@@ -8072,6 +8451,9 @@ const RATE_QUERY_SYNONYMS = {
   mcb: ['breaker'],
   mccb: ['breaker'],
   bess: ['ess', 'storage'],
+  jesko: ['jesco'],
+  jesco: ['jesko'],
+  himo: ['hi', 'mo'],
 };
 
 const preparedRateQueryCache = new Map();

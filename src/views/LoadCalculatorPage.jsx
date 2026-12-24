@@ -42,6 +42,7 @@ import { downloadQuotationPdf } from '../lib/quotationPdf';
 import { recordQuotationDownload } from '../lib/quotationTracking';
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_NUMBER, normalizeWhatsAppNumber } from '../lib/whatsapp';
 import { getActiveDailyRates } from '../data/todayPricesData';
+import { syncDailyRatesFromSupabase } from '../lib/dailyRatesSync';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -259,6 +260,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   // ================= LIVE RATES & PANEL CATALOG =================
   const [ratesRevision, setRatesRevision] = useState(0);
   useEffect(() => {
+    syncDailyRatesFromSupabase().catch(() => {});
     const handleRatesUpdate = () => setRatesRevision((r) => r + 1);
     if (typeof window !== 'undefined') {
       window.addEventListener('sellsolar_daily_rates_updated', handleRatesUpdate);
@@ -316,28 +318,50 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       });
     });
 
-    return { liveOptions, standardOptions: STANDARD_PANEL_TYPES, allOptions: [...liveOptions, ...STANDARD_PANEL_TYPES] };
+    const pickLiveBucketRate = (minW, maxW, fallbackRate) => {
+      const bucket = liveOptions.filter((p) => p.watt >= minW && p.watt <= maxW);
+      if (bucket.length === 0) return fallbackRate;
+      const sum = bucket.reduce((acc, item) => acc + item.rate, 0);
+      return Number((sum / bucket.length).toFixed(2));
+    };
+
+    const dynamicStandardOptions = STANDARD_PANEL_TYPES.map((std) => {
+      if (std.watt === 550) return { ...std, rate: pickLiveBucketRate(540, 590, 34.5) };
+      if (std.watt === 585) return { ...std, rate: pickLiveBucketRate(585, 625, 37.25) };
+      if (std.watt === 600) return { ...std, rate: pickLiveBucketRate(600, 650, 39.9) };
+      if (std.watt === 700) return { ...std, rate: pickLiveBucketRate(690, 770, 38.5) };
+      return std;
+    });
+
+    return {
+      liveOptions,
+      standardOptions: dynamicStandardOptions,
+      allOptions: [...liveOptions, ...dynamicStandardOptions],
+    };
   }, [activeLiveSheet]);
 
   // ================= SYSTEM CONFIGURATION OPTIONS =================
   const [systemType, setSystemType] = useState('hybrid'); // 'hybrid', 'ongrid', 'offgrid'
   const [batteryType, setBatteryType] = useState('lithium'); // 'lithium', 'tubular'
   const [batteryBackupFactor, setBatteryBackupFactor] = useState(1.15); // 1.15x = 1 night + 15% reserve, 1.5x, 2.0x
-  const [selectedPanelId, setSelectedPanelId] = useState('std::585');
+  const [selectedPanelId, setSelectedPanelId] = useState('live::jinko solar|jinko x-20 645w bf');
   const [selectedInverterId, setSelectedInverterId] = useState('auto');
+  const [structureMountStyle, setStructureMountStyle] = useState('standard_frame'); // 'standard_frame' | 'elevated_girder'
   const [showBomBreakdown, setShowBomBreakdown] = useState(false);
   const [electricityTariff, setElectricityTariff] = useState(62); // Average PKR / kWh in Pakistan with taxes
 
   const selectedPanelOption = useMemo(() => {
     return (
       panelCatalog.allOptions.find((p) => p.id === selectedPanelId) ||
+      panelCatalog.liveOptions.find((p) => /jinko x-20 645/i.test(p.model)) ||
+      panelCatalog.liveOptions[0] ||
       panelCatalog.standardOptions.find((p) => p.id === 'std::585') ||
       panelCatalog.allOptions[0]
     );
   }, [panelCatalog, selectedPanelId]);
 
-  const panelWattage = selectedPanelOption?.watt || 585;
-  const activePanelRatePerWatt = selectedPanelOption?.rate || 37.5;
+  const panelWattage = selectedPanelOption?.watt || 645;
+  const activePanelRatePerWatt = selectedPanelOption?.rate || 39.9;
   const safeTariff = Math.max(1, Number(electricityTariff) || 62);
 
   const [copied, setCopied] = useState(false);
@@ -969,49 +993,108 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     const dcWireQty = 5;
     const dcWireTotal = dcWireQty * dcWireUnit;
 
+    const accessoriesList = Array.isArray(liveRates.accessoriesRates) ? liveRates.accessoriesRates : [];
+
     // 5. Turnkey Structure (from live structureRates), Protection DB, Earthing, Consumables, Logistics & Installation
     const findStructureRate = (regex, fallback) => {
-      const match = structuresList.find((s) => regex.test(`${s.brand || ''} ${s.model || ''} ${s.type || ''}`));
+      const match =
+        structuresList.find((s) => regex.test(`${s.brand || ''} ${s.model || ''} ${s.type || ''}`)) ||
+        accessoriesList.find((s) => regex.test(`${s.brand || ''} ${s.model || ''} ${s.type || ''}`));
       const r = Number(match?.rate);
       return Number.isFinite(r) && r > 0 ? r : fallback;
     };
     const l2StdRate = findStructureRate(/14-gauge l2 solar mounting frame(?!.*700w)/i, 4000);
     const l2HeavyRate = findStructureRate(/14-gauge l2.*700w/i, 5500);
     const l3Rate = findStructureRate(/14-gauge l3 solar mounting frame/i, 7000);
+    const girderFtRate = findStructureRate(/mughal girder/i, 435);
+    const channel14Rate = findStructureRate(/c-channel 15\.5ft \(14 swg\)/i, 3800);
+    const ironPipe16Rate = findStructureRate(/iron pipe.*16 swg/i, 2900);
+    const basePlate7Rate = findStructureRate(/base plate 7" x 7"/i, 400);
+    const basePlate8Rate = findStructureRate(/base plate 8" x 8"/i, 500);
+    const topPlateRate = findStructureRate(/top plate/i, 300);
+    const electrodeBoxRate = findStructureRate(/welding electrodes/i, 1100);
+    const cuttingDisk14Rate = findStructureRate(/cutting disk - 14"/i, 600);
+    const milliDisk5Rate = findStructureRate(/cutting milli disk-5"/i, 100);
+    const enamelGallonRate = findStructureRate(/paint enamel -gallen/i, 3400);
+    const rollerRate = findStructureRate(/\broller\b/i, 90);
+    const sprayPaintRate = findStructureRate(/spray paint/i, 500);
+    const keroseneRate = findStructureRate(/kerosene/i, 500);
+    const powerAnchor4Rate = findStructureRate(/power anchor bolt 4"/i, 90);
+    const powerAnchor6Rate = findStructureRate(/power anchor bolt 6"/i, 100);
     const endClampRate = findStructureRate(/\bend clamp\b(?!.*75mm)/i, 140);
     const midClampRate = findStructureRate(/\bmid clamp\b(?!.*75mm)/i, 170);
+    const endClamp75Rate = findStructureRate(/end clamp\(75mm\)/i, 230);
+    const midClamp75Rate = findStructureRate(/mid clamp\(75mm\)/i, 230);
     const rawlboltRate = findStructureRate(/rawlbolts m10\b(?!.*power)/i, 65);
     const nutBoltRate = findStructureRate(/nut \+ bolt \+ 2 x washers/i, 23);
     const epoxyRate = findStructureRate(/magic epoxy/i, 1700);
 
-    let l2Count = 0;
-    let l3Count = 0;
-    let frameCost = 0;
-    let frameLabel = '';
-    if (panelWattage >= 680) {
-      l2Count = Math.ceil(panelQty / 2);
-      frameCost = l2Count * l2HeavyRate;
-      frameLabel = `${l2Count}× 14G L2 (700W+)`;
-    } else {
-      l3Count = panelQty >= 3 && panelQty % 2 === 1 ? 1 : 0;
-      l2Count = Math.ceil((panelQty - l3Count * 3) / 2);
-      frameCost = l2Count * l2StdRate + l3Count * l3Rate;
-      frameLabel = [l2Count ? `${l2Count}× 14G L2` : '', l3Count ? `${l3Count}× 14G L3` : '']
-        .filter(Boolean)
-        .join(' + ');
-    }
-    const totalStands = Math.max(1, l2Count + l3Count);
-    const hardwareCost =
-      totalStands * 6 * rawlboltRate +
-      panelQty * 4 * nutBoltRate +
-      Math.max(4, totalStands * 2) * endClampRate +
-      Math.max(2, panelQty) * midClampRate +
-      Math.max(1, Math.ceil(totalStands / 6)) * epoxyRate;
-    const structureCost = frameCost + hardwareCost;
+    let structureCost = 0;
+    let structureDescription = '';
 
-    const accessoriesList = Array.isArray(liveRates.accessoriesRates) ? liveRates.accessoriesRates : [];
+    if (structureMountStyle === 'elevated_girder') {
+      const columns = Math.max(4, Math.ceil(panelQty / 2) + 2);
+      const girderFeet = columns * 8;
+      const cChannels = Math.max(2, Math.ceil(panelQty / 2));
+      const bracingPipes = Math.max(2, Math.ceil(panelQty / 3));
+      const activeBasePlate = targetKw >= 10 ? basePlate8Rate : basePlate7Rate;
+      const activeAnchorRate = targetKw >= 10 ? powerAnchor6Rate : powerAnchor4Rate;
+      const clampQtyEnd = Math.max(4, Math.ceil(panelQty / 3) * 2);
+      const clampQtyMid = Math.max(2, panelQty);
+      const epoxyPacks = Math.max(1, Math.ceil(columns / 4));
+      const fabAndPaintCost =
+        Math.max(1, Math.ceil(targetKw / 8)) * electrodeBoxRate +
+        Math.max(2, Math.ceil(targetKw / 4)) * cuttingDisk14Rate +
+        Math.max(3, Math.ceil(targetKw / 3)) * milliDisk5Rate +
+        enamelGallonRate +
+        rollerRate +
+        sprayPaintRate +
+        keroseneRate;
+
+      structureCost =
+        girderFeet * girderFtRate +
+        cChannels * channel14Rate +
+        bracingPipes * ironPipe16Rate +
+        columns * (activeBasePlate + topPlateRate + 4 * activeAnchorRate) +
+        clampQtyEnd * endClamp75Rate +
+        clampQtyMid * midClamp75Rate +
+        panelQty * 4 * nutBoltRate +
+        epoxyPacks * epoxyRate +
+        fabAndPaintCost;
+
+      structureDescription = `Elevated Mughal Girder (${girderFeet}ft @ Rs ${girderFtRate}/ft, ${cChannels}× 14G C-Channel, Pipes, Plates, 75mm Clamps, Epoxy & Paint)`;
+    } else {
+      let l2Count = 0;
+      let l3Count = 0;
+      let frameCost = 0;
+      let frameLabel = '';
+      if (panelWattage >= 680) {
+        l2Count = Math.ceil(panelQty / 2);
+        frameCost = l2Count * l2HeavyRate;
+        frameLabel = `${l2Count}× 14G L2 (700W)`;
+      } else {
+        l3Count = panelQty >= 3 && panelQty % 2 === 1 ? 1 : 0;
+        l2Count = Math.ceil((panelQty - l3Count * 3) / 2);
+        frameCost = l2Count * l2StdRate + l3Count * l3Rate;
+        frameLabel = [l2Count ? `${l2Count}× 14G L2` : '', l3Count ? `${l3Count}× 14G L3` : '']
+          .filter(Boolean)
+          .join(' + ');
+      }
+      const totalStands = Math.max(1, l2Count + l3Count);
+      const hardwareCost =
+        totalStands * 6 * rawlboltRate +
+        panelQty * 4 * nutBoltRate +
+        Math.max(4, totalStands * 2) * endClampRate +
+        Math.max(2, panelQty) * midClampRate +
+        Math.max(1, Math.ceil(totalStands / 6)) * epoxyRate;
+      structureCost = frameCost + hardwareCost;
+      structureDescription = `14-Gauge GI Structure (${frameLabel}, Clamps, Rawlbolts M10 & Magic Epoxy)`;
+    }
+
     const findAccessoryRate = (regex, fallback) => {
-      const match = accessoriesList.find((a) => regex.test(`${a.brand || ''} ${a.model || ''} ${a.type || ''}`));
+      const match =
+        accessoriesList.find((a) => regex.test(`${a.brand || ''} ${a.model || ''} ${a.type || ''}`)) ||
+        structuresList.find((a) => regex.test(`${a.brand || ''} ${a.model || ''} ${a.type || ''}`));
       const r = Number(match?.rate);
       return Number.isFinite(r) && r > 0 ? r : fallback;
     };
@@ -1076,12 +1159,12 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
       fireBreakerRate +
       hardwareAllowance;
 
-    // 7. Earthing & Lightning Protection (from live Copper Rod, Bentonite Kit, Lightning Arrestor, Earthing Wire)
+    // 7. Earthing & Lightning Protection (from live Structure & Earthing Sheet: Copper Rod 5200, Lightning Arrestor 4200, Clamp 200, Earthing Wire)
     const earthRodRate =
       targetKw >= 10
-        ? findAccessoryRate(/pure copper earthing rod 10ft/i, 18500)
-        : findAccessoryRate(/copper rod 4ft/i, 5100);
-    const lightningArrestorRate = findAccessoryRate(/lighte?ning arrester|lightning arrestor/i, 4200);
+        ? findStructureRate(/pure copper earthing rod 10ft/i, 18500)
+        : findStructureRate(/earthing rod \(4ft copper\)|copper rod 4ft/i, 5200);
+    const lightningArrestorRate = findStructureRate(/lighte?ning arrestor|lightning arrester/i, 4200);
     const earthWireRollRate =
       targetKw >= 15
         ? findAccessoryRate(/earthing 4mm dc roll/i, 17000)
@@ -1119,7 +1202,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
         : []),
       {
         product: 'Mounting Structure',
-        description: `14-Gauge GI Structure (${frameLabel}, Clamps, Rawlbolts M10 & Epoxy)`,
+        description: structureDescription,
         qty: '1',
         unitPrice: structureCost,
         total: structureCost,
@@ -1201,6 +1284,7 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
     sizingMetrics.numberOfPanels,
     sizingMetrics.recommendedKw,
     sizingMetrics.tubularKwhRequired,
+    structureMountStyle,
     systemType,
   ]);
 
@@ -2516,12 +2600,12 @@ https://sellsolar.pk/calculator`;
                     Panel Model / Plate Type ({panelCatalog.allOptions.length} options)
                   </label>
                   <select
-                    value={selectedPanelOption?.id || 'std::585'}
+                    value={selectedPanelOption?.id || ''}
                     onChange={(e) => setSelectedPanelId(e.target.value)}
                     className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-2.5 py-2 text-xs font-bold text-gray-800 dark:text-gray-200 outline-none cursor-pointer"
                   >
                     {panelCatalog.liveOptions.length > 0 && (
-                      <optgroup label="Live Market Solar Plates (Today's Rates)">
+                      <optgroup label={`Live Market Solar Plates (${activeLiveSheet?.date || 'Today'})`}>
                         {panelCatalog.liveOptions.map((p) => (
                           <option key={p.id} value={p.id}>
                             {p.displayTitle} ({p.watt}W — Rs. {p.rate}/W)
@@ -2542,6 +2626,11 @@ https://sellsolar.pk/calculator`;
                     <span className="text-primary-600 dark:text-primary-400 font-bold">
                       Rs. {Math.round(panelWattage * activePanelRatePerWatt).toLocaleString()} / plate
                     </span>
+                    {activeLiveSheet?.date ? (
+                      <span className="ml-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
+                        • {activeLiveSheet.date} Sheet
+                      </span>
+                    ) : null}
                   </p>
                 </div>
                 <div className="sm:col-span-1">
@@ -2594,6 +2683,40 @@ https://sellsolar.pk/calculator`;
                   )}
                 </div>
               )}
+
+              {/* Mounting Structure Type (Synced with Daily Structure Sheet) */}
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold text-gray-700 dark:text-gray-300">
+                  <span>Mounting Structure Style</span>
+                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Live Structure Rates</span>
+                </div>
+                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setStructureMountStyle('standard_frame')}
+                    className={`rounded-xl p-2 text-left border transition-all cursor-pointer ${
+                      structureMountStyle === 'standard_frame'
+                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-200 font-bold'
+                        : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    }`}
+                  >
+                    <div className="text-xs font-extrabold">14-Gauge L2 / L3</div>
+                    <div className="text-[10px] text-gray-500 dark:text-gray-400">L2 Rs 4k–5.5k • L3 Rs 7k</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStructureMountStyle('elevated_girder')}
+                    className={`rounded-xl p-2 text-left border transition-all cursor-pointer ${
+                      structureMountStyle === 'elevated_girder'
+                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-200 font-bold'
+                        : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    }`}
+                  >
+                    <div className="text-xs font-extrabold">Elevated Mughal Girder</div>
+                    <div className="text-[10px] text-gray-500 dark:text-gray-400">Rs 435/ft + 14G C-Channel</div>
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* Sizing & Recommendation Result Card */}

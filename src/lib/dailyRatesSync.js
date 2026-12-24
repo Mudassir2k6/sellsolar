@@ -161,7 +161,7 @@ const BRAND_CANONICAL_MAP = [
   { regex: /\baiko\b/i, brand: 'Aiko', short: 'Aiko' },
   { regex: /\blefn\b/i, brand: 'LEFN', short: 'LEFN' },
   { regex: /\brisen\b/i, brand: 'Risen', short: 'Risen' },
-  { regex: /\bjesco\b/i, brand: 'Jesco', short: 'Jesco' },
+  { regex: /\b(?:jesko|jesco)\b/i, brand: 'JESKO', short: 'JESKO' },
 ];
 
 function detectBrandFromLine(text) {

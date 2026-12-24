@@ -242,6 +242,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
   const [catalogCurrentPage, setCatalogCurrentPage] = useState(1);
   const [catalogPageSize, setCatalogPageSize] = useState(9); // 9 | 24 | 50 | 100 | 'all'
   const [isExpandedGuide, setIsExpandedGuide] = useState(false);
+  const [structureSheetZoomOpen, setStructureSheetZoomOpen] = useState(false);
   const [ratesVersion, setRatesVersion] = useState(0);
 
   useEffect(() => {
@@ -375,6 +376,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         setSearchHintsOpen(false);
         setSheetHintsOpen(false);
         setCatalogHintsOpen(false);
+        setStructureSheetZoomOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -1168,8 +1170,11 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'yingli' && !item.brand.toLowerCase().includes('yingli')) return false;
         if (sheetFilterStatus === 'tcl' && !item.brand.toLowerCase().includes('tcl')) return false;
         if (sheetFilterStatus === 'lefn' && !item.brand.toLowerCase().includes('lefn')) return false;
+        if (sheetFilterStatus === 'jesko' && !item.brand.toLowerCase().includes('jesko') && !item.brand.toLowerCase().includes('jesco')) return false;
       } else if (sheetCategory === 'inverter') {
         if (sheetFilterStatus === 'daewoo' && !item.brand.toLowerCase().includes('daewoo')) return false;
+        if (sheetFilterStatus === 'sofar' && !item.brand.toLowerCase().includes('sofar')) return false;
+        if (sheetFilterStatus === 'pawa' && !item.brand.toLowerCase().includes('pawa')) return false;
         if (sheetFilterStatus === 'growatt' && !item.brand.toLowerCase().includes('growatt')) return false;
         if (sheetFilterStatus === 'knox' && !item.brand.toLowerCase().includes('knox') && !item.brand.toLowerCase().includes('zapher')) return false;
         if (sheetFilterStatus === 'asw' && !item.brand.toLowerCase().includes('asw') && !item.model.toLowerCase().includes('asw')) return false;
@@ -1189,6 +1194,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         if (sheetFilterStatus === 'ongrid' && !item.type?.toLowerCase().includes('on-grid') && !item.type?.toLowerCase().includes('grid-tied') && !item.type?.toLowerCase().includes('string')) return false;
       } else if (sheetCategory === 'battery') {
         if (sheetFilterStatus === 'dyness' && !item.brand.toLowerCase().includes('dyness')) return false;
+        if (sheetFilterStatus === 'jesko' && !item.brand.toLowerCase().includes('jesko') && !item.brand.toLowerCase().includes('jesco')) return false;
         if (sheetFilterStatus === 'zetara' && !item.brand.toLowerCase().includes('zetara')) return false;
         if (sheetFilterStatus === 'inverex' && !item.brand.toLowerCase().includes('inverex')) return false;
         if (sheetFilterStatus === 'daewoo' && !item.brand.toLowerCase().includes('daewoo')) return false;
@@ -1974,7 +1980,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 42.75/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • X-20 645W (39.90) • 645W (41.25) • Longi 645BF (42.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko X-20 645W (39.90) • 645W (39.90) • Longi 645BF (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -1982,26 +1988,26 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 41.00 – 44.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 650W (42.25) • 770W (44.00) • Canadian 590 (42.75) / 625 (41.00)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Aiko 650 (42.25) • Canadian 590 (42.75) / 625 (41.00) / 710 (41.25)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, Trox, Yingli & LEFN</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">OSDA, JESKO, TCL & LEFN</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.50 – 36.75/W</span>
+                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 34.50 – 36.50/W</span>
                   <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                     Best Value
                   </span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda 585/615 (34.75) • Trox 590 (34.50) • LEFN 630 (36.00) • Yingli (36.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Osda (34.50) • JESKO 585/740 (35.75–36.50) • TCL 615 (36.50) • LEFN (36.00)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Astronergy & JA Solar</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 36.50 – 38.75/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 37.25 – 38.75/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 625 (37.00) • JA 590 (36.50) • JA 625 (37.10) • Astro 720 (38.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 590 (38.00) • 620 (37.50) • 720 (38.75) • JA 585W (38.50)</span>
               </div>
             </div>
           ) : sheetCategory === 'inverter' ? (
@@ -2257,43 +2263,94 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Earthing, MC4 & Fire Breaker</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 120 – 5,100</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 120 – 5,200</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">MC4 Rs 120 • Ties Rs 300–350 • Fire Brk Rs 700 • 4ft Copper Rs 5,100</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">MC4 Rs 120 • Ties Rs 300–350 • Fire Brk Rs 700 • 4ft Copper Rs 5,200</span>
               </div>
             </div>
           ) : sheetCategory === 'structure_accessories' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">14-Gauge L2 / L3 Frames</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-slate-800 dark:text-slate-200">Rs. 4,000 – 7,000</span>
+            <div className="space-y-3 my-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">14-Gauge L2 / L3 Frames</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-slate-800 dark:text-slate-200">Rs. 4,000 – 7,000</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">L2 Rs 4,000 • L2 700W Rs 5,500 • L3 Rs 7,000</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">L2 Rs 4,000 • L2 700W Rs 5,500 • L3 Rs 7,000</span>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Mughal Girder & C-Channel</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 435/ft • 2.3k–3.8k</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">Girder Rs 435/ft • 14/16 SWG Channel & Iron Pipe</span>
+                </div>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Clamps, Bolts & Discs</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 23 – 600</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">End/Mid Clamps Rs 140–230 • Rawlbolts Rs 65–100</span>
+                </div>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Lightning & 4ft Earthing</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 4,200 – 5,200</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">Lightning Arrestor Rs 4,200 • 4ft Copper Rod Rs 5,200</span>
+                </div>
               </div>
 
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Mughal Girder & C-Channel</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 435/ft • 2.3k–3.8k</span>
+              {/* Verified Structure Rates Sheet Preview Strip */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/50 p-3 sm:p-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setStructureSheetZoomOpen(true)}
+                    aria-label="Enlarge 24 Dec 2026 Structure Rates Sheet"
+                    className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
+                  >
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_11.41.15_AM_85fa3b82.jpeg"
+                      alt="24 Dec 2026 Structure & Girder Rate Sheet"
+                      className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                    />
+                  </button>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
+                        Verified Structure &amp; Girder Rate Sheet (24 Dec 2026)
+                      </span>
+                      <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                        39 Live Items
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-gray-600 dark:text-gray-400 mt-0.5">
+                      Includes 14G L2/L3 Frames, Mughal Girder, 14/16 SWG C-Channels, Square Pipes, Cutting Discs, Epoxy, Rawlbolts, 75mm Clamps &amp; Earthing.
+                    </p>
+                  </div>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Girder Rs 435/ft • 14/16 SWG Channel & Iron Pipe</span>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Clamps, Bolts & Discs</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 23 – 600</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setStructureSheetZoomOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-gray-800 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  >
+                    <Layers className="h-3.5 w-3.5 text-amber-500" />
+                    <span>View Original Sheet</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate && onNavigate('calculator')}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 transition-colors cursor-pointer"
+                  >
+                    <Calculator className="h-3.5 w-3.5" />
+                    <span>Build Quote</span>
+                  </button>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">End/Mid Clamps Rs 140–230 • Rawlbolts Rs 65–100</span>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Lightning & 4ft Earthing</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 4,200 – 5,200</span>
-                </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Lightning Arrestor Rs 4,200 • 4ft Copper Rod Rs 5,200</span>
               </div>
             </div>
           ) : (
@@ -2302,9 +2359,9 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
                 <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Solar Plates Live</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 43.90/W</span>
+                  <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 44.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585 (34.50) • Trox 590 (34.50) • Canadian 625 (41.00) • Longi 645 (42.75)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585/615 (34.50) • Trox 590 (34.50) • Jinko 645 (39.90) • Longi 645 (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">
@@ -2543,6 +2600,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                       { id: 'yingli', label: 'Yingli' },
                       { id: 'lefn', label: 'LEFN' },
                       { id: 'tcl', label: 'TCL' },
+                      { id: 'jesko', label: 'JESKO' },
                     ].map((f) => (
                       <button
                         key={f.id}
@@ -2559,6 +2617,8 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   ) : sheetCategory === 'inverter' ? (
                     [
                       { id: 'all', label: 'All Inverters' },
+                      { id: 'sofar', label: 'Sofar Hybrid' },
+                      { id: 'pawa', label: 'PAWA' },
                       { id: 'daewoo', label: 'Daewoo IP65' },
                       { id: 'growatt', label: 'Growatt' },
                       { id: 'knox', label: 'Knox' },
@@ -2594,6 +2654,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   ) : sheetCategory === 'battery' ? (
                     [
                       { id: 'all', label: 'All Batteries' },
+                      { id: 'jesko', label: 'JESKO Lithium' },
                       { id: 'dyness', label: 'Dyness Lithium' },
                       { id: 'growatt', label: 'Growatt Lithium' },
                       { id: 'zetara', label: 'Zetara IP65' },
@@ -4646,6 +4707,48 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
           </div>
         </section>
       </div>
+
+      {/* Structure Rates Sheet Lightbox Modal */}
+      {structureSheetZoomOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="24 Dec 2026 Structure & Girder Rate Sheet"
+          onClick={() => setStructureSheetZoomOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+              <div>
+                <h3 className="text-sm font-extrabold text-white">
+                  Structure &amp; Girder Verified Rate Sheet (24 Dec 2026)
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  All 36 items synced into the Daily Rate Sheet &amp; Solar Quotation Builder
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStructureSheetZoomOpen(false)}
+                aria-label="Close rate sheet preview"
+                className="rounded-lg bg-slate-800 hover:bg-slate-700 p-1.5 text-slate-200 transition-colors cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="max-h-[82vh] overflow-auto bg-white p-2 sm:p-4">
+              <img
+                src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_11.41.15_AM_85fa3b82.jpeg"
+                alt="24 Dec 2026 Structure & Girder Verified Rate Sheet"
+                className="mx-auto h-auto w-full rounded-lg object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

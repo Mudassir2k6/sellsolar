@@ -617,17 +617,27 @@ export default function AdminSuperDashboard({
               rp.status === 'disabled'
             );
 
+            const isSuperAdmRow =
+              rpEmail === DEFAULT_ADMIN_EMAIL.toLowerCase() ||
+              rpEmail === 'mudassir2k6@gmail.com' ||
+              Boolean(rp.is_super_admin) ||
+              rp.role === 'super_admin';
+
             usersMap.set(mapKey, {
               id: rp.id,
               email: rp.email || '',
               name: rp.full_name || rp.username || (rp.email ? rp.email.split('@')[0] : 'User'),
               phone: rp.phone || phoneMap[mapKey] || phoneMap[rpId] || '',
               city: cityMap[mapKey] || cityMap[rpId] || rp.city || '',
-              role: (rp.email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase()
+              role: isSuperAdmRow
                 ? 'super_admin'
-                : (rp.account_type === 'admin' || rp.is_admin ? 'admin' : (rp.account_type === 'dealer' || rp.is_verified_dealer ? 'dealer' : (rp.role || 'customer'))),
-              is_verified_dealer: (rp.email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? false : !!rp.is_verified_dealer,
-              account_type: (rp.email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? 'admin' : (rp.account_type || 'individual'),
+                : (rp.account_type === 'admin' || rp.is_admin || rp.role === 'admin'
+                    ? 'admin'
+                    : (rp.account_type === 'dealer' || rp.is_verified_dealer || rp.role === 'dealer'
+                        ? 'dealer'
+                        : (rp.role || 'customer'))),
+              is_verified_dealer: isSuperAdmRow ? false : !!rp.is_verified_dealer,
+              account_type: isSuperAdmRow ? 'admin' : (rp.account_type || 'individual'),
               created_at: rp.created_at || '2026-01-01T00:00:00Z',
               is_disabled: isDisabled,
               isCurrentSession: false,
@@ -644,72 +654,46 @@ export default function AdminSuperDashboard({
       }
     }
 
-    // 1B. Merge Stored Local Users & Seeded User Accounts (so all users like Naveed Ahmed & Waqas Nawab are always visible)
-    const rawUsers = getStoredUsers();
-    // Clear Naveed Ahmed and Waqas Nawab from deleted tombstone so they are fully restored
-    if (deletedUsersMap['naveedahmed.rana@gmail.com'] || deletedUsersMap['14da7000-c6c8-49cd-b942-e8e765c2de71'] || deletedUsersMap['03457649616']) {
-      delete deletedUsersMap['naveedahmed.rana@gmail.com'];
-      delete deletedUsersMap['14da7000-c6c8-49cd-b942-e8e765c2de71'];
-      delete deletedUsersMap['03457649616'];
-      saveDeletedUsers(deletedUsersMap);
-    }
-    if (deletedUsersMap['waqas.nawab@ocloudsolutions.net'] || deletedUsersMap['a973b503-5407-40f9-88be-20769bab17ea']) {
-      delete deletedUsersMap['waqas.nawab@ocloudsolutions.net'];
-      delete deletedUsersMap['a973b503-5407-40f9-88be-20769bab17ea'];
-      saveDeletedUsers(deletedUsersMap);
-    }
-    // Ensure Naveed Ahmed is guaranteed present in rawUsers as fallback
-    if (!rawUsers['naveedahmed.rana@gmail.com'] && !rawUsers['14da7000-c6c8-49cd-b942-e8e765c2de71']) {
-      rawUsers['naveedahmed.rana@gmail.com'] = {
-        user: { id: '14da7000-c6c8-49cd-b942-e8e765c2de71', email: 'naveedahmed.rana@gmail.com', user_metadata: { full_name: 'Naveed Ahmed', phone: '03457649616', city: 'Islamabad' } },
-        profile: { id: '14da7000-c6c8-49cd-b942-e8e765c2de71', email: 'naveedahmed.rana@gmail.com', full_name: 'Naveed Ahmed', phone: '03457649616', city: 'Islamabad', account_type: 'individual', is_verified_dealer: false, is_admin: false, created_at: '2026-09-03T06:37:41.494579+00:00' }
-      };
-      saveStoredUsers(rawUsers);
-    }
-    // Ensure Waqas Nawab is present in rawUsers
-    if (!rawUsers['waqas.nawab@ocloudsolutions.net'] && !rawUsers['a973b503-5407-40f9-88be-20769bab17ea']) {
-      rawUsers['waqas.nawab@ocloudsolutions.net'] = {
-        user: { id: 'a973b503-5407-40f9-88be-20769bab17ea', email: 'waqas.nawab@ocloudsolutions.net', user_metadata: { full_name: 'Waqas Nawab' } },
-        profile: { id: 'a973b503-5407-40f9-88be-20769bab17ea', email: 'waqas.nawab@ocloudsolutions.net', full_name: 'Waqas Nawab', city: 'Pakistan', account_type: 'individual', is_verified_dealer: false, is_admin: false, created_at: '2026-09-22T14:46:31.615909+00:00' }
-      };
-      saveStoredUsers(rawUsers);
-    }
+    // 1B. Local fallback users ONLY when Cloud DB profiles could not be fetched
+    // (Prevents extra stale/localStorage accounts from inflating the live DB user count)
+    if (!fetchedSupabaseProfiles) {
+      const rawUsers = getStoredUsers();
+      Object.entries(rawUsers).forEach(([key, val]) => {
+        const p = val.profile || {};
+        const u = val.user || {};
+        const id = p.id || u.id || key;
+        const email = p.email || u.email || (key.includes('@') ? key : '');
+        const mapKey = (email || id).toLowerCase();
+        const idKey = (id || '').toLowerCase();
+        if (deletedUsersMap[mapKey] || deletedUsersMap[idKey]) return;
+        if (usersMap.has(mapKey) || (id && usersMap.has(idKey))) return;
 
-    Object.entries(rawUsers).forEach(([key, val]) => {
-      const p = val.profile || {};
-      const u = val.user || {};
-      const id = p.id || u.id || key;
-      const email = p.email || u.email || (key.includes('@') ? key : '');
-      const mapKey = (email || id).toLowerCase();
-      const idKey = (id || '').toLowerCase();
-      if (deletedUsersMap[mapKey] || deletedUsersMap[idKey]) return;
-      if (usersMap.has(mapKey) || (id && usersMap.has(idKey))) return;
+        const isDisabled = Boolean(
+          disabledUsersMap[mapKey]?.is_disabled ||
+          disabledUsersMap[idKey]?.is_disabled ||
+          p.is_disabled ||
+          val.is_disabled ||
+          p.status === 'disabled'
+        );
 
-      const isDisabled = Boolean(
-        disabledUsersMap[mapKey]?.is_disabled ||
-        disabledUsersMap[idKey]?.is_disabled ||
-        p.is_disabled ||
-        val.is_disabled ||
-        p.status === 'disabled'
-      );
+        const resolvedPhone = p.phone || u.user_metadata?.phone || phoneMap[mapKey] || phoneMap[idKey] || '';
 
-      const resolvedPhone = p.phone || u.user_metadata?.phone || phoneMap[mapKey] || phoneMap[idKey] || '';
-
-      usersMap.set(mapKey, {
-        id,
-        email,
-        name: p.full_name || u.user_metadata?.full_name || p.username || (email ? email.split('@')[0] : key),
-        phone: resolvedPhone,
-        city: cityMap[mapKey] || cityMap[idKey] || p.city || u.user_metadata?.city || 'Pakistan',
-        role: (email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? 'super_admin' : (p.role || (p.is_super_admin ? 'super_admin' : p.is_admin ? 'admin' : p.account_type === 'dealer' || p.is_verified_dealer ? 'dealer' : 'customer')),
-        is_verified_dealer: (email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? false : !!p.is_verified_dealer,
-        account_type: (email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? 'admin' : (p.account_type || 'individual'),
-        created_at: p.created_at || '2026-09-22T14:46:31.615909+00:00',
-        is_disabled: isDisabled,
-        isCurrentSession: false,
-        source: 'local_and_supabase',
+        usersMap.set(mapKey, {
+          id,
+          email,
+          name: p.full_name || u.user_metadata?.full_name || p.username || (email ? email.split('@')[0] : key),
+          phone: resolvedPhone,
+          city: cityMap[mapKey] || cityMap[idKey] || p.city || u.user_metadata?.city || 'Pakistan',
+          role: (email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? 'super_admin' : (p.role || (p.is_super_admin ? 'super_admin' : p.is_admin ? 'admin' : p.account_type === 'dealer' || p.is_verified_dealer ? 'dealer' : 'customer')),
+          is_verified_dealer: (email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? false : !!p.is_verified_dealer,
+          account_type: (email || '').toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() ? 'admin' : (p.account_type || 'individual'),
+          created_at: p.created_at || '2026-09-22T14:46:31.615909+00:00',
+          is_disabled: isDisabled,
+          isCurrentSession: false,
+          source: 'local_and_supabase',
+        });
       });
-    });
+    }
 
     // 1C. Authenticated User Profile (always ensure currently logged in user is represented)
     if (user && (user.email || user.id)) {

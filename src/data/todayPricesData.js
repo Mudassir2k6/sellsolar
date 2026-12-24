@@ -2445,6 +2445,21 @@ ISLAMABAD_DAILY_SHEETS["21-Dec-2026"] = {
     const withNewModels = [];
     for (const item of updated) {
       withNewModels.push(item);
+      if (item.brand === "Jinko Solar" && item.model === "Jinko 645W") {
+        withNewModels.push({
+          brand: "Jinko Solar",
+          model: "Jinko X-20 645W BF",
+          capacity: "645W",
+          type: "N-Type | Bifacial",
+          rate: 39.90,
+          prevRate: 41.25,
+          change: -1.35,
+          status: "new",
+          badge: "A-Grade | Documented",
+          note: "N-Type | Bifacial • A-Grade | Documented",
+          warranty: "12 Yrs Product / 30 Yrs Power"
+        });
+      }
       if (item.brand === "Canadian Solar" && item.model === "Canadian 585W") {
         withNewModels.push({
           brand: "Canadian Solar",
@@ -3093,7 +3108,7 @@ export const MARKET_SUMMARY = {
   "invertersAvgDetail": "Growatt SPE/SPM/SPH/WIT ~Rs 128k–650k • Solis Plus/LV ~Rs 190k–715k • SAJ ~Rs 168k–650k • GoodWe IP66 ~Rs 175k–680k • Itel/Inverex active",
   "batteriesAvg": "Rs 54,000 – 3,335,935",
   "batteriesAvgDetail": "Dyness ~Rs 213k–585k • Growatt ~Rs 205k–543k • Zetara 5kW IP65 (Rs 230k) • GoodWe 5–16kWh ~Rs 255k–705k • SAJ/Lithium 314Ah IP65 (Rs 565k)",
-  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 44.00 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.75, Jinko 645W at Rs 41.25, Canadian 590W at Rs 42.75 / 625W at Rs 41.00 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W & 615W at Rs 34.75, Trox 590W at Rs 34.50, LEFN 630W at Rs 36.00.`,
+  "panelsTrend": `Verified ready stock prices updated for ${todayKey}: LONGi 645BF at Rs 42.75, Aiko 770W at Rs 44.00 & 650W at Rs 42.25, Astro 625W at Rs 37.00 & 720W at Rs 38.75, Jinko X-20 645W at Rs 39.90 & Jinko 645W at Rs 41.25, Canadian 590W at Rs 42.75 / 625W at Rs 41.00 / 710W at Rs 41.50, Inverex Mustang 620W at Rs 42.00, OSDA 585W & 615W at Rs 34.75, Trox 590W at Rs 34.50, LEFN 630W at Rs 36.00.`,
   "invertersTrend": `Updated 21 Dec trade rates: Growatt 1P/3P (SPE 6kW Rs 128k, SPM 6kW HU2 Rs 180k, SPM 6kW IP66 Rs 188k, SPE 12kW Rs 276k, SPH 10kW Rs 353k, SPE 15kW Rs 395k, WIT 10–20kW Rs 400k–650k), Solis Plus (6–10kW Rs 190k–340k, 15/18kW LV Rs 580k–715k), GoodWe (6–12kW 1P Rs 175k–375k, 12–20kW 3P Rs 455k–680k), SAJ (Rs 168k–650k).`,
   "batteriesTrend": `Updated 21 Dec storage rates: Dyness (DL 5.0C Pro Rs 213k, DL 5.0F Rs 214k, 16-KWh IP20 Power Brick SC Rs 574k, 16-KWh IP65 Rs 585k), Growatt (05kWh IP20 Rs 205k, 16kW IP21 Rs 543k), Zetara 5kW IP65 (Rs 230k), GoodWe (5kWh IP20 Rs 255k, 14.3kWh IP20 Rs 590k, 16kWh IP65 Rs 705k), 51V 314Ah IP65 (Rs 565k).`,
   "lastMidnightUpdate": `${todayKey} (Islamabad Ready Stock Verified)`,
@@ -4709,6 +4724,25 @@ export const SOLAR_PRICES_DATA = [
     "warranty": "12 Yrs Product / 30 Yrs Power",
     "badge": "Ready Stock",
     "description": "645W large format Tiger Neo bifacial module. Ready Stock rate Rs 41.25/W.",
+    "popular": true
+  },
+  {
+    "id": "panel-jinko-x20-645",
+    "category": "panel",
+    "brand": "Jinko",
+    "model": "Jinko X-20 645W BF",
+    "type": "N-Type | Bifacial",
+    "capacity": "645W",
+    "pricePerWatt": 39.90,
+    "pricePerWattRange": "Rs 39.90 / W",
+    "unitPriceMin": 25736,
+    "unitPriceMax": 25736,
+    "trend": "new",
+    "trendPercent": "Rs 39.90/W",
+    "efficiency": "23.1%",
+    "warranty": "12 Yrs Product / 30 Yrs Power",
+    "badge": "A-Grade | Documented",
+    "description": "Jinko X-20 645 Watt N-Type Bifacial A-Grade Documented solar panel. Ready Stock rate Rs 39.90/W (Rs 25,736 per plate).",
     "popular": true
   },
 

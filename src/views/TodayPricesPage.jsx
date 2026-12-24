@@ -1849,7 +1849,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 42.75/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • Jinko 645W (41.25) • Longi 645BF (42.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (38.00) • X-20 645W (39.90) • 645W (41.25) • Longi 645BF (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">

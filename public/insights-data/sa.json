@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "SA",
   "location": "Saudi Arabia",
-  "lastUpdated": "2026-12-24T04:56:19+05:00",
-  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
+  "lastUpdated": "2026-12-25T04:52:59+05:00",
+  "lastUpdatedLabel": "25 Dec 2026, 4:52 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsaudiarabia, solartender, solarpanel, solarprojects",
   "trendingNews": [
@@ -66,14 +66,13 @@
     },
     {
       "id": "tn-6",
-      "title": "Saudi Arabia Solar Projects 2026: GW-Scale Pipeline & NREP",
-      "summary": "Trending solar coverage from vision2030.ai — use this Saudi Arabia topic for your own posts and SEO content.",
-      "source": "vision2030.ai",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hMldLQlgyaDQzVVdxMlpDR2U3R0RJNUZxVmR2cnNuS3NMMzF4U2pydGVFU01MNzhDTEtvVlNZLXMzNnY5V01ILXFVZjlGMi1uelhYbnUtRzJVMVVoQ0daVHh5dmVoTVU?oc=5",
+      "title": "Solar Energy: Myths, facts, and challenges",
+      "summary": "Trending solar coverage from IQAir — use this Saudi Arabia topic for your own posts and SEO content.",
+      "source": "IQAir",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1zejdYWTRvMDkyaGM0aDBBTjlZVUZ3WGV6NDhsZDZYdGNUSXd5NElOOTlOU2I3WGFfc2ZQaGJqLWxBeDlwNzdRZUk4SXQ1WUU5V09XNWdaVTU3SmV6RDk2Tjk4MElHYU5uU2FvbjlPQjVSRWxzRGNXMg?oc=5",
       "tags": [
-        "#solarprojects",
-        "#solarSaudiArabia",
-        "#solarenergy"
+        "#solarenergy",
+        "#solarSaudiArabia"
       ]
     }
   ],
@@ -173,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "510K+"
+          "posts": "506K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsaudiarabia/"

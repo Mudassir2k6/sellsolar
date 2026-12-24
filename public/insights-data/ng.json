@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-12-24T04:56:19+05:00",
-  "lastUpdatedLabel": "24 Dec 2026, 4:56 am PKT",
+  "lastUpdated": "2026-12-25T04:52:59+05:00",
+  "lastUpdatedLabel": "25 Dec 2026, 4:52 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarpartner, solarboom",
   "trendingNews": [
@@ -33,18 +33,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Nigeria joins world’s fastest-growing solar power markets",
-      "summary": "Trending solar coverage from Punch Newspapers — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Punch Newspapers",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObzZXeWVZSFVlZk0wXzRjNlJJeFJ1VFI1TFN6R05Gd2NGYVROZGhFUlh4c2s5Mi1zSkx6UGlaSWFlejRvUnhGdUFnUTdjNkp4Sk12dk56VnBGYjJqTGlaQU5kSi05djVQUXp4MmRCdjJRRW11OERWakIxOGJpdXJxUmxWVQ?oc=5",
-      "tags": [
-        "#solarpower",
-        "#solarNigeria",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "In Nigeria, Solar Panels Are the New Wedding Gift",
       "summary": "Trending solar coverage from Bloomberg — use this Nigeria topic for your own posts and SEO content.",
       "source": "Bloomberg",
@@ -56,7 +44,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Slot CEO seeks solar energy adoption to tackle Nigeria’s electricity crisis",
       "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
       "source": "TheCable",
@@ -67,13 +55,25 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "Nigeria's solar boom faces cost and policy barriers",
       "summary": "Trending solar coverage from DW.com — use this Nigeria topic for your own posts and SEO content.",
       "source": "DW.com",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDQtN0RRNGFEcUNmX2hlR1k4UVFqLTVTOXpMYndJSE5kbUJpT1BGTHN2aVA3WmJLVVl4bEl1aml0M2syU1RuLW8wOXNuRUJjRlgxQVRuTnJHQWpfM1pkcUVMczItaGtxcmVRNFM3UUl1aUFMWkgzck5BcXNOYndOU0tNdks0dlpFTG1V0gGLAUFVX3lxTE9TeHBpcklCSGtxczlybjlJREdmdDV1SEVyN0o0ZGJSY0ZTWlhkZ0hmUER2cHY2aGdGSmphNVVYQ3c0cWs2WXo5UzhFQmlWQTB1cHhnUWJQLW43Vm1ZSGE0SzdwMFRhekNlWWFqZjAxamExTjdUOWszS0ZtbDVNNDBuM0RISVJoMm84X2s?oc=5",
       "tags": [
         "#solarboom",
+        "#solarNigeria",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Nigeria Spends N247.67bn on Solar Panel Imports in 3 months as China Supplies 93 Per Cent",
+      "summary": "Trending solar coverage from Legit.ng — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Legit.ng",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTFVmS0J5SUw2MllBM0c4ZmRpVDNBVTZMMk02cFRhbjlDdDU5N0MydjZQamdBSUNkOFFZZHNnMWZVaGk1R3BTdmQ1ellGaDlxcnpnT241Y1FUX0tWb2FIaXNQdlJoVGZVQWRrWml4RlEzakZHZTZQMHBsRUJsdHZpOWZoWjFuRTItNTFRdTFfakx1T3NyZjR3MjBpT2o3RmttQ0t5SzRkcnNnQUxNeXJfZmhBN2dncGd2YjV5Z2xKVEozUWloS1hJWA?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarNigeria",
         "#solarenergy"
       ]
@@ -175,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "185K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -185,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -195,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "120K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -205,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "510K+"
+          "posts": "506K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -215,7 +215,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "95K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarnigeria/"
@@ -225,7 +225,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "37K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

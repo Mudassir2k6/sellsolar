@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-25T04:52:59+05:00",
-  "lastUpdatedLabel": "25 Dec 2026, 4:52 am PKT",
+  "lastUpdated": "2026-12-26T04:40:18+05:00",
+  "lastUpdatedLabel": "26 Dec 2026, 4:40 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel, solarapplications",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,6 +20,41 @@
     },
     {
       "id": "tn-2",
+      "title": "From 3 GW to 162 GW: The rise of India’s solar power sector",
+      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
+      "source": "DD News",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa2U0TTMybTFNWHdIeFozSnZUS1ZzN3dkVWZQVDNucWRIOUZNRjBqaEdPb3lsSTRuQWlHd1J4OHZvbktSVnhlaTFlcEhwWWxRMl93OHlKNC1fNE15UGhBZEVEVnRsZGd4aDZjMTFEZ3RPSUtXM05FVEU3WnNKcG5nVUdmMGFJY3U4N3Zr?oc=5",
+      "tags": [
+        "#solarpower",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
+      "title": "ENGIE bags 300 MW battery-backed renewable energy projects in India",
+      "summary": "Trending solar coverage from ET EnergyWorld — use this India topic for your own posts and SEO content.",
+      "source": "ET EnergyWorld",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPQkRBalhWX1Q3RVduMzVidjFGcXpDMGRvQkNzRG5BS0oxSFNPcW1hYTd2RkI4MUR1UHlQaUIzaHRPYXo1LVFlbTZ1TlY0MVpyem1FeUdBcTVqWHV3VlJQOFdBM2hZaHhYSlpOT1R3cVNTOE5wVTgyMDVaV0NLZTByMzBpbG5LN0ZPRUYtZUF5RVNjY1dCaW5UT0Y0cENKWjg2VDRFTlN3LUFjQUZJc19mN2xfZ0ZOSHBRVnJoc2xlaUdkZnEwWWE2c2NNbkFPZ0FsR1HSAdcBQVVfeXFMTTNTalJ0ZHNTR2ZROFhoRHk5QnEyejM3bFJwVENfcDZUbTk2dXRrMFN2MWx4RHlFTmE5T09CdU94cUhESVFNTlpNd0daTjA1QVpKcl9Od2NzOVdKY3NhekZzeU5tdllDY0tnYWRJa1ZUR3Rhd2YxWndtSUJsQV9tLXQ5M3VQcGdzZmVNRGp5QUZHQmJiajlsQjlBV3VsdWFLemdQdTVONU00ZDlvY0dHWWhjOEJ4NFVwdGZaREtRTTloeEExMkFBdVI3LWw5RzdRODFFNVpUZDA?oc=5",
+      "tags": [
+        "#renewableenergy",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
+      "title": "Citigroup has allocated $400 million for the development of solar energy in India",
+      "summary": "Trending solar coverage from AKM.RU — use this India topic for your own posts and SEO content.",
+      "source": "AKM.RU",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMnA2LUY2Nm50TnBfU2oxalo5VjFPUUs3TmNNTTBnWGlVcXRPeFlmbVhVZXVlaGJaQUp2ZlJrOFd6SnJFbm5ONFJzbkM2eWZveU9TVnJvTmJCMEZZbzFLSzBmWVQzRWlXTHFjOXNTcG9MbzBrSWNjN0xsTWpEU0dJM2Qzdmo1RnRpcXN6bDhRVkQ0RFpSVS1fMURqVWNicllFeVpndUtnUVRIMXZXQ0E?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarIndia"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "World Bank Group Secures $321.5 Million International Financing For India’s Solar Energy Infrastructure",
       "summary": "Trending solar coverage from SolarQuarter — use this India topic for your own posts and SEO content.",
       "source": "SolarQuarter",
@@ -30,49 +65,13 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-6",
       "title": "India's Solar Growth Enters a New Era",
       "summary": "Trending solar coverage from Press Information Bureau — use this India topic for your own posts and SEO content.",
       "source": "Press Information Bureau",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03T1NQNkhPaXhuT0NRSTB0TDhrSmM2WUs4WjVaaGJhMFdpandHOVJBTTlLMURPaGFWR09uS1FhNVVRU294R1N6SlRXUWxjVDBYODVSQlQzZjQ5OWxDUFVweklFVzZTVHJn?oc=5",
       "tags": [
         "#solargrowth",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "Europe’s India Deal Stops at the Solar Panel",
-      "summary": "Trending solar coverage from Modern Diplomacy — use this India topic for your own posts and SEO content.",
-      "source": "Modern Diplomacy",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQM085TTNFZTF6ZjVycTAzbUlYNzRPUlAySUpXbnFhWkVVVXp2UTNnMGJ3NnktRWdsOWo0TkFqWmZlNTRHNExKYmF6eWEyV1otRGllNlFtc3RQOVdZaTBmWDBTZ3RBOHhhMkRDNExCTmlwbkgwRG9TdnhFbVBNakplWlI3WnVMUWl1S0E?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "India receives $123 bn investment in renewable energy in 2021- H1 2026",
-      "summary": "Trending solar coverage from ET EnergyWorld — use this India topic for your own posts and SEO content.",
-      "source": "ET EnergyWorld",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbzNoenZSUFVXSDAtVk5MZjRqOEhKWG1OQjVmYzhBWFBKR1MzS0VjUzJxUS05cmRRbU51UmxseDlDZHRZVWdreUs2akh4WjhxaFJVSnlTY3dJRDB0cmpQNzhTZzc5Tk1pZnh6SVBHdmt3NUhxLVdYeW90WU1HRElCQ29Kai1tVmJGalZzbEdZWEFBWFlyOExyWXNwTF9sTVZfRDJEUk1OcmZpeGJoenNMNWxiXzVfNFI0TFROTURsdFFSVjhnQUFmamZIRjB1NmU2WWZF0gHYAUFVX3lxTE5IUV9CdW5xVDhROWs3RHNtREZpbnRiV05tbnVYSlBsQkk1WFc0TjZrZGdESno5VlhGMi05dEd6R1U2WEdIS2FCbHNuNGxOUXVNMjdUMWloQy1wZUVUV1AzakozZEpNU3R4RndxTHRqYjJYTlR4RlU4VndTM09DdmNHUlc2TXBuZWJNbExGZENGekQxR1RmZDVkWFNuamlHblN1S0pWVTNhX1h6M2ZYZVVOWHJ4ZkppNFNKcDJRUzZmVG5GSVFZTWhFQVhQZEd2ZEk2cnU2ZTl2aw?oc=5",
-      "tags": [
-        "#renewableenergy",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "From 3 GW to 162 GW: The rise of India’s solar power sector",
-      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
-      "source": "DD News",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa2U0TTMybTFNWHdIeFozSnZUS1ZzN3dkVWZQVDNucWRIOUZNRjBqaEdPb3lsSTRuQWlHd1J4OHZvbktSVnhlaTFlcEhwWWxRMl93OHlKNC1fNE15UGhBZEVEVnRsZGd4aDZjMTFEZ3RPSUtXM05FVEU3WnNKcG5nVUdmMGFJY3U4N3Zr?oc=5",
-      "tags": [
-        "#solarpower",
         "#solarIndia",
         "#solarenergy"
       ]
@@ -144,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "977K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "184K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "119K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "506K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -224,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "34K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
@@ -238,16 +237,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarapplications",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "29K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarapplications/"
     }
   ],
   "contentIdeas": [

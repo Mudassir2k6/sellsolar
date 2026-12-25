@@ -2,31 +2,31 @@
   "version": 2,
   "countryCode": "PK",
   "location": "Pakistan",
-  "lastUpdated": "2026-12-25T04:52:59+05:00",
-  "lastUpdatedLabel": "25 Dec 2026, 4:52 am PKT",
+  "lastUpdated": "2026-12-26T04:40:18+05:00",
+  "lastUpdatedLabel": "26 Dec 2026, 4:40 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarpakistan, solarpanel, solarrevolution, solarboom, solarsystem",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarpakistan, solarrevolution, solarpanel, solarboom, solarsystem",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "Government Announces Major Tax Policy Update for Solar Panel Users in Pakistan",
-      "summary": "Trending solar coverage from TaxationPk — use this Pakistan topic for your own posts and SEO content.",
-      "source": "TaxationPk",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM21HQzlOaEw4RzJFNnJoYl96UUY4bkxEY3VvdUpMaE9sejF2bkphOHFNNmpjWjZxSUNSTWhieFNUSzYzT0dEWlowbnRNeFdVcEtwa0VKY1F4RUtlRzJpM2tvY0JzQ1BkZ0lBWEpZMVR3T1ZnTE9aTnFYVExhOVVqbFAwWUtsTVNURWc0VHJQQm9sYUt3YVl1NFBMOWpGeENXTFI4dmk2M25aUQ?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarPakistan",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "COP31: Pakistan's solar revolution has been so successful the national grid is lagging behind",
       "summary": "Trending solar coverage from BBC — use this Pakistan topic for your own posts and SEO content.",
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE54N1FiSGpwT3FOZk90Q0ExaXlFeTd1cGRMUXBTc29oSWU3N1JHRmRmcTRhS0xFYVVJbzk0ZnUzUlB1ZW9EY0x5MUs3TzZKNEJxaW9SUDJIUlc2blk?oc=5",
       "tags": [
         "#solarrevolution",
+        "#solarPakistan",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "Government Announces Major Tax Policy Update for Solar Panel Users in Pakistan",
+      "summary": "Trending solar coverage from TaxationPk — use this Pakistan topic for your own posts and SEO content.",
+      "source": "TaxationPk",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM21HQzlOaEw4RzJFNnJoYl96UUY4bkxEY3VvdUpMaE9sejF2bkphOHFNNmpjWjZxSUNSTWhieFNUSzYzT0dEWlowbnRNeFdVcEtwa0VKY1F4RUtlRzJpM2tvY0JzQ1BkZ0lBWEpZMVR3T1ZnTE9aTnFYVExhOVVqbFAwWUtsTVNURWc0VHJQQm9sYUt3YVl1NFBMOWpGeENXTFI4dmk2M25aUQ?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarPakistan",
         "#solarenergy"
       ]
@@ -145,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "977K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -175,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "184K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -185,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -195,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "119K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -205,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "506K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -221,16 +221,6 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarpakistan/"
     },
     {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
       "tag": "#solarrevolution",
       "platforms": [
         {
@@ -241,11 +231,21 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarrevolution/"
     },
     {
+      "tag": "#solarpanel",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "36K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
       "tag": "#solarboom",
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "43K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"

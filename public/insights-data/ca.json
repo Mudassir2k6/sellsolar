@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-25T04:52:59+05:00",
-  "lastUpdatedLabel": "25 Dec 2026, 4:52 am PKT",
+  "lastUpdated": "2026-12-26T04:40:18+05:00",
+  "lastUpdatedLabel": "26 Dec 2026, 4:40 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarfarm, solarpanel, solarsummit",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,6 +20,18 @@
     },
     {
       "id": "tn-2",
+      "title": "Solar farm campaigner to carry panel in protest",
+      "summary": "Trending solar coverage from Yahoo News Canada — use this Canada topic for your own posts and SEO content.",
+      "source": "Yahoo News Canada",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB6WmpwSFFiSlRGWER0N2YzVDZLdzVibjZ3bXVaMnM2OXgwaHQ3d25BTUEwZE8wZF9hcGd4Z0txbXB1M0JadUdhRDZpcGZIRThJbnZCblFEcHlEalJ1SjA2OS1KeWU4aXRRREZxQmxLY21NOFRIZWhaM2U4SEZkanc?oc=5",
+      "tags": [
+        "#solarfarm",
+        "#solarCanada",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "From idea to impact: How RBC is helping organizations unlock the value of solar energy",
       "summary": "Trending solar coverage from rbc.com — use this Canada topic for your own posts and SEO content.",
       "source": "rbc.com",
@@ -30,46 +42,33 @@
       ]
     },
     {
-      "id": "tn-3",
-      "title": "Canada’s new way for solar energy",
-      "summary": "Trending solar coverage from Your South Shore — use this Canada topic for your own posts and SEO content.",
-      "source": "Your South Shore",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1XX0RnNGd0cm1oWHY2VVVFVEQ2Qk5meG1mOUljNXJRRHMxZ1hxektBUmhhVTdiTXhlSXQyUEUzNEIwQXpOVkJEQmxMbUIxZWY4TWZPVXo0VUlEczI4cUUyeVFlSmZMWFV0bGtv?oc=5",
+      "id": "tn-4",
+      "title": "Solar energy just won't quit",
+      "summary": "Trending solar coverage from Canada's National Observer — use this Canada topic for your own posts and SEO content.",
+      "source": "Canada's National Observer",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONFpac0doUllGWU52VlFpc2JNRVh2OUd0U3lYN0JiUDhNbkplY1pEeGxJVW4zYVQ0aWowQVdmbXFXRjh6TEpIX0Jack5BQ3pfX3REQ1lZVko2SkllVTh0OE1keEgwREN6LXIwTFliRVdoeHVnaWhoVE9vS2dwQVd4eG52a3U2Zw?oc=5",
       "tags": [
         "#solarenergy",
         "#solarCanada"
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Alberta government touts Oct. 1 launch of $14 solar panel recycling fee, landfill ban",
-      "summary": "Trending solar coverage from CBC — use this Canada topic for your own posts and SEO content.",
-      "source": "CBC",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA3cDh4TzZxNUtoOWlxWWxwUkJMTm16LW43RnR6Z1FfaTZ2MXhUSHpHMlNUUm9nYnU1SVExTmdFTmJIRVVZVVhTRHNLVmdsOVBQcVk4WGVDR3JQZGxFYUFRc1lRM0lteEZXbG04QnR1Z1dYY3Q0THc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarCanada",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-5",
-      "title": "Opinion: Solar panel recycling fee just more UCP obstruction",
-      "summary": "Trending solar coverage from Yahoo News Canada — use this Canada topic for your own posts and SEO content.",
-      "source": "Yahoo News Canada",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBwS0txNXVRODIwZ0dVX0RUUHp2MXdCSVFIdWF2XzFMUWpDWEtqbWNoVDJsZkhKMEpTTHJINW9GSl82cU81amJkQVJ5RmtEWFFPN19VWldMTU4zc2R6emFIYmhPX056blgybTVZQ3BwcTBrYUlId1Rpb1JJX2pfRkk?oc=5",
+      "title": "Legarda, Leviste face arrest over ₱35.8-billion solar energy contracts, no record of return to PH",
+      "summary": "Trending solar coverage from Philippine Canadian Inquirer — use this Canada topic for your own posts and SEO content.",
+      "source": "Philippine Canadian Inquirer",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQdDZhYVVRc01MRFIyMVpEb0dpNzZRY2RTdXI3Tmo4UlZwdDZzRTVuSjE5NTVVaDFrRVEwaTZ0Uk5GeEcwUEVMUUVmUDljeWliQ1l2ZS1vNGgybnVERHRERE1jRVVsUnpFbm01c2RLZENUX25lWWlLMDViRUYycE5NX3VHU19yNlYyZWM1XzhTRVhWNVJibGZSRXRIT0NHNDh5bVRJUFpPc1padExwX3NmQjFtU01yeWFUTEI3cGVTZklabGJUSjZNeExmTm1TVnZXMjdvY2g3TDBpUmdu?oc=5",
       "tags": [
-        "#solarpanel",
-        "#solarCanada",
-        "#solarenergy"
+        "#solarenergy",
+        "#solarCanada"
       ]
     },
     {
       "id": "tn-6",
-      "title": "Alberta launches solar panel recycling program",
-      "summary": "Trending solar coverage from RealAgriculture — use this Canada topic for your own posts and SEO content.",
-      "source": "RealAgriculture",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZG5ZSnVmSlRwOWNvWHpQT3BTczdlTzVIWXE1VFd4ODdiME1JNUpISzFheTFzRzhDX2g3ZE9kSUZrc3J1a19HcUF4dEVyN1AyUURsb2tpbEp6R2VCblg3Q0lPUlltdXA4aTZ6SEZhV2dUZkVMREo1Mmg4emoyVWJ4dnJsMG1UWlNDQlM0bWN6dDY?oc=5",
+      "title": "Alberta government touts Oct. 1 launch of $14 solar panel recycling fee, landfill ban",
+      "summary": "Trending solar coverage from CBC — use this Canada topic for your own posts and SEO content.",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA3cDh4TzZxNUtoOWlxWWxwUkJMTm16LW43RnR6Z1FfaTZ2MXhUSHpHMlNUUm9nYnU1SVExTmdFTmJIRVVZVVhTRHNLVmdsOVBQcVk4WGVDR3JQZGxFYUFRc1lRM0lteEZXbG04QnR1Z1dYY3Q0THc?oc=5",
       "tags": [
         "#solarpanel",
         "#solarCanada",
@@ -143,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "977K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "185K+"
+          "posts": "184K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "119K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "506K+"
+          "posts": "501K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -219,6 +218,16 @@
       "searchUrl": "https://www.instagram.com/explore/tags/solarcanada/"
     },
     {
+      "tag": "#solarfarm",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "29K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarfarm/"
+    },
+    {
       "tag": "#solarpanel",
       "platforms": [
         {
@@ -227,6 +236,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarsummit",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "46K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarsummit/"
     }
   ],
   "contentIdeas": [

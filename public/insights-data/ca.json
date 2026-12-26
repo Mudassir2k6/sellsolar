@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "CA",
   "location": "Canada",
-  "lastUpdated": "2026-12-26T04:40:18+05:00",
-  "lastUpdatedLabel": "26 Dec 2026, 4:40 am PKT",
+  "lastUpdated": "2026-12-27T04:21:44+05:00",
+  "lastUpdatedLabel": "27 Dec 2026, 4:21 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarcanada, solarfarm, solarpanel, solarsummit",
   "trendingNews": [
@@ -54,17 +54,6 @@
     },
     {
       "id": "tn-5",
-      "title": "Legarda, Leviste face arrest over ₱35.8-billion solar energy contracts, no record of return to PH",
-      "summary": "Trending solar coverage from Philippine Canadian Inquirer — use this Canada topic for your own posts and SEO content.",
-      "source": "Philippine Canadian Inquirer",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQdDZhYVVRc01MRFIyMVpEb0dpNzZRY2RTdXI3Tmo4UlZwdDZzRTVuSjE5NTVVaDFrRVEwaTZ0Uk5GeEcwUEVMUUVmUDljeWliQ1l2ZS1vNGgybnVERHRERE1jRVVsUnpFbm01c2RLZENUX25lWWlLMDViRUYycE5NX3VHU19yNlYyZWM1XzhTRVhWNVJibGZSRXRIT0NHNDh5bVRJUFpPc1padExwX3NmQjFtU01yeWFUTEI3cGVTZklabGJUSjZNeExmTm1TVnZXMjdvY2g3TDBpUmdu?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarCanada"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "Alberta government touts Oct. 1 launch of $14 solar panel recycling fee, landfill ban",
       "summary": "Trending solar coverage from CBC — use this Canada topic for your own posts and SEO content.",
       "source": "CBC",
@@ -73,6 +62,17 @@
         "#solarpanel",
         "#solarCanada",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Legarda, Leviste face arrest over ₱35.8-billion solar energy contracts, no record of return to PH",
+      "summary": "Trending solar coverage from Philippine Canadian Inquirer — use this Canada topic for your own posts and SEO content.",
+      "source": "Philippine Canadian Inquirer",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQdDZhYVVRc01MRFIyMVpEb0dpNzZRY2RTdXI3Tmo4UlZwdDZzRTVuSjE5NTVVaDFrRVEwaTZ0Uk5GeEcwUEVMUUVmUDljeWliQ1l2ZS1vNGgybnVERHRERE1jRVVsUnpFbm01c2RLZENUX25lWWlLMDViRUYycE5NX3VHU19yNlYyZWM1XzhTRVhWNVJibGZSRXRIT0NHNDh5bVRJUFpPc1padExwX3NmQjFtU01yeWFUTEI3cGVTZklabGJUSjZNeExmTm1TVnZXMjdvY2g3TDBpUmdu?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarCanada"
       ]
     }
   ],
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "977K+"
+          "posts": "998K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "184K+"
+          "posts": "177K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "119K+"
+          "posts": "122K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "501K+"
+          "posts": "491K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "93K+"
+          "posts": "97K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarcanada/"
@@ -232,7 +232,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "37K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

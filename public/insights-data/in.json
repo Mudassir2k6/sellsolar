@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-27T04:21:44+05:00",
-  "lastUpdatedLabel": "27 Dec 2026, 4:21 am PKT",
+  "lastUpdated": "2026-12-28T04:27:07+05:00",
+  "lastUpdatedLabel": "28 Dec 2026, 4:27 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solarapplications, solargrowth, solartransition",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solarpanel, solarapplications, solargrowth",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,6 +20,18 @@
     },
     {
       "id": "tn-2",
+      "title": "India becomes World’s third-largest renewable energy capacity holder: Pralhad Joshi",
+      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
+      "source": "DD News",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVy1JYWJIalpkSV8tUlBSUHN6Z0JSQWpQTm85YXRhaDVTcUQ2TWJYYmc3VkJqQkN0ODZ6amMtRnoyTnh4RW1JVDZTV055WnhRRm4zd0EyVzNXMXRPREtsbDB0aW9PbHZNM3dmZXQ2WHVCTVpDTDMtZ0hQb1pPYlRvUVdETnJuUHhFZWZmbUtqTGd0a2Z3eWNoUEI0cHhBV2dySHdGZ2xzc08tU00?oc=5",
+      "tags": [
+        "#renewableenergy",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "World Bank Group Secures $321.5 Million International Financing For India’s Solar Energy Infrastructure",
       "summary": "Trending solar coverage from SolarQuarter — use this India topic for your own posts and SEO content.",
       "source": "SolarQuarter",
@@ -27,18 +39,6 @@
       "tags": [
         "#solarenergy",
         "#solarIndia"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "From 3 GW to 162 GW: The rise of India’s solar power sector",
-      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
-      "source": "DD News",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa2U0TTMybTFNWHdIeFozSnZUS1ZzN3dkVWZQVDNucWRIOUZNRjBqaEdPb3lsSTRuQWlHd1J4OHZvbktSVnhlaTFlcEhwWWxRMl93OHlKNC1fNE15UGhBZEVEVnRsZGd4aDZjMTFEZ3RPSUtXM05FVEU3WnNKcG5nVUdmMGFJY3U4N3Zr?oc=5",
-      "tags": [
-        "#solarpower",
-        "#solarIndia",
-        "#solarenergy"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "998K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "507K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -243,20 +243,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
-    },
-    {
-      "tag": "#solartransition",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "26K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solartransition/"
     }
   ],
   "contentIdeas": [

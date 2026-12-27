@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "AE",
   "location": "United Arab Emirates",
-  "lastUpdated": "2026-12-27T04:21:44+05:00",
-  "lastUpdatedLabel": "27 Dec 2026, 4:21 am PKT",
+  "lastUpdated": "2026-12-28T04:27:07+05:00",
+  "lastUpdatedLabel": "28 Dec 2026, 4:27 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarpanel, solarexpands, solarstocks, solarplans, solarapproves",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarpanel, solarstocks, solarplans, solarapproves",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -32,18 +32,6 @@
     },
     {
       "id": "tn-3",
-      "title": "Sahaj Solar Expands Global Presence With New Solar Panel Manufacturing Joint Venture In The UAE",
-      "summary": "Trending solar coverage from SolarQuarter — use this United Arab Emirates topic for your own posts and SEO content.",
-      "source": "SolarQuarter",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPbG1ETXlmTnkwd2pXSExLNTNtbHVnWjAxYWk1U0dGNkt3THotNmNzRzZEdkpxWlFnOVF0QzZzUjJlR29zamdjZGRUOGlWVzNuUTF5aHltempqajY2TUpldXVEanJ6MWtXQS1wbU1IRjBhQjVQbFRBaTlhNzFWRGgwME1oMGROOGpsbEpnckJMSThHSV9VRWJQS2lhVk10RTd5SDRTT3pLb1R0b1BXcDd5dzcxSDZqeURkamtLbTJnZHZYaVNaVzU1dVBlT0Q?oc=5",
-      "tags": [
-        "#solarexpands",
-        "#solarUAE",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
       "title": "Nepal seeks UAE investment in hydropower and solar energy",
       "summary": "Trending solar coverage from The Himalayan Times — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "The Himalayan Times",
@@ -54,7 +42,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Abu Dhabi launches Solar Energy Self-Supply Policy to boost clean energy",
       "summary": "Trending solar coverage from Consultancy-me.com — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "Consultancy-me.com",
@@ -65,13 +53,25 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "Chinese solar stocks rally on reports Elon Musk's Space X, Tesla staff visited suppliers",
       "summary": "Trending solar coverage from CNBC — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "CNBC",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbWZWVGdPYnJLbjdpRlNWQV80cHM3MEtFb01ESWlBYkd2c2RaelBaZkhMYk96ZXZDQjVFVlkwTU0wV09pQUVTOEI2aEo3cVV3ckVvWmxWaDVXaDJFc24ySFdCOGlwVmlDSmFycENFNDUtOUJfckQzb25sRUVpZ1FHLTFYOVoyOFBObm1ZTVVYZjllOEJMTWxyeXp4QXNKc0tDMFl3c0FTN25DMFhO0gGyAUFVX3lxTFB4cGo3T0FEdWdmTkw1V2NwOXdqVDVpRVkzVU9uc3ZIVFlURnNRS2ZMN1hCV0hJcl9TVXoxNXlaVjJoZXV3UGRwQjZvQU9GekhqWGNJblBLV3VJenV2RjVwN3RQUlZBTy1rYXJ6VEJ3R1FsUnV2VUpJc3hJVGs0RER0enMybGhEbFlVdEJjbTZGRGxMaWF2Sm55VW03Y0JDZDNIVHdHckZEWVhmaDNaVF9LNXc?oc=5",
       "tags": [
         "#solarstocks",
+        "#solarUAE",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Shafaq News..Iraq ranks fifth in Arab solar panel imports from China",
+      "summary": "Trending solar coverage from شفق نيوز — use this United Arab Emirates topic for your own posts and SEO content.",
+      "source": "شفق نيوز",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZFFMTk5vUjMydjhMRmRpLVhJSVJra0tSbW9NazBEbHVlTnpaUXc1OVhFS0UyeXltUE12YVMxekw3aWx2cjNwcDRzZGhaOTktak9Qc2tNNWpORHJYblBPMW5UYUEzaWpJTXFTOUhYWi1PX2tnZmpKZGR2QkJhZzNCblVnSFJCRG5POTlBLUZ3?oc=5",
+      "tags": [
+        "#solarpanel",
         "#solarUAE",
         "#solarenergy"
       ]
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "998K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "507K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -223,20 +223,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarexpands",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "30K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarexpands/"
     },
     {
       "tag": "#solarstocks",
@@ -253,7 +243,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "31K+"
+          "posts": "32K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplans/"
@@ -263,7 +253,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "25K+"
+          "posts": "24K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarapproves/"

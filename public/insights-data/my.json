@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "MY",
   "location": "Malaysia",
-  "lastUpdated": "2026-12-27T04:21:44+05:00",
-  "lastUpdatedLabel": "27 Dec 2026, 4:21 am PKT",
+  "lastUpdated": "2026-12-28T04:27:07+05:00",
+  "lastUpdatedLabel": "28 Dec 2026, 4:27 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solarinstallers, solargrid, solarsavings, solarsystem",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solargrid, solarsavings, solarsystem, solarinitiatives",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -42,18 +42,6 @@
     },
     {
       "id": "tn-4",
-      "title": "5 Best Home Solar Installers in Malaysia 2026: From RM17,499",
-      "summary": "Trending solar coverage from ProductNation — use this Malaysia topic for your own posts and SEO content.",
-      "source": "ProductNation",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1iMnd6bkN3a29MRHY5TkhNdDBDZERvaUY5enRWeTVfZHd2WGV1aFhyYjNiQkt4clpKbUJUWEVIR0l6RnhBWmw3SjFCNGQtX1hRc1VDZ2UzazUyMV9OVkQ2VmVaSlhiRk5rNWVWMlh4ZUJSc0k?oc=5",
-      "tags": [
-        "#solarinstallers",
-        "#solarMalaysia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Singapore Grants Two Companies To Import Solar Energy From Malaysia",
       "summary": "Trending solar coverage from BusinessToday Malaysia — use this Malaysia topic for your own posts and SEO content.",
       "source": "BusinessToday Malaysia",
@@ -64,7 +52,7 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "Solar, grid and energy storage must be integrated to ensure electricity supply security",
       "summary": "Trending solar coverage from The Malaysian Reserve — use this Malaysia topic for your own posts and SEO content.",
       "source": "The Malaysian Reserve",
@@ -73,6 +61,17 @@
         "#solargrid",
         "#solarMalaysia",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Huawei brings new era of AI-powered, grid-stabilising solar energy to Malaysia with launch of FusionSolar9.0",
+      "summary": "Trending solar coverage from Huawei — use this Malaysia topic for your own posts and SEO content.",
+      "source": "Huawei",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUTVtcFlsQ1FHejFmQkx6QnRGWWdNT29yQ28ybjZ2MVd0SEdYRDFTXzdycVpIWUdDX0ktOVA0TGVrZFViZnR6SXZhMXZkTEwydUIwWWdGQkhTYW5YX3ozc3ByR1N0WjNuRVhwTm1JYXV3QnMtX3Q5YnNaMVJDVnFRNkRsRThERUl5QTFLeWVxb1NZbHhFcmdoa3FNbC15VTV4aHphaDE4UWw3aGtYQVJValVESG91YmJUSlo1WXkyMEVxekVCV1N5bkVLN3RyZ3lx?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarMalaysia"
       ]
     }
   ],
@@ -142,7 +141,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "998K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "177K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "122K+"
+          "posts": "117K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "491K+"
+          "posts": "507K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,16 +215,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmalaysia/"
-    },
-    {
-      "tag": "#solarinstallers",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "24K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarinstallers/"
     },
     {
       "tag": "#solargrid",
@@ -252,10 +241,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsystem/"
+    },
+    {
+      "tag": "#solarinitiatives",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "13K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarinitiatives/"
     }
   ],
   "contentIdeas": [

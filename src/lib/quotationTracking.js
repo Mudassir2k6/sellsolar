@@ -185,9 +185,12 @@ function parseQuotationFromEnquiryRow(row) {
   };
 
   const ref = pick('Ref') || `SS-${String(row.id || '').slice(0, 6).toUpperCase()}`;
-  const customerName = pick('Customer') || row.name || 'Customer';
-  const customerPhone = pick('Phone') || row.contact_phone || '';
-  const customerAddress = pick('Address') || '';
+  const rawName = pick('Customer');
+  const customerName = (rawName && !/^website visitor$/i.test(rawName) ? rawName : '') || row.name || rawName || 'Customer';
+  const rawPhone = pick('Phone');
+  const customerPhone = (rawPhone && !/^not provided$/i.test(rawPhone) ? rawPhone : '') || row.contact_phone || '';
+  const rawAddress = pick('Address');
+  const customerAddress = rawAddress && !/^not provided$/i.test(rawAddress) ? rawAddress : '';
   const city = pick('City') || '';
   const sysKwRaw = pick('System');
   const kwMatch = sysKwRaw.match(/(\d+(?:\.\d+)?)\s*kW/i);

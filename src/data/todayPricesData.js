@@ -3254,12 +3254,17 @@ ISLAMABAD_DAILY_SHEETS["28-Dec-2026"] = {
     change: 0,
     status: "stable"
   })),
-  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["24-Dec-2026"].accessoriesRates.map((item) => ({
-    ...item,
-    prevRate: item.rate != null ? item.rate : item.prevRate,
-    change: 0,
-    status: "stable"
-  })),
+  "accessoriesRates": ISLAMABAD_DAILY_SHEETS["24-Dec-2026"].accessoriesRates.map((item) => {
+    if (item.brand === "Earthing" && /copper rod 4ft/i.test(item.model || "")) {
+      return { ...item, rate: 5100, prevRate: 5200, change: -100, status: "down" };
+    }
+    return {
+      ...item,
+      prevRate: item.rate != null ? item.rate : item.prevRate,
+      change: 0,
+      status: "stable"
+    };
+  }),
   "systemRates": ISLAMABAD_DAILY_SHEETS["24-Dec-2026"].systemRates.map((item) => ({
     ...item,
     prevRate: item.rate != null ? item.rate : item.prevRate,

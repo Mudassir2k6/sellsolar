@@ -242,7 +242,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
   const [catalogCurrentPage, setCatalogCurrentPage] = useState(1);
   const [catalogPageSize, setCatalogPageSize] = useState(9); // 9 | 24 | 50 | 100 | 'all'
   const [isExpandedGuide, setIsExpandedGuide] = useState(false);
-  const [structureSheetZoomOpen, setStructureSheetZoomOpen] = useState(false);
+  const [rateSheetZoomType, setRateSheetZoomType] = useState(null); // null | 'structure' | 'ntech'
   const [ratesVersion, setRatesVersion] = useState(0);
 
   useEffect(() => {
@@ -2201,71 +2201,171 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               </div>
             </div>
           ) : sheetCategory === 'cables_wiring' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-              <div className="rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
-                <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Fast, Newage & Pakistan Cables</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-amber-700 dark:text-amber-300">Rs. 270 – 370/m</span>
+            <div className="space-y-3 my-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-3.5">
+                  <span className="text-[11px] text-amber-700 dark:text-amber-400 block font-medium">Fast, Newage & Pakistan Cables</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-amber-700 dark:text-amber-300">Rs. 270 – 370/m</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">Fast 4mm² Rs 270/m (Coil 24.3k) • Newage 6mm² Rs 370/m (Coil 33.3k)</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Fast 4mm² Rs 270/m (Coil 24.3k) • Newage 6mm² Rs 370/m (Coil 33.3k)</span>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">MCI TIN XLPE/PVC</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 220/m • 19.8k–29.8k</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² 90m Coil Rs 19,800 • 6mm² 90m Coil Rs 29,800</span>
+                </div>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">NTECH DC & Jukai XLPO</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 19k – 26k Roll</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">NTECH 4mm² Rs 19k • 6mm² Rs 26k • Jukai Rs 255–360/m</span>
+                </div>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Newage AC Coils</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 19,500 – 29,500</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² AC Rs 19,500 • 6mm² AC Rs 29,500 (Market Rate)</span>
+                </div>
               </div>
 
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">MCI TIN XLPE/PVC</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 220/m • 19.8k–29.8k</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/50 p-3 sm:p-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setRateSheetZoomType('ntech')}
+                    aria-label="Enlarge 28 Dec 2026 N-TECH Cables and Accessories Rate Sheet"
+                    className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
+                  >
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.44_PM_532765e1.jpeg"
+                      alt="28 Dec 2026 N-TECH Solar Accessories & Cables Rate Sheet"
+                      className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                    />
+                  </button>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
+                        Verified N-TECH Solar Cables &amp; Accessories Sheet (28 Dec 2026)
+                      </span>
+                      <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                        Fast • Newage • MCI • NTECH • Chint • Tomzen
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-gray-600 dark:text-gray-400 mt-0.5">
+                      Includes DC/AC Coils, Chint &amp; Tomzen Breakers, SPDs, MTS Changeovers, Earthing Rolls, Accufit PVC &amp; DB Boxes.
+                    </p>
+                  </div>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² 90m Coil Rs 19,800 • 6mm² 90m Coil Rs 29,800</span>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">NTECH DC & Jukai XLPO</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 19k – 26k Roll</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setRateSheetZoomType('ntech')}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-gray-800 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  >
+                    <Layers className="h-3.5 w-3.5 text-amber-500" />
+                    <span>View Original Sheet</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate && onNavigate('calculator')}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 transition-colors cursor-pointer"
+                  >
+                    <Calculator className="h-3.5 w-3.5" />
+                    <span>Build Quote</span>
+                  </button>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">NTECH 4mm² Rs 19k • 6mm² Rs 26k • Jukai Rs 255–360/m</span>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Newage AC Coils</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 19,500 – 29,500</span>
-                </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">4mm² AC Rs 19,500 • 6mm² AC Rs 29,500 (Market Rate)</span>
               </div>
             </div>
           ) : sheetCategory === 'solar_accessories' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-              <div className="rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/80 dark:border-sky-800/40 p-3.5">
-                <span className="text-[11px] text-sky-700 dark:text-sky-400 block font-medium">Chint Switchgear & Earthing</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-sky-700 dark:text-sky-300">Rs. 550 – 17,000</span>
+            <div className="space-y-3 my-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/80 dark:border-sky-800/40 p-3.5">
+                  <span className="text-[11px] text-sky-700 dark:text-sky-400 block font-medium">Chint Switchgear & Earthing</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-sky-700 dark:text-sky-300">Rs. 550 – 17,000</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 2P/4P (1.3k–2.6k) • SPD (12.5k) • Earthing 2.5/4mm (10.5k–17k)</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 2P/4P (1.3k–2.6k) • SPD (12.5k) • Earthing 2.5/4mm (10.5k–17k)</span>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Tomzen Protection & MTS</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 900 – 5,500</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 2P Rs 1,000 • SPD 4P Rs 3,200 • TOMZN 4P C/O Rs 2,500 • MTS 1.9k–2.4k</span>
+                </div>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">CNC, Accufit PVC & DB Boxes</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 260 – 5,000</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">DB 8–18 Way (1.2k–2.8k) • Accufit 1"/3/4" (350/260) • CNC SPD (5k)</span>
+                </div>
+
+                <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Earthing, MC4 & Fire Breaker</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 120 – 5,100</span>
+                  </div>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">MC4 Rs 120 • Ties Rs 300–350 • Fire Brk Rs 700 • 4ft Copper Rs 5,100</span>
+                </div>
               </div>
 
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Tomzen Protection & MTS</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 900 – 5,500</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/50 p-3 sm:p-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setRateSheetZoomType('ntech')}
+                    aria-label="Enlarge 28 Dec 2026 N-TECH Solar Accessories Rate Sheet"
+                    className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
+                  >
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.44_PM_532765e1.jpeg"
+                      alt="28 Dec 2026 N-TECH Solar Accessories Rate Sheet"
+                      className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                    />
+                  </button>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
+                        Verified N-TECH Solar Accessories Rate Sheet (28 Dec 2026)
+                      </span>
+                      <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                        Chint • Tomzen • OPAS • DBs • Earthing
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-gray-600 dark:text-gray-400 mt-0.5">
+                      Includes Chint &amp; Tomzen AC/DC Breakers, SPDs, V/A Protectors, MTS Changeovers, 4ft Copper Rod (Rs 5,100), Lightning Arrester (Rs 4,200) &amp; DBs.
+                    </p>
+                  </div>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">AC 2P Rs 1,000 • SPD 4P Rs 3,200 • TOMZN 4P C/O Rs 2,500 • MTS 1.9k–2.4k</span>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">CNC, Accufit PVC & DB Boxes</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 260 – 5,000</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setRateSheetZoomType('ntech')}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-gray-800 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  >
+                    <Layers className="h-3.5 w-3.5 text-amber-500" />
+                    <span>View Original Sheet</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate && onNavigate('calculator')}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 transition-colors cursor-pointer"
+                  >
+                    <Calculator className="h-3.5 w-3.5" />
+                    <span>Build Quote</span>
+                  </button>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">DB 8–18 Way (1.2k–2.8k) • Accufit 1"/3/4" (350/260) • CNC SPD (5k)</span>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Earthing, MC4 & Fire Breaker</span>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 120 – 5,200</span>
-                </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">MC4 Rs 120 • Ties Rs 300–350 • Fire Brk Rs 700 • 4ft Copper Rs 5,200</span>
               </div>
             </div>
           ) : sheetCategory === 'structure_accessories' ? (
@@ -2309,20 +2409,20 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     type="button"
-                    onClick={() => setStructureSheetZoomOpen(true)}
-                    aria-label="Enlarge 24 Dec 2026 Structure Rates Sheet"
+                    onClick={() => setRateSheetZoomType('structure')}
+                    aria-label="Enlarge 28 Dec 2026 Structure Rates Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_11.41.15_AM_85fa3b82.jpeg"
-                      alt="24 Dec 2026 Structure & Girder Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.43_PM_85fa3b82.jpeg"
+                      alt="28 Dec 2026 Structure & Girder Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified Structure &amp; Girder Rate Sheet (24 Dec 2026)
+                        Verified Structure &amp; Girder Rate Sheet (28 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         39 Live Items
@@ -2336,7 +2436,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
-                    onClick={() => setStructureSheetZoomOpen(true)}
+                    onClick={() => setRateSheetZoomType('structure')}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-gray-800 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     <Layers className="h-3.5 w-3.5 text-amber-500" />
@@ -4708,13 +4808,17 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         </section>
       </div>
 
-      {/* Structure Rates Sheet Lightbox Modal */}
-      {structureSheetZoomOpen && (
+      {/* Verified Rate Sheet Lightbox Modal (Structure & N-TECH Solar Accessories) */}
+      {rateSheetZoomType && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="24 Dec 2026 Structure & Girder Rate Sheet"
-          onClick={() => setStructureSheetZoomOpen(false)}
+          aria-label={
+            rateSheetZoomType === 'ntech'
+              ? '28 Dec 2026 N-TECH Solar Accessories Rate Sheet'
+              : '28 Dec 2026 Structure & Girder Rate Sheet'
+          }
+          onClick={() => setRateSheetZoomType(null)}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
         >
           <div
@@ -4724,15 +4828,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
             <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
               <div>
                 <h3 className="text-sm font-extrabold text-white">
-                  Structure &amp; Girder Verified Rate Sheet (24 Dec 2026)
+                  {rateSheetZoomType === 'ntech'
+                    ? 'N-TECH Solar Accessories & Cables Verified Rate Sheet (28 Dec 2026)'
+                    : 'Structure & Girder Verified Rate Sheet (28 Dec 2026)'}
                 </h3>
                 <p className="text-[11px] text-slate-400">
-                  All 36 items synced into the Daily Rate Sheet &amp; Solar Quotation Builder
+                  {rateSheetZoomType === 'ntech'
+                    ? 'Fast/Newage/MCI/NTECH Cables, Chint & Tomzen Switchgear, DBs & Earthing synced to Daily Rates'
+                    : 'All 36 Structure items + 14G L2/L3 Frames synced into the Daily Rate Sheet & Solar Quotation Builder'}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setStructureSheetZoomOpen(false)}
+                onClick={() => setRateSheetZoomType(null)}
                 aria-label="Close rate sheet preview"
                 className="rounded-lg bg-slate-800 hover:bg-slate-700 p-1.5 text-slate-200 transition-colors cursor-pointer"
               >
@@ -4741,8 +4849,16 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
             </div>
             <div className="max-h-[82vh] overflow-auto bg-white p-2 sm:p-4">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_11.41.15_AM_85fa3b82.jpeg"
-                alt="24 Dec 2026 Structure & Girder Verified Rate Sheet"
+                src={
+                  rateSheetZoomType === 'ntech'
+                    ? '/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.44_PM_532765e1.jpeg'
+                    : '/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.43_PM_85fa3b82.jpeg'
+                }
+                alt={
+                  rateSheetZoomType === 'ntech'
+                    ? '28 Dec 2026 N-TECH Solar Accessories Verified Rate Sheet'
+                    : '28 Dec 2026 Structure & Girder Verified Rate Sheet'
+                }
                 className="mx-auto h-auto w-full rounded-lg object-contain"
               />
             </div>

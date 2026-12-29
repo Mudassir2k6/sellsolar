@@ -1980,15 +1980,15 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 42.75/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 645W (40.00) • X-20 645W (39.90) • Longi 645BF (42.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 645W (40.10) • X-20 645W (39.90) • Longi 645BF (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Inverex & Canadian Solar</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Canadian, Aiko & Inverex</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.50 – 42.75/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.25 – 42.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Canadian 625 (40.50) / 710 (41.25) • Mustang 620 & Warrior 625 (42.00)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Canadian 615 (40.25) / 625 (40.50) / 710 (41.25) • Aiko 640 (41.50) • Inverex 620/625 (42.00)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -2461,7 +2461,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 44.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585/615 (34.50) • Trox 590 (34.50) • Jinko 645 (40.00) • Canadian 625 (40.50) • Longi 645 (42.75)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585/615 (34.50) • Trox 590 (34.50) • Jinko 645 (40.10) • Canadian 615 (40.25) • Aiko 640 (41.50) • Longi 645 (42.75)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">

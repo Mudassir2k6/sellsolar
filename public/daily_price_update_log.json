@@ -1,5 +1,48 @@
 [
   {
+    "updated_at": "29-Dec-2026, 7:07:42 am",
+    "iso": "2026-12-29T02:07:42.832Z",
+    "date_str": "29 December 2026",
+    "panels_count": 38,
+    "inverters_count": 115,
+    "batteries_count": 56,
+    "ess_count": 32,
+    "systems_count": 9,
+    "structures_count": 39,
+    "customer_dealer_ads_protected": true,
+    "ads_modified_count": 0,
+    "status": "SUCCESS",
+    "price_status": "NO_CHANGE",
+    "price_report_date": "29-Dec-2026",
+    "latest_price_sheet": "28-Dec-2026",
+    "baseline_source": "repo_base",
+    "auto_fetch_mode": "OPTION_B_PRIMARY_THEN_SECONDARY",
+    "auto_fetch_live_matched": 125,
+    "auto_fetch_updated_count": 0,
+    "carried_forward_count": 229,
+    "sources_checked": [
+      "roshanex.pk",
+      "multichoicesolar.pk",
+      "pakistansolarprices.com",
+      "solarpricepakistan.com.pk",
+      "w11stop.com",
+      "alladin.pk",
+      "sunsolar.pk",
+      "jbmssolar.pk",
+      "kamalsolar.pk"
+    ],
+    "source_hits": {
+      "pakistansolarprices.com": 8,
+      "sunsolar.pk": 41,
+      "solarpricepakistan.com.pk": 10,
+      "roshanex.pk": 17,
+      "alladin.pk": 18,
+      "multichoicesolar.pk": 30,
+      "w11stop.com": 1
+    },
+    "prices_carried_forward": true
+  },
+  {
     "updated_at": "28-Dec-2026, 3:43:30 am",
     "iso": "2026-12-27T22:43:30.669Z",
     "date_str": "28 December 2026",
@@ -1198,47 +1241,6 @@
       "alladin.pk": 17,
       "multichoicesolar.pk": 27,
       "knox.com.pk": 5
-    },
-    "prices_carried_forward": true
-  },
-  {
-    "updated_at": "29-Nov-2026, 5:10:13 am",
-    "iso": "2026-11-29T00:10:13.915Z",
-    "date_str": "29 November 2026",
-    "panels_count": 26,
-    "inverters_count": 93,
-    "batteries_count": 46,
-    "ess_count": 5,
-    "systems_count": 9,
-    "structures_count": 39,
-    "customer_dealer_ads_protected": true,
-    "ads_modified_count": 0,
-    "status": "SUCCESS",
-    "price_status": "UPDATED",
-    "price_report_date": "29-Nov-2026",
-    "latest_price_sheet": "25-Nov-2026",
-    "baseline_source": "repo_base",
-    "auto_fetch_mode": "OPTION_B_PRIMARY_THEN_SECONDARY",
-    "auto_fetch_live_matched": 89,
-    "auto_fetch_updated_count": 11,
-    "carried_forward_count": 188,
-    "sources_checked": [
-      "multichoicesolar.pk",
-      "knox.com.pk",
-      "pakistansolarprices.com",
-      "solarpricepakistan.com.pk",
-      "alladin.pk",
-      "sunsolar.pk",
-      "jbmssolar.pk",
-      "kamalsolar.pk"
-    ],
-    "source_hits": {
-      "solarpricepakistan.com.pk": 13,
-      "pakistansolarprices.com": 5,
-      "sunsolar.pk": 21,
-      "alladin.pk": 18,
-      "multichoicesolar.pk": 26,
-      "knox.com.pk": 6
     },
     "prices_carried_forward": true
   }

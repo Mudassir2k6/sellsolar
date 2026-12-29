@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "KE",
   "location": "Kenya",
-  "lastUpdated": "2026-12-28T04:27:07+05:00",
-  "lastUpdatedLabel": "28 Dec 2026, 4:27 am PKT",
+  "lastUpdated": "2026-12-29T07:45:03+05:00",
+  "lastUpdatedLabel": "29 Dec 2026, 7:45 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya, solarpanel",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarkenya",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -20,17 +20,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Kenya, India ink deals on extradition, wildlife and solar energy",
-      "summary": "Trending solar coverage from the-star.co.ke — use this Kenya topic for your own posts and SEO content.",
-      "source": "the-star.co.ke",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnNuR3BuZ1p4NzJiSEJzbkd5aGpPN0VxRVp6U2VtSG5BalJwNGhQODFGZ3ZJQzJrUnpFalF2bm9FLVJuQ1lEYThzenR3YjFSXzlzUm9SRmJoZTA3ZkJxNVlkX3pMUnFSeGI0VXNQaW92WTFJMXJhWXR0M0tVeEZwLWVrUF8zWjE0WTVrQm9qMFhtZF85VUdBQWh1UGxnZXYzb3k1UVEwTEdKSU9yQ1E?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarKenya"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "Kenya Power Urges Caution While Onboarding Wind, Solar Energy Sources to the Grid",
       "summary": "Trending solar coverage from Business Today Kenya — use this Kenya topic for your own posts and SEO content.",
       "source": "Business Today Kenya",
@@ -41,7 +30,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-3",
       "title": "Why more Kenyans are turning to solar energy as electricity costs and fuel prices bite",
       "summary": "Trending solar coverage from People Daily — use this Kenya topic for your own posts and SEO content.",
       "source": "People Daily",
@@ -52,7 +41,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-4",
       "title": "Kenya’s energy dilemma: Leading in renewables, lagging in solar power",
       "summary": "Trending solar coverage from Daily Nation — use this Kenya topic for your own posts and SEO content.",
       "source": "Daily Nation",
@@ -64,11 +53,22 @@
       ]
     },
     {
-      "id": "tn-6",
+      "id": "tn-5",
       "title": "Solar energy in Kenya: checks on those using it illegally",
       "summary": "Trending solar coverage from MalindiKenya.net — use this Kenya topic for your own posts and SEO content.",
       "source": "MalindiKenya.net",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcUVPNGJiNDBwWjY2dU9UV0Zsako2bU9DeTduNlZyUkpOeUVGZm5xWjN2MTdnYlRRS0xfRnhEWXRCRlpYc1dsWmVSZVAxM0d5eS1FbGg4cHhrbTFaQjlqaXNiNFZyZGxSd0NlTmFVWFo2TEtfOGVoaTBIYmJNWThGZDZ2d3l3WkQ4ZGlGQUZvZlEtV2RGaHF6MUZQdEFVOGhlMWhDTTNkbUFfOUtaek5pUGdXVzZ3V1BEZ3c?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarKenya"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Inside Kenya’s Small-Scale Solar Energy Revolution",
+      "summary": "Trending solar coverage from Construction Kenya — use this Kenya topic for your own posts and SEO content.",
+      "source": "Construction Kenya",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBtMWJnb1pyUGdVVUluQUtreFAtclc4WkoxOUhDNHJheFhFbG11czBUU19paG04SW44dWtyNmQ4SUpLQTh1SWNzS1l3dW9xS084SVNPUWUwUE5tbUNSYXNPMzNHLXNLVFhhaktBeGxDX1FjY0RaQWNIbQ?oc=5",
       "tags": [
         "#solarenergy",
         "#solarKenya"
@@ -141,7 +141,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "982K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -171,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -181,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -191,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -201,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "507K+"
+          "posts": "503K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -211,20 +211,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarkenya/"
-    },
-    {
-      "tag": "#solarpanel",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "36K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
     }
   ],
   "contentIdeas": [

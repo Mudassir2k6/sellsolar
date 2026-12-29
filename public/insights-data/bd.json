@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "BD",
   "location": "Bangladesh",
-  "lastUpdated": "2026-12-28T04:27:07+05:00",
-  "lastUpdatedLabel": "28 Dec 2026, 4:27 am PKT",
+  "lastUpdated": "2026-12-29T07:45:03+05:00",
+  "lastUpdatedLabel": "29 Dec 2026, 7:45 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarbangladesh, solarpanel, solarboost, solarambition",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarbangladesh, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -65,10 +65,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Powering Our Future through Community-Led Solar Energy in Bangladesh",
-      "summary": "Trending solar coverage from New Age BD — use this Bangladesh topic for your own posts and SEO content.",
-      "source": "New Age BD",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZGNsYWRrUlVnLXYzSHZCNmU4UjRseTFUSUVxaVk4NmdNTkJ3RS1iVWVTLWZfaUhuNzZoV0xUZkJFc0t2SUh6Q1hKSXpPQkJVbDVxeERNLWV6T0thekdjTW15SVROWk9UWUluRkx2Tzd6bmliOHpGUkt2a0tHOEp2VkgzYXF1eW1EWGltNjJHd29ROGxaUlgzb0g1Z2llX0JtUUNFR0JGb3Y1ZjFVWVhEdXA0bTJhTVA1YzBXc2NDWQ?oc=5",
+      "title": "Govt aims to meet 20% power demand thru solar energy: Minister",
+      "summary": "Trending solar coverage from The Business Standard — use this Bangladesh topic for your own posts and SEO content.",
+      "source": "The Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMVkzM2k4STV3YngyTC1TOUotZkxScGdaMEJXTWVvZjdYaGZ5UzZpcWhvT29JS2s5WGgzcFFJZ3JmWTQ4QnZtZjRuUmxlNmFtXy1aX2dYQUVtMnY3akVscTZDRTh5T2tRSTcwVUJGdkU2aE14ZEZ5N0J5Z0lqMU9rQl83NEQzRGtDTUpxMUJyb250NU5yN1RPNHdMNHZSZ3ZYbEE?oc=5",
       "tags": [
         "#solarenergy",
         "#solarBangladesh"
@@ -141,7 +141,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "982K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -171,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -181,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -191,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -201,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "507K+"
+          "posts": "503K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -211,7 +211,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarbangladesh/"
@@ -221,30 +221,10 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
-    },
-    {
-      "tag": "#solarboost",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "46K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarboost/"
-    },
-    {
-      "tag": "#solarambition",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "18K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarambition/"
     }
   ],
   "contentIdeas": [

@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-12-28T04:27:07+05:00",
-  "lastUpdatedLabel": "28 Dec 2026, 4:27 am PKT",
+  "lastUpdated": "2026-12-29T07:45:03+05:00",
+  "lastUpdatedLabel": "29 Dec 2026, 7:45 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarpartner, solarboom",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarboom, solarpartner",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,18 +21,30 @@
     },
     {
       "id": "tn-2",
-      "title": "PeerPurse, MSN Solar partner to solve solar energy financing gap in Nigeria",
-      "summary": "Trending solar coverage from The Sun Nigeria — use this Nigeria topic for your own posts and SEO content.",
-      "source": "The Sun Nigeria",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPb0xxMy1EOXVjT0FZcW02ckhxeUtZeGNxeTdKbVFSX1JTQ05ZNHI4Rk1sclNXWlR0YUg4Q3hrbm5pRTQwYVRpZ3AyLVA4cmNLZGVqZUUwV3RfeFI2ampJT3BfenNWbHFRZVJ3Y3k1TGlaWUNpdDNleF96REZja1Y0NnRuMlVuZlRnX2dyMmRNREtFX3FwRnBOUA?oc=5",
+      "title": "Nigeria’s Solar Panel Import Ban Reversal Raises Investment Concerns",
+      "summary": "Trending solar coverage from Freedom Online — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Freedom Online",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLU5MSlFxNjdmSXNmS1I1NVRTZEdpMlI4TDVCZ2FQTlhWUkJuUi1WcEtZZEZwNlpyTGRsQi1KVUY0NWV1aTB2SVJkN2FPSzhyUnN2bGVlek9iSldjNFJKZUNiakJVb3VENndPaDc3MTdINC1MLTZWZVlhdmJsajF5OWJYeV9uVGZwU2N6cFJKemhtTEFodTNxS2l4WEZMUQ?oc=5",
       "tags": [
-        "#solarpartner",
+        "#solarpanel",
         "#solarNigeria",
         "#solarenergy"
       ]
     },
     {
       "id": "tn-3",
+      "title": "Expert raises concern over FG’s decision to lift solar panel importation ban",
+      "summary": "Trending solar coverage from Daily Nigerian — use this Nigeria topic for your own posts and SEO content.",
+      "source": "Daily Nigerian",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9QQVBnZWcyWElpejEyS196bmt0d3AyVlFNM0lGOWsyZm5IRHRQMmRHbVktWXl0WVFneU01WHdmSEx2S1R1ZklHU2hEbEJOdFZCMzBoRzlvQmk1UW9Q?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarNigeria",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-4",
       "title": "In Nigeria, Solar Panels Are the New Wedding Gift",
       "summary": "Trending solar coverage from Bloomberg — use this Nigeria topic for your own posts and SEO content.",
       "source": "Bloomberg",
@@ -44,7 +56,7 @@
       ]
     },
     {
-      "id": "tn-4",
+      "id": "tn-5",
       "title": "Slot CEO seeks solar energy adoption to tackle Nigeria’s electricity crisis",
       "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
       "source": "TheCable",
@@ -55,7 +67,7 @@
       ]
     },
     {
-      "id": "tn-5",
+      "id": "tn-6",
       "title": "Nigeria's solar boom faces cost and policy barriers",
       "summary": "Trending solar coverage from DW.com — use this Nigeria topic for your own posts and SEO content.",
       "source": "DW.com",
@@ -64,17 +76,6 @@
         "#solarboom",
         "#solarNigeria",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "NGYouthSDGs launches national solar energy competition for young Nigerians",
-      "summary": "Trending solar coverage from Business News Nigeria — use this Nigeria topic for your own posts and SEO content.",
-      "source": "Business News Nigeria",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSHRsNkc5MWFFOVMwWFNJMjFtY0UwYlRfeGp0c081TWVXZ0ppN3ZmNk50cUJtb3dpNV9zWWYyeFhpSzNoUW5rd2lZZGd2b3NXcjktSHR0ZktOMm9iWnFDcm9ObWhKbm5WTy1EakVKRkxkMkVuSXl1ejFuNTFRQUFmM1hyTzBaWFk3T2VZcG1IbnZrb1N6T24ydVpkZkRqU215bWtUbW54MUpPLWppa09qdg?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarNigeria"
       ]
     }
   ],
@@ -144,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "982K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "183K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +185,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "44K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "117K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "507K+"
+          "posts": "503K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +215,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "97K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarnigeria/"
@@ -224,10 +225,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
+    },
+    {
+      "tag": "#solarboom",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "43K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
     },
     {
       "tag": "#solarpartner",
@@ -238,16 +249,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpartner/"
-    },
-    {
-      "tag": "#solarboom",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "45K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"
     }
   ],
   "contentIdeas": [

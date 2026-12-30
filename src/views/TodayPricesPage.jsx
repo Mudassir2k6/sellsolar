@@ -2241,19 +2241,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <button
                     type="button"
                     onClick={() => setRateSheetZoomType('ntech')}
-                    aria-label="Enlarge 28 Dec 2026 N-TECH Cables and Accessories Rate Sheet"
+                    aria-label="Enlarge 29 Dec 2026 N-TECH Cables and Accessories Rate Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.44_PM_532765e1.jpeg"
-                      alt="28 Dec 2026 N-TECH Solar Accessories & Cables Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.24_PM_532765e1.jpeg"
+                      alt="29 Dec 2026 N-TECH Solar Accessories & Cables Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified N-TECH Solar Cables &amp; Accessories Sheet (28 Dec 2026)
+                        Verified N-TECH Solar Cables &amp; Accessories Sheet (29 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         Fast • Newage • MCI • NTECH • Chint • Tomzen
@@ -2325,19 +2325,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <button
                     type="button"
                     onClick={() => setRateSheetZoomType('ntech')}
-                    aria-label="Enlarge 28 Dec 2026 N-TECH Solar Accessories Rate Sheet"
+                    aria-label="Enlarge 29 Dec 2026 N-TECH Solar Accessories Rate Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.44_PM_532765e1.jpeg"
-                      alt="28 Dec 2026 N-TECH Solar Accessories Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.24_PM_532765e1.jpeg"
+                      alt="29 Dec 2026 N-TECH Solar Accessories Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified N-TECH Solar Accessories Rate Sheet (28 Dec 2026)
+                        Verified N-TECH Solar Accessories Rate Sheet (29 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         Chint • Tomzen • OPAS • DBs • Earthing
@@ -2410,19 +2410,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <button
                     type="button"
                     onClick={() => setRateSheetZoomType('structure')}
-                    aria-label="Enlarge 28 Dec 2026 Structure Rates Sheet"
+                    aria-label="Enlarge 29 Dec 2026 Structure Rates Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.43_PM_85fa3b82.jpeg"
-                      alt="28 Dec 2026 Structure & Girder Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.23_PM_85fa3b82.jpeg"
+                      alt="29 Dec 2026 Structure & Girder Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified Structure &amp; Girder Rate Sheet (28 Dec 2026)
+                        Verified Structure &amp; Girder Rate Sheet (29 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         39 Live Items
@@ -4851,13 +4851,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <img
                 src={
                   rateSheetZoomType === 'ntech'
-                    ? '/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.44_PM_532765e1.jpeg'
-                    : '/assets/aistudio/WhatsApp_Image_2026-12-28_at_4.08.43_PM_85fa3b82.jpeg'
+                    ? '/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.24_PM_532765e1.jpeg'
+                    : '/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.23_PM_85fa3b82.jpeg'
                 }
                 alt={
                   rateSheetZoomType === 'ntech'
-                    ? '28 Dec 2026 N-TECH Solar Accessories Verified Rate Sheet'
-                    : '28 Dec 2026 Structure & Girder Verified Rate Sheet'
+                    ? '29 Dec 2026 N-TECH Solar Accessories Verified Rate Sheet'
+                    : '29 Dec 2026 Structure & Girder Verified Rate Sheet'
                 }
                 className="mx-auto h-auto w-full rounded-lg object-contain"
               />

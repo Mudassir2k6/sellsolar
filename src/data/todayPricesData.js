@@ -3281,8 +3281,8 @@ ISLAMABAD_DAILY_SHEETS["28-Dec-2026"] = {
 
 // 29-Dec-2026 Verified Live Rates (Jinko 645W Rs 40.10, Canadian 615W Rs 40.25, Aiko 640W Rs 41.50 + All Panels & Hardware)
 ISLAMABAD_DAILY_SHEETS["29-Dec-2026"] = {
-  "sheetVersion": "29-Dec-2026-v1",
-  "publishedIso": "2026-12-29T13:00:00+05:00",
+  "sheetVersion": "29-Dec-2026-v2",
+  "publishedIso": "2026-12-29T14:30:00+05:00",
   "date": "29-December-2026",
   "label": "29-Dec-2026 (Ready Stock)",
   "rates": (() => {
@@ -4766,13 +4766,13 @@ export const SOLAR_PRICES_DATA = [
   "pricePerWatt": null,
   "pricePerWattRange": "DBs & Accessories",
   "unitPriceMin": 120,
-  "unitPriceMax": 5200,
+  "unitPriceMax": 5100,
   "trend": "new",
   "trendPercent": "Ready Trade Rates",
   "efficiency": "IP65 / UV Rated",
   "warranty": "Verified Hardware",
   "badge": "8–18 Way DB & Pipes",
-  "description": "DB 8 Way (Rs 1,200), 11 Way (Rs 1,600), 14 Way (Rs 2,200), 18 Way (Rs 2,800), MCCB Box (Rs 2,300), MCCB Lot 4P 100A (Rs 4,000), TOMZN 4P C/O (Rs 2,500), OPAS Rotary C/O (Rs 2,400), Accufit PVC 1\"/3/4\" (Rs 350/260), Fire Breaker (Rs 700), MC4 (Rs 120), Cable Ties 10\"/12\" (Rs 300/350), Copper Rod 4ft (Rs 5,200), Lightning Arrester (Rs 4,200).",
+  "description": "DB 8 Way (Rs 1,200), 11 Way (Rs 1,600), 14 Way (Rs 2,200), 18 Way (Rs 2,800), MCCB Box (Rs 2,300), MCCB Lot 4P 100A (Rs 4,000), TOMZN 4P C/O (Rs 2,500), OPAS Rotary C/O (Rs 2,400), Accufit PVC 1\"/3/4\" (Rs 350/260), Fire Breaker (Rs 700), MC4 (Rs 120), Cable Ties 10\"/12\" (Rs 300/350), Copper Rod 4ft (Rs 5,100), Lightning Arrester (Rs 4,200).",
   "popular": true
 },
   {
@@ -8633,9 +8633,27 @@ export function getActiveDailyRates(sheetDateKey = 'today') {
 export function getSyncedSolarCatalog(baseCatalog = SOLAR_PRICES_DATA, activeSheet = null) {
   const sheet = activeSheet || getActiveDailyRates('today');
   const panelRates = Array.isArray(sheet?.rates) ? sheet.rates : [];
-  if (!panelRates.length) return baseCatalog;
+  const structureRates = Array.isArray(sheet?.structureRates) ? sheet.structureRates : [];
+  if (!panelRates.length && !structureRates.length) return baseCatalog;
 
   return baseCatalog.map((catItem) => {
+    if (catItem.id === 'acc-l2-structure' && structureRates.length) {
+      const l2Std = structureRates.find((s) => /14-gauge l2 solar mounting frame(?!.*700w)/i.test(s.model || ''))?.rate;
+      const l2Heavy = structureRates.find((s) => /14-gauge l2.*700w/i.test(s.model || ''))?.rate;
+      const l3Std = structureRates.find((s) => /14-gauge l3 solar mounting frame/i.test(s.model || ''))?.rate;
+      if (l2Std && l2Heavy && l3Std) {
+        const minP = Math.min(l2Std, l2Heavy, l3Std);
+        const maxP = Math.max(l2Std, l2Heavy, l3Std);
+        return {
+          ...catItem,
+          type: `14 Gauge Hot-Dip GI Structure (L2 Rs ${l2Std.toLocaleString()} • L2 700W Rs ${l2Heavy.toLocaleString()} • L3 Rs ${l3Std.toLocaleString()})`,
+          unitPriceMin: minP,
+          unitPriceMax: maxP,
+          trendPercent: `Rs ${minP.toLocaleString()} – ${maxP.toLocaleString()}`,
+          description: `Heavy-duty 14-gauge galvanized mounting frames: Standard L2 (Rs ${l2Std.toLocaleString()}), 700W L2 Heavy Frame (Rs ${l2Heavy.toLocaleString()}), and L3 3-panel frame (Rs ${l3Std.toLocaleString()}).`,
+        };
+      }
+    }
     if (catItem.category !== 'panel') return catItem;
     const wattMatch = String(catItem.capacity || catItem.model || '').match(/(\d{3,4})\s*w/i);
     if (!wattMatch) return catItem;

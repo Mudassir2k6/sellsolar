@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "AE",
   "location": "United Arab Emirates",
-  "lastUpdated": "2026-12-29T07:45:03+05:00",
-  "lastUpdatedLabel": "29 Dec 2026, 7:45 am PKT",
+  "lastUpdated": "2026-12-30T06:09:29+05:00",
+  "lastUpdatedLabel": "30 Dec 2026, 6:09 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruae, solarpanel, solarexpands, solarstocks, solarplans, solarapproves",
   "trendingNews": [
@@ -32,6 +32,17 @@
     },
     {
       "id": "tn-3",
+      "title": "Nepal seeks UAE investment in hydropower and solar energy",
+      "summary": "Trending solar coverage from The Himalayan Times — use this United Arab Emirates topic for your own posts and SEO content.",
+      "source": "The Himalayan Times",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPclByNEVtVUZHOVJzcW9aSHBjbkgtTldFajhINWF2RUZDek40UFJtcXZobEprTVhoWkRnelkyNE9YcHVFazlPeUlYTm4tUDZqWmhldDN0eG9GY1kyRklmT19oTVpkUUwxUHR2bzFhT3REZFM3SmJaV1d2TXdlWkdIeS1Ybk1VTllCcGRBVzg0TVBmSVh1Zmd0N9IBXEFVX3lxTFBYODJNbi05ZERRZHYwSXdYNklSNE1FNmdVa1M2dlZIV0E2WWVyNWJWemk2YkVqUWI2dHpPeUppeGFNdElTbVNKbWJNZUhuQzY0Y1o3ZzlVcktTaUNl?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUAE"
+      ]
+    },
+    {
+      "id": "tn-4",
       "title": "Sahaj Solar Expands Global Presence With New Solar Panel Manufacturing Joint Venture In The UAE",
       "summary": "Trending solar coverage from SolarQuarter — use this United Arab Emirates topic for your own posts and SEO content.",
       "source": "SolarQuarter",
@@ -40,17 +51,6 @@
         "#solarexpands",
         "#solarUAE",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-4",
-      "title": "Nepal seeks UAE investment in hydropower and solar energy",
-      "summary": "Trending solar coverage from The Himalayan Times — use this United Arab Emirates topic for your own posts and SEO content.",
-      "source": "The Himalayan Times",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPclByNEVtVUZHOVJzcW9aSHBjbkgtTldFajhINWF2RUZDek40UFJtcXZobEprTVhoWkRnelkyNE9YcHVFazlPeUlYTm4tUDZqWmhldDN0eG9GY1kyRklmT19oTVpkUUwxUHR2bzFhT3REZFM3SmJaV1d2TXdlWkdIeS1Ybk1VTllCcGRBVzg0TVBmSVh1Zmd0N9IBXEFVX3lxTFBYODJNbi05ZERRZHYwSXdYNklSNE1FNmdVa1M2dlZIV0E2WWVyNWJWemk2YkVqUWI2dHpPeUppeGFNdElTbVNKbWJNZUhuQzY0Y1o3ZzlVcktTaUNl?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarUAE"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "982K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -173,7 +173,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "183K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -183,7 +183,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -193,7 +193,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -203,7 +203,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "503K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -213,7 +213,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaruae/"
@@ -223,7 +223,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"
@@ -233,7 +233,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "29K+"
+          "posts": "30K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarexpands/"
@@ -253,7 +253,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "31K+"
+          "posts": "32K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplans/"
@@ -263,7 +263,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "25K+"
+          "posts": "24K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarapproves/"

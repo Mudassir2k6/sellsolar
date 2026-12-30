@@ -2,25 +2,13 @@
   "version": 2,
   "countryCode": "IN",
   "location": "India",
-  "lastUpdated": "2026-12-29T07:45:03+05:00",
-  "lastUpdatedLabel": "29 Dec 2026, 7:45 am PKT",
+  "lastUpdated": "2026-12-30T06:09:29+05:00",
+  "lastUpdatedLabel": "30 Dec 2026, 6:09 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarindia, solargrowth, solarpanel, solarapplications",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "India becomes World’s third-largest renewable energy capacity holder: Pralhad Joshi",
-      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
-      "source": "DD News",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVy1JYWJIalpkSV8tUlBSUHN6Z0JSQWpQTm85YXRhaDVTcUQ2TWJYYmc3VkJqQkN0ODZ6amMtRnoyTnh4RW1JVDZTV055WnhRRm4zd0EyVzNXMXRPREtsbDB0aW9PbHZNM3dmZXQ2WHVCTVpDTDMtZ0hQb1pPYlRvUVdETnJuUHhFZWZmbUtqTGd0a2Z3eWNoUEI0cHhBV2dySHdGZ2xzc08tU00?oc=5",
-      "tags": [
-        "#renewableenergy",
-        "#solarIndia",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "India’s Top Five Solar Energy Funding Deals in 2026 (Infographics)",
       "summary": "Trending solar coverage from Mercomindia.com — use this India topic for your own posts and SEO content.",
       "source": "Mercomindia.com",
@@ -31,13 +19,25 @@
       ]
     },
     {
-      "id": "tn-3",
+      "id": "tn-2",
       "title": "India's Solar Growth Enters a New Era",
       "summary": "Trending solar coverage from Press Information Bureau — use this India topic for your own posts and SEO content.",
       "source": "Press Information Bureau",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03T1NQNkhPaXhuT0NRSTB0TDhrSmM2WUs4WjVaaGJhMFdpandHOVJBTTlLMURPaGFWR09uS1FhNVVRU294R1N6SlRXUWxjVDBYODVSQlQzZjQ5OWxDUFVweklFVzZTVHJn?oc=5",
       "tags": [
         "#solargrowth",
+        "#solarIndia",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
+      "title": "India becomes World’s third-largest renewable energy capacity holder: Pralhad Joshi",
+      "summary": "Trending solar coverage from DD News — use this India topic for your own posts and SEO content.",
+      "source": "DD News",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVy1JYWJIalpkSV8tUlBSUHN6Z0JSQWpQTm85YXRhaDVTcUQ2TWJYYmc3VkJqQkN0ODZ6amMtRnoyTnh4RW1JVDZTV055WnhRRm4zd0EyVzNXMXRPREtsbDB0aW9PbHZNM3dmZXQ2WHVCTVpDTDMtZ0hQb1pPYlRvUVdETnJuUHhFZWZmbUtqTGd0a2Z3eWNoUEI0cHhBV2dySHdGZ2xzc08tU00?oc=5",
+      "tags": [
+        "#renewableenergy",
         "#solarIndia",
         "#solarenergy"
       ]
@@ -56,6 +56,17 @@
     },
     {
       "id": "tn-5",
+      "title": "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
+      "summary": "Trending solar coverage from Energy-Storage.News — use this India topic for your own posts and SEO content.",
+      "source": "Energy-Storage.News",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOX2pqc08xMFpjNENSSEJCN1dLTUlrY2U5UlItNFBQejFRZFFhOENuN1lnd280ZzFuNUo3QUd5MFJmR0tHbUJ4VzdWRnRyUldzSmdLNnlMOU50YmlCQXFYZWlrWTM0eWtqOFdMWFZfWHdGQ0hMWDM4aWt1RDVEWXNQeklEYWtKSVQwVm1kd3U2Ty1JMldfNExia2oySkpfV01Ea3ZXN2lZaEdkc3Q1NVREbGhCQTdLTllhakhGcmNkNjZteGc4WjZKV1B6UDdMSDFTWDhXQQ?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarIndia"
+      ]
+    },
+    {
+      "id": "tn-6",
       "title": "ENGIE bags 300 MW battery-backed renewable energy projects in India",
       "summary": "Trending solar coverage from ET EnergyWorld — use this India topic for your own posts and SEO content.",
       "source": "ET EnergyWorld",
@@ -64,17 +75,6 @@
         "#renewableenergy",
         "#solarIndia",
         "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
-      "title": "World Bank Group Secures $321.5 Million International Financing For India’s Solar Energy Infrastructure",
-      "summary": "Trending solar coverage from SolarQuarter — use this India topic for your own posts and SEO content.",
-      "source": "SolarQuarter",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxON0hTTEFjWFZsZWNfVENfMUI5Q2dlQ0V4a3VtdEE5ZXdCbGRnN2Y5ZThGTDFnaDZFb1I5TkJ0TS11V0o1dGVCdHdubVZIc21IY21wOHY0YVI4Zl8wRVpnMy02RnlacVR3RTFLY0NfNmozVWFNY3luTy02cFVHWnA2Ri1RcUh1eHBoWDhTSEM0czBscDJCRkNFRzFnSUI3cEFsejl2NnQ3RUVQYWpfWE9IWXVGWjIxQ0VObTVCckJTc0duTTk3R3BBVUpZcGh2ZDNBcVRiaw?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarIndia"
       ]
     }
   ],
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "982K+"
+          "posts": "1M+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "183K+"
+          "posts": "180K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "46K+"
+          "posts": "45K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "503K+"
+          "posts": "494K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "96K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarindia/"
@@ -224,7 +224,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "34K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrowth/"
@@ -234,7 +234,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "35K+"
+          "posts": "36K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarpanel/"

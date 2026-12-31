@@ -1978,17 +1978,17 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Jinko Solar & LONGi</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 38.00 – 42.75/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 39.90 – 42.65/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 645W (40.10) • X-20 645W (39.90) • Longi 645BF (42.75)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Jinko 585W (40.00) • 645W (40.75) • Longi 645BF (42.65)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Canadian, Aiko & Inverex</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.25 – 42.00/W</span>
+                  <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 40.50 – 42.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Canadian 615 (40.25) / 625 (40.50) / 710 (41.25) • Aiko 640 (41.50) • Inverex 620/625 (42.00)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Canadian 615/625 (40.50) / 710 (41.25) • Aiko 640 (41.75) • Inverex 620/625 (42.00)</span>
               </div>
 
               <div className="rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/80 p-3.5">
@@ -2007,7 +2007,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-gray-900 dark:text-white">Rs. 37.25 – 38.50/W</span>
                 </div>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 625 (37.25) • Astro 720 (38.50) • JA 585W (38.50)</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400">Astro 620/625 (37.25) • Astro 720 (38.25) • JA 585W (38.50)</span>
               </div>
             </div>
           ) : sheetCategory === 'inverter' ? (
@@ -2241,19 +2241,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <button
                     type="button"
                     onClick={() => setRateSheetZoomType('ntech')}
-                    aria-label="Enlarge 29 Dec 2026 N-TECH Cables and Accessories Rate Sheet"
+                    aria-label="Enlarge 31 Dec 2026 N-TECH Cables and Accessories Rate Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.24_PM_532765e1.jpeg"
-                      alt="29 Dec 2026 N-TECH Solar Accessories & Cables Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-31_at_11.46.14_AM_532765e1.jpeg"
+                      alt="31 Dec 2026 N-TECH Solar Accessories & Cables Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified N-TECH Solar Cables &amp; Accessories Sheet (29 Dec 2026)
+                        Verified N-TECH Solar Cables &amp; Accessories Sheet (31 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         Fast • Newage • MCI • NTECH • Chint • Tomzen
@@ -2325,19 +2325,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <button
                     type="button"
                     onClick={() => setRateSheetZoomType('ntech')}
-                    aria-label="Enlarge 29 Dec 2026 N-TECH Solar Accessories Rate Sheet"
+                    aria-label="Enlarge 31 Dec 2026 N-TECH Solar Accessories Rate Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.24_PM_532765e1.jpeg"
-                      alt="29 Dec 2026 N-TECH Solar Accessories Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-31_at_11.46.14_AM_532765e1.jpeg"
+                      alt="31 Dec 2026 N-TECH Solar Accessories Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified N-TECH Solar Accessories Rate Sheet (29 Dec 2026)
+                        Verified N-TECH Solar Accessories Rate Sheet (31 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         Chint • Tomzen • OPAS • DBs • Earthing
@@ -2410,19 +2410,19 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                   <button
                     type="button"
                     onClick={() => setRateSheetZoomType('structure')}
-                    aria-label="Enlarge 29 Dec 2026 Structure Rates Sheet"
+                    aria-label="Enlarge 31 Dec 2026 Structure Rates Sheet"
                     className="group relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600 bg-white shadow-2xs cursor-pointer"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.23_PM_85fa3b82.jpeg"
-                      alt="29 Dec 2026 Structure & Girder Rate Sheet"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-31_at_11.46.13_AM_85fa3b82.jpeg"
+                      alt="31 Dec 2026 Structure & Girder Rate Sheet"
                       className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">
-                        Verified Structure &amp; Girder Rate Sheet (29 Dec 2026)
+                        Verified Structure &amp; Girder Rate Sheet (31 Dec 2026)
                       </span>
                       <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         39 Live Items
@@ -2461,7 +2461,7 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="text-base font-extrabold text-amber-600 dark:text-amber-400">Rs. 34.50 – 44.00/W</span>
                 </div>
-                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585/615 (34.50) • Trox 590 (34.50) • Jinko 645 (40.10) • Canadian 615 (40.25) • Aiko 640 (41.50) • Longi 645 (42.75)</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">OSDA 585/615 (34.50) • Trox 590 (34.50) • Jinko 585/645 (40.00/40.75) • Canadian 615/625 (40.50) • Aiko 640 (41.75) • Longi 645 (42.65)</span>
               </div>
 
               <div className="rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 p-3.5">
@@ -4851,13 +4851,13 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
               <img
                 src={
                   rateSheetZoomType === 'ntech'
-                    ? '/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.24_PM_532765e1.jpeg'
-                    : '/assets/aistudio/WhatsApp_Image_2026-12-29_at_2.26.23_PM_85fa3b82.jpeg'
+                    ? '/assets/aistudio/WhatsApp_Image_2026-12-31_at_11.46.14_AM_532765e1.jpeg'
+                    : '/assets/aistudio/WhatsApp_Image_2026-12-31_at_11.46.13_AM_85fa3b82.jpeg'
                 }
                 alt={
                   rateSheetZoomType === 'ntech'
-                    ? '29 Dec 2026 N-TECH Solar Accessories Verified Rate Sheet'
-                    : '29 Dec 2026 Structure & Girder Verified Rate Sheet'
+                    ? '31 Dec 2026 N-TECH Solar Accessories Verified Rate Sheet'
+                    : '31 Dec 2026 Structure & Girder Verified Rate Sheet'
                 }
                 className="mx-auto h-auto w-full rounded-lg object-contain"
               />

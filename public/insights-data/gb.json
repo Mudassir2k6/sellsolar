@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "GB",
   "location": "United Kingdom",
-  "lastUpdated": "2026-12-30T06:09:29+05:00",
-  "lastUpdatedLabel": "30 Dec 2026, 6:09 am PKT",
+  "lastUpdated": "2026-12-31T05:51:41+05:00",
+  "lastUpdatedLabel": "31 Dec 2026, 5:51 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaruk, solarpanel, solarfires, solarcuts",
   "trendingNews": [
@@ -44,10 +44,10 @@
     },
     {
       "id": "tn-4",
-      "title": "The best solar panels in the UK 2026, according to solar experts",
-      "summary": "Trending solar coverage from FMB, Federation of Master Builders — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "FMB, Federation of Master Builders",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE93TGJCUGxFSDc5LWxaQ05NakdrRmdPUUdEZXhjeWFOcE1FbGNHeGJtblJHcG9qamxuVE84THJXRmo2OHJrTS1rMVdYZkludGFBUjJVQjhtSExkUEZ4UjB5WXhsNkY3NUxuTGEzS2plejg2QQ?oc=5",
+      "title": "Households can save as plug-in solar panels come to market",
+      "summary": "Trending solar coverage from GOV.UK — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "GOV.UK",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVFFRQXdRbVE4ajYyQXItWWNQNVhQNF9tWkQyS0hJQjcxaEE4UjNnTmFwV1Q2VFlGWlV0azE3ZzJscHlMcXhBWVJkZ21qRUl4LXZwNUxOZlEtU2daek9lYXVOWVRldG54UEpKdUFoaUJ5dlh6SnF3cXNrYlN3S1JRdGVkUjAyeE5temFkekVfa2dwem9ueC11bg?oc=5",
       "tags": [
         "#solarpanels",
         "#solarUK",
@@ -56,10 +56,10 @@
     },
     {
       "id": "tn-5",
-      "title": "Households can save as plug-in solar panels come to market",
-      "summary": "Trending solar coverage from GOV.UK — use this United Kingdom topic for your own posts and SEO content.",
-      "source": "GOV.UK",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVFFRQXdRbVE4ajYyQXItWWNQNVhQNF9tWkQyS0hJQjcxaEE4UjNnTmFwV1Q2VFlGWlV0azE3ZzJscHlMcXhBWVJkZ21qRUl4LXZwNUxOZlEtU2daek9lYXVOWVRldG54UEpKdUFoaUJ5dlh6SnF3cXNrYlN3S1JRdGVkUjAyeE5temFkekVfa2dwem9ueC11bg?oc=5",
+      "title": "The best solar panels in the UK 2026, according to solar experts",
+      "summary": "Trending solar coverage from FMB, Federation of Master Builders — use this United Kingdom topic for your own posts and SEO content.",
+      "source": "FMB, Federation of Master Builders",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE93TGJCUGxFSDc5LWxaQ05NakdrRmdPUUdEZXhjeWFOcE1FbGNHeGJtblJHcG9qamxuVE84THJXRmo2OHJrTS1rMVdYZkludGFBUjJVQjhtSExkUEZ4UjB5WXhsNkY3NUxuTGEzS2plejg2QQ?oc=5",
       "tags": [
         "#solarpanels",
         "#solarUK",
@@ -195,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -205,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "494K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -215,7 +215,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaruk/"
@@ -235,7 +235,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "43K+"
+          "posts": "42K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarfires/"

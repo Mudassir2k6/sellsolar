@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "PH",
   "location": "Philippines",
-  "lastUpdated": "2026-12-30T06:09:29+05:00",
-  "lastUpdatedLabel": "30 Dec 2026, 6:09 am PKT",
+  "lastUpdated": "2026-12-31T05:51:41+05:00",
+  "lastUpdatedLabel": "31 Dec 2026, 5:51 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarphilippines, solarpanel, solarrush, levistesolar, solarsurge",
   "trendingNews": [
@@ -54,17 +54,6 @@
     },
     {
       "id": "tn-5",
-      "title": "Climate Investment Funds invests in solar energy in the Philippines",
-      "summary": "Trending solar coverage from Energy Global — use this Philippines topic for your own posts and SEO content.",
-      "source": "Energy Global",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbXNZZzlGVnc2NGRhZ2x2MnhER19yc09sTFpvZTR0QmRodU5TTFVMd3Z0VFhGOXdWVnUyQ0RFbm5ianFKWmFOa3ZsQnlJTVBkUG5zRGF6NUpSbVBjWHk4dDlNa3NXTi1iTUJQOWd6M0tkTHozM18yM2p0aDYzV3hNNGVSeHd6V2RLcjFONF8wQy1sTXdrZU1mR01fdG56UkJwYmc4NXlyaE9NLXdrWTRiNnJtNA?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarPhilippines"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "Marcos pushes affordable solar panel loans to lower household electricity bills",
       "summary": "Trending solar coverage from thechronicle.com.ph — use this Philippines topic for your own posts and SEO content.",
       "source": "thechronicle.com.ph",
@@ -73,6 +62,17 @@
         "#solarpanel",
         "#solarPhilippines",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Climate Investment Funds invests in solar energy in the Philippines",
+      "summary": "Trending solar coverage from Energy Global — use this Philippines topic for your own posts and SEO content.",
+      "source": "Energy Global",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbXNZZzlGVnc2NGRhZ2x2MnhER19yc09sTFpvZTR0QmRodU5TTFVMd3Z0VFhGOXdWVnUyQ0RFbm5ianFKWmFOa3ZsQnlJTVBkUG5zRGF6NUpSbVBjWHk4dDlNa3NXTi1iTUJQOWd6M0tkTHozM18yM2p0aDYzV3hNNGVSeHd6V2RLcjFONF8wQy1sTXdrZU1mR01fdG56UkJwYmc4NXlyaE9NLXdrWTRiNnJtNA?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarPhilippines"
       ]
     }
   ],
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "494K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarphilippines/"
@@ -232,7 +232,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "47K+"
+          "posts": "46K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarrush/"
@@ -242,7 +242,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "42K+"
+          "posts": "41K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/levistesolar/"

@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "NG",
   "location": "Nigeria",
-  "lastUpdated": "2026-12-30T06:09:29+05:00",
-  "lastUpdatedLabel": "30 Dec 2026, 6:09 am PKT",
+  "lastUpdated": "2026-12-31T05:51:41+05:00",
+  "lastUpdatedLabel": "31 Dec 2026, 5:51 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarnigeria, solarpanel, solarboom, solarpartner",
   "trendingNews": [
@@ -45,6 +45,17 @@
     },
     {
       "id": "tn-4",
+      "title": "Slot CEO seeks solar energy adoption to tackle Nigeria’s electricity crisis",
+      "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
+      "source": "TheCable",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOS2p4TFllNXlzalcydTZzRGZTU1UxVU8tSjUwWUJLS3VHSk1lM2c0UjFKQVFOS3JzQW9Od1UtNHhGVTgwbThBVWlyV013NWZ1STJ4dFhhcDhzcGE3ZzlJbU54ZXdOMFkwVXo2VHVTYWNjSV9vbHJJbzhhOEowWnY5UE03THlGRnhrUEFrbXQxQkJKSUgyOHhjNzNzbG9TQ3dw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarNigeria"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "In Nigeria, Solar Panels Are the New Wedding Gift",
       "summary": "Trending solar coverage from Bloomberg — use this Nigeria topic for your own posts and SEO content.",
       "source": "Bloomberg",
@@ -56,21 +67,10 @@
       ]
     },
     {
-      "id": "tn-5",
-      "title": "Slot CEO seeks solar energy adoption to tackle Nigeria’s electricity crisis",
-      "summary": "Trending solar coverage from TheCable — use this Nigeria topic for your own posts and SEO content.",
-      "source": "TheCable",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOS2p4TFllNXlzalcydTZzRGZTU1UxVU8tSjUwWUJLS3VHSk1lM2c0UjFKQVFOS3JzQW9Od1UtNHhGVTgwbThBVWlyV013NWZ1STJ4dFhhcDhzcGE3ZzlJbU54ZXdOMFkwVXo2VHVTYWNjSV9vbHJJbzhhOEowWnY5UE03THlGRnhrUEFrbXQxQkJKSUgyOHhjNzNzbG9TQ3dw?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarNigeria"
-      ]
-    },
-    {
       "id": "tn-6",
       "title": "Nigeria's solar boom faces cost and policy barriers",
-      "summary": "Trending solar coverage from dw.com — use this Nigeria topic for your own posts and SEO content.",
-      "source": "dw.com",
+      "summary": "Trending solar coverage from DW.com — use this Nigeria topic for your own posts and SEO content.",
+      "source": "DW.com",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDQtN0RRNGFEcUNmX2hlR1k4UVFqLTVTOXpMYndJSE5kbUJpT1BGTHN2aVA3WmJLVVl4bEl1aml0M2syU1RuLW8wOXNuRUJjRlgxQVRuTnJHQWpfM1pkcUVMczItaGtxcmVRNFM3UUl1aUFMWkgzck5BcXNOYndOU0tNdks0dlpFTG1V0gGLAUFVX3lxTE9TeHBpcklCSGtxczlybjlJREdmdDV1SEVyN0o0ZGJSY0ZTWlhkZ0hmUER2cHY2aGdGSmphNVVYQ3c0cWs2WXo5UzhFQmlWQTB1cHhnUWJQLW43Vm1ZSGE0SzdwMFRhekNlWWFqZjAxamExTjdUOWszS0ZtbDVNNDBuM0RISVJoMm84X2s?oc=5",
       "tags": [
         "#solarboom",
@@ -195,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "123K+"
+          "posts": "121K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -205,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "494K+"
+          "posts": "487K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -215,7 +215,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "96K+"
+          "posts": "94K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarnigeria/"
@@ -235,7 +235,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "43K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarboom/"

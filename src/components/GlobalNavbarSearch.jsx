@@ -38,6 +38,7 @@ import {
   scoreRateSearchMatch,
 } from '../data/todayPricesData';
 import { getPakistanDateDetails } from '../lib/dateUtils';
+import { recordSearchQuery } from '../services/analyticsService';
 
 const RATE_ONLY_CATEGORIES = new Set([
   'ess',
@@ -512,6 +513,15 @@ export default function GlobalNavbarSearch({
   );
 
   const handleSelectRateItem = (rateItem) => {
+    const loggedTerm = rateItem?.model || rateItem?.fullName || query.trim();
+    if (loggedTerm && loggedTerm.length >= 2) {
+      recordSearchQuery(loggedTerm, {
+        source: 'Navbar Rate Hint',
+        category: rateItem?.category || 'rates',
+        matchedItem: rateItem?.fullName || rateItem?.model || '',
+        path: '/prices',
+      });
+    }
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();
     if (onNavigateToRates) {
@@ -524,6 +534,14 @@ export default function GlobalNavbarSearch({
   };
 
   const handleOpenRatesSearch = (searchStr = query, categoryId = activeCategory) => {
+    const trimmedStr = (searchStr || '').trim();
+    if (trimmedStr.length >= 2) {
+      recordSearchQuery(trimmedStr, {
+        source: 'Navbar Rate Search',
+        category: categoryId || 'rates',
+        path: '/prices',
+      });
+    }
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();
     if (onNavigateToRates) {
@@ -544,6 +562,16 @@ export default function GlobalNavbarSearch({
   };
 
   const handleSelect = (listingId) => {
+    const trimmedQ = (query || '').trim();
+    if (trimmedQ.length >= 2) {
+      const matched = displayedResults.find((it) => it.id === listingId);
+      recordSearchQuery(trimmedQ, {
+        source: 'Navbar Listing Select',
+        category: activeCategory || 'all',
+        matchedItem: matched?.title || String(listingId),
+        path: `/listing/${listingId}`,
+      });
+    }
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();
     if (onSelectListing) {
@@ -561,6 +589,13 @@ export default function GlobalNavbarSearch({
     ) {
       handleOpenRatesSearch(trimmed, categoryId);
       return;
+    }
+    if (trimmed.length >= 2) {
+      recordSearchQuery(trimmed, {
+        source: 'Global Navbar Search',
+        category: categoryId || 'all',
+        path: '/',
+      });
     }
     setIsOpen(false);
     if (onCloseMobile) onCloseMobile();

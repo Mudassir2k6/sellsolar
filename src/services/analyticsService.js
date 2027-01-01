@@ -1,3 +1,4 @@
+import { trackEvent } from '../lib/analytics';
 
 export function getDateRange(filterType = 'all', customStart = null, customEnd = null) {
   const now = new Date();
@@ -11,14 +12,22 @@ export function getDateRange(filterType = 'all', customStart = null, customEnd =
   const todayStr = formatYMD(now);
 
   if (filterType === 'today') {
-    return { start: todayStr, end: todayStr, label: 'Today (' + now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) + ')' };
+    return {
+      start: todayStr,
+      end: todayStr,
+      label: 'Today (' + now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) + ')',
+    };
   }
 
   if (filterType === 'last_day' || filterType === 'yesterday') {
     const y = new Date(now);
     y.setDate(y.getDate() - 1);
     const yStr = formatYMD(y);
-    return { start: yStr, end: yStr, label: 'Yesterday (' + y.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) + ')' };
+    return {
+      start: yStr,
+      end: yStr,
+      label: 'Yesterday (' + y.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) + ')',
+    };
   }
 
   if (filterType === 'last_week' || filterType === '7_days') {
@@ -27,7 +36,12 @@ export function getDateRange(filterType = 'all', customStart = null, customEnd =
     return {
       start: formatYMD(w),
       end: todayStr,
-      label: 'Last 7 Days (' + w.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) + ' – ' + now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) + ')',
+      label:
+        'Last 7 Days (' +
+        w.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) +
+        ' – ' +
+        now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) +
+        ')',
     };
   }
 
@@ -65,6 +79,42 @@ const VISITOR_ANALYTICS_KEY = 'sellsolar_visitor_analytics';
 const PRODUCT_VIEWS_KEY = 'sellsolar_product_views';
 const INQUIRIES_COUNT_KEY = 'sellsolar_inquiries_analytics';
 const CLEAN_ZERO_MIGRATION_FLAG = 'sellsolar_analytics_zero_v5';
+const SESSION_ID_KEY = 'sellsolar_session_id';
+const SESSION_CHANNEL_KEY = 'sellsolar_session_channel';
+const SESSION_REFERRER_KEY = 'sellsolar_session_referrer';
+
+export const DEFAULT_TRAFFIC_CHANNELS = {
+  'Google Search': 0,
+  'AI Search': 0,
+  'Instagram': 0,
+  'TikTok': 0,
+  'Facebook': 0,
+  'WhatsApp': 0,
+  'YouTube': 0,
+  'Other Search': 0,
+  'Direct Access': 0,
+  'Other Referral': 0,
+};
+
+function createEmptyAnalyticsStore() {
+  return {
+    totalVisits: 0,
+    uniqueVisitors: 0,
+    dailyVisits: {},
+    pageVisits: {},
+    trafficSources: { ...DEFAULT_TRAFFIC_CHANNELS },
+    referrerDomains: {},
+    deviceShare: {
+      Mobile: 0,
+      Desktop: 0,
+      Tablet: 0,
+    },
+    visitedSessions: {},
+    dailyRecords: {},
+    searchLogs: [],
+    activityLogs: [],
+  };
+}
 
 // Auto-purge any legacy mock traffic on initial load to guarantee pure 0 baseline
 if (typeof window !== 'undefined') {
@@ -78,27 +128,189 @@ if (typeof window !== 'undefined') {
   } catch {}
 }
 
+function normalizeChannelName(rawChannel) {
+  const c = String(rawChannel || '').trim();
+  if (!c) return 'Direct Access';
+  if (c === 'Direct') return 'Direct Access';
+  if (c === 'Google Organic') return 'Google Search';
+  if (c === 'WhatsApp Shares') return 'WhatsApp';
+  if (c === 'Social Media') return 'Other Referral';
+  if (Object.prototype.hasOwnProperty.call(DEFAULT_TRAFFIC_CHANNELS, c)) return c;
+  return 'Other Referral';
+}
+
+export function formatRouteLabel(path = '/') {
+  const clean = String(path || '/').split('?')[0].toLowerCase();
+  if (clean === '/' || clean === '') return 'Home & Solar Marketplace';
+  if (clean.startsWith('/prices')) return "Today's Solar Rates";
+  if (clean.startsWith('/calculator')) return 'Solar Load Calculator';
+  if (clean.startsWith('/install')) return 'Turnkey Solar Installation';
+  if (clean.startsWith('/dealers')) return 'Verified Solar Dealers';
+  if (clean.startsWith('/verification')) return 'Tier-1 Panel Verification';
+  if (clean.startsWith('/post-ad')) return 'Post Solar Ad';
+  if (clean.startsWith('/listing')) return 'Equipment Listing Detail';
+  if (clean.startsWith('/blog')) return 'Solar Blog & Guides';
+  if (clean.startsWith('/admin')) return 'Admin Panel';
+  if (clean.startsWith('/dashboard')) return 'User Dashboard';
+  if (clean.startsWith('/social-insights')) return 'Solar Hashtag Insights';
+  return clean;
+}
+
+export function detectTrafficChannel() {
+  if (typeof window === 'undefined') return { channel: 'Direct Access', domain: '' };
+
+  try {
+    const cached = sessionStorage.getItem(SESSION_CHANNEL_KEY);
+    const cachedDomain = sessionStorage.getItem(SESSION_REFERRER_KEY) || '';
+    if (cached) {
+      return { channel: normalizeChannelName(cached), domain: cachedDomain };
+    }
+  } catch {}
+
+  let channel = 'Direct Access';
+  let refDomain = '';
+
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    const utmSource = (params.get('utm_source') || '').toLowerCase().trim();
+    const utmMedium = (params.get('utm_medium') || '').toLowerCase().trim();
+    const refParam = (params.get('ref') || '').toLowerCase().trim();
+    const hasGclid = params.has('gclid');
+    const hasFbclid = params.has('fbclid');
+    const hasTtclid = params.has('ttclid');
+    const hasIgshid = params.has('igshid');
+
+    const rawRef = typeof document !== 'undefined' ? (document.referrer || '').trim() : '';
+    let refHost = '';
+    if (rawRef) {
+      try {
+        const u = new URL(rawRef);
+        refHost = u.hostname.toLowerCase();
+        if (refHost && refHost === window.location.hostname.toLowerCase()) {
+          refHost = '';
+        }
+      } catch {
+        refHost = rawRef.toLowerCase();
+      }
+    }
+
+    const signal = `${utmSource} ${utmMedium} ${refParam} ${refHost}`.trim();
+
+    if (
+      /chatgpt|chat\.openai|openai\.com|perplexity\.ai|gemini\.google|bard\.google|claude\.ai|copilot\.microsoft|grok\.com|meta\.ai|phind\.com|you\.com|ai_search|aisearch/.test(
+        signal
+      )
+    ) {
+      channel = 'AI Search';
+      refDomain = refHost || utmSource || 'ai-search';
+    } else if (hasIgshid || /instagram\.com|l\.instagram|utm_source=ig\b|\big\b/.test(signal)) {
+      channel = 'Instagram';
+      refDomain = refHost || 'instagram.com';
+    } else if (hasTtclid || /tiktok\.com|vm\.tiktok|vt\.tiktok/.test(signal)) {
+      channel = 'TikTok';
+      refDomain = refHost || 'tiktok.com';
+    } else if (hasFbclid || /facebook\.com|fb\.com|m\.facebook|l\.facebook/.test(signal)) {
+      channel = 'Facebook';
+      refDomain = refHost || 'facebook.com';
+    } else if (/whatsapp|wa\.me/.test(signal)) {
+      channel = 'WhatsApp';
+      refDomain = refHost || 'whatsapp.com';
+    } else if (/youtube\.com|youtu\.be/.test(signal)) {
+      channel = 'YouTube';
+      refDomain = refHost || 'youtube.com';
+    } else if (hasGclid || /(^|[.\s])google\./.test(signal) || utmSource === 'google') {
+      channel = 'Google Search';
+      refDomain = refHost || 'google.com';
+    } else if (/bing\.com|duckduckgo\.com|yahoo\.com|yandex\.|baidu\.com/.test(signal)) {
+      channel = 'Other Search';
+      refDomain = refHost || utmSource;
+    } else if (refHost) {
+      channel = 'Other Referral';
+      refDomain = refHost;
+    } else if (utmSource) {
+      channel = 'Other Referral';
+      refDomain = utmSource;
+    } else {
+      channel = 'Direct Access';
+      refDomain = '';
+    }
+
+    try {
+      sessionStorage.setItem(SESSION_CHANNEL_KEY, channel);
+      if (refDomain) sessionStorage.setItem(SESSION_REFERRER_KEY, refDomain);
+    } catch {}
+  } catch {}
+
+  return { channel, domain: refDomain };
+}
+
+function detectDeviceType() {
+  if (typeof navigator === 'undefined') return 'Desktop';
+  const ua = (navigator.userAgent || '').toLowerCase();
+  if (/tablet|ipad/i.test(ua)) return 'Tablet';
+  if (/mobile|iphone|android/i.test(ua)) return 'Mobile';
+  return 'Desktop';
+}
+
+function readAnalyticsStore() {
+  if (typeof window === 'undefined') return createEmptyAnalyticsStore();
+  try {
+    const raw = localStorage.getItem(VISITOR_ANALYTICS_KEY);
+    if (!raw) return createEmptyAnalyticsStore();
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.totalVisits >= 5000) {
+      const fresh = createEmptyAnalyticsStore();
+      localStorage.setItem(VISITOR_ANALYTICS_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+    return {
+      ...createEmptyAnalyticsStore(),
+      ...parsed,
+    };
+  } catch {
+    return createEmptyAnalyticsStore();
+  }
+}
+
+function writeAnalyticsStore(data) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(VISITOR_ANALYTICS_KEY, JSON.stringify(data));
+    window.dispatchEvent(new Event('sellsolar_analytics_updated'));
+  } catch (err) {
+    console.warn('Analytics write warning:', err);
+  }
+}
+
+function getTodayYMD() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function ensureDailyRecord(data, dateStr) {
+  if (!data.dailyRecords) data.dailyRecords = {};
+  if (!data.dailyRecords[dateStr]) {
+    data.dailyRecords[dateStr] = {
+      visits: 0,
+      uniqueVisitors: 0,
+      pageVisits: {},
+      trafficSources: { ...DEFAULT_TRAFFIC_CHANNELS },
+      deviceShare: { Mobile: 0, Desktop: 0, Tablet: 0 },
+      sessions: [],
+      searches: {},
+      actions: {},
+    };
+  }
+  return data.dailyRecords[dateStr];
+}
+
 export function resetAllAnalyticsToZero() {
   if (typeof window === 'undefined') return;
   try {
-    const zeroData = {
-      totalVisits: 0,
-      uniqueVisitors: 0,
-      dailyVisits: {},
-      pageVisits: {},
-      trafficSources: {
-        'Direct': 0,
-        'Google Organic': 0,
-        'WhatsApp Shares': 0,
-        'Social Media': 0,
-      },
-      deviceShare: {
-        'Mobile': 0,
-        'Desktop': 0,
-        'Tablet': 0,
-      },
-      visitedSessions: {},
-    };
+    const zeroData = createEmptyAnalyticsStore();
     localStorage.setItem(VISITOR_ANALYTICS_KEY, JSON.stringify(zeroData));
     localStorage.removeItem(PRODUCT_VIEWS_KEY);
     localStorage.removeItem(INQUIRIES_COUNT_KEY);
@@ -109,44 +321,147 @@ export function resetAllAnalyticsToZero() {
   }
 }
 
+export function recordUserActivity(type, details = {}) {
+  if (typeof window === 'undefined' || !type) return;
+  try {
+    const data = readAnalyticsStore();
+    const todayStr = getTodayYMD();
+    const { channel } = detectTrafficChannel();
+    const device = detectDeviceType();
+    const cleanPath = String(details.path || window.location.pathname || '/');
+
+    const entry = {
+      id: `act_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      type: String(type),
+      label: String(details.label || type),
+      detail: String(details.detail || ''),
+      path: cleanPath,
+      channel,
+      device,
+      date: todayStr,
+      timestamp: new Date().toISOString(),
+    };
+
+    if (!Array.isArray(data.activityLogs)) data.activityLogs = [];
+    // Prevent identical duplicate logs within 2 seconds
+    const prev = data.activityLogs[0];
+    if (
+      prev &&
+      prev.type === entry.type &&
+      prev.detail === entry.detail &&
+      prev.path === entry.path &&
+      Date.now() - new Date(prev.timestamp).getTime() < 2000
+    ) {
+      return;
+    }
+
+    data.activityLogs = [entry, ...data.activityLogs].slice(0, 400);
+    const dayRec = ensureDailyRecord(data, todayStr);
+    if (!dayRec.actions) dayRec.actions = {};
+    dayRec.actions[entry.type] = (dayRec.actions[entry.type] || 0) + 1;
+
+    writeAnalyticsStore(data);
+  } catch (err) {
+    console.warn('Activity log warning:', err);
+  }
+}
+
+export function recordSearchQuery(rawTerm, meta = {}) {
+  if (typeof window === 'undefined') return;
+  const term = String(rawTerm || '').replace(/\s+/g, ' ').trim();
+  if (term.length < 2) return;
+
+  try {
+    const data = readAnalyticsStore();
+    const todayStr = getTodayYMD();
+    const normalizedTerm = term.toLowerCase();
+    const source = String(meta.source || 'Site Search');
+    const category = String(meta.category || 'all');
+    const matchedItem = String(meta.matchedItem || '');
+    const cleanPath = String(meta.path || window.location.pathname || '/');
+    const { channel } = detectTrafficChannel();
+
+    if (!Array.isArray(data.searchLogs)) data.searchLogs = [];
+
+    // Deduplicate identical search within 4 seconds
+    const recentDup = data.searchLogs.find(
+      (item) =>
+        item.normalizedTerm === normalizedTerm &&
+        item.source === source &&
+        Date.now() - new Date(item.timestamp).getTime() < 4000
+    );
+    if (recentDup) return;
+
+    const searchEntry = {
+      id: `srch_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      term,
+      normalizedTerm,
+      source,
+      category,
+      matchedItem,
+      channel,
+      path: cleanPath,
+      date: todayStr,
+      timestamp: new Date().toISOString(),
+    };
+
+    data.searchLogs = [searchEntry, ...data.searchLogs].slice(0, 400);
+
+    const dayRec = ensureDailyRecord(data, todayStr);
+    if (!dayRec.searches) dayRec.searches = {};
+    dayRec.searches[normalizedTerm] = {
+      term,
+      count: (dayRec.searches[normalizedTerm]?.count || 0) + 1,
+      lastSource: source,
+      lastCategory: category,
+      lastTimestamp: searchEntry.timestamp,
+    };
+
+    // Log user activity inside the same write cycle
+    if (!Array.isArray(data.activityLogs)) data.activityLogs = [];
+    data.activityLogs = [
+      {
+        id: `act_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        type: 'search',
+        label: `Searched "${term}"`,
+        detail: `${source}${category && category !== 'all' ? ` · ${category}` : ''}${matchedItem ? ` → ${matchedItem}` : ''}`,
+        path: cleanPath,
+        channel,
+        device: detectDeviceType(),
+        date: todayStr,
+        timestamp: searchEntry.timestamp,
+      },
+      ...data.activityLogs,
+    ].slice(0, 400);
+
+    if (!dayRec.actions) dayRec.actions = {};
+    dayRec.actions.search = (dayRec.actions.search || 0) + 1;
+
+    writeAnalyticsStore(data);
+
+    trackEvent('search', {
+      search_term: term,
+      search_source: source,
+      search_category: category,
+    });
+  } catch (err) {
+    console.warn('Search record warning:', err);
+  }
+}
+
 export function recordPageView(path = '/') {
   if (typeof window === 'undefined') return;
   try {
-    const raw = localStorage.getItem(VISITOR_ANALYTICS_KEY);
-    const now = new Date();
-    const todayStr = now.toISOString().split('T')[0];
-
-    let data = raw ? JSON.parse(raw) : null;
-
-    // If data is null or has old simulated mock data (>= 5000 visits), reset to pure 0
-    if (!data || data.totalVisits >= 5000) {
-      data = {
-        totalVisits: 0,
-        uniqueVisitors: 0,
-        dailyVisits: {},
-        pageVisits: {},
-        trafficSources: {
-          'Direct': 0,
-          'Google Organic': 0,
-          'WhatsApp Shares': 0,
-          'Social Media': 0,
-        },
-        deviceShare: {
-          'Mobile': 0,
-          'Desktop': 0,
-          'Tablet': 0,
-        },
-        visitedSessions: {},
-      };
-    }
+    const data = readAnalyticsStore();
+    const todayStr = getTodayYMD();
 
     data.totalVisits = (data.totalVisits || 0) + 1;
 
-    // Check unique session
-    let sessionId = sessionStorage.getItem('sellsolar_session_id');
+    let sessionId = sessionStorage.getItem(SESSION_ID_KEY);
+    const isNewSession = !sessionId;
     if (!sessionId) {
       sessionId = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      sessionStorage.setItem('sellsolar_session_id', sessionId);
+      sessionStorage.setItem(SESSION_ID_KEY, sessionId);
       data.uniqueVisitors = (data.uniqueVisitors || 0) + 1;
     }
 
@@ -154,74 +469,69 @@ export function recordPageView(path = '/') {
     data.dailyVisits[todayStr] = (data.dailyVisits[todayStr] || 0) + 1;
 
     if (!data.pageVisits) data.pageVisits = {};
-    const cleanPath = path || '/';
+    const cleanPath = String(path || '/').split('?')[0] || '/';
     data.pageVisits[cleanPath] = (data.pageVisits[cleanPath] || 0) + 1;
 
-    // Detect real referral traffic source
-    let detectedSource = 'Direct';
-    if (typeof document !== 'undefined') {
-      const ref = (document.referrer || '').toLowerCase();
-      if (!data.trafficSources) {
-        data.trafficSources = { 'Direct': 0, 'Google Organic': 0, 'WhatsApp Shares': 0, 'Social Media': 0 };
-      }
-      if (!ref) {
-        detectedSource = 'Direct';
-      } else if (ref.includes('google')) {
-        detectedSource = 'Google Organic';
-      } else if (ref.includes('whatsapp') || ref.includes('wa.me')) {
-        detectedSource = 'WhatsApp Shares';
-      } else {
-        detectedSource = 'Social Media';
-      }
-      data.trafficSources[detectedSource] = (data.trafficSources[detectedSource] || 0) + 1;
+    const { channel: detectedSource, domain: refDomain } = detectTrafficChannel();
+    if (!data.trafficSources) {
+      data.trafficSources = { ...DEFAULT_TRAFFIC_CHANNELS };
+    }
+    data.trafficSources[detectedSource] = (data.trafficSources[detectedSource] || 0) + 1;
+
+    if (refDomain && isNewSession) {
+      if (!data.referrerDomains) data.referrerDomains = {};
+      data.referrerDomains[refDomain] = (data.referrerDomains[refDomain] || 0) + 1;
     }
 
-    // Detect real device
-    let detectedDev = 'Desktop';
-    if (typeof navigator !== 'undefined') {
-      const ua = (navigator.userAgent || '').toLowerCase();
-      if (!data.deviceShare) {
-        data.deviceShare = { 'Mobile': 0, 'Desktop': 0, 'Tablet': 0 };
-      }
-      if (/tablet|ipad/i.test(ua)) {
-        detectedDev = 'Tablet';
-      } else if (/mobile|iphone|android/i.test(ua)) {
-        detectedDev = 'Mobile';
-      } else {
-        detectedDev = 'Desktop';
-      }
-      data.deviceShare[detectedDev] = (data.deviceShare[detectedDev] || 0) + 1;
+    const detectedDev = detectDeviceType();
+    if (!data.deviceShare) {
+      data.deviceShare = { Mobile: 0, Desktop: 0, Tablet: 0 };
     }
+    data.deviceShare[detectedDev] = (data.deviceShare[detectedDev] || 0) + 1;
 
-    // Maintain daily granular records for date-wise slicing
-    if (!data.dailyRecords) data.dailyRecords = {};
-    if (!data.dailyRecords[todayStr]) {
-      data.dailyRecords[todayStr] = {
-        visits: 0,
-        uniqueVisitors: 0,
-        pageVisits: {},
-        trafficSources: { 'Direct': 0, 'Google Organic': 0, 'WhatsApp Shares': 0, 'Social Media': 0 },
-        deviceShare: { 'Mobile': 0, 'Desktop': 0, 'Tablet': 0 },
-        sessions: [],
-      };
-    }
-    const dayRec = data.dailyRecords[todayStr];
+    const dayRec = ensureDailyRecord(data, todayStr);
     dayRec.visits = (dayRec.visits || 0) + 1;
     if (sessionId && !dayRec.sessions.includes(sessionId)) {
       dayRec.sessions.push(sessionId);
       dayRec.uniqueVisitors = dayRec.sessions.length;
     }
     dayRec.pageVisits[cleanPath] = (dayRec.pageVisits[cleanPath] || 0) + 1;
+    if (!dayRec.trafficSources) dayRec.trafficSources = { ...DEFAULT_TRAFFIC_CHANNELS };
     dayRec.trafficSources[detectedSource] = (dayRec.trafficSources[detectedSource] || 0) + 1;
     dayRec.deviceShare[detectedDev] = (dayRec.deviceShare[detectedDev] || 0) + 1;
 
-    localStorage.setItem(VISITOR_ANALYTICS_KEY, JSON.stringify(data));
+    // Record concise page visit activity (skip admin panel noise unless visited directly)
+    if (!cleanPath.startsWith('/admin')) {
+      if (!Array.isArray(data.activityLogs)) data.activityLogs = [];
+      const prev = data.activityLogs[0];
+      const nowIso = new Date().toISOString();
+      if (!prev || prev.type !== 'page_view' || prev.path !== cleanPath || Date.now() - new Date(prev.timestamp).getTime() > 4000) {
+        data.activityLogs = [
+          {
+            id: `act_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            type: 'page_view',
+            label: `Visited ${formatRouteLabel(cleanPath)}`,
+            detail: `${cleanPath} · Source: ${detectedSource}`,
+            path: cleanPath,
+            channel: detectedSource,
+            device: detectedDev,
+            date: todayStr,
+            timestamp: nowIso,
+          },
+          ...data.activityLogs,
+        ].slice(0, 400);
+        if (!dayRec.actions) dayRec.actions = {};
+        dayRec.actions.page_view = (dayRec.actions.page_view || 0) + 1;
+      }
+    }
+
+    writeAnalyticsStore(data);
   } catch (err) {
     console.warn('Analytics record warning:', err);
   }
 }
 
-export function recordProductView(listingId) {
+export function recordProductView(listingId, meta = {}) {
   if (!listingId || typeof window === 'undefined') return;
   try {
     const raw = localStorage.getItem(PRODUCT_VIEWS_KEY);
@@ -229,7 +539,6 @@ export function recordProductView(listingId) {
     viewsMap[listingId] = (viewsMap[listingId] || 0) + 1;
     localStorage.setItem(PRODUCT_VIEWS_KEY, JSON.stringify(viewsMap));
 
-    // Also update custom listings store if present
     const listingsRaw = localStorage.getItem('sellsolar_custom_listings');
     if (listingsRaw) {
       const list = JSON.parse(listingsRaw);
@@ -238,12 +547,19 @@ export function recordProductView(listingId) {
       );
       localStorage.setItem('sellsolar_custom_listings', JSON.stringify(updated));
     }
+
+    recordUserActivity('product_view', {
+      label: `Viewed Equipment Listing`,
+      detail: meta?.title ? `${meta.title}${meta.city ? ` (${meta.city})` : ''}` : `Listing ID: ${listingId}`,
+      path: `/listing/${listingId}`,
+    });
+    trackEvent('view_item', { item_id: String(listingId), item_name: meta?.title || '' });
   } catch (err) {
     console.warn('Product view record warning:', err);
   }
 }
 
-export function recordProductInquiry(listingId, channel = 'whatsapp') {
+export function recordProductInquiry(listingId, channel = 'whatsapp', meta = {}) {
   if (!listingId || typeof window === 'undefined') return;
   try {
     const raw = localStorage.getItem(INQUIRIES_COUNT_KEY);
@@ -254,67 +570,55 @@ export function recordProductInquiry(listingId, channel = 'whatsapp') {
     inquiriesMap[listingId].total = (inquiriesMap[listingId].total || 0) + 1;
     inquiriesMap[listingId][channel] = (inquiriesMap[listingId][channel] || 0) + 1;
     localStorage.setItem(INQUIRIES_COUNT_KEY, JSON.stringify(inquiriesMap));
+
+    recordUserActivity('inquiry', {
+      label: `Contacted Seller via ${String(channel).toUpperCase()}`,
+      detail: meta?.title ? `${meta.title} (${listingId})` : `Listing ${listingId}`,
+      path: `/listing/${listingId}`,
+    });
+    trackEvent('generate_lead', { item_id: String(listingId), contact_channel: channel });
   } catch (err) {
     console.warn('Inquiry record warning:', err);
   }
 }
 
+function mergeTrafficBuckets(rawSources = {}) {
+  const merged = { ...DEFAULT_TRAFFIC_CHANNELS };
+  for (const [key, val] of Object.entries(rawSources || {})) {
+    const norm = normalizeChannelName(key);
+    merged[norm] = (merged[norm] || 0) + (Number(val) || 0);
+  }
+  return merged;
+}
+
 export function getAnalyticsSummary(listings = [], dateFilter = 'all', customStart = null, customEnd = null) {
-  let totalVisits = 0;
-  let uniqueVisitors = 0;
-  let todayVisits = 0;
-  let dailyVisits = {};
-  let pageVisits = {};
-  let trafficSources = {
-    'Direct': 0,
-    'Google Organic': 0,
-    'WhatsApp Shares': 0,
-    'Social Media': 0,
-  };
-  let deviceShare = {
-    'Mobile': 0,
-    'Desktop': 0,
-    'Tablet': 0,
-  };
+  let store = createEmptyAnalyticsStore();
   let productViewsMap = {};
   let productInquiriesMap = {};
 
   if (typeof window !== 'undefined') {
     try {
-      const raw = localStorage.getItem(VISITOR_ANALYTICS_KEY);
-      if (raw) {
-        let data = JSON.parse(raw);
-        // If legacy mock baseline exists, purge it to 0
-        if (data && data.totalVisits >= 5000) {
-          resetAllAnalyticsToZero();
-          data = null;
-        }
-        if (data) {
-          totalVisits = data.totalVisits || 0;
-          uniqueVisitors = data.uniqueVisitors || 0;
-          const todayStr = new Date().toISOString().split('T')[0];
-          todayVisits = (data.dailyVisits && data.dailyVisits[todayStr]) || 0;
-          if (data.dailyVisits) dailyVisits = { ...data.dailyVisits };
-          if (data.pageVisits) pageVisits = { ...data.pageVisits };
-          if (data.trafficSources) trafficSources = { ...data.trafficSources };
-          if (data.deviceShare) deviceShare = { ...data.deviceShare };
-        }
-      }
+      store = readAnalyticsStore();
       const pvRaw = localStorage.getItem(PRODUCT_VIEWS_KEY);
       if (pvRaw) productViewsMap = JSON.parse(pvRaw);
-
       const inqRaw = localStorage.getItem(INQUIRIES_COUNT_KEY);
       if (inqRaw) productInquiriesMap = JSON.parse(inqRaw);
     } catch {}
   }
 
-  // Calculate views and inquiries for listings based on real tracked activity
+  const totalVisits = store.totalVisits || 0;
+  const uniqueVisitors = store.uniqueVisitors || 0;
+  const todayStr = getTodayYMD();
+  const dailyVisits = { ...(store.dailyVisits || {}) };
+  const todayVisits = dailyVisits[todayStr] || 0;
+  const pageVisits = { ...(store.pageVisits || {}) };
+  const trafficSources = mergeTrafficBuckets(store.trafficSources);
+  const deviceShare = { Mobile: 0, Desktop: 0, Tablet: 0, ...(store.deviceShare || {}) };
+
   const enrichedListings = (listings || []).map((item) => {
     const trackedViews = productViewsMap[item.id] || 0;
-    const baseViews = 0; // Pure 0 baseline (no fake views)
-    const totalViews = baseViews + trackedViews;
+    const totalViews = trackedViews;
     const trackedInq = (productInquiriesMap[item.id] && productInquiriesMap[item.id].total) || 0;
-
     return {
       ...item,
       totalViews,
@@ -322,15 +626,12 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
     };
   });
 
-  // Top products sorted by real views
   const topViewedProducts = [...enrichedListings].sort((a, b) => b.totalViews - a.totalViews);
-
   const totalProductViews = enrichedListings.reduce((sum, item) => sum + (item.totalViews || 0), 0);
   const totalInquiries = enrichedListings.reduce((sum, item) => sum + (item.inquiriesCount || 0), 0);
   const totalFeatured = enrichedListings.filter((item) => !!item.is_featured).length;
   const totalHotSell = enrichedListings.filter((item) => !!item.is_hot_sell).length;
 
-  // Apply Date-Wise Filter
   const dateRange = getDateRange(dateFilter, customStart, customEnd);
   let filteredTotalVisits = totalVisits;
   let filteredUniqueVisitors = uniqueVisitors;
@@ -338,28 +639,30 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
   let filteredTrafficSources = { ...trafficSources };
   let filteredDeviceShare = { ...deviceShare };
 
-  if (dateRange.start && dateRange.end) {
-    const raw = typeof window !== 'undefined' ? localStorage.getItem(VISITOR_ANALYTICS_KEY) : null;
-    const store = raw ? JSON.parse(raw) : null;
-    const dRecs = store?.dailyRecords || {};
+  const dRecs = store?.dailyRecords || {};
+  const inDateRange = (dStr) => {
+    if (!dateRange.start || !dateRange.end) return true;
+    return dStr >= dateRange.start && dStr <= dateRange.end;
+  };
 
+  if (dateRange.start && dateRange.end) {
     let rangeVisits = 0;
     let rangeUnique = 0;
-    let rangePages = {};
-    let rangeSources = { 'Direct': 0, 'Google Organic': 0, 'WhatsApp Shares': 0, 'Social Media': 0 };
-    let rangeDevices = { 'Mobile': 0, 'Desktop': 0, 'Tablet': 0 };
+    const rangePages = {};
+    const rangeSources = { ...DEFAULT_TRAFFIC_CHANNELS };
+    const rangeDevices = { Mobile: 0, Desktop: 0, Tablet: 0 };
     let hasGranularData = false;
 
-    // 1. Check dailyRecords for exact matching days in range
     for (const [dStr, rec] of Object.entries(dRecs)) {
-      if (dStr >= dateRange.start && dStr <= dateRange.end) {
+      if (inDateRange(dStr)) {
         hasGranularData = true;
         rangeVisits += rec.visits || 0;
-        rangeUnique += rec.uniqueVisitors || (rec.sessions?.length) || 1;
+        rangeUnique += rec.uniqueVisitors || rec.sessions?.length || 0;
         for (const [p, c] of Object.entries(rec.pageVisits || {})) {
           rangePages[p] = (rangePages[p] || 0) + c;
         }
-        for (const [s, c] of Object.entries(rec.trafficSources || {})) {
+        const recChannels = mergeTrafficBuckets(rec.trafficSources || {});
+        for (const [s, c] of Object.entries(recChannels)) {
           rangeSources[s] = (rangeSources[s] || 0) + c;
         }
         for (const [dev, c] of Object.entries(rec.deviceShare || {})) {
@@ -368,19 +671,13 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
       }
     }
 
-    // 2. If dailyVisits has days in range but dailyRecords was not yet populated (backwards compatibility)
     if (!hasGranularData) {
       for (const [dStr, cnt] of Object.entries(dailyVisits)) {
-        if (dStr >= dateRange.start && dStr <= dateRange.end) {
-          rangeVisits += cnt;
-        }
+        if (inDateRange(dStr)) rangeVisits += cnt;
       }
-      // If Today was selected and todayStr matches
-      const todayStr = new Date().toISOString().split('T')[0];
       if (dateRange.start === todayStr && dateRange.end === todayStr && rangeVisits === 0 && todayVisits > 0) {
         rangeVisits = todayVisits;
       }
-      
       const ratio = totalVisits > 0 ? rangeVisits / totalVisits : 0;
       rangeUnique = Math.round(uniqueVisitors * ratio);
       for (const [p, c] of Object.entries(pageVisits)) {
@@ -401,25 +698,122 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
     filteredDeviceShare = rangeDevices;
   }
 
-  // Format Top Visited Pages (using filtered data)
+  // Top Visited Pages across selected range
   const topVisitedPages = Object.entries(filteredPageVisits)
     .filter(([, count]) => count > 0 || dateFilter === 'all')
     .map(([path, count]) => ({
       path,
+      label: formatRouteLabel(path),
       count,
       percentage: filteredTotalVisits > 0 ? Math.round((count / filteredTotalVisits) * 100) : 0,
     }))
     .sort((a, b) => b.count - a.count);
 
-  // Device percentage calculation (using filtered data)
-  const totalDev = (filteredDeviceShare['Mobile'] || 0) + (filteredDeviceShare['Desktop'] || 0) + (filteredDeviceShare['Tablet'] || 0);
+  // Daily Most-Viewed Pages breakdown (sorted newest day first)
+  const dailyTopPages = Object.entries(dRecs)
+    .filter(([dStr]) => inDateRange(dStr))
+    .map(([date, rec]) => {
+      const entries = Object.entries(rec.pageVisits || {})
+        .filter(([, c]) => c > 0)
+        .sort((a, b) => b[1] - a[1]);
+      const [topPath = '/', topCount = 0] = entries[0] || [];
+      const dayVisits = rec.visits || 0;
+      return {
+        date,
+        totalVisits: dayVisits,
+        uniqueVisitors: rec.uniqueVisitors || rec.sessions?.length || 0,
+        topPagePath: entries.length > 0 ? topPath : '—',
+        topPageLabel: entries.length > 0 ? formatRouteLabel(topPath) : 'No visits',
+        topPageCount: topCount,
+        topPageShare: dayVisits > 0 ? Math.round((topCount / dayVisits) * 100) : 0,
+        pages: entries.slice(0, 5).map(([p, c]) => ({
+          path: p,
+          label: formatRouteLabel(p),
+          count: c,
+        })),
+      };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const todayRec = dRecs[todayStr];
+  const todayPageEntries = Object.entries(todayRec?.pageVisits || {})
+    .filter(([, c]) => c > 0)
+    .sort((a, b) => b[1] - a[1]);
+  const todayTopPage = todayPageEntries.length
+    ? {
+        path: todayPageEntries[0][0],
+        label: formatRouteLabel(todayPageEntries[0][0]),
+        count: todayPageEntries[0][1],
+        share: todayVisits > 0 ? Math.round((todayPageEntries[0][1] / todayVisits) * 100) : 100,
+      }
+    : null;
+
+  // Filtered Search Logs & Top Searches
+  const allSearchLogs = Array.isArray(store.searchLogs) ? store.searchLogs : [];
+  const filteredSearchLogs = allSearchLogs.filter((s) => inDateRange(s.date || String(s.timestamp || '').slice(0, 10)));
+  const searchCountsMap = new Map();
+  filteredSearchLogs.forEach((item) => {
+    const key = item.normalizedTerm || String(item.term || '').toLowerCase().trim();
+    if (!key) return;
+    const prev = searchCountsMap.get(key);
+    if (!prev) {
+      searchCountsMap.set(key, {
+        term: item.term,
+        count: 1,
+        lastSearchedAt: item.timestamp,
+        lastSource: item.source || 'Site Search',
+        lastCategory: item.category || 'all',
+        sources: new Set([item.source || 'Site Search']),
+      });
+    } else {
+      prev.count += 1;
+      if (item.timestamp > prev.lastSearchedAt) {
+        prev.lastSearchedAt = item.timestamp;
+        prev.term = item.term;
+        prev.lastSource = item.source || prev.lastSource;
+        prev.lastCategory = item.category || prev.lastCategory;
+      }
+      if (item.source) prev.sources.add(item.source);
+    }
+  });
+
+  const totalSearchesCount = filteredSearchLogs.length;
+  const topSearches = Array.from(searchCountsMap.values())
+    .map((entry) => ({
+      term: entry.term,
+      count: entry.count,
+      percentage: totalSearchesCount > 0 ? Math.round((entry.count / totalSearchesCount) * 100) : 0,
+      lastSearchedAt: entry.lastSearchedAt,
+      lastSource: entry.lastSource,
+      lastCategory: entry.lastCategory,
+      sources: Array.from(entry.sources),
+    }))
+    .sort((a, b) => b.count - a.count || b.lastSearchedAt.localeCompare(a.lastSearchedAt));
+
+  // Filtered User Activity Logs
+  const allActivities = Array.isArray(store.activityLogs) ? store.activityLogs : [];
+  const recentActivities = allActivities.filter((a) => inDateRange(a.date || String(a.timestamp || '').slice(0, 10)));
+  const activityCountsByType = {};
+  recentActivities.forEach((a) => {
+    activityCountsByType[a.type] = (activityCountsByType[a.type] || 0) + 1;
+  });
+
+  // Top Referrer Domains
+  const topReferrers = Object.entries(store.referrerDomains || {})
+    .map(([domain, count]) => ({ domain, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 10);
+
+  const totalDev =
+    (filteredDeviceShare.Mobile || 0) +
+    (filteredDeviceShare.Desktop || 0) +
+    (filteredDeviceShare.Tablet || 0);
   const devicePercentages = {
-    mobile: totalDev > 0 ? Math.round(((filteredDeviceShare['Mobile'] || 0) / totalDev) * 100) : 0,
-    desktop: totalDev > 0 ? Math.round(((filteredDeviceShare['Desktop'] || 0) / totalDev) * 100) : 0,
-    tablet: totalDev > 0 ? Math.round(((filteredDeviceShare['Tablet'] || 0) / totalDev) * 100) : 0,
+    mobile: totalDev > 0 ? Math.round(((filteredDeviceShare.Mobile || 0) / totalDev) * 100) : 0,
+    desktop: totalDev > 0 ? Math.round(((filteredDeviceShare.Desktop || 0) / totalDev) * 100) : 0,
+    tablet: totalDev > 0 ? Math.round(((filteredDeviceShare.Tablet || 0) / totalDev) * 100) : 0,
   };
 
-  // Scale product views in period
   const productRatio = totalVisits > 0 ? filteredTotalVisits / totalVisits : 1;
   const filteredProductViews = Math.round(totalProductViews * productRatio);
 
@@ -428,9 +822,12 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
     allTimeTotalVisits: totalVisits,
     uniqueVisitors: filteredUniqueVisitors,
     todayVisits,
+    todayTopPage,
     dailyVisits,
+    dailyTopPages,
     topVisitedPages,
     trafficSources: filteredTrafficSources,
+    topReferrers,
     deviceShare: filteredDeviceShare,
     devicePercentages,
     totalProductViews: filteredProductViews,
@@ -439,6 +836,11 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
     totalFeatured,
     totalHotSell,
     topViewedProducts,
+    topSearches,
+    recentSearches: filteredSearchLogs.slice(0, 50),
+    totalSearchesCount,
+    recentActivities: recentActivities.slice(0, 80),
+    activityCountsByType,
     activeFilter: dateFilter,
     activeFilterLabel: dateRange.label,
     dateRange,

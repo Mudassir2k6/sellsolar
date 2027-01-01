@@ -24,6 +24,7 @@ import {
   getCityDealerCounts,
   getSourceDealerCounts
 } from '../data/dealersData';
+import { recordSearchQuery } from '../services/analyticsService';
 
 // Last merged (seed + cloud) directory: later visits start with the final list, so counts never "jump".
 let dealersCache = null;
@@ -80,6 +81,19 @@ export default function DealersPage({ onNavigate, onBack, hasOuterNavbar = false
       verifiedOnly
     });
   }, [dealersList, selectedCity, searchQuery, selectedSource, verifiedOnly]);
+
+  useEffect(() => {
+    const trimmed = String(searchQuery || '').trim();
+    if (trimmed.length < 2) return undefined;
+    const timer = setTimeout(() => {
+      recordSearchQuery(trimmed, {
+        source: 'Verified Dealers Search',
+        category: selectedCity || 'dealers',
+        path: '/dealers',
+      });
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [searchQuery, selectedCity]);
 
   // Counts for pills
   const cityCounts = useMemo(() => getCityDealerCounts(dealersList), [dealersList]);

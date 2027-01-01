@@ -124,6 +124,11 @@ import EditSolarAdModal from './EditSolarAdModal';
 import AdminAdvertisementSettings from './AdminAdvertisementSettings';
 import AdminBlogModule from './AdminBlogModule';
 import AdminSocialInsights from './AdminSocialInsights';
+import AdminAnalyticsPanel from './AdminAnalyticsPanel';
+import {
+  syncGoogleAnalyticsConfig,
+  syncGoogleVerificationTag,
+} from '../lib/analytics';
 import ThemeRadioToggle from './ThemeRadioToggle';
 import GlobalNavbarSearch from './GlobalNavbarSearch';
 import { getStoredInstallationRequests, fetchInstallationRequests } from '../lib/installation';
@@ -2100,7 +2105,16 @@ export default function AdminSuperDashboard({
         cmsForm.whatsAppDisplayNumber ||
         (cleanedNumber ? `+${cleanedNumber}` : '+92 308 3888043'),
       supportPhone: cmsForm.supportPhone || '+92 308 3888043',
+      gaMeasurementId: String(cmsForm.gaMeasurementId || '').trim().toUpperCase(),
+      gscVerificationToken: String(cmsForm.gscVerificationToken || '').trim(),
+      gscPropertyUrl: String(cmsForm.gscPropertyUrl || 'https://sellsolar.pk').trim() || 'https://sellsolar.pk',
     };
+    if (payload.gaMeasurementId) {
+      syncGoogleAnalyticsConfig(payload.gaMeasurementId);
+    }
+    if (payload.gscVerificationToken) {
+      syncGoogleVerificationTag(payload.gscVerificationToken);
+    }
     const publishing = updateSiteSettings(payload);
     setCmsForm(payload);
     setCmsSaved(true);
@@ -5075,470 +5089,32 @@ export default function AdminSuperDashboard({
           {/* TAB 3: ANALYTICS & TRAFFIC */}
           {activeTab === 'analytics' && (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h1 className="text-2xl font-black text-gray-900 dark:text-white flex items-center gap-2">
-                    <ChartColumn className="h-6 w-6 text-amber-500" />
-                    Visitor Traffic & Product Views Analytics
-                  </h1>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Real-time metrics for platform visits, route breakdown, device channels, and equipment view counts.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (window.confirm("Do you want to reset all visitor traffic, page views, and channel statistics to 0? (Real installation leads will be safely kept)")) {
-                        resetAllAnalyticsToZero();
-                        setAnalyticsTick((p) => p + 1);
-                        showToast({
-                          title: "Traffic Reset to 0",
-                          message: "Visitor traffic, product views, and channel stats have been set to 0. Real visits will now count from zero.",
-                          type: "success",
-                        });
-                      }
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-gray-700 dark:text-gray-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-bold transition-all shadow-2xs cursor-pointer"
-                    title="Reset visitor traffic counters to 0"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5 text-rose-500" />
-                    <span>Reset Traffic to 0</span>
-                  </button>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Live Tracking Active
-                  </span>
-                </div>
-              </div>
-
-              {/* Modern Date Filter Bar */}
-              <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-xs space-y-3">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
-                      <Calendar className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        <span>Date Range Filter</span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-                          {analytics.activeFilterLabel || 'All Time'}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                        Select predefined time periods or choose custom dates to analyze site performance.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Filter Pills */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {[
-                      { id: 'all', label: 'All Time' },
-                      { id: 'today', label: 'Today' },
-                      { id: 'last_day', label: 'Yesterday' },
-                      { id: 'last_week', label: 'Last 7 Days' },
-                      { id: 'this_month', label: 'This Month' },
-                      { id: 'last_month', label: 'Last Month' },
-                      { id: 'custom', label: 'Custom Range' },
-                    ].map((pill) => {
-                      const isActive = analyticsDateFilter === pill.id;
-                      return (
-                        <button
-                          key={pill.id}
-                          type="button"
-                          onClick={() => setAnalyticsDateFilter(pill.id)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                            isActive
-                              ? 'bg-amber-500 text-white shadow-xs scale-102 ring-2 ring-amber-300 dark:ring-amber-700'
-                              : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 border border-transparent'
-                          }`}
-                        >
-                          {pill.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Custom Date Pickers Row (Visible when Custom Range selected) */}
-                {analyticsDateFilter === 'custom' && (
-                  <div className="pt-2 border-t border-gray-100 dark:border-gray-800 flex flex-wrap items-center gap-3">
-                    <div className="flex items-center gap-2">
-                      <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">From:</label>
-                      <input
-                        type="date"
-                        value={analyticsCustomStart}
-                        onChange={(e) => setAnalyticsCustomStart(e.target.value)}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                      />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">To:</label>
-                      <input
-                        type="date"
-                        value={analyticsCustomEnd}
-                        onChange={(e) => setAnalyticsCustomEnd(e.target.value)}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                      />
-                    </div>
-                    {(analyticsCustomStart || analyticsCustomEnd) && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAnalyticsCustomStart('');
-                          setAnalyticsCustomEnd('');
-                        }}
-                        className="text-xs text-rose-500 hover:underline font-semibold cursor-pointer"
-                      >
-                        Clear Dates
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Metric Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-                <div className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Site Visits</span>
-                    <Eye className="h-4 w-4 text-amber-500" />
-                  </div>
-                  <p className="text-3xl font-black text-gray-900 dark:text-white mt-2">
-                    {analytics.totalVisits.toLocaleString()}
-                  </p>
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 font-semibold">
-                    ↑ All recorded page views
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Today's Visits</span>
-                    <Clock className="h-4 w-4 text-blue-500" />
-                  </div>
-                  <p className="text-3xl font-black text-gray-900 dark:text-white mt-2">
-                    {analytics.todayVisits.toLocaleString()}
-                  </p>
-                  <p className="text-[11px] text-blue-600 dark:text-blue-400 mt-1 font-semibold">Today's sessions</p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Unique Visitors</span>
-                    <Users className="h-4 w-4 text-purple-500" />
-                  </div>
-                  <p className="text-3xl font-black text-gray-900 dark:text-white mt-2">
-                    {analytics.uniqueVisitors.toLocaleString()}
-                  </p>
-                  <p className="text-[11px] text-purple-600 dark:text-purple-400 mt-1 font-semibold">
-                    Distinct browser sessions
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Product Views</span>
-                    <Tag className="h-4 w-4 text-emerald-500" />
-                  </div>
-                  <p className="text-3xl font-black text-gray-900 dark:text-white mt-2">
-                    {analytics.totalProductViews.toLocaleString()}
-                  </p>
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 font-semibold">
-                    Listing impressions
-                  </p>
-                </div>
-
-                {/* Synchronized Turnkey Installation Leads KPI Card */}
-                <div
-                  onClick={() => selectTab('installation-leads')}
-                  className="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900/60 shadow-xs cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-700 transition-all group"
-                  title="Click to view Turnkey Installation Leads & Site Surveys"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Turnkey Leads</span>
-                    <Wrench className="h-4 w-4 text-indigo-600 dark:text-indigo-400 group-hover:rotate-45 transition-transform" />
-                  </div>
-                  <div className="flex items-baseline justify-between mt-2">
-                    <p className="text-3xl font-black text-indigo-950 dark:text-indigo-100">
-                      {installationRequests.length}
-                    </p>
-                    {pendingLeadsCount > 0 ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white animate-pulse">
-                        {pendingLeadsCount} New
-                      </span>
-                    ) : (
-                      <span className="text-[10px] font-mono text-indigo-500 dark:text-indigo-400 font-bold">
-                        Synced
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-indigo-600 dark:text-indigo-400 mt-1 font-semibold flex items-center justify-between">
-                    <span>Site Surveys</span>
-                    <span className="underline group-hover:translate-x-0.5 transition-transform">View Tab →</span>
-                  </p>
-                </div>
-              </div>
-
-              {/* Visitor Traffic Breakdown: Top Pages & Channels */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Top Visited Pages */}
-                <div className="lg:col-span-2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden shadow-xs">
-                  <div className="p-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-black text-gray-900 dark:text-white">
-                        📍 Top Visited Pages & Routes
-                      </h3>
-                      <p className="text-[11px] text-gray-400">Traffic distribution across SellSolar.pk</p>
-                    </div>
-                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400 font-mono">
-                      {analytics.topVisitedPages?.length || 0} Routes Tracked
-                    </span>
-                  </div>
-
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-gray-50 dark:bg-gray-800/50 text-[11px] font-black uppercase text-gray-500 tracking-wider">
-                        <tr>
-                          <th className="p-3">Route Path</th>
-                          <th className="p-3">Visits</th>
-                          <th className="p-3">Traffic Share</th>
-                          <th className="p-3 text-right">Action</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                        {(!analytics.topVisitedPages || analytics.topVisitedPages.length === 0) ? (
-                          <tr>
-                            <td colSpan="4" className="p-8 text-center text-gray-400">
-                              No route visits recorded yet. Real visits will automatically increment from 0 as users browse the platform.
-                            </td>
-                          </tr>
-                        ) : (
-                          analytics.topVisitedPages.map((page) => (
-                            <tr key={page.path} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
-                              <td className="p-3 font-mono font-bold text-amber-600 dark:text-amber-400">
-                                {page.path}
-                              </td>
-                              <td className="p-3 font-bold text-gray-900 dark:text-white">
-                                {page.count.toLocaleString()}
-                              </td>
-                              <td className="p-3">
-                                <div className="flex items-center gap-2">
-                                  <div className="w-24 h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
-                                    <div
-                                      className="h-full bg-amber-500 rounded-full"
-                                      style={{ width: `${Math.min(100, page.percentage * 2)}%` }}
-                                    ></div>
-                                  </div>
-                                  <span className="text-[11px] font-mono text-gray-500">{page.percentage}%</span>
-                                </div>
-                              </td>
-                              <td className="p-3 text-right">
-                                <a
-                                  href={page.path}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-500 hover:text-amber-600"
-                                >
-                                  View ↗
-                                </a>
-                              </td>
-                            </tr>
-                          ))
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                {/* Traffic Channels & Device Share */}
-                <div className="space-y-6">
-                  {/* Traffic Sources */}
-                  <div className="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xs">
-                    <h3 className="text-sm font-black text-gray-900 dark:text-white mb-3">
-                      🌐 Traffic Acquisition Sources
-                    </h3>
-                    <div className="space-y-3">
-                      {Object.entries(analytics.trafficSources || {}).map(([source, count]) => {
-                        const total = Object.values(analytics.trafficSources || {}).reduce((a, b) => a + b, 0) || 1;
-                        const pct = Math.round((count / total) * 100);
-                        return (
-                          <div key={source}>
-                            <div className="flex items-center justify-between text-xs mb-1">
-                              <span className="font-bold text-gray-700 dark:text-gray-300">{source}</span>
-                              <span className="font-mono text-gray-500">{count.toLocaleString()} ({pct}%)</span>
-                            </div>
-                            <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
-                              <div className="h-full bg-purple-500 rounded-full" style={{ width: `${pct}%` }}></div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Device Share */}
-                  <div className="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xs">
-                    <h3 className="text-sm font-black text-gray-900 dark:text-white mb-3">
-                      📱 Device Breakdown
-                    </h3>
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                      <div className="p-2.5 rounded-xl bg-gray-50 dark:bg-gray-800/60">
-                        <p className="text-[10px] text-gray-400 font-bold uppercase">Mobile</p>
-                        <p className="text-lg font-black text-amber-500 mt-0.5">{analytics.devicePercentages?.mobile || 0}%</p>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-gray-50 dark:bg-gray-800/60">
-                        <p className="text-[10px] text-gray-400 font-bold uppercase">Desktop</p>
-                        <p className="text-lg font-black text-blue-500 mt-0.5">{analytics.devicePercentages?.desktop || 0}%</p>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-gray-50 dark:bg-gray-800/60">
-                        <p className="text-[10px] text-gray-400 font-bold uppercase">Tablet</p>
-                        <p className="text-lg font-black text-purple-500 mt-0.5">{analytics.devicePercentages?.tablet || 0}%</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Product Views & Marketplace Performance Details */}
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden shadow-xs">
-                <div className="p-4 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm font-black text-gray-900 dark:text-white flex items-center gap-2">
-                      <Flame className="h-4 w-4 text-rose-500" />
-                      Detailed Equipment Views & Buyer Inquiries
-                    </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                      Classified marketplace listings ranked by total views and buyer contact inquiries (WhatsApp & phone calls).
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
-                      ⭐ {analytics.totalFeatured} Featured
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300">
-                      🔥 {analytics.totalHotSell} Hot Sell
-                    </span>
-                  </div>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-gray-50 dark:bg-gray-800/50 text-[11px] font-black uppercase text-gray-500 tracking-wider">
-                      <tr>
-                        <th className="p-3.5">Rank</th>
-                        <th className="p-3.5">Solar Equipment</th>
-                        <th className="p-3.5">Brand & Category</th>
-                        <th className="p-3.5">City</th>
-                        <th className="p-3.5">Price</th>
-                        <th className="p-3.5">Total Views</th>
-                        <th className="p-3.5">Buyer Inquiries</th>
-                        <th className="p-3.5">Badges</th>
-                        <th className="p-3.5 text-right">Quick Toggle</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      {(analytics.topViewedProducts || []).map((item, idx) => (
-                        <tr key={item.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
-                          <td className="p-3.5 font-mono font-bold text-gray-400">#{idx + 1}</td>
-                          <td className="p-3.5">
-                            <div className="flex items-center gap-2.5">
-                              {item.image_url ? (
-                                <img
-                                  src={item.image_url}
-                                  alt=""
-                                  referrerPolicy="no-referrer"
-                                  className="w-9 h-9 rounded-xl object-cover shrink-0"
-                                  onError={(e) => {
-                                    e.currentTarget.onerror = null;
-                                    e.currentTarget.src = getEquipmentFallbackImage(item.category, item.title);
-                                  }}
-                                />
-                              ) : null}
-                              <div className="min-w-0">
-                                <p className="font-bold text-gray-900 dark:text-white truncate max-w-xs">{item.title}</p>
-                                <p className="text-[10px] text-gray-400 capitalize">{item.condition || 'Used'}</p>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="p-3.5 text-gray-500">
-                            {item.brand} • <span>{CATEGORIES[item.category] || item.category}</span>
-                          </td>
-                          <td className="p-3.5 text-gray-500">{item.city}</td>
-                          <td className="p-3.5 font-bold text-amber-600 dark:text-amber-400">
-                            {formatPrice(item.price)}
-                          </td>
-                          <td className="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                            {item.totalViews.toLocaleString()} views
-                          </td>
-                          <td className="p-3.5 font-mono font-bold text-purple-600 dark:text-purple-400">
-                            {item.inquiriesCount || 0} inquiries
-                          </td>
-                          <td className="p-3.5">
-                            <div className="flex items-center gap-1">
-                              {item.is_featured && (
-                                <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-black text-[9px]">
-                                  ⭐ FEATURED
-                                </span>
-                              )}
-                              {item.is_hot_sell && (
-                                <span className="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-black text-[9px]">
-                                  🔥 HOT
-                                </span>
-                              )}
-                              {!item.is_featured && !item.is_hot_sell && (
-                                <span className="text-[10px] text-gray-400">Standard</span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="p-3.5 text-right">
-                            <div className="flex items-center justify-end gap-1">
-                              <button
-                                type="button"
-                                onClick={() => handleToggleFeatured(item.id)}
-                                className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${
-                                  item.is_featured
-                                    ? 'bg-amber-500 text-white'
-                                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 hover:text-amber-600'
-                                }`}
-                                title="Toggle Featured"
-                              >
-                                ⭐ {item.is_featured ? (featuredStatusText(item) || 'Featured') : 'Feature'}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleToggleHotSell(item.id)}
-                                className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${
-                                  item.is_hot_sell
-                                    ? 'bg-rose-500 text-white'
-                                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 hover:text-rose-600'
-                                }`}
-                                title="Toggle Hot Sell"
-                              >
-                                🔥 {item.is_hot_sell ? 'Hot' : 'Hot Sell'}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleToggleSold(item.id)}
-                                className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${
-                                  item.is_sold || item.status === 'sold'
-                                    ? 'bg-gray-700 text-white dark:bg-gray-700'
-                                    : 'bg-emerald-500 text-white'
-                                }`}
-                                title="Click to toggle Sold / Active status"
-                              >
-                                {item.is_sold || item.status === 'sold' ? '🏷️ Sold' : '✅ Active'}
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <AdminAnalyticsPanel
+                analytics={analytics}
+                analyticsDateFilter={analyticsDateFilter}
+                setAnalyticsDateFilter={setAnalyticsDateFilter}
+                analyticsCustomStart={analyticsCustomStart}
+                setAnalyticsCustomStart={setAnalyticsCustomStart}
+                analyticsCustomEnd={analyticsCustomEnd}
+                setAnalyticsCustomEnd={setAnalyticsCustomEnd}
+                resetAllAnalyticsToZero={resetAllAnalyticsToZero}
+                setAnalyticsTick={setAnalyticsTick}
+                installationRequests={installationRequests}
+                pendingLeadsCount={pendingLeadsCount}
+                quotationDownloads={quotationDownloads}
+                inboxMessages={inboxMessages}
+                selectTab={selectTab}
+                showToast={showToast}
+                settings={settings}
+                updateSiteSettings={updateSiteSettings}
+                handleToggleFeatured={handleToggleFeatured}
+                handleToggleHotSell={handleToggleHotSell}
+                handleToggleSold={handleToggleSold}
+                featuredStatusText={featuredStatusText}
+                getEquipmentFallbackImage={getEquipmentFallbackImage}
+                formatPrice={formatPrice}
+                CATEGORIES={CATEGORIES}
+              />
 
               {/* Quotation PDF Downloads Tracker */}
               <div className="rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
@@ -8452,6 +8028,52 @@ export default function AdminSuperDashboard({
                           })
                         }
                         className="input-field text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section 7: Google Analytics (GA4) & Google Search Console */}
+                <div className="p-6 rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/20 dark:bg-blue-950/15 space-y-4 shadow-xs">
+                  <h3 className="text-sm font-black text-gray-900 dark:text-white flex items-center gap-2">
+                    <Globe className="h-4 w-4 text-blue-600" />
+                    Google Analytics (GA4) & Google Search Console
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="text-xs font-bold text-gray-700 dark:text-gray-300 block mb-1">
+                        GA4 Measurement ID
+                      </label>
+                      <input
+                        type="text"
+                        value={cmsForm.gaMeasurementId || ''}
+                        onChange={(e) => setCmsForm({ ...cmsForm, gaMeasurementId: e.target.value })}
+                        placeholder="G-XXXXXXXXXX"
+                        className="input-field text-xs font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-gray-700 dark:text-gray-300 block mb-1">
+                        Google Search Console Verification Code
+                      </label>
+                      <input
+                        type="text"
+                        value={cmsForm.gscVerificationToken || ''}
+                        onChange={(e) => setCmsForm({ ...cmsForm, gscVerificationToken: e.target.value })}
+                        placeholder="Verification code or <meta> tag"
+                        className="input-field text-xs font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-gray-700 dark:text-gray-300 block mb-1">
+                        Search Console Property URL
+                      </label>
+                      <input
+                        type="url"
+                        value={cmsForm.gscPropertyUrl || 'https://sellsolar.pk'}
+                        onChange={(e) => setCmsForm({ ...cmsForm, gscPropertyUrl: e.target.value })}
+                        placeholder="https://sellsolar.pk"
+                        className="input-field text-xs font-mono"
                       />
                     </div>
                   </div>

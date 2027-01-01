@@ -29,7 +29,11 @@ import SocialInsightsPublicPage from './views/SocialInsightsPublicPage';
 import DailySolarNews from './components/DailySolarNews';
 import EmailContactModal from './components/EmailContactModal';
 import { applyPageSeo, parseLocation, pageToPath } from './lib/seo';
-import { trackPageView } from './lib/analytics';
+import {
+  trackPageView,
+  syncGoogleAnalyticsConfig,
+  syncGoogleVerificationTag,
+} from './lib/analytics';
 import {
   countUnreadInboxMessages,
   fetchSharedInboxMessages,
@@ -150,7 +154,13 @@ import FloatingWhatsAppWidget from './components/FloatingWhatsAppWidget';
 import RequirePhoneModal from './components/RequirePhoneModal';
 import MobileBottomNav from './components/MobileBottomNav';
 const AdminSuperDashboard = lazy(() => import('./components/AdminSuperDashboard'));
-import { recordPageView, recordProductView, recordProductInquiry } from './services/analyticsService';
+import {
+  recordPageView,
+  recordProductView,
+  recordProductInquiry,
+  recordSearchQuery,
+  recordUserActivity,
+} from './services/analyticsService';
 import { getRealisticAdViews, recordAndIncrementAdView } from './lib/adViews';
 
 function buildLiveTickerItems(sheet) {
@@ -7794,6 +7804,16 @@ export default function App({ initialPathname, initialSlug }){
     }
   }, []);
 
+  const { settings: appSiteSettings } = useSiteSettings();
+  useEffect(() => {
+    if (appSiteSettings?.gaMeasurementId) {
+      syncGoogleAnalyticsConfig(appSiteSettings.gaMeasurementId);
+    }
+    if (appSiteSettings?.gscVerificationToken) {
+      syncGoogleVerificationTag(appSiteSettings.gscVerificationToken);
+    }
+  }, [appSiteSettings?.gaMeasurementId, appSiteSettings?.gscVerificationToken]);
+
   const gaMountedRef = useRef(false);
   useEffect(() => {
     applyPageSeo(n, { listingId: a });
@@ -7897,6 +7917,19 @@ export default function App({ initialPathname, initialSlug }){
 
   const handleGlobalSearchSubmit = filterObj => {
     const formatted = typeof filterObj === 'string' ? { query: filterObj } : (filterObj || {});
+    if (formatted.query && String(formatted.query).trim().length >= 2) {
+      recordSearchQuery(formatted.query, {
+        source: 'Global Search Bar',
+        category: formatted.category || 'all',
+        path: '/',
+      });
+    } else if (formatted.brand || formatted.category) {
+      recordUserActivity('search', {
+        label: `Filtered Marketplace: ${formatted.brand || formatted.category}`,
+        detail: `Category: ${formatted.category || 'all'}${formatted.brand ? ` · Brand: ${formatted.brand}` : ''}`,
+        path: '/',
+      });
+    }
     setSearchFilters(formatted);
     if (n !== "home") {
       o("home");

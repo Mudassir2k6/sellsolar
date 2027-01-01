@@ -61,6 +61,11 @@ export const DEFAULT_SITE_SETTINGS = {
     whatsappCommunity: 'https://chat.whatsapp.com/sellsolarpk',
   },
 
+  // Google Analytics 4 & Google Search Console
+  gaMeasurementId: '',
+  gscVerificationToken: '',
+  gscPropertyUrl: 'https://sellsolar.pk',
+
   // Custom Pages managed from Admin
   customPages: [],
 

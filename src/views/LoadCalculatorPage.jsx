@@ -46,6 +46,8 @@ import { getActiveDailyRates } from '../data/todayPricesData';
 import { syncDailyRatesFromSupabase } from '../lib/dailyRatesSync';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 import { useAuth } from '../context/AuthContext';
+import { recordUserActivity } from '../services/analyticsService';
+import { trackEvent } from '../lib/analytics';
 import {
   APPLIANCE_CATEGORIES,
   DEFAULT_APPLIANCES,
@@ -1435,12 +1437,27 @@ https://sellsolar.pk/calculator`;
     const cleanPhone = String(overrides.customerPhone || effectiveQuotePhone || targetWhatsAppPhone || '').trim();
     const cleanAddress = String(overrides.customerAddress || effectiveQuoteAddress || '').trim();
 
+    const systemKw = Math.max(1, Number(calculations.recommendedKw) || 5);
+    recordUserActivity('quotation', {
+      label: `Generated ${systemKw}kW Quotation (${String(channel || 'pdf').toUpperCase()})`,
+      detail: `${cleanName || 'Website Visitor'} · ${activeCityObj?.name || selectedCity} · ${formatPrice(liveBom.finalTotal)}`,
+      path: '/calculator',
+    });
+    trackEvent('generate_quotation', {
+      system_kw: systemKw,
+      system_type: systemType,
+      channel: String(channel || 'pdf'),
+      city: activeCityObj?.name || selectedCity,
+      value: Number(liveBom.finalTotal) || 0,
+      currency: 'PKR',
+    });
+
     return recordQuotationDownload({
       customerName: cleanName || 'Website Visitor',
       customerPhone: cleanPhone,
       customerAddress: cleanAddress,
       city: activeCityObj?.name || selectedCity,
-      systemKw: Math.max(1, Number(calculations.recommendedKw) || 5),
+      systemKw,
       systemType,
       panelSummary,
       inverterTitle: liveBom.matchedInverterTitle,

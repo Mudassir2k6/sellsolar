@@ -49,6 +49,7 @@ import {
 import { syncDailyRatesFromSupabase } from '../lib/dailyRatesSync';
 import { getPakistanDateDetails } from '../lib/dateUtils';
 import { formatPrice } from '../lib/constants';
+import { recordSearchQuery } from '../services/analyticsService';
 
 function PaginationControls({
   currentPage,
@@ -411,6 +412,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
 
     if (directItem) {
       setSelectedDirectRate(directItem);
+      if (term.length >= 2) {
+        recordSearchQuery(term, {
+          source: "Today's Rates Search",
+          category: directItem?.category || 'rates',
+          matchedItem: directItem?.fullName || directItem?.model || '',
+          path: '/prices',
+        });
+      }
     } else if (term) {
       const prepared = prepareRateSearchQuery(term);
       let bestItem = null;
@@ -425,6 +434,14 @@ export default function TodayPricesPage({ onNavigate, onSelectCategory }) {
         }
       }
       setSelectedDirectRate(bestItem);
+      if (term.length >= 2) {
+        recordSearchQuery(term, {
+          source: "Today's Rates Search",
+          category: bestItem?.category || 'rates',
+          matchedItem: bestItem?.fullName || bestItem?.model || '',
+          path: '/prices',
+        });
+      }
     } else {
       setSelectedDirectRate(null);
     }

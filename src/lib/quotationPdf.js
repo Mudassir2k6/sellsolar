@@ -107,7 +107,8 @@ export async function downloadQuotationPdf(quote) {
   const pageH = doc.internal.pageSize.getHeight();
   const margin = 36;
   const innerW = pageW - margin * 2;
-  const now = new Date();
+  const parsedIssueDate = quote?.createdAt || quote?.issueDate ? new Date(quote.createdAt || quote.issueDate) : null;
+  const now = parsedIssueDate && !Number.isNaN(parsedIssueDate.getTime()) ? parsedIssueDate : new Date();
   const validUntil = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
   const fmtDate = (d) =>
     `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
@@ -411,7 +412,8 @@ export async function downloadQuotationPdf(quote) {
   }
   y += 10;
 
-  const subtotal = Number(quote.subtotal) || 0;
+  const itemsSum = lineItems.reduce((sum, it) => sum + (Number(it?.total) || 0), 0);
+  const subtotal = Number(quote.subtotal) || itemsSum || 0;
   const discount = Number(quote.discount) || 0;
   const finalPrice = Math.max(0, subtotal - discount);
 

@@ -118,7 +118,7 @@ import { formatPrice, CATEGORIES } from '../lib/constants';
 import AdminDailyRatesModule from './AdminDailyRatesModule';
 import AdminDealersModule from './AdminDealersModule';
 import AdminInstallationsModule from './AdminInstallationsModule';
-import AdminQuotationsModule from './AdminQuotationsModule';
+import AdminQuotationsModule, { downloadAdminQuotationPdf } from './AdminQuotationsModule';
 import AdminDrillDownModal from './AdminDrillDownModal';
 import EditSolarAdModal from './EditSolarAdModal';
 import AdminAdvertisementSettings from './AdminAdvertisementSettings';
@@ -299,6 +299,15 @@ export default function AdminSuperDashboard({
   );
 
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [initialQuoteKey, setInitialQuoteKey] = useState(null);
+  const handleQuickQuotePdf = async (q) => {
+    try {
+      const savedRef = await downloadAdminQuotationPdf(q);
+      showToast?.({ title: 'PDF Downloaded', message: `Saved SellSolar-Cost-Estimate-${savedRef}.pdf`, type: 'success' });
+    } catch {
+      showToast?.({ title: 'PDF Failed', message: 'Could not generate PDF.', type: 'error' });
+    }
+  };
   const [usersList, setUsersList] = useState([]);
   const [listingsList, setListingsList] = useState([]);
   const [featureDialog, setFeatureDialog] = useState(null);
@@ -5554,12 +5563,13 @@ export default function AdminSuperDashboard({
                         <th className="p-3.5">Total Amount</th>
                         <th className="p-3.5">Ref</th>
                         <th className="p-3.5">Date</th>
+                        <th className="p-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                       {quotationDownloads.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="p-6 text-center text-gray-400">
+                          <td colSpan={8} className="p-6 text-center text-gray-400">
                             No quotation downloads recorded yet.
                           </td>
                         </tr>
@@ -5584,6 +5594,31 @@ export default function AdminSuperDashboard({
                             </td>
                             <td className="p-3.5 text-gray-500">
                               {q.created_at ? new Date(q.created_at).toLocaleString('en-PK') : '—'}
+                            </td>
+                            <td className="p-3.5 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleQuickQuotePdf(q)}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer"
+                                  title="Download Quotation PDF"
+                                >
+                                  <Download className="h-3 w-3" />
+                                  <span>PDF</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setInitialQuoteKey(getQuotationKey(q) || String(q.id || ''));
+                                    selectTab('quotations');
+                                  }}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-bold cursor-pointer"
+                                  title="View Quotation Details & BOM"
+                                >
+                                  <Eye className="h-3 w-3" />
+                                  <span>View</span>
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))
@@ -5796,12 +5831,13 @@ export default function AdminSuperDashboard({
                         <th className="p-3.5">Total Amount</th>
                         <th className="p-3.5">Ref</th>
                         <th className="p-3.5">Date</th>
+                        <th className="p-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                       {quotationDownloads.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="p-6 text-center text-gray-400">
+                          <td colSpan={8} className="p-6 text-center text-gray-400">
                             No quotation downloads recorded yet.
                           </td>
                         </tr>
@@ -5826,6 +5862,31 @@ export default function AdminSuperDashboard({
                             </td>
                             <td className="p-3.5 text-gray-500">
                               {q.created_at ? new Date(q.created_at).toLocaleString('en-PK') : '—'}
+                            </td>
+                            <td className="p-3.5 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleQuickQuotePdf(q)}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer"
+                                  title="Download Quotation PDF"
+                                >
+                                  <Download className="h-3 w-3" />
+                                  <span>PDF</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setInitialQuoteKey(getQuotationKey(q) || String(q.id || ''));
+                                    selectTab('quotations');
+                                  }}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-bold cursor-pointer"
+                                  title="View Quotation Details & BOM"
+                                >
+                                  <Eye className="h-3 w-3" />
+                                  <span>View</span>
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))
@@ -8431,6 +8492,8 @@ export default function AdminSuperDashboard({
               quotations={quotationDownloads}
               onRefresh={loadQuotes}
               onShowToast={showToast}
+              initialSelectedQuoteKey={initialQuoteKey}
+              onClearInitialQuoteKey={() => setInitialQuoteKey(null)}
             />
           )}
 

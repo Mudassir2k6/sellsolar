@@ -1,8 +1,10 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   FileText,
+  FileDown,
+  Loader2,
   Search,
   Bell,
   CheckCheck,
@@ -18,23 +20,141 @@ import {
 } from 'lucide-react';
 import { formatPrice } from '../lib/constants';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
+import { downloadQuotationPdf } from '../lib/quotationPdf';
 import {
   isQuotationUnread,
   markQuotationAsSeen,
   markAllQuotationsAsSeen,
   deleteQuotationDownloadRecord,
+  getQuotationKey,
 } from '../lib/quotationTracking';
+
+function buildBomDescription(productName, q) {
+  const name = String(productName || '');
+  if (/panel/i.test(name)) return q?.panel_summary || 'Tier-1 Solar PV Modules';
+  if (/inverter/i.test(name)) return q?.inverter_title || 'High-efficiency Solar Inverter';
+  if (/battery/i.test(name)) return q?.battery_summary || 'Solar Storage Battery Bank';
+  if (/structure/i.test(name)) return 'Galvanized Steel Mounting Structure & Hardware';
+  if (/protection|db/i.test(name)) return 'Metal DB, DC/AC Breakers, Changeover & SPD';
+  if (/consumable/i.test(name)) return 'Cable Tray, Flexible Pipe, MC4 & PVC Conduit';
+  if (/earthing/i.test(name)) return 'Copper Rod, Copper Wire, Chemical & Earthing Clamp';
+  if (/ac\s*wire/i.test(name)) return '4-Core Pure Copper AC Cable';
+  if (/dc\s*wire/i.test(name)) return 'DC Cable 6mm CU/XLPE Tin Coated';
+  if (/transport/i.test(name)) return 'Equipment Delivery & Handling';
+  if (/install/i.test(name)) return 'Complete Turnkey Installation & Commissioning';
+  return '';
+}
+
+export async function downloadAdminQuotationPdf(q) {
+  const rawItems = Array.isArray(q?.bom_items) ? q.bom_items : [];
+  const lineItems = rawItems.map((it) => {
+    const product = String(it?.product || 'Item').trim();
+    const qtyStr = String(it?.qty || '1').trim();
+    const explicitTotal = it?.total != null ? Number(it.total) : null;
+    const explicitUnit = it?.unitPrice != null ? Number(it.unitPrice) : null;
+    const displayStr = String(it?.displayPrice || '').trim();
+
+    let total = Number.isFinite(explicitTotal) ? explicitTotal : null;
+    let unitPrice = Number.isFinite(explicitUnit) ? explicitUnit : null;
+    let displayPrice = displayStr;
+
+    if (total == null && displayStr) {
+      if (/as per actual/i.test(displayStr)) {
+        displayPrice = 'As per actual';
+      } else {
+        const digitsMatch = displayStr.match(/[\d,]+(?:\.\d+)?/);
+        if (digitsMatch && /\d/.test(digitsMatch[0])) {
+          const parsedTotal = Number(digitsMatch[0].replace(/,/g, ''));
+          if (Number.isFinite(parsedTotal) && parsedTotal > 0) {
+            total = Math.round(parsedTotal);
+            const qtyNumMatch = qtyStr.match(/(\d+(?:\.\d+)?)/);
+            const qtyNum = qtyNumMatch ? Number(qtyNumMatch[1]) : 1;
+            unitPrice = qtyNum > 0 ? Math.round(total / qtyNum) : total;
+            displayPrice = '';
+          }
+        }
+      }
+    } else if (total != null && unitPrice == null) {
+      const qtyNumMatch = qtyStr.match(/(\d+(?:\.\d+)?)/);
+      const qtyNum = qtyNumMatch ? Number(qtyNumMatch[1]) : 1;
+      unitPrice = qtyNum > 0 ? Math.round(total / qtyNum) : total;
+    }
+
+    return {
+      product,
+      description: String(it?.description || '').trim() || buildBomDescription(product, q),
+      qty: qtyStr,
+      unitPrice,
+      total,
+      displayPrice: displayPrice || undefined,
+    };
+  });
+
+  const fallbackRows =
+    lineItems.length === 0
+      ? [
+          [
+            'System Capacity',
+            q?.system_kw
+              ? `${q.system_kw} kW (${String(q.system_type || 'hybrid').toUpperCase()})`
+              : '—',
+          ],
+          ['Solar Panels', q?.panel_summary || '—'],
+          ['Inverter', q?.inverter_title || '—'],
+          ['Battery Storage', q?.battery_summary || '—'],
+          ['Channel / Source', q?.channel || 'PDF Download'],
+          ['Estimated Total', q?.total_amount ? formatPrice(q.total_amount) : '—'],
+        ]
+      : undefined;
+
+  const itemsSubtotal = lineItems.reduce((sum, it) => sum + (Number(it.total) || 0), 0);
+  return downloadQuotationPdf({
+    quotationRef: q?.quotation_ref || undefined,
+    createdAt: q?.created_at || undefined,
+    systemSummary: q?.system_kw
+      ? `${q.system_kw} kW ${String(q.system_type || 'hybrid').toUpperCase()} System`
+      : '',
+    customerName: q?.customer_name || 'Customer',
+    customerPhone: q?.customer_phone || '',
+    customerAddress: q?.customer_address || '',
+    location: q?.city || 'Pakistan',
+    lineItems,
+    rows: fallbackRows,
+    subtotal: Number(q?.total_amount) || itemsSubtotal || 0,
+    discount: 0,
+  });
+}
 
 export default function AdminQuotationsModule({
   quotations = [],
   onRefresh,
   onShowToast,
+  initialSelectedQuoteKey = null,
+  onClearInitialQuoteKey,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'unread' | 'read'
   const [cityFilter, setCityFilter] = useState('all');
   const [selectedQuote, setSelectedQuote] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [downloadingId, setDownloadingId] = useState(null);
+
+  useEffect(() => {
+    if (!initialSelectedQuoteKey || !quotations?.length) return;
+    const match = quotations.find(
+      (q) =>
+        getQuotationKey(q) === initialSelectedQuoteKey ||
+        String(q.id || '') === String(initialSelectedQuoteKey)
+    );
+    if (match) {
+      setSelectedQuote(match);
+      if (isQuotationUnread(match)) {
+        markQuotationAsSeen(match);
+        onRefresh?.();
+      }
+      onClearInitialQuoteKey?.();
+    }
+  }, [initialSelectedQuoteKey, quotations, onRefresh, onClearInitialQuoteKey]);
 
   const unreadCount = useMemo(
     () => (quotations || []).filter((q) => isQuotationUnread(q)).length,
@@ -100,6 +220,29 @@ export default function AdminQuotationsModule({
     if (selectedQuote?.id === item.id) setSelectedQuote(null);
     onRefresh?.();
     onShowToast?.({ title: 'Removed', message: `Quotation ${item.quotation_ref || ''} removed.`, type: 'info' });
+  };
+
+  const handleDownloadPdf = async (q) => {
+    if (!q || downloadingId) return;
+    const rowKey = q.id || q.quotation_ref || `${q.customer_name || 'quote'}-${q.created_at || ''}`;
+    setDownloadingId(rowKey);
+    try {
+      const savedRef = await downloadAdminQuotationPdf(q);
+      onShowToast?.({
+        title: 'PDF Downloaded',
+        message: `Saved SellSolar-Cost-Estimate-${savedRef}.pdf`,
+        type: 'success',
+      });
+    } catch (err) {
+      console.error('[AdminQuotationsModule] PDF generation failed:', err);
+      onShowToast?.({
+        title: 'PDF Failed',
+        message: 'Could not generate PDF for this quotation. Please try again.',
+        type: 'error',
+      });
+    } finally {
+      setDownloadingId(null);
+    }
   };
 
   const handleExportCsv = () => {
@@ -297,6 +440,9 @@ export default function AdminQuotationsModule({
                       )
                     : null;
 
+                  const rowKey = q.id || q.quotation_ref || `${q.customer_name || 'quote'}-${q.created_at || ''}`;
+                  const isDownloading = downloadingId === rowKey;
+
                   return (
                     <tr
                       key={q.id || q.quotation_ref}
@@ -383,6 +529,20 @@ export default function AdminQuotationsModule({
                         <div className="inline-flex items-center gap-1">
                           <button
                             type="button"
+                            onClick={() => handleDownloadPdf(q)}
+                            disabled={isDownloading}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer disabled:opacity-60"
+                            title="Download Quotation PDF"
+                          >
+                            {isDownloading ? (
+                              <Loader2 className="h-3 w-3 animate-spin" />
+                            ) : (
+                              <FileDown className="h-3 w-3" />
+                            )}
+                            <span>PDF</span>
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => {
                               setSelectedQuote(q);
                               if (unread) handleMarkSingleSeen(q);
@@ -446,13 +606,29 @@ export default function AdminQuotationsModule({
                   {selectedQuote.created_at ? new Date(selectedQuote.created_at).toLocaleString('en-PK') : ''}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedQuote(null)}
-                className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleDownloadPdf(selectedQuote)}
+                  disabled={Boolean(downloadingId)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-60"
+                  title="Download Quotation PDF"
+                >
+                  {downloadingId ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <FileDown className="h-3.5 w-3.5" />
+                  )}
+                  <span>Download PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedQuote(null)}
+                  className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-gray-50 dark:bg-gray-800/40 p-3.5 rounded-xl border border-gray-100 dark:border-gray-800">

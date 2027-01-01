@@ -35,6 +35,7 @@ import {
   X,
   ChevronUp,
   FileText,
+  Eye,
   Send,
   CircleAlert
 } from 'lucide-react';
@@ -234,9 +235,21 @@ export default function LoadCalculatorPage({ onNavigate, onSelectCategory }) {
   ).trim();
 
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
-  const [quoteModalStep, setQuoteModalStep] = useState('options'); // 'options' | 'pdf_form' | 'whatsapp_ready'
-  const [pendingQuoteAction, setPendingQuoteAction] = useState('pdf'); // 'pdf' | 'print' | 'whatsapp_share' | 'whatsapp_custom' | 'whatsapp_desk' | 'install_team' | 'options'
-  const [readyWhatsAppInfo, setReadyWhatsAppInfo] = useState({ href: '', label: 'Open WhatsApp & Send Quotation', channel: 'WhatsApp Share' });
+  const [quoteModalStep, setQuoteModalStep] = useState('options'); // 'options' | 'pdf_form' | 'pdf_view'
+  const [pendingQuoteAction, setPendingQuoteAction] = useState('pdf'); // 'pdf' | 'copy_summary' | 'print' | 'whatsapp_share' | 'whatsapp_custom' | 'whatsapp_desk' | 'install_team' | 'options'
+  const [readyQuoteMeta, setReadyQuoteMeta] = useState({
+    ref: '',
+    channel: 'PDF Download',
+    action: 'pdf',
+    waHref: '',
+    waLabel: 'Open WhatsApp & Send Quotation',
+    copiedNow: false,
+    pdfDownloaded: false,
+    customerName: '',
+    customerPhone: '',
+    customerAddress: '',
+    createdAt: '',
+  });
   const [targetWhatsAppPhone, setTargetWhatsAppPhone] = useState('');
   const [quoteName, setQuoteName] = useState(() => resolvedAccountName || String(readSessionQuoteContact().name || '').trim());
   const [quotePhone, setQuotePhone] = useState(() => resolvedAccountPhone || String(readSessionQuoteContact().phone || '').trim());
@@ -1439,8 +1452,34 @@ https://sellsolar.pk/calculator`;
     });
   };
 
-  const executeInstallTeamRedirect = (cleanName, cleanPhone, cleanAddress) => {
-    if (!onNavigate) return;
+  const buildUniqueQuotationRef = () => {
+    const now = new Date();
+    return `SS-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours() * 60 + now.getMinutes()).padStart(4, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
+  };
+
+  const copySummaryToClipboard = (text) => {
+    if (!text) return;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* ignore clipboard error */
+    }
+  };
+
+  const saveInstallTeamPayload = (cleanName, cleanPhone, cleanAddress) => {
     try {
       const payload = {
         createdAt: new Date().toISOString(),
@@ -1465,13 +1504,139 @@ https://sellsolar.pk/calculator`;
     } catch {
       /* ignore sessionStorage errors */
     }
-    trackQuotationInteraction('Install Team Request', {
-      customerName: cleanName,
-      customerPhone: cleanPhone,
-      customerAddress: cleanAddress,
-    }).catch(() => {});
-    setQuoteModalOpen(false);
-    onNavigate('install');
+  };
+
+  const triggerPdfDownloadFromView = async (overrideMeta = null) => {
+    if (pdfBusy || calculations.recommendedKw <= 0) return;
+    const meta = overrideMeta || readyQuoteMeta;
+    const targetName = meta?.customerName || effectiveQuoteName;
+    const targetPhone = meta?.customerPhone || effectiveQuotePhone;
+    const targetAddress = meta?.customerAddress || effectiveQuoteAddress || resolvedAccountAddress;
+    const targetRef = meta?.ref || buildUniqueQuotationRef();
+    const targetKw = Math.max(1, Number(calculations.recommendedKw) || 5);
+
+    setPdfBusy(true);
+    try {
+      await downloadQuotationPdf({
+        quotationRef: targetRef,
+        createdAt: meta?.createdAt || new Date().toISOString(),
+        location: activeCityObj?.name || selectedCity,
+        customerName: targetName,
+        customerPhone: targetPhone,
+        customerAddress: targetAddress,
+        systemSummary: `${targetKw} kW ${systemType.toUpperCase()} System`,
+        tariff: safeTariff,
+        monthlyGenUnits: calculations.systemMonthlyGenUnits,
+        monthlySavings: calculations.monthlyBillSavedPk,
+        paybackYears: calculations.paybackYears,
+        lineItems: liveBom.lineItems,
+        subtotal: liveBom.subtotal,
+        discount: liveBom.discount,
+      });
+      setReadyQuoteMeta((prev) => ({ ...prev, pdfDownloaded: true, ref: prev.ref || targetRef }));
+    } catch (err) {
+      console.error('[LoadCalculator] PDF download failed, falling back to print:', err);
+      if (typeof window !== 'undefined' && typeof window.print === 'function') {
+        window.print();
+      }
+    } finally {
+      setPdfBusy(false);
+    }
+  };
+
+  const completeQuoteAction = async (actionType, cleanName, cleanPhone, cleanAddress) => {
+    if (pdfBusy || calculations.recommendedKw <= 0) return;
+    setQuoteError('');
+    setPdfBusy(true);
+
+    const channelMap = {
+      pdf: 'PDF Download',
+      copy_summary: 'Copy Summary',
+      print: 'Print / PDF',
+      whatsapp_share: 'WhatsApp Share',
+      whatsapp_custom: 'WhatsApp Quotation',
+      whatsapp_desk: 'SellSolar WhatsApp Desk',
+      install_team: 'Install Team Request',
+    };
+    const channelName = channelMap[actionType] || 'PDF Download';
+    const ref = buildUniqueQuotationRef();
+    const createdAtIso = new Date().toISOString();
+    const waHref =
+      actionType === 'whatsapp_desk'
+        ? sellSolarWhatsAppHref
+        : actionType === 'whatsapp_custom'
+        ? customWhatsAppHref
+        : openWhatsAppPickerHref;
+    const waLabel =
+      actionType === 'whatsapp_desk'
+        ? 'Open SellSolar WhatsApp Desk'
+        : 'Open WhatsApp & Send Quotation';
+
+    try {
+      let pdfDownloaded = false;
+
+      if (actionType === 'copy_summary') {
+        copySummaryToClipboard(quotationSummaryText);
+      }
+
+      if (actionType === 'install_team') {
+        saveInstallTeamPayload(cleanName, cleanPhone, cleanAddress);
+      }
+
+      if (actionType === 'pdf') {
+        const targetKw = Math.max(1, Number(calculations.recommendedKw) || 5);
+        try {
+          await downloadQuotationPdf({
+            quotationRef: ref,
+            createdAt: createdAtIso,
+            location: activeCityObj?.name || selectedCity,
+            customerName: cleanName,
+            customerPhone: cleanPhone,
+            customerAddress: cleanAddress || resolvedAccountAddress,
+            systemSummary: `${targetKw} kW ${systemType.toUpperCase()} System`,
+            tariff: safeTariff,
+            monthlyGenUnits: calculations.systemMonthlyGenUnits,
+            monthlySavings: calculations.monthlyBillSavedPk,
+            paybackYears: calculations.paybackYears,
+            lineItems: liveBom.lineItems,
+            subtotal: liveBom.subtotal,
+            discount: liveBom.discount,
+          });
+          pdfDownloaded = true;
+        } catch (err) {
+          console.error('[LoadCalculator] PDF download failed:', err);
+        }
+      }
+
+      await trackQuotationInteraction(channelName, {
+        customerName: cleanName,
+        customerPhone: cleanPhone,
+        customerAddress: cleanAddress || resolvedAccountAddress,
+        quotationRef: ref,
+      }).catch(() => {});
+
+      setReadyQuoteMeta({
+        ref,
+        channel: channelName,
+        action: actionType,
+        waHref,
+        waLabel,
+        copiedNow: actionType === 'copy_summary',
+        pdfDownloaded,
+        customerName: cleanName,
+        customerPhone: cleanPhone,
+        customerAddress: cleanAddress || resolvedAccountAddress,
+        createdAt: createdAtIso,
+      });
+      setQuoteModalStep('pdf_view');
+      setQuoteModalOpen(true);
+
+      if (actionType === 'print' && typeof window !== 'undefined' && typeof window.print === 'function') {
+        setTimeout(() => window.print(), 220);
+      }
+    } finally {
+      setPdfBusy(false);
+    }
   };
 
   // Send full calculated quote + itemized BOM directly to Turnkey Installation Request form
@@ -1481,40 +1646,36 @@ https://sellsolar.pk/calculator`;
       openMandatoryContactForm('install_team');
       return;
     }
-    executeInstallTeamRedirect(effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
+    completeQuoteAction('install_team', effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
   };
 
-  // Copy Summary to Clipboard
+  // Copy Summary to Clipboard — enforces mandatory contact details & shows PDF View
   const handleCopySummary = () => {
-    if (!quotationSummaryText) return;
-    try {
-      if (navigator?.clipboard?.writeText) {
-        navigator.clipboard.writeText(quotationSummaryText);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = quotationSummaryText;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      /* ignore clipboard error */
+    if (!quotationSummaryText || calculations.recommendedKw <= 0) return;
+    if (!hasCompleteQuoteContact) {
+      openMandatoryContactForm('copy_summary');
+      return;
     }
+    completeQuoteAction('copy_summary', effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
   };
 
   // Require Name, Phone, and Address for ALL quotation downloads & sends
   const handleDownloadPdf = () => {
     if (pdfBusy || calculations.recommendedKw <= 0) return;
     if (hasCompleteQuoteContact) {
-      executePdfDownload(effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
+      completeQuoteAction('pdf', effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
       return;
     }
     openMandatoryContactForm('pdf');
+  };
+
+  const handleWhatsAppAction = (actionType) => {
+    if (pdfBusy || calculations.recommendedKw <= 0) return;
+    if (hasCompleteQuoteContact) {
+      completeQuoteAction(actionType, effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
+      return;
+    }
+    openMandatoryContactForm(actionType);
   };
 
   const handleConfirmDownloadPdf = async (e) => {
@@ -1546,105 +1707,7 @@ https://sellsolar.pk/calculator`;
       return;
     }
 
-    if (pendingQuoteAction === 'print') {
-      await trackQuotationInteraction('Print / PDF', {
-        customerName: cleanName,
-        customerPhone: cleanPhone,
-        customerAddress: cleanAddress,
-      }).catch(() => {});
-      setQuoteModalOpen(false);
-      setTimeout(() => {
-        if (typeof window !== 'undefined' && typeof window.print === 'function') {
-          window.print();
-        }
-      }, 120);
-      return;
-    }
-
-    if (pendingQuoteAction === 'install_team') {
-      executeInstallTeamRedirect(cleanName, cleanPhone, cleanAddress);
-      return;
-    }
-
-    if (
-      pendingQuoteAction === 'whatsapp_share' ||
-      pendingQuoteAction === 'whatsapp_custom' ||
-      pendingQuoteAction === 'whatsapp_desk'
-    ) {
-      const channelName =
-        pendingQuoteAction === 'whatsapp_desk'
-          ? 'SellSolar WhatsApp Desk'
-          : pendingQuoteAction === 'whatsapp_custom'
-          ? 'WhatsApp Quotation'
-          : 'WhatsApp Share';
-      const targetHref =
-        pendingQuoteAction === 'whatsapp_desk'
-          ? sellSolarWhatsAppHref
-          : pendingQuoteAction === 'whatsapp_custom'
-          ? customWhatsAppHref
-          : openWhatsAppPickerHref;
-      const actionLabel =
-        pendingQuoteAction === 'whatsapp_desk'
-          ? 'Open SellSolar WhatsApp Desk'
-          : 'Open WhatsApp & Send Quotation';
-
-      await trackQuotationInteraction(channelName, {
-        customerName: cleanName,
-        customerPhone: cleanPhone,
-        customerAddress: cleanAddress,
-      }).catch(() => {});
-
-      setReadyWhatsAppInfo({
-        href: targetHref,
-        label: actionLabel,
-        channel: channelName,
-      });
-      setQuoteModalStep('whatsapp_ready');
-      return;
-    }
-
-    await executePdfDownload(cleanName, cleanPhone, cleanAddress);
-  };
-
-  // Build itemized BOM using live site rates, download PDF, and track in Admin
-  const executePdfDownload = async (cleanName, cleanPhone, cleanAddress) => {
-    if (pdfBusy || calculations.recommendedKw <= 0) return;
-    setQuoteError('');
-    setPdfBusy(true);
-    try {
-      const targetKw = Math.max(1, Number(calculations.recommendedKw) || 5);
-      const ref = await downloadQuotationPdf({
-        location: activeCityObj?.name || selectedCity,
-        customerName: cleanName,
-        customerPhone: cleanPhone,
-        customerAddress: cleanAddress || resolvedAccountAddress,
-        systemSummary: `${targetKw} kW ${systemType.toUpperCase()} System`,
-        tariff: safeTariff,
-        monthlyGenUnits: calculations.systemMonthlyGenUnits,
-        monthlySavings: calculations.monthlyBillSavedPk,
-        paybackYears: calculations.paybackYears,
-        lineItems: liveBom.lineItems,
-        subtotal: liveBom.subtotal,
-        discount: liveBom.discount,
-      });
-
-      await trackQuotationInteraction('PDF Download', {
-        customerName: cleanName,
-        customerPhone: cleanPhone,
-        customerAddress: cleanAddress || resolvedAccountAddress,
-        quotationRef: ref,
-      });
-
-      setQuoteModalOpen(false);
-    } catch (err) {
-      console.error('[LoadCalculator] PDF download failed, falling back to print:', err);
-      setQuoteModalOpen(false);
-      if (typeof window !== 'undefined' && typeof window.print === 'function') {
-        window.print();
-      }
-    } finally {
-      setPdfBusy(false);
-    }
+    await completeQuoteAction(pendingQuoteAction, cleanName, cleanPhone, cleanAddress);
   };
 
   const handlePrint = () => {
@@ -1653,14 +1716,7 @@ https://sellsolar.pk/calculator`;
       openMandatoryContactForm('print');
       return;
     }
-    trackQuotationInteraction('Print / PDF', {
-      customerName: effectiveQuoteName,
-      customerPhone: effectiveQuotePhone,
-      customerAddress: effectiveQuoteAddress,
-    }).catch(() => {});
-    if (typeof window !== 'undefined' && typeof window.print === 'function') {
-      window.print();
-    }
+    completeQuoteAction('print', effectiveQuoteName, effectiveQuotePhone, effectiveQuoteAddress);
   };
 
   const toggleCategory = (catId) => {
@@ -3111,44 +3167,15 @@ https://sellsolar.pk/calculator`;
                     <Send className="h-3 w-3" /> Where to Send Quotation
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {calculations.recommendedKw > 0 ? (
-                      hasCompleteQuoteContact ? (
-                        <a
-                          href={openWhatsAppPickerHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => {
-                            trackQuotationInteraction('WhatsApp Share', {
-                              customerName: effectiveQuoteName,
-                              customerPhone: effectiveQuotePhone,
-                              customerAddress: effectiveQuoteAddress,
-                            }).catch(() => {});
-                          }}
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-3 text-xs font-extrabold text-white shadow-sm shadow-emerald-600/20 transition-all"
-                        >
-                          <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                          <span>Send via WhatsApp</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => openMandatoryContactForm('whatsapp_share')}
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-3 text-xs font-extrabold text-white shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
-                        >
-                          <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                          <span>Send via WhatsApp</span>
-                        </button>
-                      )
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600/50 py-2.5 px-3 text-xs font-extrabold text-white/60 cursor-not-allowed"
-                      >
-                        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                        <span>Send via WhatsApp</span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      disabled={calculations.recommendedKw <= 0 || pdfBusy}
+                      onClick={() => handleWhatsAppAction('whatsapp_share')}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-3 text-xs font-extrabold text-white shadow-sm shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                      <span>Send via WhatsApp</span>
+                    </button>
 
                     <button
                       type="button"
@@ -3427,7 +3454,7 @@ https://sellsolar.pk/calculator`;
                         Contact No &amp; Address Required *
                       </div>
                       <div className="text-[11px] text-rose-700/80 dark:text-rose-400/80">
-                        Required before PDF download, printing, or WhatsApp quotation.
+                        Required before viewing PDF estimate, downloading, copying, printing, or sending on WhatsApp.
                       </div>
                     </>
                   )}
@@ -3476,14 +3503,7 @@ https://sellsolar.pk/calculator`;
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (!hasCompleteQuoteContact) {
-                        openMandatoryContactForm('print');
-                        return;
-                      }
-                      setQuoteModalOpen(false);
-                      setTimeout(handlePrint, 120);
-                    }}
+                    onClick={handlePrint}
                     className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-xs font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
                   >
                     <Printer className="h-3.5 w-3.5 text-gray-500" />
@@ -3510,71 +3530,29 @@ https://sellsolar.pk/calculator`;
                     className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-3 py-2 text-xs font-semibold text-gray-900 dark:text-white focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
-                {hasCompleteQuoteContact ? (
-                  <a
-                    href={customWhatsAppHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      trackQuotationInteraction('WhatsApp Quotation', {
-                        customerName: effectiveQuoteName,
-                        customerPhone: effectiveQuotePhone,
-                        customerAddress: effectiveQuoteAddress,
-                      }).catch(() => {});
-                      setQuoteModalOpen(false);
-                    }}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <span>
-                      {normalizedTargetWa.length >= 11
-                        ? `Send Full BOM on WhatsApp to ${targetWhatsAppPhone.trim()}`
-                        : 'Send Full BOM on WhatsApp (Choose Contact)'}
-                    </span>
-                  </a>
-                ) : (
+                <button
+                  type="button"
+                  disabled={pdfBusy}
+                  onClick={() => handleWhatsAppAction('whatsapp_custom')}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>
+                    {normalizedTargetWa.length >= 11
+                      ? `Send Full BOM on WhatsApp to ${targetWhatsAppPhone.trim()}`
+                      : 'Send Full BOM on WhatsApp (Choose Contact)'}
+                  </span>
+                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={() => openMandatoryContactForm('whatsapp_custom')}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition-colors cursor-pointer"
+                    disabled={pdfBusy}
+                    onClick={() => handleWhatsAppAction('whatsapp_desk')}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer disabled:opacity-60"
                   >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <span>
-                      {normalizedTargetWa.length >= 11
-                        ? `Send Full BOM on WhatsApp to ${targetWhatsAppPhone.trim()}`
-                        : 'Send Full BOM on WhatsApp (Choose Contact)'}
-                    </span>
+                    <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>SellSolar WhatsApp Desk</span>
                   </button>
-                )}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {hasCompleteQuoteContact ? (
-                    <a
-                      href={sellSolarWhatsAppHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        trackQuotationInteraction('SellSolar WhatsApp Desk', {
-                          customerName: effectiveQuoteName,
-                          customerPhone: effectiveQuotePhone,
-                          customerAddress: effectiveQuoteAddress,
-                        }).catch(() => {});
-                        setQuoteModalOpen(false);
-                      }}
-                      className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
-                    >
-                      <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                      <span>SellSolar WhatsApp Desk</span>
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => openMandatoryContactForm('whatsapp_desk')}
-                      className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer"
-                    >
-                      <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                      <span>SellSolar WhatsApp Desk</span>
-                    </button>
-                  )}
                   {onNavigate && (
                     <button
                       type="button"
@@ -3588,49 +3566,269 @@ https://sellsolar.pk/calculator`;
                 </div>
               </div>
             </div>
-          ) : quoteModalStep === 'whatsapp_ready' ? (
+          ) : quoteModalStep === 'pdf_view' ? (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-2xl space-y-4"
+              className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-2xl overflow-hidden"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Details Verified &amp; Quotation Saved
-                  </span>
-                  <h3 className="text-lg font-black text-gray-900 dark:text-white mt-0.5">
-                    Ready to Send on WhatsApp
+              {/* PDF View Top Status & Action Header */}
+              <div className="p-4 sm:px-5 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/95 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Quotation Saved ({readyQuoteMeta.channel})
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">
+                      {readyQuoteMeta.ref}
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white flex items-center gap-1.5 mt-0.5">
+                    <Eye className="h-4 w-4 text-amber-500 shrink-0" />
+                    <span>Official Cost Estimate PDF View</span>
                   </h3>
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    {effectiveQuoteName} ({effectiveQuotePhone}) — click below to open WhatsApp with your full quotation.
-                  </p>
                 </div>
+
+                <div className="flex items-center gap-2 flex-wrap">
+                  {(readyQuoteMeta.action === 'whatsapp_share' ||
+                    readyQuoteMeta.action === 'whatsapp_custom' ||
+                    readyQuoteMeta.action === 'whatsapp_desk') && (
+                    <a
+                      href={readyQuoteMeta.waHref || openWhatsAppPickerHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition-colors"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                      <span>{readyQuoteMeta.waLabel || 'Open WhatsApp & Send'}</span>
+                    </a>
+                  )}
+
+                  {readyQuoteMeta.action === 'install_team' && onNavigate && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuoteModalOpen(false);
+                        onNavigate('install');
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition-colors cursor-pointer"
+                    >
+                      <span>Continue to Install Form</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+
+                  {readyQuoteMeta.action === 'print' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (typeof window !== 'undefined' && typeof window.print === 'function') {
+                          window.print();
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs font-bold text-gray-800 dark:text-gray-200 hover:bg-gray-100 cursor-pointer"
+                    >
+                      <Printer className="h-3.5 w-3.5" />
+                      <span>Print Now</span>
+                    </button>
+                  )}
+
+                  {readyQuoteMeta.action === 'copy_summary' && (
+                    <button
+                      type="button"
+                      onClick={() => copySummaryToClipboard(quotationSummaryText)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      <span>{copied ? 'Summary Copied!' : 'Copy Summary'}</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    disabled={pdfBusy}
+                    onClick={() => triggerPdfDownloadFromView()}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>
+                      {pdfBusy
+                        ? 'Preparing PDF…'
+                        : readyQuoteMeta.pdfDownloaded
+                        ? 'Download PDF Again'
+                        : 'Download PDF'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setQuoteModalOpen(false)}
+                    aria-label="Close PDF view"
+                    className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200/70 dark:hover:bg-gray-800 cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* A4-Style Live PDF Preview Document */}
+              <div className="flex-1 overflow-y-auto bg-gray-100 dark:bg-gray-950 p-3 sm:p-5">
+                <div className="mx-auto max-w-2xl rounded-xl border border-gray-300 bg-white text-gray-900 shadow-sm p-4 sm:p-6 space-y-4">
+                  {/* Top Company + Estimate Meta Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="border border-gray-300 p-3 space-y-1">
+                      <div><strong className="text-gray-600">Company Name:</strong> SellSolar.pk</div>
+                      <div><strong className="text-gray-600">Office Location:</strong> Islamabad, Pakistan</div>
+                      <div><strong className="text-gray-600">Helpline / WA:</strong> 0308-3888043</div>
+                      <div><strong className="text-gray-600">Email ID:</strong> info@sellsolar.pk</div>
+                      <div><strong className="text-gray-600">Website:</strong> https://sellsolar.pk</div>
+                    </div>
+                    <div className="border border-gray-300 p-3 flex flex-col justify-between space-y-2">
+                      <div className="flex items-center gap-2.5 border-b border-gray-200 pb-2">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-amber-500 text-white font-black text-xs shrink-0">
+                          SS
+                        </div>
+                        <div>
+                          <div className="font-black text-sm text-gray-900 leading-tight">SellSolar.pk</div>
+                          <div className="text-[10px] text-gray-500">Solar Marketplace &amp; Live Rates</div>
+                        </div>
+                      </div>
+                      <div className="space-y-1 text-[11px]">
+                        <div className="flex justify-between">
+                          <span className="font-bold text-gray-600">Estimate Ref:</span>
+                          <span className="font-mono font-bold text-gray-900">{readyQuoteMeta.ref}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="font-bold text-gray-600">Issue Date:</span>
+                          <span>{new Date(readyQuoteMeta.createdAt || Date.now()).toLocaleDateString('en-GB')}</span>
+                        </div>
+                        <div className="flex justify-between text-amber-700 font-bold">
+                          <span>Valid Until (7 Days):</span>
+                          <span>
+                            {new Date(
+                              (readyQuoteMeta.createdAt ? new Date(readyQuoteMeta.createdAt).getTime() : Date.now()) +
+                                7 * 24 * 60 * 60 * 1000
+                            ).toLocaleDateString('en-GB')}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Plum Banner */}
+                  <div className="bg-[#7c5366] text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
+                    <span>COST ESTIMATE / PRELIMINARY QUOTATION</span>
+                    <span>{calculations.recommendedKw} kW {systemType.toUpperCase()} System</span>
+                  </div>
+
+                  {/* Prepared For Box */}
+                  <div className="border border-gray-200 bg-gray-50 p-3 text-xs space-y-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      <div>
+                        <span className="font-bold text-gray-600">Prepared For: </span>
+                        <span className="font-extrabold text-gray-900">{readyQuoteMeta.customerName || effectiveQuoteName}</span>
+                      </div>
+                      <div>
+                        <span className="font-bold text-gray-600">Phone: </span>
+                        <span className="font-mono font-bold text-gray-900">{readyQuoteMeta.customerPhone || effectiveQuotePhone}</span>
+                      </div>
+                      <div>
+                        <span className="font-bold text-gray-600">City: </span>
+                        <span className="font-bold text-gray-900">{activeCityObj?.name || selectedCity}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span className="font-bold text-gray-600">Site Address: </span>
+                      <span className="text-gray-900">{readyQuoteMeta.customerAddress || effectiveQuoteAddress}</span>
+                    </div>
+                  </div>
+
+                  {/* Highlights Strip */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 border border-amber-200 bg-amber-50/80 divide-y sm:divide-y-0 sm:divide-x divide-amber-200 text-[11px]">
+                    <div className="p-2">
+                      <div className="font-bold uppercase text-[9px] text-amber-800">WAPDA / KE Tariff</div>
+                      <div className="font-extrabold text-gray-900">Rs. {safeTariff}/kWh</div>
+                    </div>
+                    <div className="p-2">
+                      <div className="font-bold uppercase text-[9px] text-amber-800">Est. Generation</div>
+                      <div className="font-extrabold text-gray-900">~{calculations.systemMonthlyGenUnits.toLocaleString()} units/mo</div>
+                    </div>
+                    <div className="p-2">
+                      <div className="font-bold uppercase text-[9px] text-amber-800">Est. Monthly Savings</div>
+                      <div className="font-extrabold text-gray-900">{formatPrice(calculations.monthlyBillSavedPk)}/mo</div>
+                    </div>
+                    <div className="p-2">
+                      <div className="font-bold uppercase text-[9px] text-amber-800">Est. Payback Period</div>
+                      <div className="font-extrabold text-gray-900">~{calculations.paybackYears} Years</div>
+                    </div>
+                  </div>
+
+                  {/* Itemized BOM Table */}
+                  <div className="overflow-x-auto border border-gray-300">
+                    <table className="w-full text-left text-[11px] border-collapse">
+                      <thead>
+                        <tr className="bg-[#7c5366] text-white font-bold">
+                          <th className="p-2 text-center w-9">#</th>
+                          <th className="p-2">PRODUCT</th>
+                          <th className="p-2">DESCRIPTION</th>
+                          <th className="p-2 text-center">QTY</th>
+                          <th className="p-2 text-right">UNIT PRICE</th>
+                          <th className="p-2 text-right">TOTAL</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200">
+                        {liveBom.lineItems.map((item, idx) => (
+                          <tr key={`${item.product}-${idx}`} className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                            <td className="p-2 text-center text-gray-500">{idx + 1}</td>
+                            <td className="p-2 font-bold text-gray-900 whitespace-nowrap">{item.product}</td>
+                            <td className="p-2 text-gray-700">{item.description}</td>
+                            <td className="p-2 text-center whitespace-nowrap">{item.qty}</td>
+                            <td className="p-2 text-right whitespace-nowrap">
+                              {item.displayPrice ? item.displayPrice : Math.round(item.unitPrice || 0).toLocaleString()}
+                            </td>
+                            <td className="p-2 text-right font-bold text-gray-900 whitespace-nowrap">
+                              {item.displayPrice ? item.displayPrice : Math.round(item.total || 0).toLocaleString()}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Bottom Terms + Estimated Total */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
+                    <div className="sm:col-span-2 border border-gray-200 bg-gray-50 p-3 text-gray-600 space-y-1">
+                      <div className="font-bold text-gray-800 text-[10px] uppercase">Estimate Terms, Warranty &amp; Disclaimer</div>
+                      <p>• Validity: Estimate valid for 7 days subject to live stock &amp; USD/PKR rate.</p>
+                      <p>• Warranty: Tier-1 PV panels (12-yr product / 25-yr linear); Inverter/Battery per brand policy.</p>
+                      <p>• Disclaimer: Preliminary cost estimate only; final cable and structure scope confirmed after physical site survey.</p>
+                    </div>
+                    <div className="border border-gray-300 flex flex-col justify-between">
+                      <div className="flex justify-between px-3 py-2 border-b border-gray-200 font-bold text-gray-700">
+                        <span>SUBTOTAL</span>
+                        <span>{formatPrice(liveBom.subtotal)}</span>
+                      </div>
+                      <div className="flex justify-between px-3 py-2.5 bg-gray-100 font-black text-gray-900 text-xs">
+                        <span>ESTIMATED TOTAL</span>
+                        <span>{formatPrice(liveBom.finalTotal)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer Back Link */}
+              <div className="px-5 py-2.5 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 flex items-center justify-between text-xs">
                 <button
                   type="button"
-                  onClick={() => setQuoteModalOpen(false)}
-                  aria-label="Close"
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                  onClick={() => setQuoteModalStep('options')}
+                  className="font-bold text-primary-600 dark:text-primary-400 hover:underline cursor-pointer"
                 >
-                  <X className="h-4 w-4" />
+                  ← Back to all quotation options
                 </button>
+                <span className="text-[11px] text-gray-500">
+                  Saved in SellSolar Admin Quotations &amp; Alerts
+                </span>
               </div>
-              <a
-                href={readyWhatsAppInfo.href || openWhatsAppPickerHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setQuoteModalOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition-colors"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                <span>{readyWhatsAppInfo.label || 'Open WhatsApp & Send Quotation'}</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setQuoteModalStep('options')}
-                className="w-full text-center text-xs font-bold text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 cursor-pointer"
-              >
-                ← Back to all quotation options
-              </button>
             </div>
           ) : (
             <form
@@ -3654,17 +3852,19 @@ https://sellsolar.pk/calculator`;
                   {pendingQuoteAction === 'whatsapp_share' ||
                   pendingQuoteAction === 'whatsapp_custom' ||
                   pendingQuoteAction === 'whatsapp_desk'
-                    ? 'Enter Contact Details to Send Quotation'
+                    ? 'Enter Contact Details to View PDF & Send Quotation'
+                    : pendingQuoteAction === 'copy_summary'
+                    ? 'Enter Contact Details to Copy & View PDF'
                     : pendingQuoteAction === 'print'
-                    ? 'Enter Contact Details to Print Quotation'
+                    ? 'Enter Contact Details to View & Print PDF'
                     : pendingQuoteAction === 'install_team'
-                    ? 'Enter Contact Details for Install Team'
+                    ? 'Enter Contact Details to View PDF & Request Install'
                     : pendingQuoteAction === 'options'
                     ? 'Your Contact Details for Quotation'
                     : 'Download Cost Estimate PDF'}
                 </h3>
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  Name, mobile / WhatsApp number, and installation address are required for your quotation record.
+                  Name, mobile / WhatsApp number, and installation address are mandatory for every quotation option &amp; PDF view.
                 </p>
               </div>
               <div className="space-y-3">
@@ -3730,18 +3930,23 @@ https://sellsolar.pk/calculator`;
                   pendingQuoteAction === 'whatsapp_custom' ||
                   pendingQuoteAction === 'whatsapp_desk' ? (
                     <>
-                      <Send className="h-3.5 w-3.5" />
-                      <span>Continue to WhatsApp</span>
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>View PDF &amp; Continue to WhatsApp</span>
+                    </>
+                  ) : pendingQuoteAction === 'copy_summary' ? (
+                    <>
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>Copy &amp; View PDF</span>
                     </>
                   ) : pendingQuoteAction === 'print' ? (
                     <>
                       <Printer className="h-3.5 w-3.5" />
-                      <span>Print / Save PDF</span>
+                      <span>View PDF &amp; Print</span>
                     </>
                   ) : pendingQuoteAction === 'install_team' ? (
                     <>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                      <span>Continue to Install Request</span>
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>View PDF &amp; Continue</span>
                     </>
                   ) : pendingQuoteAction === 'options' ? (
                     <>
@@ -3751,7 +3956,7 @@ https://sellsolar.pk/calculator`;
                   ) : (
                     <>
                       <Download className="h-3.5 w-3.5" />
-                      <span>{pdfBusy ? 'Generating...' : 'Download PDF'}</span>
+                      <span>{pdfBusy ? 'Generating...' : 'Download & View PDF'}</span>
                     </>
                   )}
                 </button>

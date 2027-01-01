@@ -2,13 +2,37 @@
   "version": 2,
   "countryCode": "US",
   "location": "United States",
-  "lastUpdated": "2026-12-31T05:51:41+05:00",
-  "lastUpdatedLabel": "31 Dec 2026, 5:51 am PKT",
+  "lastUpdated": "2027-01-01T06:09:42+05:00",
+  "lastUpdatedLabel": "1 Jan 2027, 6:09 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarmarket",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarusa, solarpanel, solarmarket, solarrooftop",
   "trendingNews": [
     {
       "id": "tn-1",
+      "title": "Evaluating the Case for Solar Panel Recycling Mandates in the United States",
+      "summary": "Trending solar coverage from RAND — use this United States topic for your own posts and SEO content.",
+      "source": "RAND",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04eU5vcTB2enRTZ2FxQkg5S3YzcmdGbDFZdXVoblpQX29ZQU81bktscjZPWGVCWkVvQTNfM2R5NE1aYWhiOFNQQWQ5Y1NZZlFIUWF4dGdjY1NWTXBPWjNVWDhBZVdGV0p5?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-2",
+      "title": "A New Crop of Solar Panels Is the U.S.’s Best Hope of Catching China",
+      "summary": "Trending solar coverage from The New York Times — use this United States topic for your own posts and SEO content.",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWXg5WXJhQ29jY2xtUGRWdndidTNUdFlCRi16c201RGpyM0VwdHZvNGN4Y2l0el9ubmxnc0x5dWtmd2JRR01GRHRjSFNuMk9aeXYtYzNvTDR6MW1HWUtNT3E4ZEpZT1lXMW4zT00xRG9UbGI4OHNNbkdUMjFzdHdBWmNKUWhzUWpabDhSMXg5ckZkWVFTRWE5SkVBclA?oc=5",
+      "tags": [
+        "#solarpanels",
+        "#solarUSA",
+        "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-3",
       "title": "SolarMax moves into US solar panel manufacturing with new venture",
       "summary": "Trending solar coverage from Renewables Now — use this United States topic for your own posts and SEO content.",
       "source": "Renewables Now",
@@ -20,42 +44,7 @@
       ]
     },
     {
-      "id": "tn-2",
-      "title": "Australia Relaunches $16.1 Million Solar Panel Recycling Pilot",
-      "summary": "Trending solar coverage from ESG News — use this United States topic for your own posts and SEO content.",
-      "source": "ESG News",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4wV1RreUdJTVY3RzNFQmxYMFR1Uy1NUkFienNmSXdTaWo3MnA2WHJVWVFER1BLeEg1TUZXRjdfSnhLZTNaZVVPRXd5ek91QlN3bXMzTFlGaGljOTdDY1VQX1ZKRFNNSjR4SlFKb1hfU0I?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-3",
-      "title": "A tiny solar panel in the eye can restore sight after vision loss",
-      "summary": "Trending solar coverage from Scientific American — use this United States topic for your own posts and SEO content.",
-      "source": "Scientific American",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZzZaNVM1TVRuaFhyOXVibDhYN2hkSzRLX2pxNi1zb3hMWE9nbUJLeFFmd2Jta05pNjZablBQVnEtZXBWeVNNVy16R3hRcmdWWDFRTkVmOEtqbzZOTGE0S3hUcUFDVk5oY1dSR0VRM1dTOUk5QVQ4Q3ZieWtMN05ZM1VKck9SSmxvWms3VWJLaGZ6dEE4ZzZ1S0JFRWh2MDBWTWtnT3ZMYkFpM3k0Ymc?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarUSA",
-        "#solarenergy"
-      ]
-    },
-    {
       "id": "tn-4",
-      "title": "US-NEWS-FARM-BILL-SOLAR-ENERGY-FUNDING-FILEPIC-TB",
-      "summary": "Trending solar coverage from TelegraphHerald.com — use this United States topic for your own posts and SEO content.",
-      "source": "TelegraphHerald.com",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMVBsS3pYV1BRMzI3bGVVZmFpVmIzMDBETThGSmlMRFJlamNSbWxoSVNJUTRjUlRwbVJuOWJxTWJKUDVUNGs1a0l0U182cDMtMEN3bF80QnEwVkVYTWdGYWFQcUNjaFlITUI2N1RoYTRVakxPWi1mbW9IVVJXWDJYUmM0T01Fdw?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarUSA"
-      ]
-    },
-    {
-      "id": "tn-5",
       "title": "Solar Market Insight Report Q4 2026",
       "summary": "Trending solar coverage from Solar Energy Industries Association — use this United States topic for your own posts and SEO content.",
       "source": "Solar Energy Industries Association",
@@ -67,15 +56,26 @@
       ]
     },
     {
-      "id": "tn-6",
-      "title": "Sanctions on solar panel importers put Cuba at the center of the dispute between the US and China",
-      "summary": "Trending solar coverage from BNamericas — use this United States topic for your own posts and SEO content.",
-      "source": "BNamericas",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQendEemNEcGFVdjc1QjVVX0tnNmI0aGREVThmWkRHeFhJeEFHZUZiVmliMzdUR0FOLUdyZEU3Rzl5bzZTYzdUSzdCdWVhOVFrT0Nqb2NSM19qQVpSREZ4WlpQMHExbjdCV0JmWXlqU2U3TXRndHl4djlUZ3J2MEhrN3JNXzhLRHI1YU9SQnk0czNQeG5xNllGNjJKTy16ZlpJYzZBTThiNEVITElWeHByQjM5a2MyM2phR1k0QTI3a2N6SWxJSjFVQVNrM0Q?oc=5",
+      "id": "tn-5",
+      "title": "Solar Rooftop Potential",
+      "summary": "Trending solar coverage from Department of Energy (.gov) — use this United States topic for your own posts and SEO content.",
+      "source": "Department of Energy (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuSk03WFQ0Yjd5U3AtM0hUdWxSNWNRS3FLTWlDZUU5WVRodU9QWHRLUWpCc2tEUkhaLWtQMC1CUnF5U3llSHcwWi1EZ0p6ZEFMRXdhclZ2ZldtZmVjOEE1dGg0Y3hiVDhUWVZr?oc=5",
       "tags": [
-        "#solarpanel",
+        "#solarrooftop",
         "#solarUSA",
         "#solarenergy"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "The Future of Solar Energy: A summary and recommendations for policymakers",
+      "summary": "Trending solar coverage from MIT Energy Initiative — use this United States topic for your own posts and SEO content.",
+      "source": "MIT Energy Initiative",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcWRkVEZ3TE1ldk8tRDJOWlM3dV9BU3p1Qk1hcGYtYnVQLWxFMmtFZTNhWVNVc3FUSzJScGlCOEEzd0NNSlowNTk0ajJDd09XdDhVRUlsWnhTTnNEUkVfU1Fva0RlTFNvei1yRXFMSjY4T2R1by1lRTZtaWVZMEstVE1HMENvZ3FZbGNTQzdBTEMzYVV4TVBmOXh5Z1R6Y2E5NXc?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarUSA"
       ]
     }
   ],
@@ -145,7 +145,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "1M+"
+          "posts": "981K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -175,7 +175,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "180K+"
+          "posts": "176K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -195,7 +195,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "121K+"
+          "posts": "118K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -205,7 +205,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "487K+"
+          "posts": "489K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -239,6 +239,16 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmarket/"
+    },
+    {
+      "tag": "#solarrooftop",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "46K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solarrooftop/"
     }
   ],
   "contentIdeas": [

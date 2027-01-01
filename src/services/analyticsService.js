@@ -45,6 +45,32 @@ export function getDateRange(filterType = 'all', customStart = null, customEnd =
     };
   }
 
+  if (filterType === '14_days') {
+    const w = new Date(now);
+    w.setDate(w.getDate() - 13);
+    return {
+      start: formatYMD(w),
+      end: todayStr,
+      label:
+        w.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) +
+        ' – ' +
+        now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }),
+    };
+  }
+
+  if (filterType === '30_days') {
+    const w = new Date(now);
+    w.setDate(w.getDate() - 29);
+    return {
+      start: formatYMD(w),
+      end: todayStr,
+      label:
+        w.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }) +
+        ' – ' +
+        now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' }),
+    };
+  }
+
   if (filterType === 'this_month') {
     const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
     return {
@@ -101,6 +127,7 @@ function createEmptyAnalyticsStore() {
     totalVisits: 0,
     uniqueVisitors: 0,
     dailyVisits: {},
+    hourlyVisits: {},
     pageVisits: {},
     trafficSources: { ...DEFAULT_TRAFFIC_CHANNELS },
     referrerDomains: {},
@@ -110,6 +137,7 @@ function createEmptyAnalyticsStore() {
       Tablet: 0,
     },
     visitedSessions: {},
+    activeSessions: {},
     dailyRecords: {},
     searchLogs: [],
     activityLogs: [],
@@ -290,6 +318,62 @@ function getTodayYMD() {
   return `${y}-${m}-${d}`;
 }
 
+function touchActiveSession(data) {
+  if (typeof window === 'undefined') return;
+  try {
+    let sid = sessionStorage.getItem(SESSION_ID_KEY);
+    if (!sid) {
+      sid = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      sessionStorage.setItem(SESSION_ID_KEY, sid);
+    }
+    const nowMs = Date.now();
+    const cutoff = nowMs - 5 * 60 * 1000;
+    const prevMap = data.activeSessions && typeof data.activeSessions === 'object' ? data.activeSessions : {};
+    const cleaned = {};
+    for (const [k, ts] of Object.entries(prevMap)) {
+      if (Number(ts) >= cutoff) cleaned[k] = Number(ts);
+    }
+    cleaned[sid] = nowMs;
+    data.activeSessions = cleaned;
+  } catch {}
+}
+
+function getPakistanHour(dateInput = null) {
+  const dt = dateInput ? new Date(dateInput) : new Date();
+  if (Number.isNaN(dt.getTime())) return 0;
+  try {
+    const hStr = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Karachi',
+      hour: '2-digit',
+      hour12: false,
+    }).format(dt);
+    const parsed = Number(hStr);
+    if (Number.isFinite(parsed)) return parsed % 24;
+  } catch {}
+  return dt.getHours();
+}
+
+function formatHourShort(h) {
+  const hr = ((Number(h) % 24) + 24) % 24;
+  if (hr === 0) return '12a';
+  if (hr < 12) return `${hr}a`;
+  if (hr === 12) return '12p';
+  return `${hr - 12}p`;
+}
+
+function formatHourLabel(h) {
+  const hr = ((Number(h) % 24) + 24) % 24;
+  const suffix = hr >= 12 ? 'PM' : 'AM';
+  const h12 = hr % 12 === 0 ? 12 : hr % 12;
+  return `${h12}:00 ${suffix}`;
+}
+
+function formatHourRange(h) {
+  const start = formatHourLabel(h);
+  const end = formatHourLabel((Number(h) + 1) % 24);
+  return `${start} – ${end}`;
+}
+
 function ensureDailyRecord(data, dateStr) {
   if (!data.dailyRecords) data.dailyRecords = {};
   if (!data.dailyRecords[dateStr]) {
@@ -297,6 +381,7 @@ function ensureDailyRecord(data, dateStr) {
       visits: 0,
       uniqueVisitors: 0,
       pageVisits: {},
+      hourlyVisits: {},
       trafficSources: { ...DEFAULT_TRAFFIC_CHANNELS },
       deviceShare: { Mobile: 0, Desktop: 0, Tablet: 0 },
       sessions: [],
@@ -359,6 +444,7 @@ export function recordUserActivity(type, details = {}) {
     const dayRec = ensureDailyRecord(data, todayStr);
     if (!dayRec.actions) dayRec.actions = {};
     dayRec.actions[entry.type] = (dayRec.actions[entry.type] || 0) + 1;
+    touchActiveSession(data);
 
     writeAnalyticsStore(data);
   } catch (err) {
@@ -496,6 +582,11 @@ export function recordPageView(path = '/') {
       dayRec.uniqueVisitors = dayRec.sessions.length;
     }
     dayRec.pageVisits[cleanPath] = (dayRec.pageVisits[cleanPath] || 0) + 1;
+    const pkHour = String(getPakistanHour());
+    if (!data.hourlyVisits || typeof data.hourlyVisits !== 'object') data.hourlyVisits = {};
+    data.hourlyVisits[pkHour] = (data.hourlyVisits[pkHour] || 0) + 1;
+    if (!dayRec.hourlyVisits || typeof dayRec.hourlyVisits !== 'object') dayRec.hourlyVisits = {};
+    dayRec.hourlyVisits[pkHour] = (dayRec.hourlyVisits[pkHour] || 0) + 1;
     if (!dayRec.trafficSources) dayRec.trafficSources = { ...DEFAULT_TRAFFIC_CHANNELS };
     dayRec.trafficSources[detectedSource] = (dayRec.trafficSources[detectedSource] || 0) + 1;
     dayRec.deviceShare[detectedDev] = (dayRec.deviceShare[detectedDev] || 0) + 1;
@@ -525,6 +616,7 @@ export function recordPageView(path = '/') {
       }
     }
 
+    touchActiveSession(data);
     writeAnalyticsStore(data);
   } catch (err) {
     console.warn('Analytics record warning:', err);
@@ -817,13 +909,217 @@ export function getAnalyticsSummary(listings = [], dateFilter = 'all', customSta
   const productRatio = totalVisits > 0 ? filteredTotalVisits / totalVisits : 1;
   const filteredProductViews = Math.round(totalProductViews * productRatio);
 
+  // Build continuous daily series for charts
+  const parseYmdLocal = (ymd) => {
+    const [yy, mm, dd] = String(ymd).split('-').map(Number);
+    return new Date(yy, (mm || 1) - 1, dd || 1);
+  };
+  const fmtYmdLocal = (dt) => {
+    const yy = dt.getFullYear();
+    const mm = String(dt.getMonth() + 1).padStart(2, '0');
+    const dd = String(dt.getDate()).padStart(2, '0');
+    return `${yy}-${mm}-${dd}`;
+  };
+  const fmtShortLabel = (dt) =>
+    dt.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' });
+
+  let seriesStartStr = dateRange.start;
+  let seriesEndStr = dateRange.end || todayStr;
+  if (!seriesStartStr) {
+    const recordedDates = Object.keys(dRecs).sort();
+    const defaultStart = new Date();
+    defaultStart.setDate(defaultStart.getDate() - 6);
+    const defaultStartStr = fmtYmdLocal(defaultStart);
+    seriesStartStr = recordedDates.length > 0 && recordedDates[0] < defaultStartStr
+      ? recordedDates[0]
+      : defaultStartStr;
+    // Cap default chart window at 30 days so lines remain crisp
+    const maxWindowStart = new Date();
+    maxWindowStart.setDate(maxWindowStart.getDate() - 29);
+    const maxWindowStr = fmtYmdLocal(maxWindowStart);
+    if (seriesStartStr < maxWindowStr) seriesStartStr = maxWindowStr;
+  }
+
+  const dailyChartSeries = [];
+  if (seriesStartStr && seriesEndStr) {
+    const cursor = parseYmdLocal(seriesStartStr);
+    const endDt = parseYmdLocal(seriesEndStr);
+    let safety = 0;
+    while (cursor <= endDt && safety < 62) {
+      safety += 1;
+      const ymd = fmtYmdLocal(cursor);
+      const rec = dRecs[ymd];
+      const dayPages = rec?.pageVisits || {};
+      const sortedPages = Object.entries(dayPages)
+        .filter(([, c]) => c > 0)
+        .sort((a, b) => b[1] - a[1]);
+      const topEntry = sortedPages[0];
+      const dayPageViews = rec?.visits || dailyVisits[ymd] || 0;
+      const daySessions = rec?.uniqueVisitors || rec?.sessions?.length || (dayPageViews > 0 ? 1 : 0);
+      const daySearchCount = Object.values(rec?.searches || {}).reduce(
+        (sum, s) => sum + (Number(s?.count) || 0),
+        0
+      );
+      dailyChartSeries.push({
+        date: ymd,
+        shortLabel: fmtShortLabel(cursor),
+        pageViews: dayPageViews,
+        sessions: daySessions,
+        searches: daySearchCount,
+        topPagePath: topEntry ? topEntry[0] : '—',
+        topPageLabel: topEntry ? formatRouteLabel(topEntry[0]) : 'No visits',
+        topPageCount: topEntry ? topEntry[1] : 0,
+      });
+      cursor.setDate(cursor.getDate() + 1);
+    }
+  }
+
+  // Rolling 7d / 30d totals for footer metrics
+  const nowCutoff7 = new Date();
+  nowCutoff7.setDate(nowCutoff7.getDate() - 6);
+  const start7Str = fmtYmdLocal(nowCutoff7);
+  const nowCutoff30 = new Date();
+  nowCutoff30.setDate(nowCutoff30.getDate() - 29);
+  const start30Str = fmtYmdLocal(nowCutoff30);
+
+  let last7DaysVisits = 0;
+  let last7DaysUnique = 0;
+  let last30DaysVisits = 0;
+  let last30DaysUnique = 0;
+  for (const [dStr, rec] of Object.entries(dRecs)) {
+    const v = rec?.visits || 0;
+    const u = rec?.uniqueVisitors || rec?.sessions?.length || 0;
+    if (dStr >= start7Str && dStr <= todayStr) {
+      last7DaysVisits += v;
+      last7DaysUnique += u;
+    }
+    if (dStr >= start30Str && dStr <= todayStr) {
+      last30DaysVisits += v;
+      last30DaysUnique += u;
+    }
+  }
+
+  // Real active sessions in past 5 minutes
+  const cutoff5m = Date.now() - 5 * 60 * 1000;
+  const activeNowCount = Object.values(store.activeSessions || {}).filter(
+    (ts) => Number(ts) >= cutoff5m
+  ).length;
+
+  const viewsPerSession =
+    filteredUniqueVisitors > 0
+      ? Number((filteredTotalVisits / filteredUniqueVisitors).toFixed(1))
+      : 0;
+
+  // Build 24-hour Pakistan Time (PKT) traffic distribution for peak-hour graphic
+  const hourlyBuckets = Array(24).fill(0);
+  if (dateRange.start && dateRange.end) {
+    for (const [dStr, rec] of Object.entries(dRecs)) {
+      if (inDateRange(dStr) && rec?.hourlyVisits) {
+        for (const [hKey, cnt] of Object.entries(rec.hourlyVisits)) {
+          const h = Number(hKey);
+          if (Number.isInteger(h) && h >= 0 && h < 24) {
+            hourlyBuckets[h] += Number(cnt) || 0;
+          }
+        }
+      }
+    }
+  } else {
+    for (const [hKey, cnt] of Object.entries(store.hourlyVisits || {})) {
+      const h = Number(hKey);
+      if (Number.isInteger(h) && h >= 0 && h < 24) {
+        hourlyBuckets[h] += Number(cnt) || 0;
+      }
+    }
+    if (hourlyBuckets.every((c) => c === 0)) {
+      for (const rec of Object.values(dRecs)) {
+        if (rec?.hourlyVisits) {
+          for (const [hKey, cnt] of Object.entries(rec.hourlyVisits)) {
+            const h = Number(hKey);
+            if (Number.isInteger(h) && h >= 0 && h < 24) {
+              hourlyBuckets[h] += Number(cnt) || 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Fallback for visits recorded in activityLogs before hourlyVisits tracking
+  if (hourlyBuckets.every((c) => c === 0) && recentActivities.length > 0) {
+    recentActivities.forEach((act) => {
+      if (act?.type === 'page_view' && act?.timestamp) {
+        const h = getPakistanHour(act.timestamp);
+        if (h >= 0 && h < 24) hourlyBuckets[h] += 1;
+      }
+    });
+  }
+
+  const totalHourlyVisits = hourlyBuckets.reduce((s, c) => s + c, 0);
+  const maxHourlyVisits = Math.max(0, ...hourlyBuckets);
+  const hourlyTraffic = hourlyBuckets.map((visits, hour) => ({
+    hour,
+    shortLabel: formatHourShort(hour),
+    label: formatHourLabel(hour),
+    fullRange: formatHourRange(hour),
+    visits,
+    percentage: totalHourlyVisits > 0 ? Math.round((visits / totalHourlyVisits) * 100) : 0,
+    isPeak: maxHourlyVisits > 0 && visits === maxHourlyVisits,
+  }));
+
+  const peakHourEntry =
+    maxHourlyVisits > 0
+      ? hourlyTraffic.find((h) => h.visits === maxHourlyVisits) || null
+      : null;
+
+  const sumHoursRange = (hoursList) => hoursList.reduce((acc, hr) => acc + (hourlyBuckets[hr] || 0), 0);
+  const morningCount = sumHoursRange([6, 7, 8, 9, 10, 11]);
+  const afternoonCount = sumHoursRange([12, 13, 14, 15, 16]);
+  const eveningCount = sumHoursRange([17, 18, 19, 20]);
+  const nightCount = sumHoursRange([21, 22, 23, 0, 1, 2, 3, 4, 5]);
+  const timeOfDayBreakdown = [
+    { id: 'morning', label: 'Morning', window: '6 AM – 12 PM', visits: morningCount, share: totalHourlyVisits > 0 ? Math.round((morningCount / totalHourlyVisits) * 100) : 0 },
+    { id: 'afternoon', label: 'Afternoon', window: '12 PM – 5 PM', visits: afternoonCount, share: totalHourlyVisits > 0 ? Math.round((afternoonCount / totalHourlyVisits) * 100) : 0 },
+    { id: 'evening', label: 'Evening', window: '5 PM – 9 PM', visits: eveningCount, share: totalHourlyVisits > 0 ? Math.round((eveningCount / totalHourlyVisits) * 100) : 0 },
+    { id: 'night', label: 'Night', window: '9 PM – 6 AM', visits: nightCount, share: totalHourlyVisits > 0 ? Math.round((nightCount / totalHourlyVisits) * 100) : 0 },
+  ];
+
+  const peakHourSummary = peakHourEntry
+    ? {
+        hasData: true,
+        hour: peakHourEntry.hour,
+        label: peakHourEntry.label,
+        fullRange: peakHourEntry.fullRange,
+        visits: peakHourEntry.visits,
+        share: peakHourEntry.percentage,
+        totalHourlyVisits,
+      }
+    : {
+        hasData: false,
+        hour: null,
+        label: 'No data yet',
+        fullRange: '—',
+        visits: 0,
+        share: 0,
+        totalHourlyVisits: 0,
+      };
+
   return {
     totalVisits: filteredTotalVisits,
     allTimeTotalVisits: totalVisits,
     uniqueVisitors: filteredUniqueVisitors,
+    viewsPerSession,
+    activeNowCount,
     todayVisits,
+    last7DaysVisits,
+    last7DaysUnique,
+    last30DaysVisits,
+    last30DaysUnique,
     todayTopPage,
     dailyVisits,
+    dailyChartSeries,
+    hourlyTraffic,
+    peakHourSummary,
+    timeOfDayBreakdown,
     dailyTopPages,
     topVisitedPages,
     trafficSources: filteredTrafficSources,

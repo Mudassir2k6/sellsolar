@@ -2,10 +2,10 @@
   "version": 2,
   "countryCode": "MY",
   "location": "Malaysia",
-  "lastUpdated": "2027-01-01T06:09:42+05:00",
-  "lastUpdatedLabel": "1 Jan 2027, 6:09 am PKT",
+  "lastUpdated": "2027-01-02T06:02:23+05:00",
+  "lastUpdatedLabel": "2 Jan 2027, 6:02 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solardisclose, solargrid, solarsavings, solarsystem",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarmalaysia, solardisclose, solargrid, solarsavings",
   "trendingNews": [
     {
       "id": "tn-1",
@@ -21,17 +21,6 @@
     },
     {
       "id": "tn-2",
-      "title": "Johor eyes additional 5GW of solar energy by 2031 to meet data centre demand",
-      "summary": "Trending solar coverage from The Edge Malaysia — use this Malaysia topic for your own posts and SEO content.",
-      "source": "The Edge Malaysia",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rVFBGUjNVZnhoaUxXUzIwWHFxSGpZUnR6MFU3Y1B6UlUxRmp6YVprMm5LMTA0Uk1CYkhmS0hkN1FGV3U2UEZDbll4bXAwY0VS?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarMalaysia"
-      ]
-    },
-    {
-      "id": "tn-3",
       "title": "Niaga Spotlight: Malaysia's Solar Energy Priorities",
       "summary": "Trending solar coverage from Astro Awani — use this Malaysia topic for your own posts and SEO content.",
       "source": "Astro Awani",
@@ -42,11 +31,22 @@
       ]
     },
     {
+      "id": "tn-3",
+      "title": "MP urges subsidies to make solar energy affordable",
+      "summary": "Trending solar coverage from Daily Express Malaysia — use this Malaysia topic for your own posts and SEO content.",
+      "source": "Daily Express Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeXV1OHlkOTd0UVJnS2tld1hJTVdzQ3pGaDFEakI3THAtQXhrRW5NVzl0RVZDU0lTS3NWNmExVFFnSDVybXk3Sk82Q2lqMXFrc1R1cnNaazBsQkJFMmpYRFU5ZTJ3aVl6a3JSM2ZpS3p0N3Y0eFM2Wm5mcU5VRHlTcDA3T2YtbTEyT0ZINmltd3RQTHNMaHktcFB5dw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarMalaysia"
+      ]
+    },
+    {
       "id": "tn-4",
-      "title": "Solar energy in Malaysia adds a contract of 114 MW",
-      "summary": "Trending solar coverage from Inspenet — use this Malaysia topic for your own posts and SEO content.",
-      "source": "Inspenet",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1SNU1ZUWFZYTB4ZUhqRkNuRzhOQXdiaEFNUlRoYWZoNE1tTWpYUXk1d1psbHJ5WDRmRTVBT0k4SGhCOFBlclZIVW41UWYtVHlYTGdtZnI0TW1KM2tfdm5Beml4OGFCX1lSOXZoUlh6ZW9VQ2c?oc=5",
+      "title": "Johor eyes additional 5GW of solar energy by 2031 to meet data centre demand",
+      "summary": "Trending solar coverage from The Edge Malaysia — use this Malaysia topic for your own posts and SEO content.",
+      "source": "The Edge Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rVFBGUjNVZnhoaUxXUzIwWHFxSGpZUnR6MFU3Y1B6UlUxRmp6YVprMm5LMTA0Uk1CYkhmS0hkN1FGV3U2UEZDbll4bXAwY0VS?oc=5",
       "tags": [
         "#solarenergy",
         "#solarMalaysia"
@@ -54,10 +54,10 @@
     },
     {
       "id": "tn-5",
-      "title": "Singapore Grants Two Companies To Import Solar Energy From Malaysia",
-      "summary": "Trending solar coverage from BusinessToday Malaysia — use this Malaysia topic for your own posts and SEO content.",
-      "source": "BusinessToday Malaysia",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSTdzRXZGVXNYVUpqbXphU1lmOUF1ZmY2ZWVpSVBQUVJzRUZiNElFeVlVczFVZlJ6NDB5WmpfdlE1N1B6RV9nWjJJUm5Yb245bUFPZ0dHcTlxVDZWR3p0ME9LSWxodUxlRWNycXNSZXpJMWwxT2pFQkZ0eVdTZEI3YmFKM2N2YnI3S0thajFoZFd3MlVGN0RVYkQ1bXdNRGZFYnBaNlhid0lnUUN2UkFyOURn?oc=5",
+      "title": "Solar energy in Malaysia adds a contract of 114 MW",
+      "summary": "Trending solar coverage from Inspenet — use this Malaysia topic for your own posts and SEO content.",
+      "source": "Inspenet",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1SNU1ZUWFZYTB4ZUhqRkNuRzhOQXdiaEFNUlRoYWZoNE1tTWpYUXk1d1psbHJ5WDRmRTVBT0k4SGhCOFBlclZIVW41UWYtVHlYTGdtZnI0TW1KM2tfdm5Beml4OGFCX1lSOXZoUlh6ZW9VQ2c?oc=5",
       "tags": [
         "#solarenergy",
         "#solarMalaysia"
@@ -142,7 +142,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "981K+"
+          "posts": "998K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -172,7 +172,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -182,7 +182,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -192,7 +192,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -202,7 +202,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "511K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -212,7 +212,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarmalaysia/"
@@ -232,7 +232,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "36K+"
+          "posts": "35K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solargrid/"
@@ -246,16 +246,6 @@
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsavings/"
-    },
-    {
-      "tag": "#solarsystem",
-      "platforms": [
-        {
-          "name": "Instagram",
-          "posts": "44K+"
-        }
-      ],
-      "searchUrl": "https://www.instagram.com/explore/tags/solarsystem/"
     }
   ],
   "contentIdeas": [

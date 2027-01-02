@@ -2,8 +2,8 @@
   "version": 2,
   "countryCode": "AU",
   "location": "Australia",
-  "lastUpdated": "2027-01-01T06:09:42+05:00",
-  "lastUpdatedLabel": "1 Jan 2027, 6:09 am PKT",
+  "lastUpdated": "2027-01-02T06:02:23+05:00",
+  "lastUpdatedLabel": "2 Jan 2027, 6:02 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaraustralia, solarpanel, solarwaste",
   "trendingNews": [
@@ -69,10 +69,10 @@
     },
     {
       "id": "tn-6",
-      "title": "Australia backs solar panel recycling pilot with $24.7m in grants",
-      "summary": "Trending solar coverage from Inside Government NZ — use this Australia topic for your own posts and SEO content.",
-      "source": "Inside Government NZ",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRV9Gckw1enpoRmwwZEFNZXdScmgzMkxySy1qMWJpRWRfZDl2M21jWHdPS0JoRGlpVi1pZ3RVRVpmNTM0UmdTeW5pUFJidFpIN1I0Q2RFWG4yUWRHdGIyOEY3N0JNMTZlbTFDTllyZ0ZQN1BONWJza3d6QThDdWY4TEdpS1hOalZVSlVhMzN6Qmd5REpWZTZ1a1lMbW0?oc=5",
+      "title": "Solar panel recycling efforts to be rebooted in pilot plan after missteps in first attempt",
+      "summary": "Trending solar coverage from Renew Economy — use this Australia topic for your own posts and SEO content.",
+      "source": "Renew Economy",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZW8tcmZRaER6RkJWYjFnS0d3NkllX2FDUEpHc0hBM0J2ZHNVUjRMX05yWXRVVzU3T3VkbDZoc21pbjV4cGVIZTJNanFHTUtWLXdodFBGV1BmSnY5UkpiMzk1aWZ4aGtoUFNNY1BkRHN5dHE4cF81M2ZhWmJ1akJyT3BFS19qNGx1bnFCM3VHWWlKdnlPQ1RfVkRjWlo0Y2lzN2wySkpqYVB1dXR1SzdVYnUwQzBEN1JkWTF30gHAAUFVX3lxTE05bGtsSlJXRmplMnhPZnFvUDJOV3RvTDN6UndHUUhteUFhbkhpN1Y1Y0tzX3BxeUxCcnE4eVBUQVpyUlJYOGEzMHZsVktZSDB2dHV3NjZhd3BLcGdTZTRHd3RKZ21XcFhWNDVaN215N1FOdzZEelc3UU5TZ3JFbnZFdENla3NQcDFZbXpZZVNIZkg5UW5zSHFwbFBpRmZrdWVlMGtaT3RPOEt4Tl9GTWdEaGk0YTRGT2JpZm1OZnlpOA?oc=5",
       "tags": [
         "#solarpanel",
         "#solarAustralia",
@@ -146,7 +146,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "981K+"
+          "posts": "998K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -176,7 +176,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -186,7 +186,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -196,7 +196,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -206,7 +206,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "511K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -216,7 +216,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaraustralia/"
@@ -236,7 +236,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "26K+"
+          "posts": "25K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarwaste/"

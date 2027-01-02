@@ -2,24 +2,13 @@
   "version": 2,
   "countryCode": "ZA",
   "location": "South Africa",
-  "lastUpdated": "2027-01-01T06:09:42+05:00",
-  "lastUpdatedLabel": "1 Jan 2027, 6:09 am PKT",
+  "lastUpdated": "2027-01-02T06:02:23+05:00",
+  "lastUpdatedLabel": "2 Jan 2027, 6:02 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
-  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarinputs",
+  "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solarsouthafrica, solarpanel, solarinputs, solartechnology",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "South Africa- and India-focused solar energy firm receives new funding",
-      "summary": "Trending solar coverage from Engineering News — use this South Africa topic for your own posts and SEO content.",
-      "source": "Engineering News",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZmthZ19xR1Nid2VLeVJFUEtRbHlSTmFiYm40dl9TY1B1Q2FMRUo4ZUxndDZxczZYNmVRWHNFTVE4TjFEMFhnOTBIRUtfbV84SUJPRzM3dWtMZ1VzSlZJbHlQUmVyeHZVbFNrQThWRnZyMFlSMGl4enVsWlB1ZXhpTV9ERTExUURuQzVkcUctYTN1dVhjVklqclMtY2ljaDdkNGRGZmFSU2F2U3hDWHJ4OUtlMmpCVHlZbUc1Wmo5NA?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarSouthAfrica"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "Important information for people waiting for solar panel and battery price cuts in South Africa",
       "summary": "Trending solar coverage from MyBroadband — use this South Africa topic for your own posts and SEO content.",
       "source": "MyBroadband",
@@ -31,11 +20,22 @@
       ]
     },
     {
+      "id": "tn-2",
+      "title": "South Africa- and India-focused solar energy firm receives new funding",
+      "summary": "Trending solar coverage from Engineering News — use this South Africa topic for your own posts and SEO content.",
+      "source": "Engineering News",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZmthZ19xR1Nid2VLeVJFUEtRbHlSTmFiYm40dl9TY1B1Q2FMRUo4ZUxndDZxczZYNmVRWHNFTVE4TjFEMFhnOTBIRUtfbV84SUJPRzM3dWtMZ1VzSlZJbHlQUmVyeHZVbFNrQThWRnZyMFlSMGl4enVsWlB1ZXhpTV9ERTExUURuQzVkcUctYTN1dVhjVklqclMtY2ljaDdkNGRGZmFSU2F2U3hDWHJ4OUtlMmpCVHlZbUc1Wmo5NA?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarSouthAfrica"
+      ]
+    },
+    {
       "id": "tn-3",
-      "title": "Warning to solar panel users in South Africa, and Facebook under siege",
-      "summary": "Trending solar coverage from BusinessTech — use this South Africa topic for your own posts and SEO content.",
-      "source": "BusinessTech",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU1k3R29XU3Q3ZU9fUUhYVjhVMGk5X01ENUhIUm00N00yV1FCZkNucm50Q3Uta1N4Z3ZmYkY0OTlyQjRENWp1ZmpmUTlYOVBjbERUNHZ4QlYwUk1hZWZKTEZPQXlIR3NnMjk2dkU5SUZ6V1Etc1UxU1ZQUlU4VTU1dURrVlVsQ1FHWnhpT2YyM2o2NjFJYmljcElIVTgtbHlaejIwS1p5eGlWMktCQ2c0cGZfUnJsSDJVbGc?oc=5",
+      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
+      "summary": "Trending solar coverage from AIKO Website — use this South Africa topic for your own posts and SEO content.",
+      "source": "AIKO Website",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMmcxanlrU1E0ZlVEVktoTHA1S0pTOEdKeEROM0dJd25UUmdSYnozdDlaeUtLM3hpV2RQbnhIS3JuTDZxN0FJcnRINGthQnVuVm1KTnpQS2hzNk9JMVdBaDJoSG0wYU16aUlrYWoxT3NRSE1jdWpzRTU2d2pIdVlfWUxXbVA1dnB0cEE?oc=5",
       "tags": [
         "#solarpanel",
         "#solarSouthAfrica",
@@ -56,18 +56,6 @@
     },
     {
       "id": "tn-5",
-      "title": "AIKO Recognised for Solar Panel Sales and Growth Performance in the UK and South Africa by SunWiz",
-      "summary": "Trending solar coverage from AIKO Website — use this South Africa topic for your own posts and SEO content.",
-      "source": "AIKO Website",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNMmcxanlrU1E0ZlVEVktoTHA1S0pTOEdKeEROM0dJd25UUmdSYnozdDlaeUtLM3hpV2RQbnhIS3JuTDZxN0FJcnRINGthQnVuVm1KTnpQS2hzNk9JMVdBaDJoSG0wYU16aUlrYWoxT3NRSE1jdWpzRTU2d2pIdVlfWUxXbVA1dnB0cEE?oc=5",
-      "tags": [
-        "#solarpanel",
-        "#solarSouthAfrica",
-        "#solarenergy"
-      ]
-    },
-    {
-      "id": "tn-6",
       "title": "SOUTH AFRICA: Students gain employment in solar energy through innovative program",
       "summary": "Trending solar coverage from MissionNewswire — use this South Africa topic for your own posts and SEO content.",
       "source": "MissionNewswire",
@@ -75,6 +63,18 @@
       "tags": [
         "#solarenergy",
         "#solarSouthAfrica"
+      ]
+    },
+    {
+      "id": "tn-6",
+      "title": "Warning to solar panel users in South Africa, and Facebook under siege",
+      "summary": "Trending solar coverage from BusinessTech — use this South Africa topic for your own posts and SEO content.",
+      "source": "BusinessTech",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU1k3R29XU3Q3ZU9fUUhYVjhVMGk5X01ENUhIUm00N00yV1FCZkNucm50Q3Uta1N4Z3ZmYkY0OTlyQjRENWp1ZmpmUTlYOVBjbERUNHZ4QlYwUk1hZWZKTEZPQXlIR3NnMjk2dkU5SUZ6V1Etc1UxU1ZQUlU4VTU1dURrVlVsQ1FHWnhpT2YyM2o2NjFJYmljcElIVTgtbHlaejIwS1p5eGlWMktCQ2c0cGZfUnJsSDJVbGc?oc=5",
+      "tags": [
+        "#solarpanel",
+        "#solarSouthAfrica",
+        "#solarenergy"
       ]
     }
   ],
@@ -144,7 +144,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "981K+"
+          "posts": "998K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -174,7 +174,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -184,7 +184,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -194,7 +194,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -204,7 +204,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "511K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -214,7 +214,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarsouthafrica/"
@@ -234,10 +234,20 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "27K+"
+          "posts": "26K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarinputs/"
+    },
+    {
+      "tag": "#solartechnology",
+      "platforms": [
+        {
+          "name": "Instagram",
+          "posts": "20K+"
+        }
+      ],
+      "searchUrl": "https://www.instagram.com/explore/tags/solartechnology/"
     }
   ],
   "contentIdeas": [

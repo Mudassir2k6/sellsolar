@@ -2,24 +2,13 @@
   "version": 2,
   "countryCode": "EG",
   "location": "Egypt",
-  "lastUpdated": "2027-01-01T06:09:42+05:00",
-  "lastUpdatedLabel": "1 Jan 2027, 6:09 am PKT",
+  "lastUpdated": "2027-01-02T06:02:23+05:00",
+  "lastUpdatedLabel": "2 Jan 2027, 6:02 am PKT",
   "notice": "Real-time trending solar content from across the web and social media — not your own data.",
   "seoKeywords": "solarenergy, solarpower, solarpanels, gogreen, renewableenergy, cleanenergy, solartok, solar, sustainability, netmetering, solarplates, hybridinverter, lifepo4, solaregypt, solarpanel",
   "trendingNews": [
     {
       "id": "tn-1",
-      "title": "PM Madbouly calls for wider use of solar energy across gov’t buildings",
-      "summary": "Trending solar coverage from Egyptian Gazette — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egyptian Gazette",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNd01zSDByUFVQWlI3dkp0U0pmWUxhVWJOS0dlX1dIa0lLZHVvOW1la1diME40bFduVzMyeWJRZm1XVHQxSU5NUEtoTDBYbXVlN29LUzRWNHpTRE40WFhtSmxiY2VZQUdXSzd5ek92RDRsXzhGSldxOExEWDl1SmlxQmN0QnlsUGxmamlvVkd2OXZmS3RoTDhOSkxBWkQxN29JcXpzSENzaFllT2VfUk1FQQ?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-2",
       "title": "PM calls for wider use of solar energy across gov’t buildings",
       "summary": "Trending solar coverage from Egyptian Gazette — use this Egypt topic for your own posts and SEO content.",
       "source": "Egyptian Gazette",
@@ -30,7 +19,41 @@
       ]
     },
     {
+      "id": "tn-2",
+      "title": "Egypt to power gov't buildings with renewable energy, encourages private compounds to adopt solar power",
+      "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egypt Today",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQm90TGJKdTJZVzhza0k3eXBWZTJjSEJfbldrYUhBWDd2Z1lqRDhfUThUREFLQkhYVlJSRUx1MEJtZXhHTnpHMEJDQnNQZkFFY2dxcnBSQ0dESVdmOFVTOVY1UmpWT0M4R3JxTjgxbDFMMGFOd2NvSzY0b2ZUSWlyT3lrOGtXcHkyVTZXOXFiYm9XTkl0M3NiaG4wbnNGZWhRR0RHQjd0amZvT1E?oc=5",
+      "tags": [
+        "#renewableenergy",
+        "#solarEgypt",
+        "#solarenergy"
+      ]
+    },
+    {
       "id": "tn-3",
+      "title": "Egypt explains how solar energy helps preserve nutritional properties of fruit and vegetables",
+      "summary": "Trending solar coverage from TV BRICS — use this Egypt topic for your own posts and SEO content.",
+      "source": "TV BRICS",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOU2IzREo1YlM0b2tBN0ZUY3l2R19HTDJBRU9GQ3NpZG40ZjVxNzhJanlMR2hTODdXVURnaWVqNHlUR2s1Q3ZxSkpCZXQ5T2ZuYXgyQVEzbGJwRTVGU1NuS1h1a0xuZXhpcnVXZG9PcXhCdG8wbzhhb1YySHN5ck5lQXVPTzhxZzBjQW4xRzJLT0ZPLUpBS0pSbHZtSXdTMGkydnUyZHY2OVphaVd6Q3B5VXlsQzJ4ZG9ySnRpaWhWbw?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-4",
+      "title": "PM Madbouly calls for wider use of solar energy across gov’t buildings",
+      "summary": "Trending solar coverage from Egyptian Gazette — use this Egypt topic for your own posts and SEO content.",
+      "source": "Egyptian Gazette",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNd01zSDByUFVQWlI3dkp0U0pmWUxhVWJOS0dlX1dIa0lLZHVvOW1la1diME40bFduVzMyeWJRZm1XVHQxSU5NUEtoTDBYbXVlN29LUzRWNHpTRE40WFhtSmxiY2VZQUdXSzd5ek92RDRsXzhGSldxOExEWDl1SmlxQmN0QnlsUGxmamlvVkd2OXZmS3RoTDhOSkxBWkQxN29JcXpzSENzaFllT2VfUk1FQQ?oc=5",
+      "tags": [
+        "#solarenergy",
+        "#solarEgypt"
+      ]
+    },
+    {
+      "id": "tn-5",
       "title": "Egypt Moves to Power 7,000 Factories with Solar Energy",
       "summary": "Trending solar coverage from Egyptian Streets — use this Egypt topic for your own posts and SEO content.",
       "source": "Egyptian Streets",
@@ -41,33 +64,11 @@
       ]
     },
     {
-      "id": "tn-4",
-      "title": "Egypt targets 7,000 factories under solar energy expansion plan",
-      "summary": "Trending solar coverage from Fast Company Middle East — use this Egypt topic for your own posts and SEO content.",
-      "source": "Fast Company Middle East",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcG5TMnpLb2QwVERMU0hzLWM5QlVVaXdUQ1pCbTVscHJseFd3QnRVbUtYUW9JU2JtbVVGOWU0cnlRU0lEbHhxaU5jWk1Fc2ZXaDBuYWw5bm82TWcyblVIbThkVGJJVHR1MjlXcWtDRy1hLW11RVhUdzRrWE0zb3JhNWVQVk4yN3E1VDlOZ3NDQkNvTjN2bGRtbXd3?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
-      "id": "tn-5",
-      "title": "Egypt launches LE 12.5B financing initiative to expand industrial solar energy",
-      "summary": "Trending solar coverage from Egypt Today — use this Egypt topic for your own posts and SEO content.",
-      "source": "Egypt Today",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUjRkZlRpYnV0LWNaQldjMUQ2QWZCNGdBMndNQTNFWTlFQ1VCblhCVnVHcDdGWDZvdjFLSHRmMGFDMjdIaDhXY0dJSkRDVW94N2M2TDFuTkEtaVB0ZEpSZ2MwcWxDQkFhMXlJMzhScXlfZFcxQTJVcEhCVFRLaE52M2hkeHZiVFF2dXRlcWpuQk1PcEFFZllLUkt5TG1JcnVGWTJ6TVUwMnVlcHBxdlE?oc=5",
-      "tags": [
-        "#solarenergy",
-        "#solarEgypt"
-      ]
-    },
-    {
       "id": "tn-6",
-      "title": "Africa’s Unseen Solar Energy Revolution",
-      "summary": "Trending solar coverage from CleanTechnica — use this Egypt topic for your own posts and SEO content.",
-      "source": "CleanTechnica",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOa0FJcnNmcXBjdmpuck1aczVaMVVSTXNheWFPOGRSdjRTUzUzWVBMUkJDZHZrMHBKSHdFRldSWUZjZGRkODlvSktMdXBVNUd6cHlhTVhXVzBLR1A0VlhpNmJvUWw0WUNRNzl5cjZDdlp0d2pSNnlCS3F5SENjQ3dmd2RyZ1czM3FtQ2dGcm8zdVY0WlNyZ2VaTnJoMkViams?oc=5",
+      "title": "Egypt seeks Japanese investment to localise solar energy component manufacturing",
+      "summary": "Trending solar coverage from Daily News Egypt — use this Egypt topic for your own posts and SEO content.",
+      "source": "Daily News Egypt",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYUlzY2k4TXBtWkxPTXlZWjJpQkxoS1ZtQ1c0bndoQ09uLUlMQ2lkMl9Ybm1kMkZOcWozYXJyVFBtaFMxbXBkZEJfUW9oWTBKSnVQalAyOTVEeXlIYlc5VTFsQU1IWFZsNkpXX0wxNzJEOXhGNTVZSTNVSW01S01yM04zVzJuekc3MGlkTDFMWnVXYTdpdnNmR2NCOWpYX2MzNFRlN3FNUmY5V1d6R09MY0NSM1l5bFlpdjVZ?oc=5",
       "tags": [
         "#solarenergy",
         "#solarEgypt"
@@ -140,7 +141,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "981K+"
+          "posts": "998K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/solartok"
@@ -170,7 +171,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "176K+"
+          "posts": "181K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/netmetering/"
@@ -180,7 +181,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "45K+"
+          "posts": "44K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solarplates/"
@@ -190,7 +191,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "118K+"
+          "posts": "123K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/hybridinverter/"
@@ -200,7 +201,7 @@
       "platforms": [
         {
           "name": "TikTok",
-          "posts": "489K+"
+          "posts": "511K+"
         }
       ],
       "searchUrl": "https://www.tiktok.com/tag/lifepo4"
@@ -210,7 +211,7 @@
       "platforms": [
         {
           "name": "Instagram",
-          "posts": "94K+"
+          "posts": "93K+"
         }
       ],
       "searchUrl": "https://www.instagram.com/explore/tags/solaregypt/"
